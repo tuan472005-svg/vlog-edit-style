@@ -1,29 +1,66 @@
 ---
 name: vlog-edit-style
-description: Phong cách edit video ngắn dọc (TikTok/Reels/Shorts 9:16) học từ 5 video mẫu của người dùng — vlog "một ngày của mình" có timestamp, vlog kể chuyện bằng voiceover với chữ nhảy theo lời, và talking-head có hook chữ to. Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
+description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ 5 video mẫu và từ góp ý trực tiếp khi dựng — vlog "một ngày của mình" có timestamp, vlog kể chuyện bằng voiceover với chữ nhảy theo lời, talking-head có hook chữ to, sticker chữ màu, subtitle karaoke, SFX rõ. Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
 ---
 
 # Phong cách edit vlog ngắn của người dùng
 
-Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Component Remotion dựng sẵn: `templates/VlogStyles.tsx`.
+Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Component Remotion dựng sẵn: `templates/VlogStyles.tsx` (kiểu tối giản) và `templates/StickerStyle-example.tsx` (kiểu sticker màu — **kiểu người dùng đang chọn**).
+
+> **Mục "Sở thích đã xác nhận" ngay dưới đây đến từ góp ý trực tiếp của người dùng và ưu tiên hơn mọi quy tắc khác trong file.** Ví dụ hoàn chỉnh đã được duyệt: `projects/giong-co-vs-giong-bung/` ở gốc repo.
+
+## Sở thích đã xác nhận (17/12/2026, video "Giọng cổ vs giọng bụng")
+
+Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom quá cận, SFX nhỏ, chưa màu mè, không cần khung dọc. Bản 2 sửa đúng các góp ý đó; **âm thanh bản 2 được người dùng xác nhận là ổn**, phần hình chưa có nhận xét thêm. Dùng bản 2 làm mặc định:
+
+**Quy trình**
+- Luôn làm **storyboard trước** (trang có ảnh từng cảnh: timeline, hình ảnh, subtitle, keytext, yêu cầu dựng + danh sách điểm cần duyệt), **chỉ dựng sau khi được duyệt**. Ví dụ: `projects/giong-co-vs-giong-bung/storyboard.html`.
+- Điểm chưa được trả lời → làm theo đề xuất đã ghi trong storyboard và nói rõ trong báo cáo.
+
+**Khung hình & zoom**
+- Footage quay ngang → **giữ khung ngang 1920×1080**, không ép sang dọc.
+- Khung nền là **toàn cảnh (100%)**, chỉ punch-in **tối đa ~120%** ở điểm nhấn; đẩy máy chậm 100→112% ở đoạn cao trào. Người dùng thích zoom ra/vào theo câu, nhưng ghét khung quá cận.
+
+**Chữ — "màu mè" là đúng ý**
+- Keytext = **sticker màu**: font **Baloo 2** 800, nền vàng `#FFD21F` / hồng `#FF4F9A` / xanh `#22C7F0` / tím `#8B5CF6` / trắng, chữ đen (hoặc trắng trên hồng/tím), **viền đen 6px, bóng đặc 8–10px, nghiêng ±2–5°, nảy vào (spring)**, kèm emoji. Đặt **hai bên người** (trái 3–36%, phải 64–97%), không đè lên mặt.
+- Hook giây 0: hai sticker đối lập hai bên + huy hiệu tròn "VS" màu vàng ở giữa.
+- **Subtitle karaoke**: Montserrat 800, ~58px trên 1080p, trắng **viền đen 10px** (`paint-order: stroke fill`), **từ đang nói chuyển vàng + phóng 1.08**, ở đáy khung (bottom ~6%), rộng tối đa 74%.
+- Nhãn chủ đề nhỏ góc trái trên (nền đen mờ, viền vàng) sau hook.
+- So sánh/đo lường → thẻ màu có **thanh mức chuyển màu xanh→vàng→đỏ**.
+- Quy tắc "một màu nhấn" ở mục 1 **không áp dụng** cho kiểu này.
+
+**Âm thanh — phải sạch, ít ồn, giọng rõ** (người dùng duyệt đúng chuỗi xử lý này)
+- Chuỗi xử lý giọng (FFmpeg):
+  `highpass=f=90,afftdn=nf=-25:nr=12,equalizer=f=280:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=3.5,equalizer=f=9000:t=h:w=0.7:g=1.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=160:makeup=3dB,volume=<chỉnh để đạt -14 LUFS>,alimiter=limit=0.89:level=false`
+  - Phòng ồn hơn (quạt, điều hòa) → tăng `nr` lên 15–20 và nâng `nf` (vd. -30); nghe kỹ để không méo giọng.
+  - Ghép đoạn: fade 10 ms ở mỗi mối nối để không bị "tách".
+- Tổng **-14 LUFS**, đỉnh ≤ -0,6 dBFS. Đo bằng `ebur128` trước khi giao.
+- Nếu nội dung là **so sánh âm lượng** (vd. giọng cổ vs giọng bụng): bộ nén làm giảm độ chênh → bù lại bằng `volume=-XdB:enable='between(t,a,b)'` cho đoạn nhỏ để độ chênh gần bản gốc; báo số dB cho người dùng.
+- Nhạc nền nhỏ hơn giọng ~16–18 dB (volume ~0.12 với nhạc -15,5 LUFS), **tắt hẳn** ở đoạn thị phạm/nghe so sánh, vào lại ở cảnh kết.
+- **SFX phải to, rõ** (người dùng chê "hơi bé"): volume 0.6–1.0 trong Remotion. Bộ chuẩn tạo bằng `tools/sfx2.py <thư mục>`: impact (giây 0 + khi hook dòng 2), riser trước impact, pop cho mỗi sticker, swoosh cho mỗi cú zoom vào, whoosh quét stereo khi chuyển cảnh bằng động tác, click khi hiện thẻ, ding khi gạch chữ, sparkle ở câu kết. Nhạc lo-fi tự tạo: `tools/audio_gen.py <thư mục>` (không bản quyền; người dùng có thể gửi nhạc riêng).
+
+**Chất lượng hình**
+- Phóng ≤ 2 lần (vd. 624p → 1080p ngang): `hqdn3d=2:2:3:3,scale=…:flags=lanczos,unsharp=5:5:0.8:3:3:0.0,eq=contrast=1.05:saturation=1.12:gamma=1.02`.
+- Phóng ~3 lần (crop dọc từ bản ngang): AI Real-ESRGAN `tools/upscale.py` (realesr-general-x4v3, CPU ~2,3 s/khung với 352×624). **Không** chạy ESRGAN trên ảnh đã thu nhỏ — mặt bị như tranh vẽ.
+- Kích thước crop phải là số chẵn (yuv420) — 351 px gây hình bị xé chéo.
 
 ## 0. Quy trình bắt buộc khi nhận footage
 
 1. `ffprobe` từng file → độ dài, hướng (dọc/ngang), fps, có tiếng nói hay không.
 2. Có lời nói → `whisper-ctranslate2 <file> --model small --language vi --device cpu --compute_type int8 --word_timestamps True --output_format json` (cần mốc thời gian từng từ để chữ nhảy theo lời).
 3. **Chọn 1 trong 3 công thức bên dưới** dựa vào footage — nói rõ cho người dùng mình chọn công thức nào và vì sao, trước khi render.
-4. Dựng bằng Remotion (`templates/VlogStyles.tsx`), render 1080×1920, 30fps, H.264, nhạc nền chuẩn hóa ~ -14 LUFS (mẫu đo được -10 đến -15 LUFS).
+4. Dựng bằng Remotion (mặc định `templates/StickerStyle-example.tsx`), render đúng hướng của footage (ngang 1920×1080 hoặc dọc 1080×1920), 30fps, H.264, tổng ~ -14 LUFS.
 5. Xuất 1 ảnh preview (contact sheet) cho người dùng duyệt trước khi render bản cuối nếu video > 30s.
 
 ## 1. Nguyên tắc chung (đúng cho cả 5 video)
 
-- **Khung hình**: dọc 9:16 (4/5 video). Ngang 16:9 chỉ khi footage gốc quay ngang.
+- **Khung hình**: dọc 9:16 (4/5 video mẫu). Footage quay ngang → giữ ngang 16:9 (xem Sở thích đã xác nhận).
 - **Hook trong 1–2 giây đầu**: luôn có tiêu đề/câu mở to ở giây 0. Không bao giờ mở bằng cảnh trống không chữ.
 - **Vùng an toàn chữ**: chữ nằm trong khoảng 15%–70% chiều cao, tránh 12% mép phải (cột nút TikTok) và 20% dưới cùng (caption + tên).
 - **Không transition hoa mỹ**: 100% là cắt cứng (hard cut). Chuyển cảnh "tự nhiên" bằng động tác (đưa tay che ống kính, bước ra khỏi khung, xoay camera) thay vì hiệu ứng.
 - **Không thêm logo/watermark/endcard** — endcard TikTok trong mẫu là do nền tảng thêm, không phải style.
 - **Grade nhẹ, giữ tự nhiên**: độ bão hòa thấp–vừa; không LUT nặng. Ngoại lệ là công thức C (tối, tương phản cao).
-- **Một video = một hệ màu chữ**: trắng làm chủ đạo + đúng 1 màu nhấn (vàng là chính).
+- **Một video = một hệ màu chữ**: trắng làm chủ đạo + đúng 1 màu nhấn (vàng là chính) — chỉ cho kiểu tối giản; kiểu sticker màu (mặc định hiện tại) dùng bảng 4–5 màu.
 
 ## 2. Ba công thức
 
