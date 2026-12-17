@@ -1,0 +1,5 @@
+# personal learning data (extracted from the private workbook) never goes into git
+build/
+xlsx/
+test/seed.js
+test/shots/
