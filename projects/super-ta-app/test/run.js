@@ -37,6 +37,7 @@ const BASE = 'http://127.0.0.1:8765/';
   await go('on-tap');
   await step('review setup', async () => { const t = await text(); if (!/thẻ đến hạn/.test(t)) throw new Error(t.slice(0, 300)); await shot('02-review-setup'); });
   await step('review due run', async () => {
+    await page.evaluate(() => Store.saveSettings({failMode: 'back1'})); await page.waitForTimeout(200);
     await click('[data-act=rvStart][data-mode=due]');
     for (let guard = 0; guard < 30; guard++) {
       const st = await page.evaluate(() => UI.state.rv.phase); if (st !== 'run') break;
@@ -44,7 +45,7 @@ const BASE = 'http://127.0.0.1:8765/';
       if (cur.res) { await click('#rvGo'); continue; }
       if (guard === 0) await shot('03-review-card');
       // answer: correct except first attempt at k0002 (fail on purpose)
-      const failIt = cur.id === 'k0002' && !(await page.evaluate(() => UI.state.rv.log.some(l => l.id === 'k0002')));
+      const failIt = ['k0002', 'k0004'].includes(cur.id) && !(await page.evaluate(id => UI.state.rv.log.some(l => l.id === id), cur.id));
       await page.fill('#rvAns', failIt ? 'something else entirely' : cur.x.replace(/\[.*?\]/g, 'tech'));
       await click('#rvGo'); await page.waitForTimeout(300);
       if (guard === 0) await shot('04-review-result');
@@ -53,8 +54,11 @@ const BASE = 'http://127.0.0.1:8765/';
     }
     const ph = await page.evaluate(() => UI.state.rv.phase); if (ph !== 'done') throw new Error('phase ' + ph);
     await shot('05-review-done');
-    const s = await page.evaluate(() => ['k0001', 'k0002', 'k0003'].map(id => { const c = Store.get(id); return [id, c.st, c.due, c.rd || 0, c.lp || 0]; }));
+    const s = await page.evaluate(() => ['k0001', 'k0002', 'k0003', 'k0004'].map(id => { const c = Store.get(id); return [id, c.st, c.due, c.rd || 0, c.lp || 0]; }));
     console.log('     states', JSON.stringify(s));
+    const want = {k0001: [2, '2026-12-24'], k0002: [1, '2026-12-20'], k0003: [1, '2026-12-20'], k0004: [2, '2026-12-24']};
+    for (const [id, st, due] of s) if (want[id][0] !== st || want[id][1] !== due) throw new Error(`${id} st ${st} due ${due}, want ${want[id]}`);
+    const txt = await page.innerText('#main'); if (/quay về L1/.test(txt)) throw new Error('text still says quay về L1');
   });
   await step('review new run', async () => {
     await click('[data-act=rvBack]');

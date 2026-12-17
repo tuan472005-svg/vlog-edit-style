@@ -268,6 +268,12 @@ const SRS = {
     const h = [...(c.h || []), [t, c.rd ? 'R' : c.st, 0]];
     return {rd: 1, fs: c.rd ? (c.fs || c.st) : c.st, lp: (c.lp || 0) + (c.rd ? 0 : 1), due: t, h};
   },
+  /* what happens to a failed item once it has been redone correctly, in words (follows Cài đặt › Khi trượt) */
+  after(c) {
+    if (Store.settings.failMode !== 'back1') return 'quay về L1';
+    const fs = c ? (c.fs || c.st || 0) : 0;
+    return fs >= 1 && fs <= 4 ? `lùi 1 bậc (về ${LV_NAME[Math.max(1, fs - 1)]})` : 'lùi 1 bậc';
+  },
   label(c) { return c.rd ? 'Ôn lại' : LV_NAME[c.st || 0]; },
   cls(c) { return c.rd ? 'lv lvF' : 'lv lv' + (c.st || 0); },
 };
@@ -545,7 +551,7 @@ const Cal = {
       for (const c of arr) { if (n++ >= 80) break; lines.push(`• ${plain(c.x).slice(0, 90)} — ${plain(c.v).slice(0, 70)} [${MODS[c.m] || ''}${c.t && c.t < 99 ? ' · mục ' + c.t : ''}]`.replace(/</g, '‹').replace(/>/g, '›')); }
     }
     if (items.length > 80) lines.push(`… và ${items.length - 80} thẻ khác`);
-    lines.push('', 'Quy tắc: trượt bất kỳ L nào → phải ôn lại ngay và quay về L1. Qua L4 mới tính là thuộc.');
+    lines.push('', `Quy tắc: trượt bất kỳ L nào → phải ôn lại ngay đến khi đúng, rồi ${SRS.after()}. Qua L4 mới tính là thuộc.`);
     if (Store.settings.appUrl) lines.push('Mở app: ' + Store.settings.appUrl);
     const [hh, mm] = (Store.settings.calTime || '20:00').split(':').map(Number);
     const end = new Date(2000, 0, 1, hh, mm + (Number(Store.settings.calDur) || 20));

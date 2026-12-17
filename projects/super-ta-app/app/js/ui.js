@@ -78,7 +78,7 @@ function loadingBlock() {
 /* =============================== HÔM NAY =============================== */
 function directions() {
   const out = [], n = counts(), S = Store.settings, t = today();
-  if (n.redo) out.push(['bad', `Bắt buộc: ${n.redo} thẻ đã trượt chưa ôn lại — ôn ngay, qua mới được tính lại từ L1.`, 'on-tap']);
+  if (n.redo) out.push(['bad', `Bắt buộc: ${n.redo} thẻ đã trượt chưa ôn lại — ôn ngay đến khi đúng, rồi thẻ sẽ ${SRS.after()}.`, 'on-tap']);
   if (n.due) out.push(['warn', `${n.due} thẻ đến hạn hôm nay (L1 ${n.dueLv[1]} · L2 ${n.dueLv[2]} · L3 ${n.dueLv[3]} · L4 ${n.dueLv[4]}).`, 'on-tap']);
   const ln = learnedToday();
   if (!n.due && !n.redo && ln < S.newPerDay && n.st[0]) out.push(['', `Học thêm ${S.newPerDay - ln} thẻ mới hôm nay (giới hạn ${S.newPerDay}/ngày để không dồn ôn).`, 'on-tap']);
@@ -103,7 +103,7 @@ UI.views['hom-nay'] = {
     if (!n.all) return `<h1>Hôm nay · ${esc(title)}</h1><div class="note"><b>Kho đang trống.</b> Nạp kiến thức đầu tiên, hoặc nhập file Excel Super TA của bạn.</div><div class="row" style="margin-top:12px"><button class="btn" data-act="cardNew">+ Nạp kiến thức</button><button class="btn ghost" data-act="xlsx">Nhập Excel</button></div>`;
     const ie = Exam.todayTask('ielts'), hk = Exam.todayTask('hsk');
     const steps = [
-      {done: !dueAll, t: dueAll ? `Ôn ${dueAll} thẻ đến hạn` : 'Không còn thẻ đến hạn', s: n.redo ? `${n.redo} thẻ trượt phải ôn lại trước` : 'L1 → L4, trượt là quay về L1', go: 'on-tap', b: 'Ôn ngay'},
+      {done: !dueAll, t: dueAll ? `Ôn ${dueAll} thẻ đến hạn` : 'Không còn thẻ đến hạn', s: n.redo ? `${n.redo} thẻ trượt phải ôn lại trước` : `L1 → L4, trượt là ${SRS.after()}`, go: 'on-tap', b: 'Ôn ngay'},
       {done: ln >= S.newPerDay || !n.st[0], t: `Học thẻ mới ${ln}/${S.newPerDay}`, s: `${n.st[0]} thẻ chưa học trong kho`, go: 'on-tap', b: 'Học mới'},
     ];
     if (Exam.isOn('ielts')) steps.push({done: Exam.doneToday('ielts'), t: `IELTS 20' · ${ie.n}`, s: ie.why, go: 'ielts', b: 'Vào học'});
@@ -269,7 +269,7 @@ ${r ? res : `<div class="row"><span class="mute timer" id="rvTimer">0.0s${reflex
     const lang = c.l === 'ZH' ? 'zh' : 'en';
     const v = r.pass === true ? '<span class="verdict pass">ĐẠT</span>' : r.pass === false ? '<span class="verdict fail">CHƯA ĐẠT</span>' : '<span class="verdict" style="background:var(--warn)">TỰ CHẤM</span>';
     const s = UI.state.rv;
-    const next = r.pass === false && s.mode !== 'free' ? (c.st === 0 ? 'Thẻ sẽ quay lại sau vài thẻ — chưa tính là đã học.' : 'Thẻ bị đánh dấu "ôn lại": sẽ hỏi lại trong buổi này đến khi đúng, sau đó quay về L1.') : r.pass ? (s.mode === 'free' ? 'Luyện tự do: không đổi lịch.' : c.st === 0 ? `Đã học → L1 vào ${fmtD(SRS.gap(1, today()))}.` : '') : '';
+    const next = r.pass === false && s.mode !== 'free' ? (c.st === 0 ? 'Thẻ sẽ quay lại sau vài thẻ — chưa tính là đã học.' : `Thẻ bị đánh dấu "ôn lại": sẽ hỏi lại trong buổi này đến khi đúng, sau đó ${SRS.after(Store.get(c.id) || c)}.`) : r.pass ? (s.mode === 'free' ? 'Luyện tự do: không đổi lịch.' : c.st === 0 ? `Đã học → L1 vào ${fmtD(SRS.gap(1, today()))}.` : '') : '';
     return `<div style="margin:12px 0" class="row">${v}<span class="mute">${r.score != null ? 'Khớp ' + Math.round(r.score * 100) + '%' : ''}${r.ms ? ' · ' + (r.ms / 1000).toFixed(1) + 's' : ''}${r.slow ? ' · <b class="bad">quá giới hạn phản xạ</b>' : ''}</span></div>
 ${r.diff ? `<p class="diff">${r.diff}</p>` : ''}
 ${r.ai ? `<p class="note"><b>AI chấm:</b> ${esc(r.ai.reason)}${r.ai.better ? `<br>Nên nói: <span class="${isZH(r.ai.better) ? 'zh' : ''}">${esc(r.ai.better)}</span>` : ''}</p>` : ''}${r.aiErr ? `<p class="mute">${esc(r.aiErr)}</p>` : ''}
@@ -362,7 +362,7 @@ ${next ? `<p class="${r.pass ? 'ok' : 'bad'}">${esc(next)}</p>` : ''}
     const avg = log.length ? log.reduce((a, x) => a + (x.ms || 0), 0) / log.length / 1000 : 0;
     return `<div class="rv"><h1>Kết quả buổi ôn</h1>
 <div class="row" style="margin:6px 0 14px"><span class="verdict ${ok ? 'pass' : 'fail'}">${ok ? 'HOÀN THÀNH' : 'CHƯA XONG'}</span><span class="mute">${pass} đạt · ${fail} lần trượt · ${Math.round((Date.now() - s.t0) / 60000)} phút · phản xạ TB ${avg.toFixed(1)}s</span></div>
-${ok ? '' : `<div class="note"><b>Còn ${redo.length} thẻ trượt chưa ôn lại.</b> Không được bỏ qua: ôn lại ngay đến khi đúng hết. Thẻ ôn lại đúng sẽ quay về L1 (sau 3 ngày).</div><div class="row" style="margin:10px 0"><button class="btn" data-act="rvRedo">Ôn lại ngay ${redo.length} thẻ</button></div>`}
+${ok ? '' : `<div class="note"><b>Còn ${redo.length} thẻ trượt chưa ôn lại.</b> Không được bỏ qua: ôn lại ngay đến khi đúng hết. Thẻ ôn lại đúng sẽ ${Store.settings.failMode === 'back1' ? 'lùi 1 bậc so với bậc đã trượt' : 'quay về L1 (ôn sau 3 ngày)'}.</div><div class="row" style="margin:10px 0"><button class="btn" data-act="rvRedo">Ôn lại ngay ${redo.length} thẻ</button></div>`}
 <div class="card"><h3>Theo từng bậc</h3><div class="hbars">${Object.entries(byLv).map(([k, [p, f]]) => `<div class="hb"><span>${esc(k)}</span><span class="tr"><i style="width:${p / (p + f) * 100}%;background:var(--ok)"></i></span><span>${p}/${p + f}</span></div>`).join('') || '<p class="mute">Chưa có thẻ nào.</p>'}</div></div>
 ${failed.length ? `<div class="card sec"><h3>Thẻ đã trượt (ghi nhớ đáp án)</h3><div class="list">${failed.map(c => `<div class="item" style="cursor:default"><div><div class="t">${xHtml(c)}</div><div class="v">${esc(c.v)}</div></div><div class="meta">${lvChip(c)}</div></div>`).join('')}</div></div>` : ''}
 <div class="card sec"><h3>Hướng tiếp theo</h3>${directions().map(([k, m, to]) => `<p class="${k}">${esc(m)}</p>`).join('') || '<p class="ok">Đúng tiến độ.</p>'}
@@ -830,7 +830,7 @@ UI.views['cai-dat'] = {
 <form data-form="settings" class="g2">
 <div class="card"><h3>Ôn tập L1–L4</h3>
 <label for="sNew">Số thẻ mới mỗi ngày</label><input id="sNew" type="number" min="1" max="60" value="${S.newPerDay}">
-<label for="sFail">Khi trượt (sau khi đã ôn lại đúng)</label><select id="sFail"><option value="reset" ${S.failMode === 'reset' ? 'selected' : ''}>Quay về L1 — nghiêm (khuyên dùng)</option><option value="back1" ${S.failMode === 'back1' ? 'selected' : ''}>Lùi 1 bậc</option></select>
+<label for="sFail">Khi trượt (sau khi đã ôn lại đúng)</label><select id="sFail"><option value="reset" ${S.failMode === 'reset' ? 'selected' : ''}>Quay về L1 — nghiêm nhất</option><option value="back1" ${S.failMode === 'back1' ? 'selected' : ''}>Lùi 1 bậc — vẫn phải qua L4 mới thuộc</option></select>
 <label for="sRef">Giới hạn phản xạ (giây; 0 = tắt)</label><input id="sRef" type="number" min="0" max="60" value="${S.reflexSec}">
 <p class="mute">Bật giới hạn (vd 10 giây): trả lời đúng nhưng chậm hơn giới hạn vẫn tính là trượt.</p>
 <label for="sLang">Ngôn ngữ mặc định khi ôn</label><select id="sLang"><option value="all">EN + 中文</option><option value="EN" ${S.lang === 'EN' ? 'selected' : ''}>Tiếng Anh</option><option value="ZH" ${S.lang === 'ZH' ? 'selected' : ''}>Tiếng Trung</option></select>

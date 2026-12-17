@@ -283,7 +283,7 @@ Chỉ trả JSON: {"crit":{"cau_truc":15,"noi_dung":15,"ngon_ngu":14,"cuon_hut":
     const cur = Store.talks.get(t.id) || t;
     let patch = null, srsMsg = '';
     if (!cur.st) { if (pass) { patch = SRS.learn(cur); srsMsg = `Đã thuộc bài lần đầu → L1 vào ${fmtD(patch.due)}.`; } else srsMsg = 'Bài mới: phải đạt 1 lần mới vào lịch L1.'; }
-    else if (SRS.isDue(cur)) { patch = pass ? SRS.pass(cur) : SRS.fail(cur); srsMsg = pass ? (patch.st === 5 ? 'Qua L4 → THUỘC.' : `Lên ${LV_NAME[patch.st]} → ôn ${fmtD(patch.due)}.`) : 'Trượt → bắt buộc luyện lại đến khi đạt, sau đó quay về L1.'; }
+    else if (SRS.isDue(cur)) { patch = pass ? SRS.pass(cur) : SRS.fail(cur); srsMsg = pass ? (patch.st === 5 ? 'Qua L4 → THUỘC.' : `Lên ${LV_NAME[patch.st]} → ôn ${fmtD(patch.due)}.`) : `Trượt → bắt buộc luyện lại đến khi đạt, sau đó ${SRS.after({...cur, ...patch})}.`; }
     else srsMsg = 'Chưa đến hạn ôn — buổi này là luyện thêm, không đổi lịch.';
     const h = [...(patch?.h || cur.h || [])];
     if (!patch) h.push([today(), 'P', pass ? 1 : 0, score]); else h[h.length - 1] = [...h[h.length - 1], score];
