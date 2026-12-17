@@ -179,6 +179,24 @@ const BASE = 'http://127.0.0.1:8765/';
     const t = await text(); if (!/Kết quả/.test(t)) throw new Error(t.slice(0, 200));
     await shot('24-hsk-S-done');
   });
+  await step('hsk target 5: HSK 6 phase is optional', async () => {
+    await click('[data-act=exHome]');
+    const r = await page.evaluate(() => [Exam.goal('hsk'), Exam.goal('ielts'), document.querySelectorAll('.phases li.opt').length, /vượt mục tiêu/.test(document.querySelector('.phases')?.innerText || '')]);
+    if (r[0] !== 2 || r[1] !== 3 || r[2] !== 1 || !r[3]) throw new Error(JSON.stringify(r));
+    await shot('24b-hsk-home-goal5');
+  });
+  await step('hsk goal phase: strict timing notice, no next-phase button', async () => {
+    const r = await page.evaluate(() => {
+      const keep = Store.exam;
+      Store.exam = {...keep, hsk: {...keep.hsk, phase: 2}};
+      UI.render(true);
+      const t = document.querySelector('main')?.innerText || document.body.innerText;
+      const out = [/Giai đoạn đích: làm đúng giờ/.test(t), /Cổng đích \(mục tiêu\)/.test(t), !document.querySelector('[data-act=exUp]'), /HSK 5[\s\S]*đích/.test(document.querySelector('.phases li.on')?.innerText || '')];
+      Store.exam = keep; UI.render(true);
+      return out;
+    });
+    if (r.some(x => !x)) throw new Error(JSON.stringify(r));
+  });
   // ---- Tour
   await go('tour');
   await step('tour list', async () => { await shot('25-tour'); const n = await page.evaluate(() => [...Store.talks.values()].filter(t => t.kind === 'tour').length); if (n !== 4) throw new Error('seed tours ' + n); });

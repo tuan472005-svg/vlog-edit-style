@@ -56,7 +56,7 @@ const Exam = {
     const ph = this.phase(k), nm = EXAMS[k].name, ex = this.ex(k);
     if (ph === 0) return {block: `${nm}: còn ${this.placeMissing(k).length}/4 bài đầu vào — làm để app xếp đúng giai đoạn.`};
     if (ex.redo?.task) return {block: `${nm}: bài ${this.taskName(k, ex.redo.task)} gần nhất CHƯA ĐẠT — buổi tới bắt buộc làm lại có hướng dẫn.`};
-    if (this.allOk(k)) return {block: ph < 3 ? `${nm}: đủ điều kiện lên giai đoạn ${ph + 1} — vào ${nm} để xác nhận.` : `${nm}: đã vững mức mục tiêu ${this.fmt(k, this.target(k))} — nên đăng ký thi thật.`};
+    if (this.allOk(k)) return {block: ph < this.goal(k) ? `${nm}: đủ điều kiện lên giai đoạn ${ph + 1} — vào ${nm} để xác nhận.` : `${nm}: đã vững mức mục tiêu${k === 'hsk' ? ' HSK ' + EXAMS.hsk.phases[ph].lvl : ''} (${this.fmt(k, this.target(k))}) — nên đăng ký thi thật.`};
     return {block: null};
   },
   summaryHtml(k) {
@@ -77,7 +77,7 @@ const Exam = {
   /* store a finished session; returns {pass, placedTo, redoStop} */
   async record(k, X, v, extra = {}) {
     const ph = this.phase(k), sk = this.skillOf(k, X.task), T = this.target(k), ex = this.ex(k);
-    const pass = ph === 0 ? null : (v >= T && !(ph >= 3 && X.over));
+    const pass = ph === 0 ? null : (v >= T && !(ph >= Exam.goal(k) && X.over));
     const hist = [...this.hist(k, sk), {d: today(), v, p: ph, t: X.task}].slice(-40);
     const patch = {hist: {[sk]: hist}};
     const out = {pass, placedTo: null, redoStop: false};
@@ -86,7 +86,7 @@ const Exam = {
       patch.place = {[sk]: v};
       if (SK.every(s => place[s] != null)) {
         const avg = SK.reduce((a, s) => a + Number(place[s]), 0) / 4;
-        out.placedTo = k === 'ielts' ? (avg < 5.5 ? 1 : avg < 6.5 ? 2 : 3) : (avg < 60 ? 1 : avg < 80 ? 2 : 3);
+        out.placedTo = Math.min(Exam.goal(k), k === 'ielts' ? (avg < 5.5 ? 1 : avg < 6.5 ? 2 : 3) : (avg < 60 ? 1 : avg < 80 ? 2 : 3));
         out.placeAvg = avg;
         patch.phase = out.placedTo;
         patch.up = [...(ex.up || []), {d: today(), from: 0, to: out.placedTo}].slice(-20);
@@ -109,7 +109,7 @@ const Exam = {
   },
   async advance(k) {
     const ph = this.phase(k);
-    if (!this.allOk(k) || ph >= 3) return;
+    if (!this.allOk(k) || ph >= this.goal(k)) return;
     const ex = this.ex(k);
     const patch = {phase: ph + 1, redo: null, up: [...(ex.up || []), {d: today(), from: ph, to: ph + 1}].slice(-20)};
     Store.exam = {...Store.exam, [k]: {...ex, ...patch}};
@@ -461,7 +461,8 @@ const ExamUI = {
     const E = EXAMS[k], ph = Exam.phase(k), T = Exam.target(k), S = Store.settings, tt = Exam.todayTask(k), done = Exam.doneToday(k), max = k === 'ielts' ? 9 : 100;
     if (!Sessions.loaded) Sessions.load();
     const title = k === 'ielts' ? `IELTS ${S.ieltsType === 'general' ? 'General Training' : 'Academic'} · mục tiêu ${Number(S.ieltsTarget).toFixed(1)}` : `HSK · mục tiêu HSK ${S.hskTarget}`;
-    const phases = E.phases.map(p => `<li class="${p.id < ph ? 'done' : p.id === ph ? 'on' : ''}"><b>${p.id === 0 ? 'Đầu vào' : 'GĐ ' + p.id + ' · ' + esc(p.n)}</b><span>${p.id === 0 ? 'xếp giai đoạn' : 'cổng ' + Exam.fmt(k, Exam.target(k, p.id))}</span></li>`).join('');
+    const G = Exam.goal(k);
+    const phases = E.phases.map(p => `<li class="${p.id < ph ? 'done' : p.id === ph ? 'on' : p.id > G ? 'opt' : ''}"><b>${p.id === 0 ? 'Đầu vào' : 'GĐ ' + p.id + ' · ' + esc(p.n)}</b><span>${p.id === 0 ? 'xếp giai đoạn' : p.id > G && p.id > ph ? 'vượt mục tiêu · tuỳ chọn' : 'cổng ' + Exam.fmt(k, Exam.target(k, p.id)) + (p.id === G ? ' · đích' : '')}</span></li>`).join('');
     const skills = SK.map(sk => {
       const h = Exam.hist(k, sk), g = Exam.skillGate(k, sk), last = h[h.length - 1];
       const st = ph === 0 ? (Exam.ex(k).place?.[sk] != null ? '<span class="chip">đã làm đầu vào</span>' : '<span class="chip">chưa làm</span>') : g.ok ? '<span class="chip ok">✓ qua cổng</span>' : `<span class="chip">${g.n}/3 buổi${g.avg != null ? ' · TB ' + Exam.fmt(k, g.avg) : ''}</span>`;
@@ -474,7 +475,7 @@ const ExamUI = {
     const recent = Sessions.list.filter(s => s.kind === 'exam' && s.ex === k).slice(0, 8);
     return `<h1>${esc(title)}</h1>
 <ol class="phases">${phases}</ol>
-${ph ? `<p class="mute">${esc(E.phases[ph].d)}</p>` : `<p class="mute">${esc(E.phases[0].d)} Mỗi bài ~20 phút; làm lần lượt (còn ${Exam.placeMissing(k).length}/4).</p>`}
+${ph ? `<p class="mute">${esc(E.phases[ph].d)}${ph >= G ? ' <b>⏱ Giai đoạn đích: làm đúng giờ như thi thật — nộp trễ quá 30 giây là CHƯA ĐẠT dù điểm cao.</b>' : ''}</p>` : `<p class="mute">${esc(E.phases[0].d)} Mỗi bài ~20 phút; làm lần lượt (còn ${Exam.placeMissing(k).length}/4).</p>`}
 <section class="hero sec">
   <div><small>Buổi hôm nay${Exam.isOn(k) ? '' : ' (hôm nay theo kế hoạch xen kẽ là ngày môn kia)'}</small>
     <div class="big2" style="font-size:clamp(26px,4vw,38px);margin:8px 0">${esc(tt.n)}</div>
@@ -483,8 +484,8 @@ ${ph ? `<p class="mute">${esc(E.phases[ph].d)}</p>` : `<p class="mute">${esc(E.p
     <div class="row" style="margin-top:10px"><button class="btn" data-act="exStart" data-k="${k}" data-t="${tt.task}" ${AI.ok() ? '' : 'disabled'}>${done ? 'Luyện thêm' : 'Bắt đầu'}</button>${done ? '<span class="chip ok" style="background:#45d69f;color:#06222e">✓ Đã học hôm nay</span>' : ''}</div>
     ${AI.ok() ? '' : '<p class="mute">Cần cho phép app dùng Claude để tạo đề và chấm bài.</p>'}
   </div>
-  <div><small>${ph ? `Cổng lên giai đoạn ${ph < 3 ? ph + 1 : '(đích)'}: mỗi kỹ năng 3 buổi gần nhất TB ≥ ${Exam.fmt(k, T)} và không buổi nào < ${Exam.fmt(k, T - Exam.tol(k))}` : 'Sau 4 bài đầu vào, app tự xếp giai đoạn'}</small>
-    ${ph ? `<ul class="gates">${gateRows}</ul>${ok ? (ph < 3 ? `<button class="btn" data-act="exUp" data-k="${k}">Lên giai đoạn ${ph + 1}</button>` : '<p><b>Đã vững mức mục tiêu — nên đăng ký thi thật.</b></p>') : '<p class="mute">Chưa đủ điều kiện — không thể lên giai đoạn.</p>'}` : ''}
+  <div><small>${ph ? `${ph < G ? 'Cổng lên giai đoạn ' + (ph + 1) : 'Cổng đích (mục tiêu)'}: mỗi kỹ năng 3 buổi gần nhất TB ≥ ${Exam.fmt(k, T)} và không buổi nào < ${Exam.fmt(k, T - Exam.tol(k))}` : 'Sau 4 bài đầu vào, app tự xếp giai đoạn'}</small>
+    ${ph ? `<ul class="gates">${gateRows}</ul>${ok ? (ph < G ? `<button class="btn" data-act="exUp" data-k="${k}">Lên giai đoạn ${ph + 1}</button>` : `<p><b>Đã vững mức mục tiêu — nên đăng ký thi thật.</b>${k === 'hsk' && ph < 3 ? ' Muốn học tiếp lên HSK 6: đổi Mục tiêu HSK trong Cài đặt.' : ''}</p>`) : '<p class="mute">Chưa đủ điều kiện — không thể lên giai đoạn.</p>'}` : ''}
   </div>
 </section>
 <section class="sec grid">${skills}</section>
@@ -614,7 +615,7 @@ ${d.plan.length || d.ideas.length ? `<details><summary>Dàn ý gợi ý (nên t�
     const verdict = X.ph === 0 ? '<span class="verdict" style="background:var(--l4)">ĐẦU VÀO</span>' : `<span class="verdict ${rec.pass ? 'pass' : 'fail'}">${rec.pass ? 'ĐẠT' : 'CHƯA ĐẠT'}</span>`;
     const gauge = `<div class="gauge"><i style="width:${clamp(r.v / max * 100, 0, 100)}%;background:${X.ph === 0 ? 'var(--l4)' : rec.pass ? 'var(--ok)' : 'var(--bad)'}"></i>${T != null ? `<b class="tgt" style="left:${T / max * 100}%" title="Cổng ${Exam.fmt(k, T)}"></b>` : ''}</div>`;
     const why = [];
-    if (X.ph && !rec.pass) { if (r.v < T) why.push(`${Exam.fmt(k, r.v)} < cổng ${Exam.fmt(k, T)}`); if (X.ph >= 3 && X.over) why.push('quá giờ (giai đoạn về đích không cho thêm giờ)'); }
+    if (X.ph && !rec.pass) { if (r.v < T) why.push(`${Exam.fmt(k, r.v)} < cổng ${Exam.fmt(k, T)}`); if (X.ph >= Exam.goal(k) && X.over) why.push('quá giờ (giai đoạn về đích không cho thêm giờ)'); }
     let next = '';
     if (X.ph === 0) {
       const m = Exam.placeMissing(k);
