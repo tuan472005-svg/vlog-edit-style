@@ -25,6 +25,36 @@ python3 scripts/build_seed16.py
 node test/run16.js
 ```
 
+## Bản "IELTS" (appielts/)
+
+App riêng chỉ cho IELTS Academic, mục tiêu 7.0 (chỉnh được 6.0–8.0), khoảng 20–30 phút mỗi ngày. Có 6 trang: Hôm nay, Lộ trình IELTS, Đủ thi chưa?, Ôn thẻ L1–L4, Sổ tay, Cài đặt.
+
+Lộ trình:
+- 4 bài đầu vào (Listening, Reading, Writing Task 2, Speaking) để xếp giai đoạn.
+- GĐ1 cổng 5.5 → GĐ2 cổng 6.5 → GĐ3 "Về đích" cổng bằng mục tiêu, bấm giờ như thi thật.
+- Lên giai đoạn khi 3 buổi gần nhất của mỗi kỹ năng có trung bình ≥ cổng và không buổi nào thấp hơn cổng quá 0.5.
+- Bài hôm nay được chọn theo kỹ năng yếu nhất và lâu chưa luyện. Không lặp lại kỹ năng của buổi trước, trừ khi các kỹ năng khác đã qua cổng.
+- Bài chưa đạt: buổi sau bắt buộc làm lại có hướng dẫn, tối đa 2 lần. Nếu vẫn chưa đạt, app đánh dấu kỹ năng đó là "kẹt" và đổi cách luyện.
+
+Trang "Đủ thi chưa?":
+- Ước tính band từng kỹ năng từ 3 bài gần nhất (làm tròn xuống), rồi tính band tổng theo quy tắc làm tròn của IELTS.
+- Bài làm ở giai đoạn dễ bị chặn trần điểm.
+- Có 6 điều kiện để kết luận "Đủ thi". Trang cũng chỉ ra điểm yếu theo tiêu chí và dạng câu, phần bắt buộc ôn lại, kế hoạch 7 ngày và lời khuyên của AI.
+
+Thẻ ôn:
+- Từ mới, lỗi sai và câu nghe sai trong mỗi bài tự thành thẻ, tối đa 6 từ, 4 lỗi và 3 câu nghe mỗi bài.
+- Thẻ vào thẳng L1: L1 sau 3 ngày, L2 sau 7 ngày, L3 sau 3 tuần, L4 sau 2 tháng. Trượt thì lùi 1 bậc.
+- Google Calendar: mỗi ngày có thẻ đến hạn hoặc có bài bắt buộc làm lại thì có 1 sự kiện. Có thể tạo thêm nhắc luyện hằng ngày.
+
+Thư mục và lệnh chạy thử:
+- `appielts/`: các file của app (`data.js`, `core.js`, `exam.js`, `ready.js`, `ui.js`, `boot.js`).
+- `test/runielts.js`: kiểm thử bằng Playwright (23 bước). App này không cần dữ liệu nạp sẵn.
+
+```bash
+(cd appielts && python3 -m http.server 8767 --bind 127.0.0.1) &
+node test/runielts.js
+```
+
 ## Bản đầy đủ (app/): 5 mô-đun
 
 | Mô-đun | Nội dung |
@@ -59,7 +89,7 @@ node test/run16.js
 
 ## Dữ liệu cá nhân không nằm trong repo
 
-`build/`, `xlsx/`, `test/seed.js` và `test/seed16.js` chứa thẻ học cá nhân nên bị `.gitignore` loại ra. Muốn dựng lại thì làm theo thứ tự:
+`build/`, `xlsx/`, `test/seed.js` và `test/seed16.js` chứa thẻ học cá nhân nên bị `.gitignore` loại ra. Ảnh chụp kiểm thử (`test/shots*/`) cũng không đưa vào repo. Muốn dựng lại thì làm theo thứ tự:
 
 ```bash
 python3 scripts/extract.py /đường/dẫn/Super_TA.xlsx build
