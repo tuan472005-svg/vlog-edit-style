@@ -1,11 +1,12 @@
 // Bộ luật: phân loại, khóa kỷ luật, tìm lịch bù, bản B/C, thống kê, đồng hồ sinh học, mục tiêu.
-import { vn, addDays, diffDays, toMin, hm, median, avg, sum, pct, norm, monthDays, ym, weekStart, dow } from './util.js';
+import { vn, addDays, diffDays, toMin, hm, median, avg, sum, pct, norm, monthDays, ym, weekStart, dow, dLabel } from './util.js';
 
 export const CATS = {
   fro: ['Ca quán', '#0d7680'], mc: ['MC', '#990f3d'], tour: ['Tour guide', '#a8521c'], content: ['Content', '#6b3fa0'],
   quay: ['Quay video', '#c2410c'], edit: ['Dựng video', '#3557a6'], gym: ['Gym', '#3d3633'], study: ['Học / ôn', '#7d6400'],
   school: ['Lịch học', '#56636d'], meet: ['Họp', '#7a4a5a'], personal: ['Cá nhân', '#86695f'], other: ['Khác', '#80766f'],
-  en16: ['SD · 16 mục EN', '#0b4f8a'], mcp: ['SD · Luyện MC', '#b4235a'], tourp: ['SD · Luyện tour', '#b45309'], ielts: ['SD · IELTS', '#6d5a00'], hsk: ['SD · HSK', '#9f1239']
+  en16: ['SD · 16 mục EN', '#0b4f8a'], mcp: ['SD · Luyện MC', '#b4235a'], tourp: ['SD · Luyện tour', '#b45309'], ielts: ['SD · IELTS', '#6d5a00'], hsk: ['SD · HSK', '#9f1239'],
+  prep: ['Chuẩn bị job', '#5b21b6']
 };
 export const FIXED = new Set(['fro', 'school', 'meet', 'mc', 'tour']);   // cam kết bên ngoài (mc/tour = JOB thật, không phải buổi luyện)
 export const SD_CATS = new Set(['en16', 'mcp', 'tourp', 'ielts', 'hsk']);  // SD = self-study hằng ngày
@@ -49,10 +50,11 @@ export function blockers(tasks, now, profile = {}) {
 export function canStart(t, tasks, now, profile) {
   const bl = blockers(tasks, now, profile);
   if (bl.length && !bl.some(b => b.id === t.id)) return { ok: false, why: `Còn ${bl.length} việc quá hạn chưa xử lý — xong hoặc xếp lịch bù trước.` };
-  const doing = tasks.find(x => x.status === 'doing' && x.id !== t.id && x.date === now.date);
+  const atShopOK = x => x.cat === 'fro' && (SHOP_CATS.has(t.cat) || t.atShop);
+  const doing = tasks.find(x => x.status === 'doing' && x.id !== t.id && x.date === now.date && !atShopOK(x));
   if (doing) return { ok: false, why: `Đang làm "${doing.title}" — xong việc đó trước.` };
   if (t.date === now.date && t.start != null) {
-    const earlier = tasks.find(x => x.id !== t.id && x.date === t.date && x.status === 'todo' && !x.allDay && x.start != null && x.start < t.start && x.start <= now.min);
+    const earlier = tasks.find(x => x.id !== t.id && x.date === t.date && x.status === 'todo' && !x.allDay && x.start != null && x.start < t.start && x.start <= now.min && !atShopOK(x) && !isSDBlock(x) && x.status !== 'merged');
     if (earlier) return { ok: false, why: `"${earlier.title}" (${hm(earlier.start)}) đến giờ trước mà chưa xong.` };
   }
   if (t.date > now.date) return { ok: false, why: 'Việc của ngày khác — không làm trước khi xong việc hôm nay.' };
@@ -81,7 +83,7 @@ export function loadOn(date, tasks, exclude) { return sum(busyOn(date, tasks, ex
 const PREF = { edit: 'peak', content: 'peak', quay: 'peak', study: 'peak', en16: 'peak', mcp: 'peak', gym: 'gym', mc: 'any', tour: 'any', personal: 'any', other: 'any', meet: 'any' };
 const isFixed = t => FIXED.has(t.cat) || !!t.fixed;
 // đệm quanh việc: cam kết bên ngoài cần thời gian đi lại
-const pad = (t, profile) => isFixed(t) ? (profile.commuteMin ?? 30) : 10;
+const pad = (t, profile) => isFixed(t) && !(t.cat === 'school' && isOnline(t)) ? (profile.commuteMin ?? 30) : 10;
 export function prefRange(cat, bio = {}) {
   const peak = bio.peak || [600, 720];
   if (PREF[cat] === 'peak') return peak;
@@ -121,14 +123,16 @@ export function findSlots({ dur: d, cat, after, tasks, profile = {}, bio = {}, d
   for (const c of cands) { if ((perDay[c.date] || 0) >= maxPerDay) continue; if (out.some(o => o.date === c.date && Math.abs(o.start - c.start) < d)) continue; out.push(c); perDay[c.date] = (perDay[c.date] || 0) + 1; if (out.length >= n) break; }
   return out;
 }
-export function validateSlot({ date, start, end }, tasks, profile = {}, now = vn(), exclude = new Set()) {
+export function validateSlot({ date, start, end, task, cat }, tasks, profile = {}, now = vn(), exclude = new Set()) {
+  const ext = FIXED.has(cat || task?.cat);   // job / ca / học: giờ do bên ngoài quyết, chỉ kiểm tra trùng
   if (!date || start == null || end == null || end <= start) return 'Thiếu ngày/giờ hoặc giờ kết thúc không hợp lệ.';
   if (date < now.date || (date === now.date && start < now.min)) return 'Không thể xếp vào thời điểm đã qua.';
   const maxDelay = profile.maxDelayDays || 7;
-  if (diffDays(now.date, date) > maxDelay) return `Lịch bù quá xa (> ${maxDelay} ngày) — không chấp nhận dời vô thời hạn.`;
+  if (!ext && diffDays(now.date, date) > maxDelay) return `Lịch bù quá xa (> ${maxDelay} ngày) — không chấp nhận dời vô thời hạn.`;
   const [w0, w1] = windowOf(profile, date);
-  if (start < w0 || end > w1) return `Ngoài khung sinh hoạt ${hm(w0)}–${hm(w1)} (giờ ngủ là giờ ngủ).`;
-  const busy = busyOn(date, tasks, exclude);
+  if (!ext && (start < w0 || end > w1)) return `Ngoài khung sinh hoạt ${hm(w0)}–${hm(w1)} (giờ ngủ là giờ ngủ).`;
+  const shopOK = t => task && t.cat === 'fro' && (SHOP_CATS.has(task.cat) || task.atShop);
+  const busy = busyOn(date, tasks, exclude).filter(([, , t]) => !shopOK(t) && !isSDBlock(t));
   const hit = busy.find(([s, e]) => start < e && end > s);
   if (hit) return `Trùng "${hit[2].title}" (${hm(hit[0])}–${hm(hit[1])}).`;
   const c = profile.commuteMin ?? 30, near = busy.find(([s, e, t]) => isFixed(t) && start < e + c && end > s - c);
@@ -138,21 +142,33 @@ export function validateSlot({ date, start, end }, tasks, profile = {}, now = vn
 }
 export function conflicts(date, tasks) {
   const b = busyOn(date, tasks).filter(([, , t]) => t.status !== 'done'), out = [];
-  for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) if (b[j][0] < b[i][1]) out.push([b[i][2], b[j][2]]);
+  for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) if (b[j][0] < b[i][1] && !okOverlap(b[i][2], b[j][2]) && !isSDBlock(b[i][2]) && !isSDBlock(b[j][2])) out.push([b[i][2], b[j][2]]);
   return out;
 }
 
-// ---- SD: tự học mỗi ngày (16 mục EN, luyện MC, luyện tour, IELTS, HSK) ----
+// ---- Nhịp mỗi ngày: quay TikTok, gym, SD (16 mục EN, IELTS, HSK, luyện MC, luyện tour), chuẩn bị job, bù ----
+// shop: false = không làm được ở quán (quay, gym); 'ok' = ưu tiên ở nhà, hết chỗ thì làm trong ca; 'prefer' = ưu tiên làm trong ca
 export const SD_DEFAULT = [
-  { key: 'en16', title: 'SD · 16 mục nghe nói tiếng Anh', cat: 'en16', dur: 75, min: 60, cmin: 45, pref: [480, 720], core: true },
-  { key: 'mcp', title: 'SD · Luyện MC (30′ tập + 30′ quay)', cat: 'mcp', dur: 60, min: 30, pref: [540, 1290] },
-  { key: 'tourp', title: 'SD · Luyện tour guide', cat: 'tourp', dur: 60, min: 30, pref: [540, 1320] },
-  { key: 'ielts', title: 'SD · IELTS', cat: 'ielts', dur: 20, min: 20, core: true },
-  { key: 'hsk', title: 'SD · HSK', cat: 'hsk', dur: 20, min: 20, core: true }
+  { key: 'quay', title: 'Quay TikTok · MC/Tour (1 video)', cat: 'quay', dur: 90, min: 60, core: true, shop: false },
+  { key: 'gym', title: 'Gym (gồm đi lại)', cat: 'gym', dur: 105, min: 90, core: true, shop: false },
+  { key: 'en16', title: 'SD · 16 mục nghe nói tiếng Anh', cat: 'en16', dur: 90, min: 60, cmin: 45, core: true, shop: 'ok' },
+  { key: 'ielts', title: 'SD · IELTS', cat: 'ielts', dur: 20, min: 10, core: true, shop: 'prefer' },
+  { key: 'hsk', title: 'SD · HSK', cat: 'hsk', dur: 20, min: 15, core: true, shop: 'prefer' },
+  { key: 'mcp', title: 'SD · Luyện MC (kỹ năng)', cat: 'mcp', dur: 30, min: 20, shop: 'prefer' },
+  { key: 'tourp', title: 'SD · Luyện tour (kỹ năng)', cat: 'tourp', dur: 30, min: 20, shop: 'prefer' }
 ];
-export const sdItems = (profile = {}) => (profile.sdItems?.length ? profile.sdItems : SD_DEFAULT).filter(x => x.on !== false);
-// khối gộp cũ kiểu "Gym / SD 3", "Sd 2" trên Calendar — được thay bằng các khối SD chi tiết
+export const SHOP_CATS = new Set(['en16', 'ielts', 'hsk', 'mcp', 'tourp', 'prep', 'study']);   // làm được trong lúc đứng quán
+const ITEM_OPTS = ['on', 'dur', 'min', 'shop'];
+export const sdItems = (profile = {}) => {
+  const ov = profile.sdVer === 2 ? profile.sdItems || [] : [];
+  return SD_DEFAULT.map((d, i) => { const o = ov.find(x => x.key === d.key) || {}; const x = { ...d, rank: i }; for (const k of ITEM_OPTS) if (o[k] !== undefined) x[k] = o[k]; return x; }).filter(x => x.on !== false);
+};
+// khối gộp cũ kiểu "Gym / SD 3", "Sd 2" trên Calendar — được thay bằng các khối chi tiết
 export const isSDBlock = t => t.origin !== 'sd' && /\bsd\b/.test(norm(t.title)) && !SD_CATS.has(t.cat);
+export const isOnline = t => !!t.online || /\bonl(ine)?\b/i.test(norm(t.title));
+// được phép chồng giờ: việc làm được ở quán (SD, chuẩn bị job) hoặc học online trong lúc đang ca
+export const okOverlap = (a, b) => { const o = a.cat === 'fro' ? b : b.cat === 'fro' ? a : null; return !!o && o.cat !== 'fro' && (SHOP_CATS.has(o.cat) || !!o.atShop || (o.cat === 'school' && isOnline(o))); };
+export const isJob = t => (t.cat === 'mc' || t.cat === 'tour') && LIVE(t);
 const ceil5 = m => Math.ceil(m / 5) * 5;
 function gapsOf(busy, from, to) {
   const out = []; let cur = from;
@@ -167,61 +183,190 @@ function fitIn(busy, from, to, d, pref) {
   }
   return null;
 }
-// Xếp SD cho 1 ngày quanh ca làm/lịch học/việc cố định. Không đụng khối SD đã xong/đã dời/đã ghim; hôm nay không xếp lại khối đã có.
-export function sdPlan(date, tasks, profile = {}, { now = vn() } = {}) {
-  const items = sdItems(profile), commute = profile.commuteMin ?? 30, meal = profile.mealMin ?? 30;
+const liveOn = (date, tasks) => tasks.filter(t => t.date === date && LIVE(t) && t.start != null && ['todo', 'doing', 'done'].includes(t.status));
+// Kiểu ngày theo ca: S = ca sáng, T = ca tối, ST = 2 ca, '' = không ca
+export function dayKind(date, tasks) {
+  const sh = liveOn(date, tasks).filter(t => t.cat === 'fro');
+  const s = sh.some(t => t.start < 720), t = sh.some(t => t.start >= 960 || (t.end ?? 0) > 1200);
+  return (s ? 'S' : '') + (t ? 'T' : '');
+}
+const fixedLoadOn = (date, tasks) => sum(liveOn(date, tasks).filter(t => isFixed(t) && !(t.cat === 'school' && isOnline(t))).map(t => (t.end ?? t.start) - t.start));
+// Gym được không: không ngày 2 ca, không ngày vừa học (trực tiếp) vừa có ca, không ngày việc cố định ≥ heavyH
+export function gymOK(date, tasks, profile = {}) {
+  const k = dayKind(date, tasks), live = liveOn(date, tasks);
+  if (k === 'ST') return false;
+  if (k && live.some(t => t.cat === 'school' && !isOnline(t))) return false;
+  return fixedLoadOn(date, tasks) < (profile.heavyH ?? 9) * 60;
+}
+// Khung gym ưa thích: ngày ca tối → sáng 9–10h; ngày ca sáng → 20h; ngày không ca → sáng, rồi tối
+export function gymPrefs(date, tasks) {
+  const k = dayKind(date, tasks), am = [540, 705], pm = [1200, 1305];
+  return k === 'T' ? [am] : k === 'S' ? [pm] : [am, pm];
+}
+// Chọn ngày gym trong tuần (T2–CN): đủ chỉ tiêu, tránh 2 ngày liền, ưu tiên ngày nhẹ. Bỏ buổi thì tuần tự chọn ngày khác để bù.
+export function gymWeek(date, tasks, profile = {}, now = vn()) {
+  const target = sdItems(profile).some(i => i.key === 'gym') ? (profile.gymPerWeek ?? 4) : 0;
+  const ws = weekStart(date), days = [...Array(7)].map((_, i) => addDays(ws, i));
+  const isGym = t => t.cat === 'gym' && !isSDBlock(t) && !t.allDay && ['todo', 'doing', 'done'].includes(t.status);
+  const has = [...new Set(tasks.filter(t => days.includes(t.date) && isGym(t)).map(t => t.date))];
+  const noRoom = new Set(tasks.filter(t => t.sdKey === 'gym' && t.sdDropped && t.status === 'cancelled').map(t => t.date));
+  const elig = days.filter(d => d >= now.date && d >= (profile.sdStart || '') && !has.includes(d) && !noRoom.has(d) && gymOK(d, tasks, profile));
+  const need = Math.max(0, target - has.length), k = Math.min(need, elig.length);
+  let best = null;
+  const score = pick => { const all = [...has, ...pick].sort(); let s = 0; for (let i = 1; i < all.length; i++) if (diffDays(all[i - 1], all[i]) === 1) s += 10; return s + sum(pick.map(d => fixedLoadOn(d, tasks) / 60)) + sum(pick.map(d => diffDays(ws, d) * 0.01)); };
+  const go = (i, pick) => {
+    if (pick.length === k) { const sc = score(pick); if (!best || sc < best.sc) best = { pick: pick.slice(), sc }; return; }
+    if (elig.length - i < k - pick.length) return;
+    go(i + 1, [...pick, elig[i]]); go(i + 1, pick);
+  };
+  go(0, []);
+  return { want: new Set(best?.pick || []), have: has.length, target, short: need - k, week: ws };
+}
+const baseKey = key => key.startsWith('bu-') ? key.split('-').pop() : key.startsWith('prep-') ? 'prep' : key;
+const plainTitle = s => String(s || '').replace(/\s*\((rút gọn|còn) \d+′\)/g, '').replace(/\s*· tại quán$/, '');
+export const prepItem = (job, profile = {}) => ({ key: 'prep-' + job.id, title: `Chuẩn bị ${job.cat === 'mc' ? 'job MC' : 'job tour'}: ${String(job.title).replace(/^job\s*(mc|tour)?\s*[·:-]?\s*/i, '')}`, cat: 'prep', dur: job.cat === 'mc' ? (profile.prepMC ?? 90) : (profile.prepTour ?? 60), min: 45, core: true, shop: 'ok', rank: -1, prepFor: job.id });
+
+// Xếp nhịp cho 1 ngày quanh ca làm / lịch học / job. Không đụng khối đã xong, đang làm, bạn tự dời (ghim) hoặc khối của hôm nay.
+export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {}) {
+  const commute = profile.commuteMin ?? 30, meal = profile.mealMin ?? 30;
+  const padOf = t => isFixed(t) && !(t.cat === 'school' && isOnline(t)) ? commute : 10;
   let [from, to] = windowOf(profile, date);
   from += profile.morningMin ?? 30;                     // vệ sinh, ăn sáng
   const prev = addDays(date, -1);
   if (tasks.some(t => t.date === prev && LIVE(t) && (t.end ?? 0) >= 1380 && isFixed(t))) from = Math.max(from, toMin(profile.afterLateStart || '09:30'));
-  if (date === now.date) from = Math.max(from, ceil5(now.min + 10));
+  const nowFrom = date === now.date ? ceil5(now.min + 10) : 0;
+  from = Math.max(from, nowFrom);
   const day = tasks.filter(t => t.date === date && LIVE(t) && t.start != null);
-  const own = new Map(items.map(it => [it.key, tasks.find(t => t.id === `sd-${date}-${it.key}`)]).filter(([, t]) => t));
+  const base = sdItems(profile), gw = gymWeek(date, tasks, profile, now), mk = profile.makeupDays ?? 3;
+  const ownOf = key => tasks.find(t => t.id === `sd-${date}-${key}`);
+  let items = base.filter(it => it.key !== 'gym' || gw.want.has(date) || ownOf('gym'));
+  // chuẩn bị job đã xếp vào ngày này (+ món được đề nghị thêm)
+  for (const t of tasks) if (t.date === date && t.origin === 'sd' && t.prepFor && !items.some(i => i.key === t.sdKey)) { const j = tasks.find(x => x.id === t.prepFor); if (j && isJob(j)) items.push(prepItem(j, profile)); }
+  for (const x of extra) if (!items.some(i => i.key === x.key)) items.push(x);
+  // nợ bù: khối bị đẩy khỏi ngày trước (đổi ca, job đột xuất) — bắt buộc bù trong `mk` ngày
+  for (const o of tasks) {
+    if (!(o.owed && o.sdDropped && o.status === 'cancelled' && o.date < date && diffDays(o.date, date) <= mk && o.date >= (profile.sdStart || ''))) continue;
+    const key = `bu-${o.date.slice(5)}-${o.sdKey}`, mine = `sd-${date}-${key}`;
+    if (tasks.some(t => t.makeupOf === o.id && t.id !== mine && !['cancelled', 'merged', 'moved'].includes(t.status))) continue;   // đã bù ở ngày khác
+    const b = base.find(i => i.key === o.sdKey) || { cat: o.cat, dur: 30, min: 20, shop: SHOP_CATS.has(o.cat) ? 'ok' : false, rank: 9 };
+    items.push({ ...b, key, title: `Bù · ${plainTitle(o.title)} (${+o.date.slice(8)}/${+o.date.slice(5, 7)})`, core: true, rank: (b.rank ?? 9) + 0.5, makeupOf: o.id });
+  }
+  items.sort((a, b) => (a.rank ?? 9) - (b.rank ?? 9));
+  const own = new Map(items.map(it => [it.key, ownOf(it.key)]).filter(([, t]) => t));
   // chỉ xếp lại khối của chính app, chưa bắt đầu, chưa bị bạn dời tay, và không phải hôm nay
   const movable = new Set([...own.values()].filter(t => date > now.date && (t.status === 'todo' || (t.status === 'cancelled' && t.sdDropped)) && !t.pinned && !t.startedAt).map(t => t.id));
   const containers = day.filter(t => isSDBlock(t) && t.status === 'todo');
   const others = day.filter(t => ['todo', 'doing', 'done'].includes(t.status) && !movable.has(t.id) && !isSDBlock(t));
-  const busy = others.map(t => { const p = isFixed(t) ? commute : 10; return [t.start - p, (t.end ?? t.start + 30) + p]; });
-  const fixedLoad = sum(others.filter(isFixed).map(t => (t.end ?? t.start) - t.start));
-  const heavy = fixedLoad >= (profile.heavyH ?? 9) * 60;
-  const light = heavy || (profile.sdLightDays || []).includes(dow(date));
-  // giờ ăn: trưa 11:30–13:30, tối 17:00–20:00 (nếu đang ở ca thì ăn ở quán)
+  const shifts = others.filter(t => t.cat === 'fro').map(t => [t.start, t.end ?? t.start + 30]);
+  const busyA = others.map(t => [t.start - padOf(t), (t.end ?? t.start + 30) + padOf(t)]);
+  const busyS = others.filter(t => t.cat !== 'fro').map(t => [t.start - 5, (t.end ?? t.start + 30) + 5]);
+  const fixedLoad = fixedLoadOn(date, tasks), heavy = fixedLoad >= (profile.heavyH ?? 9) * 60;
+  const light = (profile.sdLightDays || []).includes(dow(date));
+  // giờ ăn: trưa 11:30–13:30, tối 17:00–20:00 (đang ca thì ăn ở quán)
   const meals = [];
   for (const [a, b] of [[690, 810], [1020, 1200]]) {
-    const s = fitIn(busy, Math.max(from, a), Math.min(to, b), meal);
-    if (s != null) { busy.push([s, s + meal]); meals.push([s, s + meal]); }
+    const s = fitIn(busyA, Math.max(from, a), Math.min(to, b), meal);
+    if (s != null) { busyA.push([s, s + meal]); meals.push([s, s + meal]); }
   }
-  // Thử lần lượt: đủ giờ → rút 16 mục còn 60′ → rút luyện tour, rồi luyện MC còn 30′ → tất cả mức tối thiểu → 16 mục 45′. Chọn bản giữ đủ phần cốt lõi, nhiều mục nhất, nhiều phút nhất.
-  const todo = items.filter(it => { const ex = own.get(it.key); if (ex && !movable.has(ex.id)) return false;   // đã có (xong / đang làm / đã dời / đã hủy / hôm nay)
-    return ex || !day.some(t => t.origin !== 'sd' && t.cat === it.cat && ['todo', 'doing', 'done'].includes(t.status) && dur(t) >= it.min); });
+  // việc ngoài app đã phủ món này (vd. "Tiktok" tự đặt trên Calendar, thẻ ôn IELTS) → tính luôn, không xếp trùng
+  const inShift = t => shifts.some(([a, b]) => t.start < b && (t.end ?? t.start) > a);
+  const covers = (it, t) => t.cat === it.cat || (it.key === 'quay' && t.cat === 'content' && /tiktok|quay/.test(norm(t.title)));
+  const coverMin = it => it.makeupOf || it.prepFor ? 0 : sum(day.filter(t => t.origin !== 'sd' && !isSDBlock(t) && ['todo', 'doing', 'done'].includes(t.status) && covers(it, t) && (it.shop || !inShift(t))).map(dur));
+  const todo = [], missing = [];
+  for (const it of items) {
+    const ex = own.get(it.key);
+    if (ex && !movable.has(ex.id)) continue;                     // đã có (xong / đang làm / đã dời / hôm nay)
+    if (light && !it.core) { missing.push({ ...it, id: ex?.id || null, why: 'ngày nhẹ trong tuần' }); continue; }
+    const c = coverMin(it);
+    if (c >= (it.cat === 'quay' || it.cat === 'gym' ? it.min : it.dur)) { missing.push({ ...it, id: ex?.id || null, covered: true, why: 'đã có trên lịch' }); continue; }
+    if (c > 0) { const left = Math.max(10, it.dur - c); todo.push({ ...it, dur: left, min: Math.min(it.min, left), cmin: undefined, partial: c }); }
+    else todo.push(it);
+  }
   const lo = it => it.cmin ?? it.min;
-  const order = profile.sdShrink || ['en16', 'tourp', 'mcp'];   // thứ tự rút gọn khi thiếu chỗ
-  const variants = light ? [it => lo(it)] : [...order.map((_, k) => it => order.slice(0, k).includes(it.key) ? it.min : it.dur), it => it.min, it => lo(it)];
+  const order = profile.sdShrink || ['tourp', 'mcp', 'hsk', 'en16', 'gym', 'quay'];   // thứ tự rút gọn khi thiếu chỗ (cắt từ cuối danh sách ưu tiên)
+  const variants = light ? [it => lo(it)] : [it => it.dur, ...order.map((_, k) => it => order.slice(0, k + 1).includes(baseKey(it.key)) ? it.min : it.dur), it => it.min, it => lo(it)];
+  const quayEnd = toMin(profile.quayLatest || '23:00');
   let best = null;
   for (const dOf of variants) {
-    const bz = busy.map(x => x.slice()), blocks = [], missing = [];
+    const bA = busyA.map(x => x.slice()), bS = busyS.map(x => x.slice()), blocks = [], miss = [];
     for (const it of todo) {
-      if (light && !it.core) { missing.push({ ...it, id: own.get(it.key)?.id || null, why: heavy ? `ngày làm ≥ ${profile.heavyH ?? 9} giờ — chỉ giữ phần cốt lõi` : 'ngày nhẹ trong tuần' }); continue; }
-      const d = dOf(it), s = fitIn(bz, from, to, d, it.pref) ?? fitIn(bz, from, to, d);
-      if (s == null) { missing.push({ ...it, id: own.get(it.key)?.id || null, why: 'không còn chỗ trống trong ngày' }); continue; }
-      bz.push([s - 10, s + d + 10]);
-      const short = d < it.dur, title = short ? `${it.title.replace(/\s*\(.*\)$/, '')} (rút gọn ${d}′)` : it.title;
-      blocks.push({ key: it.key, title, cat: it.cat, date, start: s, end: s + d, short, id: own.get(it.key)?.id || null });
+      const d = dOf(it);
+      const free = () => {
+        if (it.cat === 'gym') { for (const p of gymPrefs(date, tasks)) { const s = fitIn(bA, from, to, d, p); if (s != null) return s; } return fitIn(bA, Math.max(from, 540), Math.min(to, 1320 + d), d); }
+        if (it.cat === 'quay') return fitIn(bA, from, Math.min(to, quayEnd), d);
+        return fitIn(bA, from, to, d, it.pref) ?? (it.pref ? fitIn(bA, from, to, d) : null);
+      };
+      const shop = () => { for (const [a, b] of shifts) { const s = fitIn(bS, Math.max(a + 20, nowFrom), b - 20, d); if (s != null) return s; } return null; };
+      let s = null, atShop = false;
+      if (it.shop === 'prefer' && shifts.length) { s = shop(); atShop = s != null; }
+      if (s == null) { s = free(); atShop = false; }
+      if (s == null && it.shop) { s = shop(); atShop = s != null; }
+      if (s == null) { miss.push({ ...it, id: own.get(it.key)?.id || null, why: it.shop ? 'không còn chỗ, kể cả trong ca' : 'không còn khoảng trống ngoài giờ làm' }); continue; }
+      bA.push([s - 10, s + d + 10]); bS.push([s - 5, s + d + 5]);
+      const short = d < (it.partial ? it.dur : (items.find(i => i.key === it.key)?.dur ?? it.dur));
+      const title = plainTitle(it.title) + (it.partial ? ` (còn ${d}′)` : short ? ` (rút gọn ${d}′)` : '') + (atShop ? ' · tại quán' : '');
+      blocks.push({ key: it.key, title, cat: it.cat, date, start: s, end: s + d, short, atShop, id: own.get(it.key)?.id || null, makeupOf: it.makeupOf || null, prepFor: it.prepFor || null });
     }
     const total = sum(blocks.map(x => x.end - x.start)), score = blocks.filter(x => todo.find(i => i.key === x.key)?.core).length * 1e4 + blocks.length * 1e3 + total;
-    if (!best || score > best.score) best = { score, blocks, missing, total };
+    if (!best || score > best.score) best = { score, blocks, missing: miss, total };
   }
-  const { blocks, missing, total } = best || { blocks: [], missing: [], total: 0 };
+  const { blocks, total } = best || { blocks: [], total: 0 };
   blocks.sort((a, b) => a.start - b.start);
-  return { date, from, to, heavy, light, meals, blocks, missing, containers, total };
+  return { date, from, to, heavy, light, kind: dayKind(date, tasks), meals, blocks, missing: [...missing, ...(best?.missing || [])], containers, total, gym: gw };
 }
-// SD đã làm trong khoảng ngày (để đo mục tiêu)
+// SD đã làm trong khoảng ngày (để đo mục tiêu). Khối bị đẩy đi mà đã bù = tính là xong; khối nợ chưa bù = tính là trượt.
+export const ROUTINE_CATS = new Set([...SD_CATS, 'quay']);
 export function sdStats(tasks, fromDate, toDate) {
-  const list = tasks.filter(t => t.date >= fromDate && t.date <= toDate && SD_CATS.has(t.cat) && !['merged', 'past', 'moved', 'cancelled'].includes(t.status));
+  const inR = t => t.date >= fromDate && t.date <= toDate;
+  const paid = o => tasks.some(t => t.makeupOf === o.id && t.status === 'done');
+  const list = tasks.filter(t => inR(t) && (SD_CATS.has(t.cat) || (t.origin === 'sd' && t.cat === 'quay')) && !t.makeupOf
+    && (t.owed ? true : !['merged', 'past', 'moved', 'cancelled'].includes(t.status)));
+  const isDone = t => t.status === 'done' || (t.owed && paid(t));
   const by = {};
-  for (const t of list) { const b = (by[t.cat] ||= { planned: 0, done: 0, min: 0 }); b.planned++; if (t.status === 'done') { b.done++; b.min += t.actualMin || dur(t); } }
-  const planned = list.length, done = list.filter(t => t.status === 'done').length;
+  for (const t of list) { const b = (by[t.cat] ||= { planned: 0, done: 0, min: 0 }); b.planned++; if (isDone(t)) { b.done++; b.min += t.status === 'done' ? (t.actualMin || dur(t)) : dur(tasks.find(x => x.makeupOf === t.id && x.status === 'done')); } }
+  const planned = list.length, done = list.filter(isDone).length;
   return { planned, done, rate: planned ? Math.round(100 * done / planned) : 0, by };
+}
+// Nợ bù còn treo: khối bị đẩy đi (đổi ca, job đột xuất) mà chưa có lịch bù, lịch bù đã trượt, hoặc quá hạn bù
+export function owedList(tasks, now = vn(), profile = {}) {
+  const mk = profile.makeupDays ?? 3, out = [];
+  for (const o of tasks) {
+    if (!(o.owed && o.sdDropped && o.status === 'cancelled' && !o.waived)) continue;
+    const mus = tasks.filter(t => t.makeupOf === o.id && !['cancelled', 'merged'].includes(t.status));
+    if (mus.some(t => t.status === 'done')) continue;
+    const mu = mus.find(t => t.status === 'todo' || t.status === 'doing') || null, due = addDays(o.date, mk);
+    const overdue = due < now.date, lapsed = !!mu && mu.date < now.date;
+    if (!mu || overdue || lapsed) out.push({ task: o, makeup: mu, due, overdue });
+  }
+  return out.sort((a, b) => a.task.date.localeCompare(b.task.date));
+}
+
+// ---- Sổ câu hỏi: chỗ thiếu / mâu thuẫn mà Anh thư ký phải hỏi (không đoán) ----
+const dmy = d => `${+d.slice(8)}/${+d.slice(5, 7)}`;
+export function openQuestions(tasks, profile = {}, now = vn()) {
+  const qs = [], done = profile.qDone || {}, d0 = now.date, d7 = addDays(d0, 7);
+  const add = (id, pri, text, extra = {}) => { if (!done[id]) qs.push({ id, pri, text, ...extra }); };
+  for (let d = d0; d <= d7; d = addDays(d, 1)) for (const [a, b] of conflicts(d, tasks)) {
+    if (d === d0 && Math.max(a.end ?? 0, b.end ?? 0) <= now.min) continue;
+    add(`cf-${a.id}-${b.id}`, 1, `${dLabel(d)}: "${a.title}" ${hm(a.start)}–${hm(a.end)} đè "${b.title}" ${hm(b.start)}–${hm(b.end)}. Giữ cái nào, dời cái kia sang đâu?`, { date: d });
+  }
+  for (const o of owedList(tasks, now, profile)) {
+    const t = plainTitle(o.task.title);
+    add(`owe-${o.task.id}${o.makeup ? '-' + o.makeup.id : ''}`, 1, o.overdue ? `Nợ bù "${t}" (${dmy(o.task.date)}) quá hạn ${dmy(o.due)} mà chưa bù. Bù vào hôm nào, hay xóa nợ (ghi rõ lý do)?`
+      : o.makeup ? `Buổi bù "${t}" ngày ${dmy(o.makeup.date)} chưa làm. Xếp lại lúc nào?` : `"${t}" ngày ${dmy(o.task.date)} bị đẩy khỏi lịch, chưa tìm được chỗ bù trước ${dmy(o.due)}. Em bù lúc nào?`, { date: o.task.date });
+  }
+  for (const j of tasks.filter(t => (t.cat === 'mc' || t.cat === 'tour') && LIVE(t) && t.date >= addDays(d0, -7) && t.date <= addDays(d0, 30))) {
+    if (j.allDay || j.start == null) add(`time-${j.id}`, 1, `Job "${j.title}" ngày ${dmy(j.date)}: mấy giờ bắt đầu, mấy giờ xong, ở đâu?`, { date: j.date });
+    if (j.fee == null && j.status !== 'done') add(`fee-${j.id}`, 2, `Job "${j.title}" ngày ${dmy(j.date)}: phí bao nhiêu?`, { date: j.date });
+  }
+  for (const j of tasks.filter(t => isJob(t) && t.status === 'todo' && t.date > d0 && t.date <= addDays(d0, 3) && !t.noPrep))
+    if (!tasks.some(p => p.prepFor === j.id && ['todo', 'doing', 'done'].includes(p.status))) add(`prep-${j.id}`, 2, `Job "${j.title}" ${dmy(j.date)} chưa có chỗ chuẩn bị (${j.cat === 'mc' ? profile.prepMC ?? 90 : profile.prepTour ?? 60}′). Lấy giờ nào?`, { date: j.date });
+  for (const t of tasks.filter(t => t.cat === 'other' && t.origin === 'calendar' && LIVE(t) && t.date >= d0 && t.date <= d7))
+    add(`cat-${t.id}`, 3, `"${t.title}" ngày ${dmy(t.date)} là việc gì?`, { date: t.date, kind: 'cat', taskId: t.id });
+  const gw = gymWeek(d0, tasks, profile, now), plan = gw.have + gw.want.size;
+  if (gw.target && plan < Math.min(3, gw.target) && gw.week >= (profile.sdStart || '')) add(`gym-${gw.week}-${plan}`, 2, `Tuần này chỉ xếp được ${plan}/${gw.target} buổi gym (dưới 3 là báo đỏ). Em chen buổi nào, hôm nào?`);
+  if (+d0.slice(8) >= 25) { const nm = ym(addDays(d0, 10)); if (!tasks.some(t => t.origin === 'sheet' && t.date.startsWith(nm))) add(`sheet-${nm}`, 2, `Chưa có sheet ca tháng ${+nm.slice(5)}. Có lịch thì gửi anh để xếp tuần đầu tháng.`); }
+  return qs.sort((a, b) => a.pri - b.pri || (a.date || '').localeCompare(b.date || ''));
 }
 
 // ---- bản B (dự phòng) và C (rút gọn) tự động ----
@@ -306,7 +451,7 @@ export const METRICS = {
   views_avg: 'Views trung bình / bài (tháng)', views_total: 'Tổng views (tháng)', posts: 'Số bài đăng (tháng)',
   followers_tt: 'Follower TikTok', followers_fb: 'Follower Facebook', mc_jobs: 'Số job MC (tháng)', tour_jobs: 'Số job tour (tháng)',
   sd_rate: 'Tỉ lệ hoàn thành SD (tháng, %)', sd_done: 'Số khối SD đã làm (tháng)', en16: 'Buổi 16 mục EN (tháng)', mcp: 'Buổi luyện MC (tháng)', tourp: 'Buổi luyện tour (tháng)',
-  ielts_h: 'Giờ IELTS (tháng)', hsk_h: 'Giờ HSK (tháng)',
+  ielts_h: 'Giờ IELTS (tháng)', hsk_h: 'Giờ HSK (tháng)', quay: 'Buổi quay TikTok (tháng)', gym_week: 'Buổi gym tuần này',
   income: 'Thu nhập (tháng, đ)', net: 'Để dành ròng (tháng, đ)', gym: 'Buổi gym (tháng)', focus_h: 'Giờ làm việc mục tiêu (tháng)',
   discipline: 'Điểm kỷ luật TB 7 ngày', custom: 'Tự nhập (định tính / khác)'
 };
@@ -325,7 +470,8 @@ export function metricValue(metric, ctx) {
     case 'income': return sum(money.filter(m => inMonth(m) && m.type === 'in').map(m => m.amount)) + froEstimate(tasks, profile, month, money).amount;
     case 'net': return sum(money.filter(m => inMonth(m)).map(m => m.type === 'in' ? +m.amount : -m.amount)) + froEstimate(tasks, profile, month, money).amount;
     case 'gym': return tasks.filter(t => inMonth(t) && t.cat === 'gym' && t.status === 'done').length;
-    case 'sd_rate': case 'sd_done': case 'en16': case 'mcp': case 'tourp': case 'ielts_h': case 'hsk_h': {
+    case 'gym_week': { const ws = weekStart(vn().date), we = addDays(ws, 6); return tasks.filter(t => t.date >= ws && t.date <= we && t.cat === 'gym' && t.status === 'done').length; }
+    case 'sd_rate': case 'sd_done': case 'en16': case 'mcp': case 'tourp': case 'ielts_h': case 'hsk_h': case 'quay': {
       const today = vn().date, end = month + '-31';
       if (metric === 'sd_rate') return sdStats(tasks, month + '-01', addDays(today, -1) < end ? addDays(today, -1) : end).rate;   // tính tới hôm qua
       const st = sdStats(tasks, month + '-01', today < end ? today : end);

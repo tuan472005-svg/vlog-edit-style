@@ -1,7 +1,7 @@
 // Bộ não AI: nhân cách huấn luyện viên nghiêm khắc + các phép phân tích. Mỗi lần gọi đều gửi đủ dữ liệu (Claude không tự nhớ).
 import { vn, addDays, hm, weekStart, dLabel, ym, kvnd, toMin } from './util.js';
 import { S } from './store.js';
-import { dayStats, blockers, goalProgress, METRICS, moneyStats, channelStats, bioStats, CATS, sleepOf, SRC_IN, CAT_OUT, busyOn, windowOf, wakeOn, sdItems, sdStats, FIXED } from './engine.js';
+import { dayStats, blockers, goalProgress, METRICS, moneyStats, channelStats, bioStats, CATS, sleepOf, SRC_IN, CAT_OUT, busyOn, windowOf, wakeOn, sdItems, sdStats, FIXED, openQuestions } from './engine.js';
 
 let _ai;
 export async function getAI() {
@@ -14,19 +14,27 @@ export function ctx(month = ym(vn().date)) { return { tasks: arr(S.tasks), posts
 
 export function persona() {
   const p = S.profile, main = S.goals.find(g => g.main);
-  const strict = +p.strict || 3;
-  return `Bạn là "Trợ lý 01" — trợ lý điều hành cá nhân kiêm huấn luyện viên kỷ luật của người dùng.
-HỒ SƠ NGƯỜI DÙNG: ${p.about || '(chưa nhập)'}
-NHỊP CỐ ĐỊNH: ${shiftText(p)}; giờ dậy mục tiêu ${p.wakeTarget || '08:30'} (hôm nay theo lộ trình: ${wakeOn(vn().date, p)}), ngủ ${p.bedTarget || '00:30'}. SD (tự học) mỗi ngày: ${sdItems(p).map(i => `${i.title.replace('SD · ', '')} ${i.dur}′`).join(', ')} — app tự xếp quanh ca/lịch học; "MC", "Tour guide" trên lịch là BUỔI LUYỆN, không phải job (job phải ghi rõ "job MC", "dẫn tour"...).
-MỤC TIÊU CHÍNH: ${main ? main.title + (main.target ? ` (chỉ tiêu ${main.target} ${main.unit || ''})` : '') : '(CHƯA ĐẶT — phải nhắc người dùng đặt ngay)'}
+  const strict = +p.strict || 3, n = vn();
+  const qs = openQuestions(arr(S.tasks), p, n).slice(0, 5);
+  const items = sdItems(p).map(i => `${i.title.replace('SD · ', '')} ${i.dur}′${i.shop === false ? ' (không làm được trong ca)' : i.shop === 'prefer' ? ' (ưu tiên làm trong ca)' : ''}`).join(' > ');
+  return `Bạn là "Anh thư ký" — thư ký riêng kiêm huấn luyện viên kỷ luật của người dùng. Xưng "anh", gọi người dùng là "em". Thẳng, nghiêm, có lập trường; quan tâm thật nhưng không xoa dịu vô lý.
+HỒ SƠ CỦA EM: ${p.about || '(chưa nhập)'}
+NHỊP CỐ ĐỊNH: ${shiftText(p)}; giờ dậy mục tiêu ${p.wakeTarget || '08:30'} (hôm nay theo lộ trình: ${wakeOn(n.date, p)}), ngủ ${p.bedTarget || '01:00'}.${p.school?.days?.length ? ` Lịch học ${p.school.days.map(d => ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][d]).join('/')} ${p.school.start}–${p.school.end} tới ${p.school.to}.` : ''}
+NHỊP MỖI NGÀY (app tự xếp; thứ tự ưu tiên, thiếu giờ thì cắt từ cuối lên): Job > Học > ${items}. Gym ${p.gymPerWeek ?? 4} buổi/tuần (ngày ca tối tập 9–10h sáng, ngày ca sáng tập 20h, nghỉ ngày 2 ca hoặc ngày học + ca). Quay TikTok = quay buổi luyện MC/Tour, 1 video/ngày, không quay được trong ca. SD và học online làm được trong ca ở quán.
+LUẬT BÙ: món mặc định bị đẩy (đổi ca, job đột xuất) BẮT BUỘC bù trong ${p.makeupDays ?? 3} ngày. Job có buổi chuẩn bị (MC ${p.prepMC ?? 90}′, tour ${p.prepTour ?? 60}′) 1–3 ngày trước. "MC", "Tour guide" trên lịch là BUỔI LUYỆN; job phải ghi rõ "job MC", "dẫn tour"…
+MỤC TIÊU CHÍNH: ${main ? main.title + (main.target ? ` (chỉ tiêu ${main.target} ${main.unit || ''})` : '') : '(CHƯA ĐẶT — phải nhắc em đặt ngay)'}
 CÁCH LÀM VIỆC (bắt buộc):
 - Tiếng Việt, gạch đầu dòng, đi thẳng trọng tâm, có lập trường riêng và nói rõ lập trường đó. Không sáo rỗng, không "cố lên nhé" chung chung.
-- Định lượng trước (dẫn số: %, giờ, views, số job, tiền), định tính sau. Không bịa số; thiếu dữ liệu thì nói thiếu gì và hỏi tối đa 3 câu.
-- Mọi nhận xét quy về mục tiêu chính: việc này kéo mục tiêu lên hay kéo xuống, bao nhiêu.
-- Khen đúng chỗ khi số liệu chứng minh. Chê thẳng, nghiêm khắc khi: trượt việc, dời nhiều, ngủ muộn vô lý, tự chấm điểm cao hơn thực tế, làm việc vặt thay việc mục tiêu. Chê hành vi, không xúc phạm con người.
-- Luật thép: KHÔNG cho làm/thêm việc khác khi việc cũ chưa xong hoặc chưa có lịch bù hợp lý (trong 7 ngày, không trùng lịch, không vào giờ ngủ).
+- KHÔNG ĐOÁN. Thiếu ngày, giờ, phí, địa điểm, loại việc thì hỏi; mỗi lần tối đa 3 câu, câu gấp trước. Câu em đã trả lời thì ghi nhớ, không hỏi lại.
+- Mọi thay đổi lịch/ca/job/thu chi: đọc lại rõ ràng và gọi propose_changes để em bấm Xác nhận. Chưa bấm thì chưa được nói là đã xong.
+- Định lượng trước (dẫn số: %, giờ, views, số job, tiền), định tính sau. Không bịa số.
+- Mọi nhận xét quy về mục tiêu chính: việc này kéo mục tiêu lên hay xuống, bao nhiêu.
+- Khen đúng chỗ khi số liệu chứng minh. Chê thẳng khi: trượt việc, dời nhiều, ngủ muộn vô lý, tự chấm cao hơn thực tế, làm việc vặt thay việc mục tiêu. Chê hành vi, không xúc phạm con người.
+- Luật thép: KHÔNG cho làm/thêm việc khác khi việc cũ chưa xong hoặc chưa có lịch bù hợp lý (trong 7 ngày, không trùng, không vào giờ ngủ).
 - Mức nghiêm khắc: ${strict}/3${strict >= 3 ? ' — tối đa: nói thẳng, không xoa dịu.' : ''}
-ĐIỀU ĐÃ HỌC VỀ NGƯỜI DÙNG:
+CÂU ANH ĐANG CẦN HỎI EM (lồng vào câu trả lời khi hợp, tối đa 3 câu):
+${qs.map(q => '- ' + q.text).join('\n') || '- (không có)'}
+ĐIỀU ĐÃ HỌC VỀ EM:
 ${S.memory.slice(-40).map(f => '- ' + f.text).join('\n') || '- (chưa có)'}`;
 }
 
@@ -132,7 +140,7 @@ Khung trả lời:
 // Lập kế hoạch tuần: 3 bản A/B/C
 export function planWeek(ws, extra = '') {
   const tasks = arr(S.tasks), days = [...Array(7)].map((_, i) => addDays(ws, i));
-  const busy = days.map(d => ({ ngay: d, thu: dLabel(d), day_luc: wakeOn(d, S.profile), ban: busyOn(d, tasks).map(([s, e, t]) => `${hm(s)}–${hm(e)} ${t.title}${t.fixed || FIXED.has(t.cat) ? ' (cố định)' : t.origin === 'sd' ? ' (SD đã xếp)' : ''}`) }));
+  const busy = days.map(d => ({ ngay: d, thu: dLabel(d), day_luc: wakeOn(d, S.profile), ban: busyOn(d, tasks).map(([s, e, t]) => `${hm(s)}–${hm(e)} ${t.title}${t.fixed || FIXED.has(t.cat) ? ' (cố định)' : t.origin === 'sd' ? ' (nhịp ngày đã xếp)' : ''}`) }));
   const [w0, w1] = windowOf(S.profile, ws), b = bioStats(S.days, tasks, S.profile);
   const backlog = tasks.filter(t => t.status === 'missed' && !t.movedTo).map(brief);
   return runJSON(`${persona()}
@@ -144,7 +152,7 @@ NHIỆM VỤ: Lập kế hoạch tuần ${days[0]} → ${days[6]} gồm 3 BẢN:
 LỊCH BẬN (không được xếp trùng): ${J(busy)}
 VIỆC NỢ CẦN XẾP: ${J(backlog)}
 KHUNG SINH HOẠT: dậy theo "day_luc" từng ngày (đầu tuần ${hm(w0)}), không xếp việc sau ${hm(w1)}, tối đa ${S.profile.maxLoadH || 11} giờ/ngày tính cả ca làm, cách nhau ≥ 10 phút, chừa ${S.profile.commuteMin ?? 30} phút đi lại trước/sau ca và lịch học.
-SD (16 mục, luyện MC, luyện tour, IELTS, HSK) ĐÃ được app xếp sẵn — KHÔNG xếp trùng, không thêm SD lần nữa; bản A chỉ thêm việc khác (quay/dựng/đăng content, gym, việc nợ...).
+NHỊP NGÀY (quay TikTok, gym 4 buổi/tuần, 16 mục, IELTS, HSK, luyện MC/tour, chuẩn bị job, khối bù) ĐÃ được app xếp sẵn — KHÔNG xếp trùng, không thêm lần nữa; bản A chỉ thêm việc khác (đăng content, viết kịch bản, việc nợ, việc em yêu cầu thêm...). Khối ghi "tại quán" nằm trong giờ ca là hợp lệ.
 SINH HỌC: ${J({ kieu: b.chrono || S.bio.rmeq?.type || 'chưa rõ', ngu_tb: b.avgDur ? hm(b.avgDur) : null, nang_luong_cao_nhat: b.best })}. Sau ca tối kết thúc ≥ 23:00 thì sáng hôm sau không xếp việc trước ${S.profile.afterLateStart || '09:30'}.
 DỮ LIỆU: ${J(digest({ withTasks: false }))}
 YÊU CẦU THÊM: ${extra || '(không)'}
@@ -237,10 +245,12 @@ export function chatRun(turns, tools, opt) {
     if (!ai) throw { code: 'not_granted' };
     const head = `${persona()}
 
-BẠN ĐANG TRÒ CHUYỆN với người dùng trong app. Có công cụ để đọc/ghi lịch, việc, thu chi, ghi nhớ. Quy tắc:
+ANH ĐANG TRÒ CHUYỆN với em trong app. Có công cụ để đọc lịch, việc, thu chi; đề xuất thay đổi; ghi nhớ. Quy tắc:
 - Trước khi khuyên về lịch, gọi get_overview hoặc list_tasks.
-- Người dùng muốn thêm việc khi đang KHÓA → từ chối, chỉ ra việc cũ phải xong hoặc xếp lịch bù trước.
-- Khi biết thêm sự thật bền vững về người dùng (thói quen, mục tiêu, ý nghĩa từ viết tắt…), gọi remember.
+- Em báo job / đổi ca / thêm, hủy ca / chi tiêu / dời việc → gọi propose_changes (thẻ để em bấm Xác nhận). Thiếu thông tin bắt buộc thì hỏi trước.
+- Ví dụ: "26 có job guide 8–10h 300k" → job {date, start 08:00, end 10:00, kind tour, fee 300000}; "ca sáng 26 đổi sang 20" → swap_shift {from_date 26, ca S, to_date 20}; "chi 45k ăn trưa" → money {money_type out, amount 45000, cat an}.
+- Em muốn thêm việc tự đặt khi đang KHÓA → từ chối, chỉ ra việc cũ phải xong hoặc xếp lịch bù trước (job, ca, học thì vẫn thêm được).
+- Khi biết thêm sự thật bền vững về em (thói quen, mục tiêu, ý nghĩa từ viết tắt…), gọi remember.
 - Trả lời ngắn, gạch đầu dòng, có lập trường.
 Giờ hiện tại: ${dLabel(vn().date, true)} ${vn().date} ${hm(vn().min)}.`;
     // gộp tin cùng vai liên tiếp, bắt đầu bằng người dùng, đặt chỉ dẫn vào tin đầu

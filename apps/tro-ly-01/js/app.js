@@ -83,9 +83,9 @@ async function autoSD() {
   sdDay = vn().date;
   try {
     const r = await A.fillSD();
-    if (r && (r.made || r.moved || r.cal)) toast(`SD: tạo ${r.made}, xếp lại ${r.moved}${r.cal ? `, ghi ${r.cal} sự kiện lên Calendar` : ''}.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}`, 5000);
+    if (r && (r.made || r.moved || r.cal || r.owed)) toast(`Nhịp ngày: tạo ${r.made}, xếp lại ${r.moved}${r.cal ? `, ghi ${r.cal} sự kiện lên Calendar` : ''}${r.owed ? `, ${r.owed} khối phải bù` : ''}${r.prep ? `, ${r.prep} buổi chuẩn bị job` : ''}.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}`, 5000);
     header(); draw();
-  } catch (e) { toast('SD: ' + (A.SDRUN.err || 'không xếp được'), 6000); }
+  } catch (e) { toast('Nhịp ngày: ' + (A.SDRUN.err || 'không xếp được'), 6000); }
 }
 
 const hot = globalThis.claude?.hot;

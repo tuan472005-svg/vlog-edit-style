@@ -48,7 +48,7 @@ export function render(el) {
   const xb = $('#mo-x', el);
   if (xb) xb.onclick = async () => {
     xb.disabled = true;
-    try { const r = await driveCreateSheet(`Thu chi ${m} — Trợ lý 01`, csv()); modal('Đã tạo Google Sheet', `<p>Sheet mới đã nằm trong Google Drive của bạn.</p>${r.url ? `<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Mở sheet</a></p>` : ''}`); }
+    try { const r = await driveCreateSheet(`Thu chi ${m} — Anh thư ký`, csv()); modal('Đã tạo Google Sheet', `<p>Sheet mới đã nằm trong Google Drive của bạn.</p>${r.url ? `<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Mở sheet</a></p>` : ''}`); }
     catch (err) { toast(errText(err), 6000); }
     finally { xb.disabled = false; }
   };

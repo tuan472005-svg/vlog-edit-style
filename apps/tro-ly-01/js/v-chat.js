@@ -2,12 +2,12 @@
 import { vn, esc, hm, toMin, md, uid, dLabel, addDays } from './util.js';
 import { S, loadChat, saveChat, putMoney, putDay, remember } from './store.js';
 import { $, $$, toast, aiErr, HOT } from './ui.js';
-import { CATS, SRC_IN, CAT_OUT, findSlots, dur } from './engine.js';
+import { CATS, SRC_IN, CAT_OUT, findSlots, dur, openQuestions } from './engine.js';
 import * as A from './actions.js';
 import { chatRun, digest } from './brain.js';
 
 const C = { date: null, msgs: [], busy: false, ctl: null, dict: undefined, el: null };
-const QUICK = ['Hôm nay tôi phải ưu tiên gì, theo thứ tự?', 'Tôi dậy muộn, xếp lại buổi sáng giúp tôi', 'Đánh giá thẳng tuần này của tôi', 'Tuần sau nên quay mấy video, vào khung nào?', 'Tôi có nên nhận thêm job MC cuối tuần không?'];
+const QUICK = ['Hôm nay em phải ưu tiên gì, theo thứ tự?', 'Anh còn câu nào cần hỏi em không?', 'Em có job mới: ', 'Em đổi ca: ', 'Em vừa chi: ', 'Đánh giá thẳng tuần này của em', 'Em dậy muộn, xếp lại buổi sáng giúp em'];
 const brief = t => ({ id: t.id, ngay: t.date, gio: t.allDay ? 'cả ngày' : `${hm(t.start)}-${hm(t.end)}`, viec: t.title, loai: CATS[t.cat]?.[0] || t.cat, trang_thai: t.status, uu_tien: t.prio });
 const hhmm = { type: 'string', description: 'HH:MM (24h, giờ Việt Nam)' };
 
@@ -27,6 +27,22 @@ const TOOLS = [
     execute: async ({ type, amount, src = 'other', cat = 'khac', hours = 0, date, note: nt = '' }) => { const o = { id: uid('m'), type, amount: +amount, date: date || vn().date, note: nt, createdAt: Date.now() }; if (type === 'in') Object.assign(o, { src, hours: +hours || 0 }); else o.cat = cat; await putMoney(o); note(`Đã ghi ${type === 'in' ? 'thu' : 'chi'} ${(+amount).toLocaleString('vi-VN')}đ`); return { ok: true }; } },
   { name: 'log_day', description: 'Ghi nhật ký ngày: tự chấm 1–10, ghi chú, giờ ngủ/dậy, năng lượng sáng/chiều/tối 1–10.', inputSchema: { type: 'object', properties: { date: { type: 'string' }, self: { type: 'number' }, note: { type: 'string' }, bed: hhmm, wake: hhmm, energy_m: { type: 'number' }, energy_a: { type: 'number' }, energy_e: { type: 'number' } } },
     execute: async ({ date, self, note: nt, bed, wake, energy_m, energy_a, energy_e }) => { const d = date || vn().date, old = S.days.get(d) || {}; const p = {}; if (self) p.self = +self; if (nt) p.note = nt; if (bed || wake) p.sleep = { ...(old.sleep || {}), ...(bed ? { bed } : {}), ...(wake ? { wake } : {}) }; if (energy_m || energy_a || energy_e) p.energy = { ...(old.energy || {}), ...(energy_m ? { m: +energy_m } : {}), ...(energy_a ? { a: +energy_a } : {}), ...(energy_e ? { e: +energy_e } : {}) }; await putDay(d, p); note('Đã ghi nhật ký ' + dLabel(d)); return { ok: true }; } },
+  { name: 'propose_changes', description: 'BẮT BUỘC dùng khi em báo job mới, đổi ca, thêm/hủy ca, dời/hủy việc, khoản thu/chi, hoặc cho biết một sự kiện là việc gì. Hiện thẻ "Anh đọc lại" để em bấm Xác nhận; chỉ khi em bấm mới áp dụng, rồi app tự xếp lại nhịp ngày (bù, chuẩn bị job). Thiếu ngày/giờ/loại job thì HỎI em trước, không đoán; thiếu phí vẫn đề xuất được nhưng phải hỏi phí.',
+    inputSchema: { type: 'object', properties: { summary: { type: 'string', description: 'Một câu đọc lại cho em' }, changes: { type: 'array', items: { type: 'object', properties: {
+      type: { type: 'string', enum: ['job', 'swap_shift', 'add_shift', 'cancel_shift', 'money', 'move_task', 'cancel_task', 'set_cat'] },
+      date: { type: 'string', description: 'YYYY-MM-DD' }, start: hhmm, end: hhmm, kind: { type: 'string', enum: ['mc', 'tour'], description: 'job: MC hay tour' }, title: { type: 'string' }, fee: { type: 'number', description: 'phí job (đ)' }, place: { type: 'string' },
+      from_date: { type: 'string' }, to_date: { type: 'string' }, ca: { type: 'string', enum: ['S', 'T'], description: 'S = ca sáng, T = ca tối' }, to_ca: { type: 'string', enum: ['S', 'T'] },
+      money_type: { type: 'string', enum: ['in', 'out'] }, amount: { type: 'number' }, src: { type: 'string', enum: Object.keys(SRC_IN) }, cat: { type: 'string', description: 'money out: ' + Object.keys(CAT_OUT).join('/') + '; set_cat: ' + Object.keys(CATS).join('/') }, note: { type: 'string' },
+      id: { type: 'string', description: 'id việc (move_task/cancel_task/set_cat)' }, reason: { type: 'string' } }, required: ['type'] } } }, required: ['changes'] },
+    execute: ({ changes, summary = '' }) => {
+      const need = { job: ['date', 'start', 'end', 'kind'], swap_shift: ['from_date', 'ca', 'to_date'], add_shift: ['date', 'ca'], cancel_shift: ['date', 'ca'], money: ['amount'], move_task: ['id', 'date', 'start'], cancel_task: ['id', 'reason'], set_cat: ['id', 'cat'] };
+      for (const c of changes || []) { const miss = (need[c.type] || ['?']).filter(k => c[k] == null || c[k] === ''); if (miss.length) throw new Error(`Thiếu ${miss.join(', ')} cho "${c.type}" — hỏi em trước, không đoán.`); }
+      if (!changes?.length) throw new Error('Không có thay đổi nào.');
+      const i = C.busy ? C.msgs.length - 1 : C.msgs.length;
+      C.msgs.splice(i, 0, { role: 'tool', kind: 'confirm', changes, summary, state: 'pending', at: Date.now() }); draw();
+      return { ok: true, trang_thai: 'Đã hiện thẻ xác nhận cho em. CHƯA áp dụng — chỉ áp dụng khi em bấm Xác nhận. Đừng nói là đã xong.' };
+    } },
+  { name: 'open_questions', description: 'Các câu anh đang cần hỏi em (trùng lịch, nợ bù, job thiếu giờ/phí, sự kiện lạ, gym thiếu buổi).', inputSchema: { type: 'object', properties: {} }, execute: () => openQuestions(A.all(), S.profile, vn()).slice(0, 8).map(q => q.text) },
   { name: 'remember', description: 'Ghi nhớ lâu dài một sự thật về người dùng (thói quen, ý nghĩa viết tắt, mục tiêu, sở thích).', inputSchema: { type: 'object', properties: { fact: { type: 'string' } }, required: ['fact'] },
     execute: async ({ fact }) => { const ok = await remember(fact, 'trò chuyện'); if (ok) note('Đã ghi nhớ: ' + fact); return { ok }; } }
 ];
@@ -34,19 +50,38 @@ const TOOLS = [
 function note(text) { const i = C.busy ? C.msgs.length - 1 : C.msgs.length; C.msgs.splice(i, 0, { role: 'tool', content: text, at: Date.now() }); draw(); }
 function draw() {
   const box = C.el && $('#ch-msgs', C.el); if (!box) return;
-  box.innerHTML = C.msgs.map((m, i) => m.role === 'user' ? `<div class="msg u">${esc(m.content)}</div>` : m.role === 'tool' ? `<div class="msg t">${esc(m.content)}</div>` : `<div class="msg a" data-i="${i}">${md(m.content)}</div>`).join('')
-    || `<p class="mu">Hỏi bất cứ điều gì về lịch, mục tiêu, kênh, tiền. Trợ lý xem dữ liệu thật trước khi trả lời và có thể thêm/dời việc, ghi thu chi, ghi nhớ điều bạn dạy.</p>`;
+  box.innerHTML = C.msgs.map((m, i) => m.role === 'user' ? `<div class="msg u">${esc(m.content)}</div>` : m.kind === 'confirm' ? cardHTML(m, i) : m.role === 'tool' ? `<div class="msg t">${esc(m.content)}</div>` : `<div class="msg a" data-i="${i}">${md(m.content)}</div>`).join('')
+    || `<p class="mu">Hỏi anh bất cứ điều gì về lịch, mục tiêu, kênh, tiền. Anh xem dữ liệu thật trước khi trả lời; thay đổi nào cũng đọc lại để em xác nhận.</p>`;
   box.lastElementChild?.scrollIntoView({ block: 'end' });
+  for (const b of box.querySelectorAll('[data-cy]')) b.onclick = () => confirmCard(+b.dataset.cy, true);
+  for (const b of box.querySelectorAll('[data-cn]')) b.onclick = () => confirmCard(+b.dataset.cn, false);
+}
+function cardHTML(m, i) {
+  const st = m.state;
+  return `<div class="cfm${st === 'pending' || st === 'applying' ? '' : ' done'}"><b>Anh đọc lại, em xác nhận nhé:</b>${m.summary ? `<p>${esc(m.summary)}</p>` : ''}
+    <ul>${m.changes.map(c => `<li>${esc(A.changeText(c))}</li>`).join('')}</ul>
+    ${st === 'pending' ? `<div class="row"><button class="b t s" data-cy="${i}">Xác nhận</button><button class="b g s" data-cn="${i}">Hủy</button></div>`
+      : st === 'applying' ? '<p class="mu">Đang áp dụng…</p>' : st === 'cancelled' ? '<p class="mu">Em đã hủy — không đổi gì.</p>'
+      : `<p class="mu">Đã áp dụng:</p>${(m.result || []).map(r => `<div>${esc(r)}</div>`).join('')}`}</div>`;
+}
+async function confirmCard(i, yes) {
+  const m = C.msgs[i]; if (!m || m.state !== 'pending') return;
+  if (!yes) { m.state = 'cancelled'; draw(); return saveChat(C.date, C.msgs).catch(() => {}); }
+  m.state = 'applying'; draw();
+  try { m.result = await A.applyChanges(m.changes, { putMoney }); m.state = 'done'; }
+  catch (e) { m.result = ['Lỗi: ' + (e?.message || e)]; m.state = 'done'; }
+  draw(); toast('Đã áp dụng thay đổi.');
+  saveChat(C.date, C.msgs).catch(() => {});
 }
 
 export async function render(el) {
   const today = vn().date;
-  if (C.el === el && C.date === today) return;
+  if (C.el === el && C.date === today) { const i = $('#ch-in', el); if (i && HOT.chat && i.value !== HOT.chat) { i.value = HOT.chat; i.focus(); } return; }
   C.el = el;
-  el.innerHTML = `<div class="lede"><div class="sp"><h1>Trò chuyện</h1><p class="mu">Dạy trợ lý bằng cách nói chuyện: "SD nghĩa là…", "tôi hay mất tập trung sau 22h"… — điều bền vững sẽ được ghi nhớ.</p></div></div>
+  el.innerHTML = `<div class="lede"><div class="sp"><h1>Trò chuyện với Anh thư ký</h1><p class="mu">Báo job, đổi ca, chi tiêu bằng một câu: "26 có job guide 8–10h 300k", "ca sáng 26 đổi sang 20", "chi 45k ăn trưa". Anh đọc lại, em bấm Xác nhận là xong. Điều bền vững về em sẽ được ghi nhớ.</p></div></div>
     <div class="row" id="ch-q">${QUICK.map((q, i) => `<button class="b g s" data-q="${i}">${esc(q)}</button>`).join('')}</div>
     <div class="chat sec" id="ch-msgs" aria-live="polite"></div>
-    <form class="cbox" id="ch-f"><label for="ch-in" class="sp" style="margin:0"><span hidden>Tin nhắn</span><textarea id="ch-in" placeholder="Nhắn cho trợ lý…">${esc(HOT.chat)}</textarea></label>
+    <form class="cbox" id="ch-f"><label for="ch-in" class="sp" style="margin:0"><span hidden>Tin nhắn</span><textarea id="ch-in" placeholder="Nhắn cho Anh thư ký…">${esc(HOT.chat)}</textarea></label>
       <button class="b g" type="button" id="ch-mic" hidden>Nói</button><button class="b t" id="ch-send">Gửi</button></form>`;
   if (C.date !== today) { C.date = today; C.msgs = await loadChat(today); }
   draw();
@@ -54,7 +89,7 @@ export async function render(el) {
   inp.oninput = () => { HOT.chat = inp.value; };
   inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(inp.value); } };
   $('#ch-f', el).onsubmit = e => { e.preventDefault(); C.busy ? C.ctl?.abort() : send(inp.value); };
-  $$('[data-q]', el).forEach(b => b.onclick = () => send(QUICK[+b.dataset.q]));
+  $$('[data-q]', el).forEach(b => b.onclick = () => { const q = QUICK[+b.dataset.q]; if (q.endsWith(': ')) { inp.value = q; HOT.chat = q; inp.focus(); } else send(q); });
   mic(el, inp);
 }
 
@@ -77,7 +112,9 @@ async function send(text) {
   const a = { role: 'assistant', content: '…', at: Date.now() };
   C.msgs.push(a); draw();
   C.busy = true; C.ctl = new AbortController(); btn.textContent = 'Dừng';
-  const turns = C.msgs.filter(m => m !== a && m.role !== 'tool').slice(-16).map(m => ({ role: m.role, content: m.content }));
+  const turns = C.msgs.filter(m => m !== a && (m.role !== 'tool' || m.kind === 'confirm')).slice(-16).map(m => m.kind === 'confirm'
+    ? { role: 'user', content: `[Thẻ xác nhận: ${m.state === 'done' ? 'em đã bấm XÁC NHẬN, app đã áp dụng' : m.state === 'cancelled' ? 'em đã HỦY' : 'em chưa bấm'}] ${m.changes.map(A.changeText).join('; ')}` }
+    : { role: m.role, content: m.content });
   try {
     const r = await chatRun(turns, TOOLS, { signal: C.ctl.signal, onText: ({ text: t }) => { a.content = t || '…'; const node = $(`[data-i="${C.msgs.indexOf(a)}"]`, C.el); if (node) node.innerHTML = md(a.content); } });
     a.content = r.text || '(không có câu trả lời)';

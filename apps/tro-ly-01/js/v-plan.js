@@ -2,7 +2,7 @@
 import { vn, addDays, hm, toMin, esc, dLabel, ym, addMonths, monthDays, weekStart, dow, DOW } from './util.js';
 import { S, putPlan } from './store.js';
 import { $, $$, toast, modal, ask, mountKept, keepBox, aiErr, HOT } from './ui.js';
-import { CATS, tasksOn, dayStats, sdPlan, sdItems, SD_CATS, wakeOn } from './engine.js';
+import { CATS, tasksOn, dayStats, sdPlan, sdItems, SD_CATS, wakeOn, owedList, gymWeek } from './engine.js';
 import * as A from './actions.js';
 import { ok, CAL, SHEETS, DRIVE, errText, parsePasted } from './google.js';
 import { planWeek, planMonth } from './brain.js';
@@ -182,10 +182,10 @@ function srcTab(el, n) {
   $('#s-urgent', el).onclick = () => addDialog(n.date, 'urgent');
   const sdRes = $('#sd-res', el);
   $('#sd-fill', el).onclick = async e => {
-    e.target.disabled = true; sdRes.textContent = 'Đang xếp SD…';
+    e.target.disabled = true; sdRes.textContent = 'Đang xếp nhịp ngày…';
     try {
-      const r = await A.fillSD({ from: n.date, to: addDays(n.date, p.sdDays || 7) });
-      toast(r ? `SD: tạo ${r.made}, xếp lại ${r.moved}, gộp ${r.merged} khối cũ, ghi ${r.cal} sự kiện lên Calendar${r.dropped ? `, gỡ ${r.dropped} khối không còn chỗ` : ""}.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}` : 'Vừa chạy ở tab khác — thử lại sau ít giây.', 6000);
+      const r = await A.fillSD({ from: n.date, to: addDays(n.date, p.sdDays || 7), force: true });
+      toast(r ? `Nhịp ngày: tạo ${r.made}, xếp lại ${r.moved}, gộp ${r.merged} khối cũ, ghi ${r.cal} sự kiện lên Calendar${r.dropped ? `, gỡ ${r.dropped} khối không còn chỗ` : ""}${r.owed ? `, ${r.owed} khối phải bù` : ""}${r.prep ? `, ${r.prep} buổi chuẩn bị job` : ""}.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}` : 'Vừa chạy ở tab khác — thử lại sau ít giây.', 6000);
       srcTab(el, vn());
     } catch (err) { sdRes.innerHTML = `<span class="dn">${esc(err?.message || errText(err))}</span>`; }
     finally { e.target.disabled = false; }
@@ -207,18 +207,22 @@ function srcTab(el, n) {
 }
 function sdCard(all, p, n) {
   const items = sdItems(p), days = [...Array(p.sdDays || 7)].map((_, i) => addDays(n.date, i)), old = A.oldSDBlocks();
+  const owed = owedList(all, n, p), gw = gymWeek(n.date, all, p, n);
   const rows = days.map(d => {
-    const ts = all.filter(t => t.date === d && SD_CATS.has(t.cat) && !['merged', 'moved', 'cancelled'].includes(t.status)).sort((a, b) => a.start - b.start);
-    const miss = p.sdStart && d >= p.sdStart ? sdPlan(d, all, p, { now: n }).missing : [];
-    return `<tr><td>${esc(dLabel(d))}<br><small class="mu">dậy ${esc(wakeOn(d, p))}</small></td><td>${ts.map(t => `<span class="sdc" style="border-color:${CATS[t.cat][1]}">${hm(t.start)} ${esc(CATS[t.cat][0].replace('SD · ', ''))}${t.short ? ' ↓' : ''}${t.status === 'done' ? ' ✓' : ''}</span>`).join(' ') || '<span class="mu">chưa có</span>'}</td>
-      <td>${miss.length ? `<span class="dn">${miss.map(m => esc(CATS[m.cat]?.[0].replace('SD · ', '') || m.title)).join(', ')}</span><br><small>${esc(miss[0].why)}</small>` : '—'}</td></tr>`;
+    const ts = all.filter(t => t.date === d && (t.origin === 'sd' || SD_CATS.has(t.cat)) && !['merged', 'moved', 'cancelled'].includes(t.status)).sort((a, b) => a.start - b.start);
+    const miss = p.sdStart && d >= p.sdStart ? sdPlan(d, all, p, { now: n }).missing.filter(m => !m.covered) : [];
+    const debt = all.filter(t => t.date === d && t.owed && t.sdDropped && t.status === 'cancelled');
+    for (let i = miss.length - 1; i >= 0; i--) if (debt.some(t => t.sdKey === miss[i].key)) miss.splice(i, 1);
+    return `<tr><td>${esc(dLabel(d))}<br><small class="mu">dậy ${esc(wakeOn(d, p))}</small></td><td>${ts.map(t => `<span class="sdc" style="border-color:${CATS[t.cat]?.[1] || '#888'}" title="${esc(t.title)}">${hm(t.start)} ${t.makeupOf ? 'Bù ' : ''}${esc((CATS[t.cat]?.[0] || t.cat).replace('SD · ', ''))}${t.atShop ? ' (quán)' : ''}${t.short ? ' ↓' : ''}${t.status === 'done' ? ' ✓' : ''}</span>`).join(' ') || '<span class="mu">—</span>'}</td>
+      <td>${miss.length || debt.length ? `<span class="dn">${[...debt.map(t => 'Nợ bù: ' + esc(t.title.replace('SD · ', ''))), ...miss.map(m => esc(CATS[m.cat]?.[0].replace('SD · ', '') || m.title))].join(', ')}</span>${miss[0] ? `<br><small>${esc(miss[0].why)}</small>` : ''}` : '—'}</td></tr>`;
   }).join('');
-  return `<div class="card sec"><h3 style="margin-top:0">Tự học mỗi ngày (SD)</h3>
-    <p class="mu">Mỗi ngày: ${items.map(it => `${esc(it.title.replace('SD · ', ''))} ${it.dur}′`).join(' · ')}. App tự xếp quanh ca làm, lịch học, việc cố định — chừa ${p.commuteMin ?? 30}′ đi lại, giờ ăn trưa/tối; thiếu chỗ thì rút gọn (↓) theo thứ tự 16 mục → tour → MC, ngày làm ≥ ${p.heavyH ?? 9} giờ chỉ giữ 16 mục, IELTS, HSK.
-    ${p.sdAuto === false ? 'Đang <b>tắt</b> tự xếp.' : `Tự xếp ${p.sdDays || 7} ngày tới mỗi lần mở app${p.sdToCal === false ? '' : ' và ghi lên Google Calendar'}.`} Khối bạn tự dời trên Calendar sẽ được giữ nguyên.</p>
-    <div class="row"><button class="b t s" id="sd-fill">Xếp SD ${p.sdDays || 7} ngày tới</button>${old.length && ok(CAL) ? `<button class="b c s" id="sd-rm">Xóa ${old.length} khối "Gym / SD" cũ trên Calendar</button>` : ''}<a class="b g s" href="#cai-dat">Đổi thời lượng / giờ</a></div>
+  return `<div class="card sec"><h3 style="margin-top:0">Nhịp mỗi ngày</h3>
+    <p class="mu">Thứ tự ưu tiên (thiếu giờ thì cắt từ cuối lên): Job › Học › ${items.map(it => `${esc(it.title.replace('SD · ', ''))} ${it.dur}′${it.shop === false ? '' : it.shop === 'prefer' ? ' (ưu tiên trong ca)' : ' (được làm trong ca)'}`).join(' › ')}.
+    Gym ${p.gymPerWeek ?? 4} buổi/tuần — tuần này: ${gw.have} đã có + ${gw.want.size} sẽ xếp${gw.have + gw.want.size < 3 ? ' <b class="down">(dưới 3: báo đỏ)</b>' : ''}. Món bị đẩy (đổi ca, job) phải bù trong ${p.makeupDays ?? 3} ngày${owed.length ? ` — <b class="down">đang nợ ${owed.length} khối</b>` : ''}.
+    ${p.sdAuto === false ? 'Đang <b>tắt</b> tự xếp.' : `Tự xếp ${p.sdDays || 7} ngày tới mỗi lần mở app${p.sdToCal === false ? '' : ' và ghi lên Google Calendar (có báo thức)'}.`} Khối em tự dời trên Calendar sẽ được giữ nguyên.</p>
+    <div class="row"><button class="b t s" id="sd-fill">Xếp lại ${p.sdDays || 7} ngày tới</button>${old.length && ok(CAL) ? `<button class="b c s" id="sd-rm">Xóa ${old.length} khối "Gym / SD" cũ trên Calendar</button>` : ''}<a class="b g s" href="#cai-dat">Đổi thời lượng / giờ</a></div>
     <p id="sd-res" class="mu" role="status"></p>
-    <table class="stack"><thead><tr><th>Ngày</th><th>Khối SD</th><th>Không xếp được</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <table class="stack"><thead><tr><th>Ngày</th><th>Các khối</th><th>Không xếp được / nợ bù</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function pasteDialog(m) {
   modal('Dán lịch ca từ sheet', `

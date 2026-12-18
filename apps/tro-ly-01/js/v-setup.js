@@ -55,16 +55,24 @@ export function render(el) {
   </div>
   <div class="row end"><button class="b t" id="s-shift">Lưu cấu hình ca</button></div>
 
-  <h2 class="sec">Tự học mỗi ngày (SD) và giờ giấc</h2>
+  <h2 class="sec">Nhịp mỗi ngày (quay, gym, SD) và giờ giấc</h2>
   <form id="s-sd">
-    <table class="stack"><thead><tr><th>Mục</th><th>Bật</th><th class="n">Phút (đủ)</th><th class="n">Phút (tối thiểu)</th></tr></thead><tbody>
-    ${SD_DEFAULT.map(d => { const it = (p.sdItems || []).find(x => x.key === d.key) || d; return `<tr><td>${esc(d.title.replace('SD · ', ''))}${d.core ? ' <small class="mu">· cốt lõi</small>' : ''}</td><td><input type="checkbox" name="on_${d.key}" ${it.on === false ? '' : 'checked'} aria-label="Bật ${esc(d.title)}"></td>
-      <td class="n"><input name="dur_${d.key}" type="number" min="10" max="180" step="5" value="${esc(it.dur)}" style="width:6em" aria-label="Phút đủ"></td><td class="n"><input name="min_${d.key}" type="number" min="10" max="180" step="5" value="${esc(it.min)}" style="width:6em" aria-label="Phút tối thiểu"></td></tr>`; }).join('')}</tbody></table>
+    <p class="mu">Thứ tự dòng = thứ tự ưu tiên (thiếu giờ thì cắt từ dưới lên). "Trong ca": có làm được lúc đứng quán không.</p>
+    <table class="stack"><thead><tr><th>Mục</th><th>Bật</th><th class="n">Phút (đủ)</th><th class="n">Phút (tối thiểu)</th><th>Trong ca</th></tr></thead><tbody>
+    ${SD_DEFAULT.map(d => { const o = p.sdVer === 2 ? (p.sdItems || []).find(x => x.key === d.key) || {} : {}; const it = { ...d }; for (const k of ['on', 'dur', 'min', 'shop']) if (o[k] !== undefined) it[k] = o[k]; return it; }).map(it => `<tr><td>${esc(it.title.replace('SD · ', ''))}${it.core ? ' <small class="mu">· cốt lõi</small>' : ''}</td><td><input type="checkbox" name="on_${it.key}" ${it.on === false ? '' : 'checked'} aria-label="Bật ${esc(it.title)}"></td>
+      <td class="n"><input name="dur_${it.key}" type="number" min="10" max="180" step="5" value="${esc(it.dur)}" style="width:6em" aria-label="Phút đủ"></td><td class="n"><input name="min_${it.key}" type="number" min="10" max="180" step="5" value="${esc(it.min)}" style="width:6em" aria-label="Phút tối thiểu"></td>
+      <td>${SD_DEFAULT.find(d => d.key === it.key).shop === false ? '<small class="mu">không</small>' : `<select name="shop_${it.key}" aria-label="Làm trong ca">${[['ok', 'được (ưu tiên ở nhà)'], ['prefer', 'ưu tiên trong ca'], ['no', 'không']].map(([v, l]) => `<option value="${v}" ${(it.shop === false ? 'no' : it.shop) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`}</td></tr>`).join('')}</tbody></table>
+    <div class="g4">
+      <div><label for="sd-g">Gym mỗi tuần (buổi)</label><input id="sd-g" name="gymPerWeek" type="number" min="0" max="7" value="${esc(p.gymPerWeek ?? 4)}"></div>
+      <div><label for="sd-b">Hạn bù (ngày)</label><input id="sd-b" name="makeupDays" type="number" min="1" max="7" value="${esc(p.makeupDays ?? 3)}"></div>
+      <div><label for="sd-pm">Chuẩn bị job MC (phút)</label><input id="sd-pm" name="prepMC" type="number" min="0" max="240" step="15" value="${esc(p.prepMC ?? 90)}"></div>
+      <div><label for="sd-pt">Chuẩn bị job tour (phút)</label><input id="sd-pt" name="prepTour" type="number" min="0" max="240" step="15" value="${esc(p.prepTour ?? 60)}"></div>
+    </div>
     <div class="g4">
       <div><label for="sd-c">Đi lại tới quán/trường (phút)</label><input id="sd-c" name="commuteMin" type="number" min="0" max="120" value="${esc(p.commuteMin ?? 30)}"></div>
       <div><label for="sd-m">Bữa ăn (phút)</label><input id="sd-m" name="mealMin" type="number" min="0" max="90" value="${esc(p.mealMin ?? 30)}"></div>
       <div><label for="sd-mo">Sau khi dậy mới bắt đầu (phút)</label><input id="sd-mo" name="morningMin" type="number" min="0" max="120" value="${esc(p.morningMin ?? 30)}"></div>
-      <div><label for="sd-h">Ngày làm ≥ (giờ) thì chỉ giữ cốt lõi</label><input id="sd-h" name="heavyH" type="number" min="5" max="16" step="0.5" value="${esc(p.heavyH ?? 9)}"></div>
+      <div><label for="sd-h">Ngày làm ≥ (giờ) thì không xếp gym</label><input id="sd-h" name="heavyH" type="number" min="5" max="16" step="0.5" value="${esc(p.heavyH ?? 9)}"></div>
       <div><label for="sd-n">Xếp trước (ngày)</label><input id="sd-n" name="sdDays" type="number" min="1" max="14" value="${esc(p.sdDays || 7)}"></div>
       <div><label for="sd-s">Bắt đầu từ ngày</label><input id="sd-s" name="sdStart" type="date" value="${esc(p.sdStart || '')}"></div>
       <label><input type="checkbox" name="sdAuto" ${p.sdAuto === false ? '' : 'checked'}> Tự xếp khi mở app</label>
@@ -75,7 +83,7 @@ export function render(el) {
     <label for="sd-w">Lộ trình dời giờ dậy (mỗi dòng: ngày giờ, vd "2026-12-24 08:45")</label>
     <textarea id="sd-w" name="wakeSteps" style="min-height:70px">${esc((p.wakeSteps || []).map(x => x.join(' ')).join('\n'))}</textarea>
     <p id="sd-err" class="dn" role="alert"></p>
-    <div class="row end"><button class="b t" id="sd-save">Lưu SD</button></div>
+    <div class="row end"><button class="b t" id="sd-save">Lưu nhịp ngày</button></div>
   </form>
 
   <h2 class="sec">Báo thức</h2>
@@ -121,13 +129,13 @@ export function render(el) {
   $('#s-sd', el).onsubmit = async e => {
     e.preventDefault();
     const f = formData($('#s-sd', el)), err = $('#sd-err', el);
-    const items = SD_DEFAULT.map(d => ({ ...d, on: !!f['on_' + d.key], dur: +f['dur_' + d.key] || d.dur, min: Math.min(+f['min_' + d.key] || d.min, +f['dur_' + d.key] || d.dur) }));
+    const items = SD_DEFAULT.map(d => ({ key: d.key, on: !!f['on_' + d.key], dur: +f['dur_' + d.key] || d.dur, min: Math.min(+f['min_' + d.key] || d.min, +f['dur_' + d.key] || d.dur), shop: d.shop === false ? false : f['shop_' + d.key] === 'no' ? false : (f['shop_' + d.key] || d.shop) }));
     const steps = String(f.wakeSteps || '').split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => l.split(/\s+/));
     if (steps.some(([d, t]) => !/^\d{4}-\d\d-\d\d$/.test(d || '') || toMin(t) == null)) return err.textContent = 'Lộ trình giờ dậy: mỗi dòng dạng "2026-12-24 08:45".';
     try {
-      await setProfile({ sdItems: items, commuteMin: +f.commuteMin || 0, mealMin: +f.mealMin || 0, morningMin: +f.morningMin || 0, heavyH: +f.heavyH || 9, sdDays: +f.sdDays || 7, sdStart: f.sdStart || '', sdAuto: !!f.sdAuto, sdToCal: !!f.sdToCal,
+      await setProfile({ sdItems: items, sdVer: 2, gymPerWeek: +f.gymPerWeek >= 0 ? +f.gymPerWeek : 4, makeupDays: +f.makeupDays || 3, prepMC: +f.prepMC >= 0 ? +f.prepMC : 90, prepTour: +f.prepTour >= 0 ? +f.prepTour : 60, commuteMin: +f.commuteMin || 0, mealMin: +f.mealMin || 0, morningMin: +f.morningMin || 0, heavyH: +f.heavyH || 9, sdDays: +f.sdDays || 7, sdStart: f.sdStart || '', sdAuto: !!f.sdAuto, sdToCal: !!f.sdToCal,
         sdLightDays: DOW.map((_, i) => i).filter(i => f['light_' + i]), wakeSteps: steps.map(([d, t]) => [d, hm(toMin(t))]) });
-      err.textContent = ''; toast('Đã lưu. Bấm "Xếp SD" ở Kế hoạch › Nguồn lịch để xếp lại theo cài đặt mới.', 5000);
+      err.textContent = ''; toast('Đã lưu. Bấm "Xếp lại" ở Kế hoạch › Nguồn lịch để xếp theo cài đặt mới.', 5000);
     } catch (x) { err.textContent = x.message; }
   };
   const al = () => ALARM.save({ on: $('#al-on', el).checked, sound: $('#al-snd', el).checked, voice: $('#al-voice', el).checked, pre: Math.max(0, Math.min(60, +$('#al-pre', el).value || 0)) });
@@ -137,7 +145,7 @@ export function render(el) {
     if (!(await ask(`Tạo sự kiện lặp hằng ngày "Báo thức: Dậy" lúc ${p.wakeTarget || '08:30'} trên Google Calendar, có thông báo đúng giờ?`, 'Tạo'))) return;
     e.target.disabled = true;
     const d = addDays(vn().date, 1), s = toMin(p.wakeTarget || '08:30');
-    try { await calCreateRaw({ summary: 'Báo thức: Dậy', startTime: isoLocal(d, s), endTime: isoLocal(d, s + 15), timeZone: TZ, recurrenceData: ['RRULE:FREQ=DAILY'], colorId: '11', description: 'Báo thức do Trợ lý 01 tạo. Đổi giờ dậy trong app rồi tạo lại. [TL01]', overrideReminders: [{ method: 'popup', minutes: 0 }] }); toast('Đã tạo. Bật thông báo Google Calendar trên điện thoại để nhận báo thức.', 6000); }
+    try { await calCreateRaw({ summary: 'Báo thức: Dậy', startTime: isoLocal(d, s), endTime: isoLocal(d, s + 15), timeZone: TZ, recurrenceData: ['RRULE:FREQ=DAILY'], colorId: '11', description: 'Báo thức do Anh thư ký tạo. Đổi giờ dậy trong app rồi tạo lại. [TL01]', overrideReminders: [{ method: 'popup', minutes: 0 }] }); toast('Đã tạo. Bật thông báo Google Calendar trên điện thoại để nhận báo thức.', 6000); }
     catch (err) { toast(errText(err), 6000); }
     finally { e.target.disabled = false; }
   };

@@ -13,7 +13,7 @@ export function doneDialog(t, after) {
   modal('Xác nhận xong: ' + t.title, `
     <label for="dq">Chất lượng tự đánh giá</label><select id="dq" name="q">${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${n} / 5</option>`).join('')}</select>
     <label for="da">Thời gian thực làm (phút)</label><input id="da" name="a" type="number" min="1" inputmode="numeric" value="${t.startedAt ? Math.max(5, Math.round((Date.now() - t.startedAt) / 60000)) : dur(t)}">
-    ${paid ? `<label for="dm">Thù lao job này (đ) — để trống nếu chưa nhận</label><input id="dm" name="m" type="number" min="0" inputmode="numeric" placeholder="vd 800000">` : ''}
+    ${paid ? `<label for="dm">Thù lao job này (đ) — để trống nếu chưa nhận</label><input id="dm" name="m" type="number" min="0" inputmode="numeric" placeholder="vd 500000" value="${t.fee ? +t.fee : ''}">` : ''}
     <label for="dn">Ghi chú (kết quả cụ thể: số clip, số trang, số lần tập…)</label><textarea id="dn" name="n"></textarea>
     <div class="row end" style="margin-top:12px"><button class="b t" id="dok">Xong</button></div>`, {
     onMount: (el, close) => $('#dok', el).onclick = async () => {
@@ -115,7 +115,7 @@ export function addDialog(date = vn().date, kind = 'task') {
             const { isoLocal, TZ } = await import('./util.js');
             if (!ok(CAL)) throw new Error('Cần Google Calendar để tạo lịch học lặp lại.');
             const day = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][new Date(f.date + 'T00:00:00Z').getUTCDay()];
-            await calCreateRaw({ summary: 'Học: ' + f.title, startTime: isoLocal(f.date, start), endTime: isoLocal(f.date, end), timeZone: TZ, colorId: CAL_COLOR.school, recurrenceData: [`RRULE:FREQ=WEEKLY;BYDAY=${day};UNTIL=${f.until.replace(/-/g, '')}T235959Z`], description: 'Lịch học — Trợ lý 01 [TL01]', overrideReminders: [{ method: 'popup', minutes: 30 }] });
+            await calCreateRaw({ summary: 'Học: ' + f.title, startTime: isoLocal(f.date, start), endTime: isoLocal(f.date, end), timeZone: TZ, colorId: CAL_COLOR.school, recurrenceData: [`RRULE:FREQ=WEEKLY;BYDAY=${day};UNTIL=${f.until.replace(/-/g, '')}T235959Z`], description: 'Lịch học — Anh thư ký [TL01]', overrideReminders: [{ method: 'popup', minutes: 30 }] });
             close(); toast('Đã tạo lịch học lặp hằng tuần trên Google Calendar. Bấm Đồng bộ để kéo về.'); return;
           }
           const cat = f.cat || (k === 'urgent' ? 'meet' : '');
