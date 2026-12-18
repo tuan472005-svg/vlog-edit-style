@@ -178,7 +178,7 @@ export function sdPlan(date, tasks, profile = {}, { now = vn() } = {}) {
   const day = tasks.filter(t => t.date === date && LIVE(t) && t.start != null);
   const own = new Map(items.map(it => [it.key, tasks.find(t => t.id === `sd-${date}-${it.key}`)]).filter(([, t]) => t));
   // chỉ xếp lại khối của chính app, chưa bắt đầu, chưa bị bạn dời tay, và không phải hôm nay
-  const movable = new Set([...own.values()].filter(t => date > now.date && t.status === 'todo' && !t.pinned && !t.startedAt).map(t => t.id));
+  const movable = new Set([...own.values()].filter(t => date > now.date && (t.status === 'todo' || (t.status === 'cancelled' && t.sdDropped)) && !t.pinned && !t.startedAt).map(t => t.id));
   const containers = day.filter(t => isSDBlock(t) && t.status === 'todo');
   const others = day.filter(t => ['todo', 'doing', 'done'].includes(t.status) && !movable.has(t.id) && !isSDBlock(t));
   const busy = others.map(t => { const p = isFixed(t) ? commute : 10; return [t.start - p, (t.end ?? t.start + 30) + p]; });
@@ -201,9 +201,9 @@ export function sdPlan(date, tasks, profile = {}, { now = vn() } = {}) {
   for (const dOf of variants) {
     const bz = busy.map(x => x.slice()), blocks = [], missing = [];
     for (const it of todo) {
-      if (light && !it.core) { missing.push({ ...it, why: heavy ? `ngày làm ≥ ${profile.heavyH ?? 9} giờ — chỉ giữ phần cốt lõi` : 'ngày nhẹ trong tuần' }); continue; }
+      if (light && !it.core) { missing.push({ ...it, id: own.get(it.key)?.id || null, why: heavy ? `ngày làm ≥ ${profile.heavyH ?? 9} giờ — chỉ giữ phần cốt lõi` : 'ngày nhẹ trong tuần' }); continue; }
       const d = dOf(it), s = fitIn(bz, from, to, d, it.pref) ?? fitIn(bz, from, to, d);
-      if (s == null) { missing.push({ ...it, why: 'không còn chỗ trống trong ngày' }); continue; }
+      if (s == null) { missing.push({ ...it, id: own.get(it.key)?.id || null, why: 'không còn chỗ trống trong ngày' }); continue; }
       bz.push([s - 10, s + d + 10]);
       const short = d < it.dur, title = short ? `${it.title.replace(/\s*\(.*\)$/, '')} (rút gọn ${d}′)` : it.title;
       blocks.push({ key: it.key, title, cat: it.cat, date, start: s, end: s + d, short, id: own.get(it.key)?.id || null });
@@ -217,7 +217,7 @@ export function sdPlan(date, tasks, profile = {}, { now = vn() } = {}) {
 }
 // SD đã làm trong khoảng ngày (để đo mục tiêu)
 export function sdStats(tasks, fromDate, toDate) {
-  const list = tasks.filter(t => t.date >= fromDate && t.date <= toDate && SD_CATS.has(t.cat) && !['merged', 'past', 'moved'].includes(t.status));
+  const list = tasks.filter(t => t.date >= fromDate && t.date <= toDate && SD_CATS.has(t.cat) && !['merged', 'past', 'moved', 'cancelled'].includes(t.status));
   const by = {};
   for (const t of list) { const b = (by[t.cat] ||= { planned: 0, done: 0, min: 0 }); b.planned++; if (t.status === 'done') { b.done++; b.min += t.actualMin || dur(t); } }
   const planned = list.length, done = list.filter(t => t.status === 'done').length;

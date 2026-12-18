@@ -160,14 +160,24 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false } =
       for (const c of plan.containers) { await patchTask(c.id, { status: 'merged', mergedInto: 'sd-' + d, prevStatus: c.status, reason: 'Thay bằng các khối SD chi tiết' }); res.merged++; }
       for (const b of plan.blocks) {
         const id = b.id || `sd-${d}-${b.key}`, prev = S.tasks.get(id);
-        if (prev && prev.status === 'todo') {
-          if (prev.start === b.start && prev.end === b.end && prev.title === b.title) continue;
-          await patchTask(id, { start: b.start, end: b.end, short: b.short, title: b.title }); res.moved++;
-          if (prev.calId && toCal && ok(CAL)) { try { await calMove(prev.calId, { ...prev, title: b.title, start: b.start, end: b.end }); } catch (e) { res.errs.push(errText(e)); } }
+        const back = prev && prev.status === 'cancelled' && prev.sdDropped;   // ngày rảnh lại → khối đã gỡ được xếp lại
+        if (prev && (prev.status === 'todo' || back)) {
+          if (!back && prev.start === b.start && prev.end === b.end && prev.title === b.title) continue;
+          await patchTask(id, { start: b.start, end: b.end, short: b.short, title: b.title, ...(back ? { status: 'todo', sdDropped: false, excused: false, reason: '' } : {}) }); res.moved++;
+          // khối đã có trên Calendar thì luôn dời theo, kể cả khi đang tắt đẩy SD lên Calendar
+          if (prev.calId && ok(CAL)) { try { await calMove(prev.calId, { ...prev, title: b.title, start: b.start, end: b.end }); } catch (e) { res.errs.push(errText(e)); } }
         } else if (!prev) {
           await putTask({ id, title: b.title, cat: b.cat, date: d, start: b.start, end: b.end, status: 'todo', origin: 'sd', sdKey: b.key, prio: 1, short: b.short, createdAt: Date.now() });
           res.made++;
         }
+      }
+      // khối của app không còn chỗ (vd. đổi ca, thêm job) → gỡ, không tính là bỏ học; xóa luôn sự kiện app đã tạo
+      for (const m of plan.missing) {
+        const prev = m.id && S.tasks.get(m.id);
+        if (!prev || prev.status !== 'todo' || d <= n.date || prev.pinned || prev.startedAt) continue;
+        await patchTask(prev.id, { status: 'cancelled', sdDropped: true, excused: true, reason: 'Tự gỡ: ' + m.why });
+        res.dropped = (res.dropped || 0) + 1;
+        if (prev.calId && ok(CAL)) { try { await calDelete(prev.calId); await patchTask(prev.id, { calId: null }); } catch (e) { res.errs.push(errText(e)); } }
       }
       res.days.push({ date: d, n: plan.blocks.length, missing: plan.missing.map(m => m.title + ' — ' + m.why), heavy: plan.heavy });
     }

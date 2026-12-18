@@ -185,7 +185,7 @@ function srcTab(el, n) {
     e.target.disabled = true; sdRes.textContent = 'Đang xếp SD…';
     try {
       const r = await A.fillSD({ from: n.date, to: addDays(n.date, p.sdDays || 7) });
-      toast(r ? `SD: tạo ${r.made}, xếp lại ${r.moved}, gộp ${r.merged} khối cũ, ghi ${r.cal} sự kiện lên Calendar.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}` : 'Vừa chạy ở tab khác — thử lại sau ít giây.', 6000);
+      toast(r ? `SD: tạo ${r.made}, xếp lại ${r.moved}, gộp ${r.merged} khối cũ, ghi ${r.cal} sự kiện lên Calendar${r.dropped ? `, gỡ ${r.dropped} khối không còn chỗ` : ""}.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}` : 'Vừa chạy ở tab khác — thử lại sau ít giây.', 6000);
       srcTab(el, vn());
     } catch (err) { sdRes.innerHTML = `<span class="dn">${esc(err?.message || errText(err))}</span>`; }
     finally { e.target.disabled = false; }
