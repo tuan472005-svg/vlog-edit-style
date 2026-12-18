@@ -2,7 +2,30 @@
 
 App web (Claude artifact) quản lý kiến thức học từ workbook "Super TA". App chạy trên claude.ai và dùng các quyền: lưu trữ riêng, Claude (AI), Google Calendar, micro, đọc to, tải file.
 
-## 5 mô-đun
+## Bản "16 mục" (app16/) — bản đang dùng
+
+Bản gọn chỉ gồm 16 mục giao tiếp: Hôm nay, Ôn tập L1–L4, Kho 16 mục, Hội thoại AI, Đánh giá, Cài đặt. IELTS, HSK, Tour guide và MC được bỏ ra để app nhẹ hơn:
+- Lượng JS phải tải khi mở app giảm từ khoảng 266 KB xuống 135 KB.
+- Luật tự xếp mục (`rules.json`, 137 KB) chỉ tải khi nạp thẻ mới.
+
+Google Calendar:
+- Liên kết bằng nút "Liên kết Google Calendar" ở trang chủ, hoặc tự liên kết ở lần đồng bộ thành công đầu tiên.
+- Sau đó app tự đồng bộ khi mở và sau mỗi buổi ôn.
+- Mỗi ngày có thẻ đến hạn thì có 1 sự kiện.
+- Khi trượt, thẻ mặc định lùi 1 bậc.
+
+Thư mục và lệnh chạy thử:
+- `app16/`: các file của app.
+- `scripts/build_seed16.py`: tạo file nạp dữ liệu cho bản này.
+- `test/run16.js`: kiểm thử bằng Playwright.
+
+```bash
+python3 scripts/build_seed16.py
+(cd app16 && python3 -m http.server 8766 --bind 127.0.0.1) &
+node test/run16.js
+```
+
+## Bản đầy đủ (app/): 5 mô-đun
 
 | Mô-đun | Nội dung |
 |---|---|
@@ -15,7 +38,7 @@ App web (Claude artifact) quản lý kiến thức học từ workbook "Super TA
 **Lịch ôn L1–L4** áp dụng cho mọi thẻ và mọi bài nói:
 - L1 sau 3 ngày, L2 sau 7 ngày, L3 sau 3 tuần, L4 sau 2 tháng.
 - Qua L4 mới tính là "Thuộc".
-- Trượt thì phải làm lại trong buổi cho đến khi đúng, rồi quay về L1.
+- Trượt thì phải làm lại trong buổi cho đến khi đúng, rồi quay về L1 hoặc lùi 1 bậc (chọn trong Cài đặt).
 - Mỗi ngày ôn tạo 1 sự kiện tổng hợp trên Google Calendar.
 
 ## Thư mục
@@ -36,7 +59,7 @@ App web (Claude artifact) quản lý kiến thức học từ workbook "Super TA
 
 ## Dữ liệu cá nhân không nằm trong repo
 
-`build/`, `xlsx/` và `test/seed.js` chứa thẻ học cá nhân nên bị `.gitignore` loại ra. Muốn dựng lại thì làm theo thứ tự:
+`build/`, `xlsx/`, `test/seed.js` và `test/seed16.js` chứa thẻ học cá nhân nên bị `.gitignore` loại ra. Muốn dựng lại thì làm theo thứ tự:
 
 ```bash
 python3 scripts/extract.py /đường/dẫn/Super_TA.xlsx build
