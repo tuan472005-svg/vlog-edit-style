@@ -94,6 +94,10 @@ export async function syncCalendar({ from, to } = {}) {
           continue;
         }
         const ch = {};
+        if (linked.origin === 'sd' && linked.calDirty) {   // app đã dời khối nhưng chưa kịp dời trên Calendar → đẩy giờ của app lên, không coi là em tự dời
+          try { await calMove(ev.id, linked); await patchTask(linked.id, { calDirty: false }); updated++; } catch {}
+          continue;
+        }
         if (linked.title !== ev.title) ch.title = ev.title;
         if (linked.date !== ev.date || linked.start !== ev.start || linked.end !== ev.end || !!linked.allDay !== ev.allDay) {
           Object.assign(ch, { date: ev.date, start: ev.start, end: ev.end, allDay: ev.allDay });
@@ -198,9 +202,11 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false, fo
         const back = prev && prev.status === 'cancelled' && prev.sdDropped;   // ngày rảnh lại → khối đã gỡ được xếp lại
         if (prev && (prev.status === 'todo' || back)) {
           if (!back && prev.start === b.start && prev.end === b.end && prev.title === b.title) continue;
-          await patchTask(id, { start: b.start, end: b.end, ...meta, ...(back ? { status: 'todo', sdDropped: false, owed: false, excused: false, reason: '' } : {}) }); res.moved++;
-          // khối đã có trên Calendar thì luôn dời theo, kể cả khi đang tắt đẩy lên Calendar
-          if (prev.calId && ok(CAL)) { try { await calMove(prev.calId, { ...prev, ...meta, start: b.start, end: b.end }); } catch (e) { res.errs.push(errText(e)); } }
+          // khối đã có trên Calendar thì luôn dời theo (dời Calendar TRƯỚC, rồi mới ghi app: bị ngắt giữa chừng cũng không lệch);
+          // dời lỗi → đánh dấu calDirty để lần đồng bộ sau đẩy lại giờ của app lên Calendar
+          let calDirty = false;
+          if (prev.calId && ok(CAL)) { try { await calMove(prev.calId, { ...prev, ...meta, start: b.start, end: b.end }); } catch (e) { calDirty = true; res.errs.push(errText(e)); } }
+          await patchTask(id, { start: b.start, end: b.end, ...meta, calDirty, ...(back ? { status: 'todo', sdDropped: false, owed: false, excused: false, reason: '' } : {}) }); res.moved++;
         } else if (!prev) {
           await putTask({ id, cat: b.cat, date: d, start: b.start, end: b.end, status: 'todo', origin: 'sd', sdKey: b.key, prio: 1, createdAt: Date.now(), ...meta });
           res.made++;

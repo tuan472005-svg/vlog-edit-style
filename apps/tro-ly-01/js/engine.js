@@ -271,7 +271,7 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {
   // việc ngoài app đã phủ món này (vd. "Tiktok" tự đặt trên Calendar, thẻ ôn IELTS) → tính luôn, không xếp trùng
   const inShift = t => shifts.some(([a, b]) => t.start < b && (t.end ?? t.start) > a);
   const covers = (it, t) => t.cat === it.cat || (it.key === 'quay' && t.cat === 'content' && /tiktok|quay/.test(norm(t.title)));
-  const coverMin = it => it.makeupOf || it.prepFor ? 0 : sum(day.filter(t => t.origin !== 'sd' && !isSDBlock(t) && ['todo', 'doing', 'done'].includes(t.status) && covers(it, t) && (it.shop || !inShift(t))).map(dur));
+  const coverMin = it => it.makeupOf || it.prepFor ? 0 : sum(day.filter(t => t.origin !== 'sd' && !t.makeupOf && !isSDBlock(t) && ['todo', 'doing', 'done'].includes(t.status) && covers(it, t) && (it.shop || !inShift(t))).map(dur));
   const todo = [], missing = [];
   for (const it of items) {
     const ex = own.get(it.key);
