@@ -48,7 +48,7 @@ function payloads(r) {
 }
 
 // ---------------- Google Calendar ----------------
-export const CAL_COLOR = { fro: '7', mc: '11', tour: '6', content: '3', quay: '4', edit: '1', gym: '8', study: '5', school: '2', meet: '10', personal: '8', other: '8' };
+export const CAL_COLOR = { fro: '7', mc: '11', tour: '6', content: '3', quay: '4', edit: '1', gym: '8', study: '5', school: '2', meet: '10', personal: '8', other: '8', en16: '9', mcp: '4', tourp: '6', ielts: '5', hsk: '10' };
 
 function normEv(ev) {
   const s = evTime(ev.start), e = evTime(ev.end);

@@ -71,6 +71,7 @@ textarea{min-height:90px;resize:vertical}
 .k em{font-style:normal;font-size:13px}
 .up{color:var(--blu)}.down{color:var(--red)}
 .chip{display:inline-block;color:#fff;font-size:12.5px;padding:1px 8px;border-radius:20px;white-space:nowrap;vertical-align:2px}
+.sdc{display:inline-block;font-size:12.5px;padding:0 8px;border:1.5px solid var(--rule,#999);border-radius:20px;white-space:nowrap;margin:2px 2px 2px 0;font-variant-numeric:tabular-nums}
 .st{font-size:13px;padding:1px 7px;border-radius:4px;background:var(--pa2);white-space:nowrap}
 .st.done{background:var(--blubg);color:var(--blu)}.st.missed,.st.doing{background:var(--redbg);color:var(--red)}
 .tr{position:relative;height:10px;background:var(--pa2);border-radius:5px;overflow:visible}

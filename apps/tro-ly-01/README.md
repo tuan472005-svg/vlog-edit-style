@@ -7,6 +7,8 @@ Trợ lý cá nhân kiêm huấn luyện viên kỷ luật, chạy như một ar
 
 - **Hôm nay**: dòng thời gian, khóa kỷ luật (việc quá giờ chưa xong hoặc trượt chưa có lịch bù thì không được bắt đầu hay thêm việc tự đặt), check-in sáng, check-out tối, so sánh hôm qua và hôm nay, AI nhận xét thẳng.
 - **Kế hoạch**: ngày, tuần (AI lập 3 bản A chính thức, B dự phòng, C rút gọn), tháng, nguồn lịch (sheet ca làm, lịch học lặp tuần, ngày quay → dựng → đăng, việc đột xuất).
+- **SD (tự học mỗi ngày)**: 16 mục nghe nói tiếng Anh, luyện MC (30′ tập + 30′ quay), luyện tour guide, IELTS, HSK được tự xếp vào chỗ trống quanh ca làm và lịch học (chừa đi lại, giờ ăn; thiếu chỗ thì rút gọn theo thứ tự; ngày làm ≥ 9 giờ chỉ giữ phần cốt lõi), ghi lên Google Calendar, xếp lại khi lịch đổi nhưng giữ nguyên khối bạn tự dời. Khối gộp cũ kiểu "Gym / SD n" được thay thế (xóa trên Calendar chỉ khi bấm). Giờ dậy dời dần theo lộ trình.
+- **Ca làm theo sheet**: sheet là chuẩn; sự kiện "Fro" trên Calendar được sửa theo giờ ca thật.
 - **Mục tiêu**: chỉ số định lượng, nhịp so với kỳ vọng, dự phóng cuối kỳ, AI chia nhỏ và đánh giá tổng hợp.
 - **Kênh**: TikTok/Facebook, nhập bằng ảnh chụp, văn bản dán hoặc nhập tay; hit/flop theo trung vị; AI phân tích; xu hướng bằng tìm kiếm web.
 - **Thu chi**: thu theo nguồn, tiền mỗi giờ, lương ca ước tính, chi theo nhóm, xuất Google Sheet.

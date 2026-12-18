@@ -2,7 +2,7 @@
 import { vn, addDays, hm, esc, dLabel, md } from './util.js';
 import { S } from './store.js';
 import { $, toast, mountKept, keepBox } from './ui.js';
-import { blockers, tasksOn, dayStats, compareDays, conflicts, goalProgress, METRICS } from './engine.js';
+import { blockers, tasksOn, dayStats, compareDays, conflicts, goalProgress, METRICS, SD_CATS, CATS, sdPlan } from './engine.js';
 import * as A from './actions.js';
 import { ok, CAL } from './google.js';
 import { addDialog, variantDialog, checkinDialog, checkoutDialog, runVerdict, doneDialog, makeupDialog, excuseDialog } from './dialogs.js';
@@ -34,6 +34,8 @@ export function render(el) {
   const tmr = tasksOn(addDays(d, 1), all).filter(t => !t.allDay && !['cancelled', 'moved'].includes(t.status));
   const rows = compareDays(y, d, all, S.days);
   const mode = day.mode || 'A';
+  const sd = list.filter(t => SD_CATS.has(t.cat) && !['merged', 'moved', 'cancelled'].includes(t.status));
+  const sdMiss = S.profile.sdStart && d >= S.profile.sdStart ? sdPlan(d, all, S.profile, { now: n }).missing : [];
 
   el.innerHTML = `
   <div class="lede"><div class="sp"><h1>${esc(dLabel(d, true))}</h1>
@@ -41,6 +43,7 @@ export function render(el) {
     <div class="row"><button class="b t" id="t-add">Thêm việc</button><button class="b g" id="t-urg">Đột xuất</button><button class="b g" id="t-shoot">Ngày quay</button></div></div>
   ${main ? `<p class="banner">Mục tiêu chính: <b>${esc(main.title)}</b> — ${esc(String(pr.cur))}/${esc(String(main.target || '?'))} ${esc(main.unit || '')} (${pr.pct}%, <span class="${PACE[pr.pace][1]}">${PACE[pr.pace][0]}</span>${pr.projected !== pr.cur ? `, cuối kỳ dự phóng ${esc(String(pr.projected))}` : ''})</p>`
     : `<p class="banner bad">Chưa đặt mục tiêu chính — trợ lý không có thước đo để chấm bạn. <a href="#muc-tieu">Đặt ngay</a>.</p>`}
+  ${sd.length || sdMiss.length ? `<p class="banner">SD hôm nay: <b>${sd.filter(t => t.status === 'done').length}/${sd.length}</b> khối xong — ${sd.map(t => `<span class="sdc" style="border-color:${CATS[t.cat][1]}">${t.status === 'done' ? '✓ ' : t.status === 'missed' ? '✗ ' : ''}${esc(CATS[t.cat][0].replace('SD · ', ''))} ${hm(t.start)}</span>`).join(' ')}${sdMiss.length ? `<br><small>Không xếp được hôm nay: ${sdMiss.map(m => esc(CATS[m.cat]?.[0].replace('SD · ', '') || m.title)).join(', ')} — ${esc(sdMiss[0].why)}.</small>` : ''}</p>` : ''}
   ${lockPanel(bl, n)}
   ${!day.sleep?.wake && n.min >= 300 ? `<div class="banner row"><span class="sp">Chưa check-in sáng: giờ ngủ, giờ dậy, năng lượng. Dậy trễ thì app đề nghị Bản B.</span><button class="b t s" id="t-ci">Check-in sáng</button></div>` : ''}
   ${!yday.self && dayStats(y, all).base ? `<div class="banner row"><span class="sp">Hôm qua (${esc(dLabel(y))}) chưa tự chấm điểm — không có điểm thì không so sánh được.</span><button class="b g s" id="t-coy">Chấm hôm qua</button></div>` : ''}

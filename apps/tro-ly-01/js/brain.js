@@ -1,7 +1,7 @@
 // Bộ não AI: nhân cách huấn luyện viên nghiêm khắc + các phép phân tích. Mỗi lần gọi đều gửi đủ dữ liệu (Claude không tự nhớ).
 import { vn, addDays, hm, weekStart, dLabel, ym, kvnd, toMin } from './util.js';
 import { S } from './store.js';
-import { dayStats, blockers, goalProgress, METRICS, moneyStats, channelStats, bioStats, CATS, sleepOf, SRC_IN, CAT_OUT, busyOn, windowOf } from './engine.js';
+import { dayStats, blockers, goalProgress, METRICS, moneyStats, channelStats, bioStats, CATS, sleepOf, SRC_IN, CAT_OUT, busyOn, windowOf, wakeOn, sdItems, sdStats, FIXED } from './engine.js';
 
 let _ai;
 export async function getAI() {
@@ -17,6 +17,7 @@ export function persona() {
   const strict = +p.strict || 3;
   return `Bạn là "Trợ lý 01" — trợ lý điều hành cá nhân kiêm huấn luyện viên kỷ luật của người dùng.
 HỒ SƠ NGƯỜI DÙNG: ${p.about || '(chưa nhập)'}
+NHỊP CỐ ĐỊNH: ${shiftText(p)}; giờ dậy mục tiêu ${p.wakeTarget || '08:30'} (hôm nay theo lộ trình: ${wakeOn(vn().date, p)}), ngủ ${p.bedTarget || '00:30'}. SD (tự học) mỗi ngày: ${sdItems(p).map(i => `${i.title.replace('SD · ', '')} ${i.dur}′`).join(', ')} — app tự xếp quanh ca/lịch học; "MC", "Tour guide" trên lịch là BUỔI LUYỆN, không phải job (job phải ghi rõ "job MC", "dẫn tour"...).
 MỤC TIÊU CHÍNH: ${main ? main.title + (main.target ? ` (chỉ tiêu ${main.target} ${main.unit || ''})` : '') : '(CHƯA ĐẶT — phải nhắc người dùng đặt ngay)'}
 CÁCH LÀM VIỆC (bắt buộc):
 - Tiếng Việt, gạch đầu dòng, đi thẳng trọng tâm, có lập trường riêng và nói rõ lập trường đó. Không sáo rỗng, không "cố lên nhé" chung chung.
@@ -29,6 +30,10 @@ CÁCH LÀM VIỆC (bắt buộc):
 ${S.memory.slice(-40).map(f => '- ' + f.text).join('\n') || '- (chưa có)'}`;
 }
 
+export function shiftText(p = S.profile) {
+  const st = p.shiftTimes || {};
+  return `ca quán Fro theo sheet: ca sáng ${st.S?.[0] || '?'}–${st.S?.[1] || '?'}, ca tối ${st.T?.[0] || '?'}–${st.T?.[1] || '?'}${p.froRate ? `, lương ${kvnd(p.froRate)}/giờ` : ''}${p.commuteMin != null ? `, đi lại ~${p.commuteMin}′` : ''}`;
+}
 function brief(t) { return `${t.allDay ? 'cả ngày' : hm(t.start) + '–' + hm(t.end)} ${t.title} [${CATS[t.cat]?.[0] || t.cat}] ${t.status}${t.prio === 1 ? ' ★' : ''}`; }
 export function digest({ days = 7, withTasks = true } = {}) {
   const now = vn(), c = ctx(), tasks = c.tasks;
@@ -127,8 +132,8 @@ Khung trả lời:
 // Lập kế hoạch tuần: 3 bản A/B/C
 export function planWeek(ws, extra = '') {
   const tasks = arr(S.tasks), days = [...Array(7)].map((_, i) => addDays(ws, i));
-  const busy = days.map(d => ({ ngay: d, thu: dLabel(d), ban: busyOn(d, tasks).map(([s, e, t]) => `${hm(s)}–${hm(e)} ${t.title}${t.fixed || ['fro', 'school', 'meet', 'mc', 'tour'].includes(t.cat) ? ' (cố định)' : ''}`) }));
-  const [w0, w1] = windowOf(S.profile), b = bioStats(S.days, tasks, S.profile);
+  const busy = days.map(d => ({ ngay: d, thu: dLabel(d), day_luc: wakeOn(d, S.profile), ban: busyOn(d, tasks).map(([s, e, t]) => `${hm(s)}–${hm(e)} ${t.title}${t.fixed || FIXED.has(t.cat) ? ' (cố định)' : t.origin === 'sd' ? ' (SD đã xếp)' : ''}`) }));
+  const [w0, w1] = windowOf(S.profile, ws), b = bioStats(S.days, tasks, S.profile);
   const backlog = tasks.filter(t => t.status === 'missed' && !t.movedTo).map(brief);
   return runJSON(`${persona()}
 
@@ -138,12 +143,13 @@ NHIỆM VỤ: Lập kế hoạch tuần ${days[0]} → ${days[6]} gồm 3 BẢN:
 - "C": bản rủi ro rút gọn — mỗi ngày chỉ giữ việc tối thiểu bắt buộc để không đứt chuỗi mục tiêu (rút ngắn còn 30–45 phút).
 LỊCH BẬN (không được xếp trùng): ${J(busy)}
 VIỆC NỢ CẦN XẾP: ${J(backlog)}
-KHUNG SINH HOẠT: ${hm(w0)}–${hm(w1)}, tối đa ${S.profile.maxLoadH || 11} giờ/ngày tính cả ca làm, cách nhau ≥ 10 phút.
+KHUNG SINH HOẠT: dậy theo "day_luc" từng ngày (đầu tuần ${hm(w0)}), không xếp việc sau ${hm(w1)}, tối đa ${S.profile.maxLoadH || 11} giờ/ngày tính cả ca làm, cách nhau ≥ 10 phút, chừa ${S.profile.commuteMin ?? 30} phút đi lại trước/sau ca và lịch học.
+SD (16 mục, luyện MC, luyện tour, IELTS, HSK) ĐÃ được app xếp sẵn — KHÔNG xếp trùng, không thêm SD lần nữa; bản A chỉ thêm việc khác (quay/dựng/đăng content, gym, việc nợ...).
 SINH HỌC: ${J({ kieu: b.chrono || S.bio.rmeq?.type || 'chưa rõ', ngu_tb: b.avgDur ? hm(b.avgDur) : null, nang_luong_cao_nhat: b.best })}. Sau ca tối kết thúc ≥ 23:00 thì sáng hôm sau không xếp việc trước ${S.profile.afterLateStart || '09:30'}.
 DỮ LIỆU: ${J(digest({ withTasks: false }))}
 YÊU CẦU THÊM: ${extra || '(không)'}
 Trả về DUY NHẤT JSON:
-{"A":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","title":"...","cat":"content|quay|edit|gym|study|mc|tour|personal|other","prio":1,"goal":"tên mục tiêu hoặc ''","why":"ngắn"}],
+{"A":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","title":"...","cat":"content|quay|edit|gym|study|mcp|tourp|mc|tour|personal|other","prio":1,"goal":"tên mục tiêu hoặc ''","why":"ngắn"}],
 "B":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","title":"...","cat":"...","replaces":"tiêu đề khối A","trigger":"..."}],
 "C":[{"date":"YYYY-MM-DD","start":"HH:MM","end":"HH:MM","title":"...","cat":"...","prio":1}],
 "notes":["lý do sắp xếp, dẫn số"],"warnings":["xung đột/quá tải phát hiện trong lịch hiện có"]}`, { modelTier: 'default' });
@@ -216,7 +222,7 @@ NHIỆM VỤ: Phân tích đồng hồ sinh học (giờ ngủ, năng lượng, 
 DỮ LIỆU NGỦ: ${J(b.rows.map(r => ({ ngay: r.date, ngu: hm(r.bed % 1440), day: hm(r.wake % 1440), dai: hm(r.dur), ngay_tu_do: r.free, nang_luong: r.energy })))}
 TỔNG HỢP: ${J({ ngu_tb: b.avgDur && hm(b.avgDur), msf_sc: b.MSFsc && hm(b.MSFsc), kieu_theo_giac_ngu: b.chrono, lech_gio_xa_hoi: b.jetlag && hm(b.jetlag), no_ngu_7: b.debt7, nang_luong_tb: b.energy, hoan_thanh_theo_gio_bat_dau: b.byHour })}
 TRẮC NGHIỆM rMEQ: ${J(S.bio.rmeq || null)}
-Ca làm: ca sáng 9:30–17:00, ca tối 17:00–23:30.
+Ca làm: ${shiftText()}. Mục tiêu ngủ ${S.profile.bedTarget || '01:00'}–${S.profile.wakeTarget || '08:00'}, lộ trình dời giờ dậy: ${J(S.profile.wakeSteps || [])}.
 Khung:
 ### Kiểu đồng hồ sinh học của bạn (kết luận + độ tin cậy theo số ngày dữ liệu)
 ### Khung giờ vàng / giờ chết (dẫn số)

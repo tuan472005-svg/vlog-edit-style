@@ -2,7 +2,7 @@
 import { vn, addDays, hm, toMin, esc, dLabel, uid, weekStart } from './util.js';
 import { S, putDay, putMoney, remember } from './store.js';
 import { modal, toast, $, $$, chip, opts, formData, aiStream } from './ui.js';
-import { CATS, FIXED, LOST, dur, sleepOf, compareDays } from './engine.js';
+import { CATS, FIXED, LOST, dur, sleepOf, compareDays, wakeOn } from './engine.js';
 import * as A from './actions.js';
 import { dayVerdict, learnFrom } from './brain.js';
 
@@ -182,13 +182,13 @@ export function checkinDialog(date = vn().date) {
     <div><label for="cq">Chất lượng ngủ</label><select id="cq" name="q">${[5, 4, 3, 2, 1].map(n => `<option${d.sleep?.q == n ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
     <label for="cm">Năng lượng buổi sáng (1–10)</label><input id="cm" name="m" type="range" min="1" max="10" value="${d.energy?.m || 6}" oninput="this.nextElementSibling.textContent=this.value"><b>${d.energy?.m || 6}</b>
     <label><input type="checkbox" name="free" ${d.free ? 'checked' : ''} > Hôm nay là ngày tự do (không ca/học buổi sáng)</label>
-    <p class="mu">Dậy trễ hơn mục tiêu ${esc(S.profile.wakeTarget || '08:30')} quá 60 phút → app đề nghị Bản B cho buổi sáng.</p>
+    <p class="mu">Dậy trễ hơn mục tiêu hôm nay ${esc(wakeOn(date, S.profile))} quá 60 phút → app đề nghị Bản B cho buổi sáng.</p>
     <div class="row end"><button class="b t" id="cok">Lưu</button></div>`, {
     onMount: (el, close) => $('#cok', el).onclick = async () => {
       const f = formData(el);
       await putDay(date, { sleep: { bed: f.bed, wake: f.wake, q: +f.q }, energy: { ...(d.energy || {}), m: +f.m }, free: f.free });
       close(); toast('Đã lưu check-in.');
-      const late = toMin(f.wake) - toMin(S.profile.wakeTarget || '08:30');
+      const late = toMin(f.wake) - toMin(wakeOn(date, S.profile));
       const sl = sleepOf({ sleep: { bed: f.bed, wake: f.wake } });
       if (late > 60 || (sl && sl.bed > 1440 + 60)) variantDialog(date, 'B', [0, toMin(f.wake) + 60], `Bạn dậy ${f.wake} (ngủ ${f.bed}). Buổi sáng coi như mất — dời việc sáng theo Bản B?`);
     }

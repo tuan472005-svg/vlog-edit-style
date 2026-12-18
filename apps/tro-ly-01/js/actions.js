@@ -1,8 +1,8 @@
 // Hành động lõi: làm/xong/trượt, xếp lịch bù, thêm việc (có khóa), đồng bộ Calendar & ca làm, áp bản B/C, áp kế hoạch tuần.
 import { vn, addDays, uid, hm, toMin, norm, monthDays } from './util.js';
 import { S, putTask, patchTask } from './store.js';
-import { G, ok, CAL, calList, calCreate, calMove, errText, readShifts } from './google.js';
-import { guessCat, blockers, canStart, isLocked, validateSlot, findSlots, autoB, autoC, FIXED, GRACE, dur } from './engine.js';
+import { G, ok, CAL, calList, calCreate, calMove, calDelete, errText, readShifts } from './google.js';
+import { guessCat, blockers, canStart, isLocked, validateSlot, findSlots, autoB, autoC, sdPlan, FIXED, GRACE, dur } from './engine.js';
 
 export const all = () => [...S.tasks.values()];
 export const locked = () => isLocked(all(), vn(), S.profile);
@@ -95,12 +95,19 @@ export async function syncCalendar({ from, to } = {}) {
         }
         const ch = {};
         if (linked.title !== ev.title) ch.title = ev.title;
-        if (linked.date !== ev.date || linked.start !== ev.start || linked.end !== ev.end || !!linked.allDay !== ev.allDay) Object.assign(ch, { date: ev.date, start: ev.start, end: ev.end, allDay: ev.allDay });
+        if (linked.date !== ev.date || linked.start !== ev.start || linked.end !== ev.end || !!linked.allDay !== ev.allDay) {
+          Object.assign(ch, { date: ev.date, start: ev.start, end: ev.end, allDay: ev.allDay });
+          if (linked.origin === 'sd') ch.pinned = true;   // bạn tự dời trên Calendar → app không xếp lại khối này
+        }
         if (Object.keys(ch).length) { await patchTask(linked.id, ch); updated++; }
         continue;
       }
       const id = 'cal-' + ev.id;
       if (S.tasks.has(id)) continue;
+      if (/\[TL01\]/.test(ev.desc)) {   // sự kiện do app tạo nhưng chưa kịp lưu id → nối lại, không tạo trùng
+        const own = all().find(t => !t.calId && t.date === ev.date && t.start === ev.start && norm(t.title) === norm(ev.title) && !['merged', 'cancelled'].includes(t.status));
+        if (own) { await patchTask(own.id, { calId: ev.id, calPending: null }); byCal.set(ev.id, own); updated++; continue; }
+      }
       await putTask({
         id, title: ev.title, cat: guessCat(ev.title, S.profile), date: ev.date, start: ev.start, end: ev.end, allDay: ev.allDay,
         status: ev.date < since ? 'past' : 'todo', origin: /\[TL01\]/.test(ev.desc) ? 'app' : 'calendar', calId: ev.id, prio: 2, createdAt: Date.now()
@@ -136,11 +143,62 @@ async function mergeShiftDupes(from, to) {
   }
 }
 
+// ---------- SD: tự học mỗi ngày ----------
+export const SDRUN = { busy: false, at: 0, last: null, err: '' };
+export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false } = {}) {
+  if (SDRUN.busy) return SDRUN.last;
+  const key = 'tl01-sdrun', t0 = Date.now();
+  try { if (t0 - (+localStorage.getItem(key) || 0) < 45e3) return SDRUN.last; localStorage.setItem(key, String(t0)); } catch {}
+  SDRUN.busy = true; SDRUN.err = '';
+  const res = { made: 0, moved: 0, merged: 0, cal: 0, days: [], errs: [] };
+  try {
+    const n = vn();
+    from ||= n.date; to ||= addDays(n.date, S.profile.sdDays || 7);   // hôm nay chỉ thêm khối còn thiếu vào thời gian còn lại
+    if (S.profile.sdStart && from < S.profile.sdStart) from = S.profile.sdStart;
+    for (let d = from; d <= to; d = addDays(d, 1)) {
+      const plan = sdPlan(d, all(), S.profile, { now: n });
+      for (const c of plan.containers) { await patchTask(c.id, { status: 'merged', mergedInto: 'sd-' + d, prevStatus: c.status, reason: 'Thay bằng các khối SD chi tiết' }); res.merged++; }
+      for (const b of plan.blocks) {
+        const id = b.id || `sd-${d}-${b.key}`, prev = S.tasks.get(id);
+        if (prev && prev.status === 'todo') {
+          if (prev.start === b.start && prev.end === b.end && prev.title === b.title) continue;
+          await patchTask(id, { start: b.start, end: b.end, short: b.short, title: b.title }); res.moved++;
+          if (prev.calId && toCal && ok(CAL)) { try { await calMove(prev.calId, { ...prev, title: b.title, start: b.start, end: b.end }); } catch (e) { res.errs.push(errText(e)); } }
+        } else if (!prev) {
+          await putTask({ id, title: b.title, cat: b.cat, date: d, start: b.start, end: b.end, status: 'todo', origin: 'sd', sdKey: b.key, prio: 1, short: b.short, createdAt: Date.now() });
+          res.made++;
+        }
+      }
+      res.days.push({ date: d, n: plan.blocks.length, missing: plan.missing.map(m => m.title + ' — ' + m.why), heavy: plan.heavy });
+    }
+    if (toCal && ok(CAL)) {
+      const today = n.date;
+      for (const t of all().filter(t => t.origin === 'sd' && !t.calId && !t.calPending && t.status === 'todo' && t.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.start - b.start)) {
+        try { const id = await calCreate(t, S.profile); await patchTask(t.id, id ? { calId: id } : { calPending: Date.now() }); res.cal++; }
+        catch (e) { res.errs.push(errText(e)); if (res.errs.length > 2) break; }
+      }
+    }
+    SDRUN.at = Date.now(); SDRUN.last = res;
+    return res;
+  } catch (e) { SDRUN.err = e?.message || errText(e); throw e; }
+  finally { SDRUN.busy = false; }
+}
+// Khối "Gym / SD n" cũ đã được thay: xóa trên Calendar (chỉ khi bạn bấm)
+export const oldSDBlocks = () => all().filter(t => t.status === 'merged' && /^sd-/.test(t.mergedInto || '') && t.calId && t.date >= vn().date);
+export async function removeOldSDBlocks() {
+  let n = 0; const errs = [];
+  for (const t of oldSDBlocks()) {
+    try { await calDelete(t.calId); await patchTask(t.id, { calId: null, calDeleted: true }); n++; }
+    catch (e) { errs.push(errText(e)); if (errs.length > 2) break; }
+  }
+  return { n, errs };
+}
+
 // ---------- ca làm từ sheet ----------
 export function shiftTask(s, prev) {
   const since = S.profile.lockSince || vn().date;
   return {
-    id: `sh-${s.date}-${s.ca}`, title: s.ca === 'S' ? 'Ca sáng · Fro' : 'Ca tối · Fro', cat: 'fro', fixed: true, prio: 1, origin: 'sheet',
+    id: `sh-${s.date}-${s.ca}`, title: s.ca === 'S' ? 'Fro · ca sáng' : 'Fro · ca tối', cat: 'fro', fixed: true, prio: 1, origin: 'sheet',
     date: s.date, start: s.start, end: s.end, who: s.who || '', status: prev?.status || (s.date < since ? 'past' : 'todo'), createdAt: prev?.createdAt || Date.now(),
     ...(prev ? { calId: prev.calId || null, calCandidate: prev.calCandidate || null, calMismatch: prev.calMismatch || '', actualMin: prev.actualMin ?? null, doneAt: prev.doneAt ?? null, startedAt: prev.startedAt ?? null, startedMin: prev.startedMin ?? null } : {})
   };

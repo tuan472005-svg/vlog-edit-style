@@ -1,5 +1,5 @@
 // Khởi động: kho dữ liệu, connector Google, định tuyến theo #hash, đồng bộ Calendar định kỳ, báo thức trong app.
-import { esc } from './util.js';
+import { esc, vn } from './util.js';
 import { S, initStore, onChange, whenLoaded } from './store.js';
 import { G, CAL, DRIVE, SHEETS, ok, initGoogle } from './google.js';
 import { $, $$, toast, HOT } from './ui.js';
@@ -67,13 +67,25 @@ function start(data = {}) {
       catch { toast('Calendar: ' + (A.SYNC.err || 'không đồng bộ được'), 6000); }
       header(); draw();
     }
+    await autoSD();
   });
   setInterval(() => {
     const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
     if (S.loaded.tasks) tick();
     if (m !== lastMin) { lastMin = m; header(); if (cur === 'hom-nay' && $('#modal').hidden) draw(); }
-    if (document.visibilityState === 'visible' && ok(CAL) && S.loaded.tasks && A.SYNC.at && Date.now() - A.SYNC.at > 10 * 60e3) A.syncCalendar().catch(() => {});
+    if (document.visibilityState === 'visible' && ok(CAL) && S.loaded.tasks && A.SYNC.at && Date.now() - A.SYNC.at > 10 * 60e3) A.syncCalendar().then(() => { if (Date.now() - A.SDRUN.at > 3 * 3600e3 || sdDay !== vn().date) autoSD(); }).catch(() => {});
   }, 20000);
+}
+// SD: tự xếp các ngày tới (sau khi đã kéo lịch Calendar về, để không xếp đè)
+let sdDay = '';
+async function autoSD() {
+  if (S.profile.sdAuto === false || !S.profile.sdStart) return;
+  sdDay = vn().date;
+  try {
+    const r = await A.fillSD();
+    if (r && (r.made || r.moved || r.cal)) toast(`SD: tạo ${r.made}, xếp lại ${r.moved}${r.cal ? `, ghi ${r.cal} sự kiện lên Calendar` : ''}.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}`, 5000);
+    header(); draw();
+  } catch (e) { toast('SD: ' + (A.SDRUN.err || 'không xếp được'), 6000); }
 }
 
 const hot = globalThis.claude?.hot;

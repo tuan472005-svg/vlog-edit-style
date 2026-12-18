@@ -1,8 +1,8 @@
 // Màn "Kế hoạch": ngày / tuần (3 bản A-B-C do AI lập) / tháng / nguồn lịch (ca làm, học, quay, đột xuất).
 import { vn, addDays, hm, toMin, esc, dLabel, ym, addMonths, monthDays, weekStart, dow, DOW } from './util.js';
 import { S, putPlan } from './store.js';
-import { $, $$, toast, modal, mountKept, keepBox, aiErr, HOT } from './ui.js';
-import { CATS, tasksOn, dayStats } from './engine.js';
+import { $, $$, toast, modal, ask, mountKept, keepBox, aiErr, HOT } from './ui.js';
+import { CATS, tasksOn, dayStats, sdPlan, sdItems, SD_CATS, wakeOn } from './engine.js';
 import * as A from './actions.js';
 import { ok, CAL, SHEETS, DRIVE, errText, parsePasted } from './google.js';
 import { planWeek, planMonth } from './brain.js';
@@ -163,7 +163,8 @@ function srcTab(el, n) {
       <div class="row"><button class="b g" id="s-school">Thêm lịch học</button><button class="b g" id="s-shoot">Thêm ngày quay</button><button class="b g" id="s-urgent">Việc đột xuất</button></div>
       <h3>Ngày quay sắp tới</h3>${shoots.length ? `<ul>${shoots.slice(0, 8).map(t => `<li>${esc(dLabel(t.date))} ${hm(t.start)} — ${esc(t.title)}</li>`).join('')}</ul>` : '<p class="mu">Chưa có. Có lịch quay là cập nhật ngay để app xếp dựng và đăng.</p>'}
       <h3>Google Calendar</h3><p class="mu">${A.SYNC.at ? 'Đồng bộ lần cuối ' + new Date(A.SYNC.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'Chưa đồng bộ trong phiên này'}${A.SYNC.err ? ' · lỗi: ' + esc(A.SYNC.err) : ''}</p>
-      <div class="row"><button class="b g" id="s-sync" ${ok(CAL) ? '' : 'disabled'}>Đồng bộ ngay</button></div></div></div>`;
+      <div class="row"><button class="b g" id="s-sync" ${ok(CAL) ? '' : 'disabled'}>Đồng bộ ngay</button></div></div></div>
+    ${sdCard(all, p, n)}`;
   const res = $('#s-res', el);
   const imp = month => async e => {
     e.target.disabled = true; res.textContent = 'Đang đọc sheet…';
@@ -179,12 +180,45 @@ function srcTab(el, n) {
   $('#s-school', el).onclick = () => addDialog(n.date, 'school');
   $('#s-shoot', el).onclick = () => addDialog(n.date, 'shoot');
   $('#s-urgent', el).onclick = () => addDialog(n.date, 'urgent');
+  const sdRes = $('#sd-res', el);
+  $('#sd-fill', el).onclick = async e => {
+    e.target.disabled = true; sdRes.textContent = 'Đang xếp SD…';
+    try {
+      const r = await A.fillSD({ from: n.date, to: addDays(n.date, p.sdDays || 7) });
+      toast(r ? `SD: tạo ${r.made}, xếp lại ${r.moved}, gộp ${r.merged} khối cũ, ghi ${r.cal} sự kiện lên Calendar.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}` : 'Vừa chạy ở tab khác — thử lại sau ít giây.', 6000);
+      srcTab(el, vn());
+    } catch (err) { sdRes.innerHTML = `<span class="dn">${esc(err?.message || errText(err))}</span>`; }
+    finally { e.target.disabled = false; }
+  };
+  const rm = $('#sd-rm', el);
+  if (rm) rm.onclick = async () => {
+    const list = A.oldSDBlocks();
+    if (!(await ask(`Xóa ${list.length} khối "Gym / SD" cũ khỏi Google Calendar? Các khối SD chi tiết đã thay chỗ của chúng. Không hoàn tác được trên Calendar.`, 'Xóa trên Calendar'))) return;
+    rm.disabled = true; sdRes.textContent = 'Đang xóa…';
+    const r = await A.removeOldSDBlocks();
+    toast(`Đã xóa ${r.n} khối cũ trên Calendar.${r.errs.length ? ' Lỗi: ' + r.errs[0] : ''}`, 6000); srcTab(el, vn());
+  };
   $('#s-sync', el).onclick = async e => {
     e.target.disabled = true;
     try { const r = await A.syncCalendar(); toast(`Calendar: ${r.total} sự kiện · mới ${r.created}, cập nhật ${r.updated}, bị xóa ${r.removed}.`); }
     catch (err) { toast(A.SYNC.err || errText(err), 6000); }
     finally { e.target.disabled = false; }
   };
+}
+function sdCard(all, p, n) {
+  const items = sdItems(p), days = [...Array(p.sdDays || 7)].map((_, i) => addDays(n.date, i)), old = A.oldSDBlocks();
+  const rows = days.map(d => {
+    const ts = all.filter(t => t.date === d && SD_CATS.has(t.cat) && !['merged', 'moved', 'cancelled'].includes(t.status)).sort((a, b) => a.start - b.start);
+    const miss = p.sdStart && d >= p.sdStart ? sdPlan(d, all, p, { now: n }).missing : [];
+    return `<tr><td>${esc(dLabel(d))}<br><small class="mu">dậy ${esc(wakeOn(d, p))}</small></td><td>${ts.map(t => `<span class="sdc" style="border-color:${CATS[t.cat][1]}">${hm(t.start)} ${esc(CATS[t.cat][0].replace('SD · ', ''))}${t.short ? ' ↓' : ''}${t.status === 'done' ? ' ✓' : ''}</span>`).join(' ') || '<span class="mu">chưa có</span>'}</td>
+      <td>${miss.length ? `<span class="dn">${miss.map(m => esc(CATS[m.cat]?.[0].replace('SD · ', '') || m.title)).join(', ')}</span><br><small>${esc(miss[0].why)}</small>` : '—'}</td></tr>`;
+  }).join('');
+  return `<div class="card sec"><h3 style="margin-top:0">Tự học mỗi ngày (SD)</h3>
+    <p class="mu">Mỗi ngày: ${items.map(it => `${esc(it.title.replace('SD · ', ''))} ${it.dur}′`).join(' · ')}. App tự xếp quanh ca làm, lịch học, việc cố định — chừa ${p.commuteMin ?? 30}′ đi lại, giờ ăn trưa/tối; thiếu chỗ thì rút gọn (↓) theo thứ tự 16 mục → tour → MC, ngày làm ≥ ${p.heavyH ?? 9} giờ chỉ giữ 16 mục, IELTS, HSK.
+    ${p.sdAuto === false ? 'Đang <b>tắt</b> tự xếp.' : `Tự xếp ${p.sdDays || 7} ngày tới mỗi lần mở app${p.sdToCal === false ? '' : ' và ghi lên Google Calendar'}.`} Khối bạn tự dời trên Calendar sẽ được giữ nguyên.</p>
+    <div class="row"><button class="b t s" id="sd-fill">Xếp SD ${p.sdDays || 7} ngày tới</button>${old.length && ok(CAL) ? `<button class="b c s" id="sd-rm">Xóa ${old.length} khối "Gym / SD" cũ trên Calendar</button>` : ''}<a class="b g s" href="#cai-dat">Đổi thời lượng / giờ</a></div>
+    <p id="sd-res" class="mu" role="status"></p>
+    <table class="stack"><thead><tr><th>Ngày</th><th>Khối SD</th><th>Không xếp được</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function pasteDialog(m) {
   modal('Dán lịch ca từ sheet', `

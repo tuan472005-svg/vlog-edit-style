@@ -8,7 +8,8 @@ import { ctx, goalBreakdown, goalReview } from './brain.js';
 const PACE = { ahead: 'Vượt nhịp', on: 'Đúng nhịp', behind: 'Chậm nhịp', none: 'Chưa có chỉ tiêu' };
 const PRESETS = [
   ['Views trung bình mỗi video', 'views_avg', 'views/bài'], ['Số job MC mỗi tháng', 'mc_jobs', 'job'], ['Số job tour mỗi tháng', 'tour_jobs', 'job'],
-  ['Thu nhập mỗi tháng', 'income', 'đ'], ['Follower TikTok', 'followers_tt', 'follower'], ['Số bài đăng mỗi tháng', 'posts', 'bài'], ['Buổi gym mỗi tháng', 'gym', 'buổi']
+  ['Thu nhập mỗi tháng', 'income', 'đ'], ['Follower TikTok', 'followers_tt', 'follower'], ['Số bài đăng mỗi tháng', 'posts', 'bài'], ['Buổi gym mỗi tháng', 'gym', 'buổi'],
+  ['Tỉ lệ hoàn thành SD mỗi tháng', 'sd_rate', '%'], ['Buổi luyện MC mỗi tháng', 'mcp', 'buổi'], ['Buổi luyện tour mỗi tháng', 'tourp', 'buổi'], ['Giờ IELTS mỗi tháng', 'ielts_h', 'giờ']
 ];
 const fmt = (v, g) => g.metric === 'income' || g.metric === 'net' ? vnd(v) : kNum(v);
 
