@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trợ lý 01</title>
+<meta name="claude:search" content="Trợ lý ảo cá nhân kiêm huấn luyện viên kỷ luật bằng tiếng Việt: lịch ngày, tuần, tháng với ba bản chính thức, dự phòng và rút gọn, khóa không cho làm việc mới khi việc cũ chưa xong hoặc chưa có lịch bù. Đồng bộ Google Calendar, đọc lịch ca làm từ Google Sheets, báo thức trong app, so sánh hôm qua và hôm nay, phân tích mục tiêu, kênh TikTok và Facebook, thu nhập và đồng hồ sinh học. Giao diện trắng kiểu bảng khoa học với dòng thời gian, thanh tiến độ và ô nhận xét của AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand">Trợ lý 01</div>
+    <div class="dots" id="dots" aria-live="polite"><span>Đang khởi động…</span></div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Các màn hình">
+    <a href="#hom-nay">Hôm nay</a>
+    <a href="#ke-hoach">Kế hoạch</a>
+    <a href="#muc-tieu">Mục tiêu</a>
+    <a href="#kenh">Kênh</a>
+    <a href="#thu-chi">Thu chi</a>
+    <a href="#sinh-hoc">Sinh học</a>
+    <a href="#tro-chuyen">Trò chuyện</a>
+    <a href="#cai-dat">Cài đặt</a>
+  </nav>
+</header>
+<main>
+  <div id="state" class="banner" hidden></div>
+  <section id="v-hom-nay"><p class="mu">Đang tải lịch hôm nay…</p></section>
+  <section id="v-ke-hoach" hidden></section>
+  <section id="v-muc-tieu" hidden></section>
+  <section id="v-kenh" hidden></section>
+  <section id="v-thu-chi" hidden></section>
+  <section id="v-sinh-hoc" hidden></section>
+  <section id="v-tro-chuyen" hidden></section>
+  <section id="v-cai-dat" hidden></section>
+</main>
+<div id="modal" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="mh"></div></div>
+<div id="alarm" hidden role="alertdialog" aria-labelledby="alt">
+  <p id="alw">Đến giờ</p>
+  <h2 id="alt"></h2>
+  <p id="alm"></p>
+  <div class="row" style="justify-content:center"><button class="b" id="alok">Bắt đầu ngay</button><button class="b g" id="alsn">Hoãn 5 phút</button><button class="b g" id="alx">Tắt</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
