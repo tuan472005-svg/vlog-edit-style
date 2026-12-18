@@ -29,6 +29,7 @@
   </nav>
 </header>
 <main>
+  <div id="boot-fail" hidden style="margin:16px 0;padding:14px 16px;border:1px solid #c0392b;border-radius:8px;background:#fff6f5;color:#1a1a1a;font:16px/1.55 system-ui,-apple-system,sans-serif"></div>
   <div id="state" class="banner" hidden></div>
   <section id="v-hom-nay"><p class="mu">Đang tải lịch hôm nay…</p></section>
   <section id="v-ke-hoach" hidden></section>
@@ -47,6 +48,26 @@
   <div class="row" style="justify-content:center"><button class="b" id="alok">Bắt đầu ngay</button><button class="b g" id="alsn">Hoãn 5 phút</button><button class="b g" id="alx">Tắt</button></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script>
+// Mở nhầm bản tải về (file://, content://) hoặc app không khởi động được → báo rõ và đưa nút mở đúng app (không cần CSS/JS ngoài)
+(function () {
+  var APP = 'https://claude.ai/artifact/QkjF47kCmk8gtKYbEUbhSN';
+  function show(local) {
+    if (document.documentElement.getAttribute('data-ok')) return;
+    var b = document.getElementById('boot-fail'); if (!b) return;
+    b.innerHTML = (local
+      ? '<b>Em đang mở bản tải về trên máy, không phải app.</b><br>Bản này không kết nối được với Anh thư ký, Google Calendar hay dữ liệu của em, nên mới đứng ở “Đang khởi động…”.'
+      : '<b>App chưa khởi động được.</b><br>Thường do mạng chập chờn hoặc chưa đăng nhập Claude.')
+      + '<br><br><a href="' + APP + '" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:#1d4ed8;color:#fff;border-radius:6px;text-decoration:none;font-weight:600">Mở Anh thư ký</a>'
+      + (local ? '' : ' <a href="#" onclick="location.reload();return false" style="margin-left:14px;color:#1d4ed8">Tải lại</a>')
+      + '<br><small style="color:#555">Mở bằng app Claude, hoặc Chrome đã đăng nhập claude.ai. Trên Chrome: menu ⋮ → “Thêm vào màn hình chính” để lần sau bấm thẳng vào.</small>';
+    b.hidden = false;
+    var d = document.getElementById('dots'); if (d) d.textContent = local ? 'Bản tải về — không chạy được' : 'Chưa khởi động được';
+  }
+  if (!/^https?:$/.test(location.protocol)) show(true);
+  else setTimeout(function () { show(false); }, 12000);
+})();
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -14,6 +14,8 @@ import * as bio from './v-bio.js';
 import * as chat from './v-chat.js';
 import * as setup from './v-setup.js';
 
+document.documentElement.dataset.ok = '1'; document.getElementById('boot-fail')?.remove();   // các module đã tải xong → bỏ lớp báo lỗi khởi động
+
 const R = { 'hom-nay': today, 'ke-hoach': plan, 'muc-tieu': goals, 'kenh': channels, 'thu-chi': money, 'sinh-hoc': bio, 'tro-chuyen': chat, 'cai-dat': setup };
 let cur = 'hom-nay', lastMin = -1;
 
