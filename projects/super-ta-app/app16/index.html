@@ -178,5 +178,22 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;
 <script src="js/core.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/boot.js"></script>
+<script>
+/* opened outside claude.ai (a downloaded copy: file:// or content://), or the app's own files failed to load */
+{
+  const APP = 'https://claude.ai/artifact/UkidUNKQtsJPgkLspVhxeM';
+  const local = !/^https?:$/.test(location.protocol);
+  const show = () => {
+    if (typeof UI !== 'undefined' && !local) return;
+    const m = document.getElementById('main'), st = document.getElementById('status');
+    if (st) st.textContent = local ? 'Bản tải về' : 'Lỗi tải';
+    m.innerHTML = local
+      ? '<h1>Đây là bản đã tải về</h1><div class="card"><p>Super TA chỉ chạy trong <b>claude.ai</b>: kho thẻ, AI và Google Calendar đều nằm ở đó. File tải về không có các phần này nên sẽ đứng mãi ở "Đang tải".</p><p style="margin:16px 0"><a class="btn" href="' + APP + '">Mở Super TA · 16 mục trên claude.ai</a></p><p class="mute">Muốn có biểu tượng như một app: mở link trên bằng Chrome (đã đăng nhập claude.ai) → nút ⋮ → <b>Thêm vào màn hình chính</b>. Không cần tải file về.</p></div>'
+      : '<h1>Chưa tải được app</h1><div class="card"><p>Mạng chậm hoặc bị ngắt nên các file của app chưa tải xong.</p><p style="margin:16px 0"><button class="btn" id="reloadApp">Tải lại</button></p></div>';
+    document.getElementById('reloadApp')?.addEventListener('click', () => location.reload());
+  };
+  if (local) show(); else setTimeout(show, 20000);
+}
+</script>
 </body>
 </html>
