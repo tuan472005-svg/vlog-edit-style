@@ -1,0 +1,364 @@
+// End-to-end check of the HSK app with a mocked window.claude (db, AI, Google Calendar, tts, dictation)
+const {chromium} = require('playwright');
+const path = require('path');
+const fs = require('fs');
+const BASE = 'http://127.0.0.1:8768/';
+const SHOTS = path.join(__dirname, 'shotshsk');
+fs.mkdirSync(SHOTS, {recursive: true});
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({viewport: {width: 1280, height: 900}});
+  for (const f of ['mock.js', 'canned.js', 'cannedhsk.js']) await ctx.addInitScript({path: path.join(__dirname, f)});
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push('PAGEERROR ' + e.message));
+  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ' ' + m.text()); });
+  let fails = 0;
+  const shot = async n => page.screenshot({path: path.join(SHOTS, n + '.png'), fullPage: false});
+  const step = async (name, fn) => { try { await fn(); console.log('OK  ', name); } catch (e) { fails++; console.log('FAIL', name, '-', e.message.split('\n')[0]); await shot('FAIL-' + name.replace(/\W+/g, '_')); } };
+  const click = async sel => { await page.click(sel, {timeout: 4000}); await page.waitForTimeout(150); };
+  const text = async () => page.innerText('#main');
+  const go = async r => { await page.evaluate(r => { location.hash = '#' + r; }, r); await page.waitForTimeout(350); };
+  const confirmYes = async () => { await page.waitForSelector('[data-act=cfYes]', {timeout: 3000}); await click('[data-act=cfYes]'); };
+  const ev = (f, a) => page.evaluate(f, a);
+  let today = '';
+  const plus = n => { const d = new Date(today + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const mcp = () => ev(() => __calls.filter(c => c[0] === 'mcp').map(c => [c[2], c[3]]));
+  const waitFor = async (f, arg, ms = 6000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await ev(f, arg)) return true; await page.waitForTimeout(100); } throw new Error('timeout waiting ' + f.toString().slice(0, 80)); };
+  const runStep = () => ev(() => UI.state.run?.step);
+  /* answer the current question (right or wrong) through the real buttons, then press Tiếp */
+  const solve = async (good = true) => {
+    const it = await ev(() => { const q = curQ(); const x = Q.cur(q); return {t: x.t, ans: x.ans, words: x.words, n: x.opts?.length}; });
+    if (it.t === 'order') {
+      let seq = [];
+      if (good) { let rest = it.ans[0]; const used = new Set(); while (rest) { const k = it.words.findIndex((w, j) => !used.has(j) && rest.startsWith(w)); if (k < 0) throw new Error('cannot build ' + it.ans[0]); used.add(k); seq.push(k); rest = rest.slice(it.words[k].length); } }
+      else seq = it.words.map((w, j) => j).reverse();
+      if (!good && it.words.slice().reverse().join('') === it.ans[0]) seq = [seq[1], seq[0], ...seq.slice(2)];
+      for (const k of seq) await click(`[data-act=qTile][data-k="${k}"]`);
+      await click('[data-act=qOrder]');
+    } else if (it.t === 'open') {
+      await page.fill('#qOpen', good ? '我叫小王。' : 'abc');
+      await click('[data-act=qOpenSubmit]');
+      await waitFor(() => !!curQ()?.ans);
+    } else {
+      const k = good ? it.ans : (it.ans + 1) % it.n;
+      await click(`[data-act=qPick][data-k="${k}"]`);
+    }
+    await click('#qNextBtn');
+  };
+  const solveAll = async (good = true, max = 80, only = '') => { let n = 0; while (n < max && await ev(only => { const q = curQ(); return !!q && !q.done && (!only || UI.state.run?.step === only); }, only)) { await solve(typeof good === 'function' ? good(n) : good); n++; } return n; };
+
+  await page.goto(BASE + '#hom-nay');
+  await page.waitForTimeout(1500);
+  today = await ev(() => today());
+
+  await step('home renders (fresh account, pronunciation phase)', async () => {
+    const t = await text();
+    if (!/Giai đoạn phát âm/.test(t) || !/Phát âm · Bài 1\/8/.test(t)) throw new Error(t.slice(0, 300));
+    const r = await ev(() => [document.querySelectorAll('#nav a').length, typeof Plan, typeof Ready, typeof Words]);
+    if (r.join() !== '6,object,object,object') throw new Error(JSON.stringify(r));
+    if (!(await page.isVisible('.hero [data-act=calLink]'))) throw new Error('no calendar link button');
+    await shot('01-home-fresh');
+  });
+
+  await step('calendar link', async () => {
+    await click('.hero [data-act=calLink]');
+    await waitFor(() => !!Store.settings.calLinked);
+    const c = await mcp(); if (!c.some(x => x[0] === 'list_calendars')) throw new Error(JSON.stringify(c));
+  });
+
+  await step('pronunciation lesson 1 pass', async () => {
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.route === 'hoc' && UI.state.run?.step === 'read');
+    const t = await text(); if (!/Thanh điệu/.test(t)) throw new Error(t.slice(0, 200));
+    await shot('02-pin-read');
+    await click('[data-act=pinGo]');
+    await shot('03-pin-quiz');
+    const n = await solveAll(true);
+    if (n !== 14) throw new Error('pin items ' + n);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const r = await text(); if (!/ĐẠT/.test(r) || /CHƯA ĐẠT/.test(r)) throw new Error(r.slice(0, 300));
+    if (await ev(() => Store.hsk.pin?.n) !== 1) throw new Error('pin.n');
+    await shot('04-pin-res');
+  });
+
+  await step('pronunciation lesson 2 fail → retry offered, stays locked', async () => {
+    await go('hom-nay');
+    await click('.hero [data-act=runStart]');
+    await click('[data-act=pinGo]');
+    await solveAll(false, 12);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const r = await text(); if (!/CHƯA ĐẠT/.test(r) || !(await page.isVisible('[data-act=pinAgain]'))) throw new Error(r.slice(0, 300));
+    if (!/Phương hướng/.test(r)) throw new Error('no direction');
+    if (await ev(() => Store.hsk.pin?.n) !== 1) throw new Error('pin.n changed');
+    await shot('05-pin-fail');
+  });
+
+  await step('skip pronunciation from settings → HSK1', async () => {
+    await go('cai-dat');
+    await click('[data-act=skipPin]'); await confirmYes();
+    await waitFor(() => Plan.ph() === 1 && Words.has(1));
+    await go('hom-nay');
+    const t = await text(); if (!/HSK1 · Bài học mới/.test(t) || !/8 từ mới/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('06-home-hsk1');
+  });
+
+  let lessonWords = [];
+  await step('lesson: learn 8 words with AI examples', async () => {
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.state.run?.step === 'learn');
+    await waitFor(() => Object.keys(UI.state.run.ex || {}).length > 0);
+    await page.waitForTimeout(200);
+    const t = await text(); if (!/我学你。/.test(t) || !/Hán Việt: nễ/.test(t)) throw new Error(t.slice(0, 400));
+    lessonWords = await ev(() => UI.state.run.words.map(no => Words.get(no).x));
+    if (lessonWords.slice(0, 3).join() !== '你,好,你好') throw new Error(lessonWords.join());
+    await shot('07-learn');
+    for (let i = 0; i < 7; i++) await click('[data-act=learnNext]');
+    await click('[data-act=learnNext]');
+    if (await runStep() !== 'quiz') throw new Error('step ' + await runStep());
+  });
+
+  await step('lesson quiz: wrong answer is asked again (master mode)', async () => {
+    const n0 = await ev(() => UI.state.run.q.order.length);
+    await solve(false);
+    const n1 = await ev(() => UI.state.run.q.order.length);
+    if (n1 !== n0 + 1) throw new Error(`order ${n0} → ${n1}`);
+    await shot('08-quiz');
+    await solveAll(true);
+    await waitFor(() => UI.state.run?.step === 'gram' && UI.state.run.gphase === 'exp');
+    const cards = await ev(() => Store.live().filter(c => c.k === 'w').map(c => [c.x, c.st, c.due]));
+    if (cards.length !== 8 || !cards.every(c => c[1] === 1 && c[2] === plus(3))) throw new Error(JSON.stringify(cards));
+    const acc = await ev(() => UI.state.run.acc); if (acc >= 100) throw new Error('acc ' + acc);
+  });
+
+  await step('lesson grammar: AI explanation + practice', async () => {
+    const t = await text(); if (!/Chủ ngữ \+ 是 \+ Danh từ/.test(t)) throw new Error(t.slice(0, 300));
+    const ng = await ev(() => UI.state.run.grams.length); if (ng !== 2) throw new Error('grams ' + ng);
+    await shot('09-gram');
+    for (let g = 0; g < ng; g++) {
+      await waitFor(() => UI.state.run?.gphase === 'exp');
+      await click('[data-act=gramQuiz]');
+      await solveAll(true, 80, 'gram');
+    }
+    await waitFor(() => UI.state.run?.step === 'skill');
+    const g = await ev(() => Store.live().filter(c => c.k === 'g').length); if (g !== 2) throw new Error('gram cards ' + g);
+    if (await ev(() => UI.state.run.sk) !== 'L') throw new Error('skill ' + await ev(() => UI.state.run.sk));
+  });
+
+  await step('lesson skill (Listening) pass → result + calendar', async () => {
+    await shot('10-skill-L');
+    await solveAll(true);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const t = await text(); if (!/ĐẠT/.test(t) || !/8 từ mới đã vào lịch ôn L1/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('11-lesson-res');
+    await waitFor(() => __calls.some(c => c[0] === 'mcp' && c[2] === 'create_event'));
+    const c = (await mcp()).filter(x => x[0] === 'create_event');
+    const e = c.find(x => x[1].startTime.startsWith(plus(3)));
+    if (!e || !/HSK · Ôn 10 thẻ \(L1 10\)/.test(e[1].summary) || !/你 nǐ/.test(e[1].description)) throw new Error(JSON.stringify(c.map(x => x[1].summary + ' ' + x[1].startTime)));
+    const st = await ev(() => Plan.L(1)); if (st.ptr !== 8 || st.les !== 1 || st.ut !== 1) throw new Error(JSON.stringify(st));
+  });
+
+  await step('lesson 2: skill (Reading) fail → forced redo, locked today', async () => {
+    await go('hom-nay');
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.state.run?.step === 'learn');
+    for (let i = 0; i < 8; i++) await click('[data-act=learnNext]');
+    await solveAll(true, 80, 'quiz');
+    for (let g = 0; g < 5; g++) {
+      const st = await runStep(); if (st !== 'gram') break;
+      await waitFor(() => UI.state.run?.gphase === 'exp' || UI.state.run?.step !== 'gram');
+      if (await runStep() !== 'gram') break;
+      await click('[data-act=gramQuiz]'); await solveAll(true, 80, 'gram');
+    }
+    await waitFor(() => UI.state.run?.step === 'skill');
+    if (await ev(() => UI.state.run.sk) !== 'R') throw new Error('sk');
+    await solveAll(false);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const t = await text(); if (!/CHƯA ĐẠT/.test(t) || !/bắt buộc làm lại/i.test(t)) throw new Error(t.slice(0, 400));
+    await shot('12-skill-fail');
+    const r = await ev(() => Store.hsk.redo); if (!r || r.k !== 'skill' || r.sk !== 'R' || r.d !== today) throw new Error(JSON.stringify(r));
+    const e = await ev(() => Store.live().filter(c => c.k === 'e').length); if (e !== 3) throw new Error('error cards ' + e);
+    await go('hom-nay');
+    const h = await text();
+    if (!/Làm lại: HSK1 · Luyện/.test(h) || !/Bắt buộc làm lại/.test(h)) throw new Error(h.slice(0, 500));
+    if (!(await page.isDisabled('.hero [data-act=runStart]'))) throw new Error('not locked');
+    await shot('13-home-redo');
+    await waitFor(() => __calls.some(c => c[0] === 'mcp' && /làm lại bài/.test(c[3]?.summary || '')));
+  });
+
+  await step('next day: due cards block the redo until reviewed', async () => {
+    await ev(async () => { await Store.saveHsk({redo: {d: addDays(today(), -1)}, day: {d: addDays(today(), -1)}}); for (const c of Store.live()) Store.patch(c.id, {due: today()}); });
+    await page.waitForTimeout(300);
+    await go('hom-nay');
+    const why = await ev(() => Plan.block(Plan.task()));
+    if (!/Ôn hết \d+ thẻ đến hạn/.test(why)) throw new Error(why);
+  });
+
+  await step('review: words, grammar, error cards; fail → relearn + requeue', async () => {
+    await ev(() => Store.add([newCard({id: 'h你', k: 'h', lv: 2, x: '你', p: 'nǐ', w: '你好', wp: 'nǐ hǎo', v: 'trong 你好 (nǐ hǎo): xin chào'})]));
+    await ev(() => Store.patch('h你', {due: today()}));
+    await go('on-tap');
+    await click('[data-act=rvStart]');
+    await waitFor(() => UI.state.rv?.phase === 'run');
+    await shot('14-review');
+    let guard = 0, failedOne = false, sawHw = false, sawRelearn = false;
+    while (guard++ < 120 && await ev(() => UI.state.rv?.phase === 'run')) {
+      const st = await ev(() => { const s = UI.state.rv, c = Review.card(); return {k: c.k, relearn: !!document.querySelector('[data-act=rvInfoOk]'), self: s.self, q: !!s.q && !s.q.done}; });
+      if (st.relearn) { sawRelearn = true; await click('[data-act=rvInfoOk]'); continue; }
+      if (st.k === 'h') {
+        sawHw = true;
+        const box = await page.locator('#hwc').boundingBox();
+        await page.mouse.move(box.x + 40, box.y + 40); await page.mouse.down(); await page.mouse.move(box.x + 160, box.y + 160, {steps: 5}); await page.mouse.up();
+        await shot('15-handwriting');
+        await click('[data-act=rvShow]'); await click('[data-act=rvSelf][data-v="1"]'); continue;
+      }
+      if (st.self) { await click('[data-act=rvShow]'); await click('[data-act=rvSelf][data-v="1"]'); continue; }
+      if (st.q) { const bad = !failedOne && st.k === 'w'; await solve(!bad); if (bad) failedOne = true; continue; }
+      await page.waitForTimeout(100);
+    }
+    if (!sawHw || !sawRelearn) throw new Error(`hw ${sawHw} relearn ${sawRelearn}`);
+    const t = await text(); if (!/Xong buổi ôn/.test(t) || !/Trượt: 1/.test(t)) throw new Error(t.slice(0, 300));
+    await shot('16-review-done');
+    const n = await ev(() => counts()); if (n.due + n.redo !== 0) throw new Error(JSON.stringify(n));
+    const w = await ev(() => Store.live().filter(c => c.k === 'w' && c.st === 2).length); if (w < 14) throw new Error('promoted ' + w);
+  });
+
+  await step('redo skill R passes → redo cleared', async () => {
+    await go('hom-nay');
+    const t = await text(); if (!/Làm lại: HSK1 · Luyện/.test(t)) throw new Error(t.slice(0, 300));
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.state.run?.step === 'skill');
+    if (!(await text()).includes('Bắt buộc làm lại')) throw new Error('no redo chip');
+    await solveAll(true);
+    await waitFor(() => UI.state.run?.step === 'res');
+    if (await ev(() => Store.hsk.redo) !== null) throw new Error('redo not cleared');
+  });
+
+  await step('daily lesson cap (maxLes)', async () => {
+    await ev(async () => { await Store.saveHsk({day: {d: today(), n: 2}}); });
+    await go('hom-nay');
+    const why = await ev(() => Plan.block(Plan.task()));
+    if (!/đã học đủ 2 bài/.test(why)) throw new Error(why);
+    await ev(async () => { await Store.saveHsk({day: {d: today(), n: 0}}); });
+  });
+
+  await step('unit test fail → cards to relearn, redo unit', async () => {
+    await ev(async () => { await Store.saveHsk({lv: {1: {ut: 5, us: 0}}}); });
+    await go('hom-nay');
+    if (!/Kiểm tra chặng 1/.test(await text())) throw new Error((await text()).slice(0, 300));
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.state.run?.k === 'unit' && UI.state.run.step === 'quiz');
+    await shot('17-unit');
+    await solveAll(n => n % 3 !== 0);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const t = await text(); if (!/CHƯA ĐẠT/.test(t) || !/ôn lại/.test(t)) throw new Error(t.slice(0, 300));
+    const r = await ev(() => Store.hsk.redo); if (r?.k !== 'unit') throw new Error(JSON.stringify(r));
+    const rd = await ev(() => Store.live().filter(c => c.rd).length); if (!rd) throw new Error('no relearn cards');
+    await shot('18-unit-fail');
+  });
+
+  await step('mock exam (HSK1 L+R) pass, gate shows 1/2', async () => {
+    await ev(async () => {
+      for (const c of Store.live()) Store.patch(c.id, {rd: 0, due: addDays(today(), 5)});
+      await Store.saveHsk({redo: null, stuck: null, lv: {1: {ptr: 300, gp: 70, ut: 0}}});
+    });
+    await go('hom-nay');
+    if (!/Thi thử HSK1/.test(await text())) throw new Error((await text()).slice(0, 300));
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.state.run?.step === 'mock');
+    if (!(await page.isVisible('#mockTimer'))) throw new Error('timer');
+    await shot('19-mock');
+    await solveAll(true);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const t = await text(); if (!/ĐẠT/.test(t) || !/Thi thử đạt 1\/2 ngày/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('20-mock-res');
+    await go('hom-nay');
+    const why = await ev(() => Plan.block(Plan.task())); if (!/chỉ thi thử 1 lần/.test(why)) throw new Error(why);
+  });
+
+  await step('readiness page (Đủ thi chưa?)', async () => {
+    await go('danh-gia');
+    const t = await text();
+    if (!/Đủ thi chưa/.test(t) || !/Phương hướng/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('21-ready');
+    await click('[data-act=coach]');
+    await page.waitForTimeout(400);
+  });
+
+  await step('level up: 2 mock pass days + ≥ 90% words reviewed → HSK2', async () => {
+    await ev(async () => {
+      const W = Words.list(1), have = new Set(Store.live().map(c => c.id));
+      const add = W.filter(w => !have.has(w.id)).map(w => newCard({id: w.id, k: 'w', lv: 1, x: w.x, p: w.p, hv: w.hv, v: w.v, n: w.n}));
+      Store.add(add);
+      for (const w of W) Store.patch(w.id, {st: 2, due: addDays(today(), 7), rd: 0});
+      const mk = Plan.L(1).mk || [];
+      await Store.saveHsk({lv: {1: {mk: [{d: addDays(today(), -2), pct: 90, pass: true}, ...mk]}}});
+      await Plan.checkLevelUp();
+    });
+    await waitFor(() => Plan.ph() === 2);
+    await go('lo-trinh');
+    const t = await text(); if (!/HSK2/.test(t) || !/Đang học|HSK2: /.test(t)) throw new Error(t.slice(0, 300));
+    await shot('22-roadmap-hsk2');
+  });
+
+  await step('HSK2 lesson adds handwriting cards; review hides the character', async () => {
+    await go('hom-nay');
+    await click('.hero [data-act=runStart]');
+    await waitFor(() => UI.state.run?.step === 'learn' && UI.state.run.lv === 2);
+    const nw = await ev(() => UI.state.run.words.length);
+    for (let i = 0; i < nw; i++) await click('[data-act=learnNext]');
+    await solveAll(true, 120, 'quiz');
+    await waitFor(() => UI.state.run?.step !== 'quiz');
+    const hs = await ev(() => Store.live().filter(c => c.k === 'h' && c.w && c.id !== 'h你').map(c => [c.x, c.w, c.p]));
+    if (!hs.length || hs.length > 3 || !hs.every(h => h[1].includes(h[0]) && h[2])) throw new Error(JSON.stringify(hs));
+    await click('[data-act=runQuit]'); await confirmYes();
+    await ev(id => Store.patch(id, {due: today()}), 'h' + hs[0][0]);
+    await go('on-tap');
+    await click('[data-act=rvStart]');
+    await waitFor(() => UI.state.rv?.phase === 'run' && Review.card()?.k === 'h');
+    const hint = await page.innerText('.rv .card p.mute');
+    if (hint.includes(hs[0][0]) || !hint.includes('＿')) throw new Error(hint);
+    await shot('22b-handwriting-hsk2');
+    await click('[data-act=rvShow]'); await click('[data-act=rvSelf][data-v="1"]');
+    await waitFor(() => UI.state.rv?.phase === 'done');
+  });
+
+  await step('word book: search pinyin without tones, edit meaning', async () => {
+    await go('so-tay');
+    await click('[data-act=stLv][data-v="1"]');
+    await page.fill('#stQ', 'nihao');
+    await page.waitForTimeout(400);
+    const t = await page.innerText('#stList'); if (!/你好/.test(t)) throw new Error(t.slice(0, 200));
+    await shot('23-wordbook');
+    await click('#stList [data-act=stOpen]');
+    await page.fill('#eV', 'xin chào (sửa)');
+    await click('[data-act=cardSave]');
+    const v = await ev(() => Store.get(Words.list(1).find(w => w.x === '你好').id).v); if (v !== 'xin chào (sửa)') throw new Error(v);
+  });
+
+  await step('settings save + backup', async () => {
+    await go('cai-dat');
+    await page.selectOption('#sNew', '10');
+    await click('form[data-form=settings] > .row > .btn');
+    await waitFor(() => Store.settings.newPerDay === 10);
+    await click('[data-act=backup]');
+    await waitFor(() => __calls.some(c => c[0] === 'download' && /^super-ta-hsk-/.test(c[1])));
+    await shot('24-settings');
+  });
+
+  await step('mobile layout: no horizontal overflow', async () => {
+    await page.setViewportSize({width: 390, height: 844});
+    for (const r of ['hom-nay', 'lo-trinh', 'danh-gia', 'on-tap', 'so-tay', 'cai-dat']) {
+      await go(r);
+      const w = await ev(() => document.documentElement.scrollWidth); if (w > 392) throw new Error(r + ' width ' + w);
+    }
+    await go('hom-nay'); await shot('25-mobile-home');
+    await go('danh-gia'); await shot('26-mobile-ready');
+  });
+
+  const bad = errors.filter(e => !/favicon/.test(e));
+  if (bad.length) { fails++; console.log('CONSOLE', bad.slice(0, 10).join('\n')); }
+  console.log(fails ? `${fails} FAILED` : 'ALL OK');
+  await browser.close();
+  process.exit(fails ? 1 : 0);
+})();

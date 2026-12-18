@@ -55,6 +55,50 @@ Thư mục và lệnh chạy thử:
 node test/runielts.js
 ```
 
+## Bản "HSK" (apphsk/)
+
+App riêng cho người bắt đầu tiếng Trung từ con số 0, mục tiêu HSK5 theo đề cương HSK 3.0 (bản 2025). Mỗi ngày khoảng 20–30 phút. Có 6 trang: Hôm nay, Lộ trình HSK, Đủ thi chưa?, Ôn thẻ L1–L4, Sổ từ, Cài đặt.
+
+Lộ trình:
+- Phát âm: 8 bài (thanh điệu, thanh mẫu, vận mẫu, biến điệu) và 1 bài kiểm tra (≥ 85%), sau đó mới vào HSK1. Có thể bỏ qua trong Cài đặt.
+- HSK1 → HSK5: 300 / 200 / 500 / 1000 / 1600 từ mới (tích lũy 3600), ngữ pháp và chữ viết tay theo đề cương.
+- Mỗi bài: 8 từ mới (có âm Hán Việt và câu ví dụ do AI viết) → kiểm tra từ (sai thì hỏi lại đến khi đúng) → 0–3 điểm ngữ pháp → luyện 1 kỹ năng (Nghe → Đọc → Viết → Nói xoay vòng, cần ≥ 80%).
+- Cứ 5 bài có 1 kiểm tra chặng (≥ 85%). Học hết cấp thì thi thử bấm giờ (≥ 80% tổng, mỗi phần ≥ 70%).
+- Lên cấp khi thi thử đạt ở 2 ngày khác nhau và ≥ 90% từ của cấp đã qua ít nhất 1 lần ôn.
+
+Cổng chặn:
+- Còn thẻ đến hạn thì chưa được học bài mới.
+- Bài chưa đạt thì buổi sau bắt buộc làm lại (câu hỏi mới). Bài mới bị khoá cho đến khi đạt.
+- Mỗi ngày tối đa 2 bài mới và 1 lần thi thử.
+- Từ sai trong kiểm tra chặng chuyển sang "ôn lại" ngay.
+
+Thẻ ôn:
+- Từ, ngữ pháp, chữ viết tay (từ HSK2) và câu sai đều thành thẻ L1: L1 sau 3 ngày, L2 sau 7 ngày, L3 sau 3 tuần, L4 sau 2 tháng. Trượt thì lùi 1 bậc.
+- Google Calendar: mỗi ngày có thẻ đến hạn hoặc có bài bắt buộc làm lại thì có 1 sự kiện "HSK · Ôn N thẻ", mặc định lúc 21:00.
+
+Trang "Đủ thi chưa?": 6 điều kiện cho từng cấp (từ vựng, độ nhớ, ngữ pháp, kỹ năng, 2 lần thi thử, không còn bài nợ), điểm ước tính trên thang 200/300, điểm yếu, phương hướng và kế hoạch 7 ngày.
+
+Dữ liệu từ (`apphsk/data/hsk1–5.json`) được tạo bằng `scripts/build_hsk.py` từ các nguồn sau:
+- Đề cương: [ofou/hsk](https://github.com/ofou/hsk) (MIT), bản sao đề cương của chinesetest.cn.
+- Nghĩa tiếng Việt: [CVDICT](https://github.com/ph0ngp/CVDICT) (CC BY-SA 4.0).
+- Âm Hán Việt: [hanviet-pinyin-wordlist](https://github.com/ph0ngp/hanviet-pinyin-wordlist) (MIT).
+- Dạng phồn thể: [bezlant/hsk-3-vocabulary](https://github.com/bezlant/hsk-3-vocabulary) (CC BY-SA 4.0).
+- Thứ tự thông dụng: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT).
+
+Vì dẫn xuất từ nguồn CC BY-SA 4.0, các file trong `apphsk/data/` cũng dùng giấy phép **CC BY-SA 4.0**. Nghĩa tiếng Việt lấy từ từ điển nên có chỗ chưa sát; người học sửa được trong Sổ từ.
+
+Thư mục và lệnh chạy thử:
+- `apphsk/`: `index.html`, `data/hsk1–5.json` và `js/`:
+  - `data.js`, `core.js`, `syl.js`, `words.js`, `hsk.js` (lộ trình, ngữ pháp, AI soạn bài).
+  - `run.js` (chạy bài), `ui.js`, `ready.js`, `boot.js`.
+- `test/runhsk.js`: kiểm thử bằng Playwright (22 bước; câu trả lời AI mẫu nằm trong `test/cannedhsk.js`).
+
+```bash
+python3 scripts/build_hsk.py /đường/dẫn/nguồn apphsk/data
+(cd apphsk && python3 -m http.server 8768 --bind 127.0.0.1) &
+node test/runhsk.js
+```
+
 ## Bản đầy đủ (app/): 5 mô-đun
 
 | Mô-đun | Nội dung |
