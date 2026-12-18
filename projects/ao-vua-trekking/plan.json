@@ -1,0 +1,413 @@
+[
+ {
+  "id": "S1",
+  "name": "Hook: trượt thác",
+  "pieces": [
+   [
+    "c08",
+    9.0,
+    10.8,
+    1
+   ]
+  ],
+  "thumb": [
+   "c08",
+   9.8
+  ],
+  "visual": "Cảnh đắt nhất đưa lên đầu: bạn trượt từ trên thác xuống.",
+  "sub": "",
+  "stk": [
+   [
+    "c",
+    "TREKKING RỪNG 🌿",
+    "#22C7F0",
+    "#141414",
+    -4
+   ],
+   [
+    "c",
+    "& TRƯỢT THÁC 💦",
+    "#FFD21F",
+    "#141414",
+    3
+   ]
+  ],
+  "key": "TREKKING RỪNG 🌿 / & TRƯỢT THÁC 💦",
+  "req": "Sticker 2 dòng nảy vào ở frame 0 và frame 8. SFX: impact ở giây 0, whoosh lúc bạn trượt. Tiếng thác giữ to vừa, nhạc vào từ giây 0,3.",
+  "t0": 0,
+  "t1": 1.8,
+  "dur": 1.8
+ },
+ {
+  "id": "S2",
+  "name": "Chặng 1: lội suối",
+  "pieces": [
+   [
+    "c01",
+    0.0,
+    4.6,
+    1
+   ]
+  ],
+  "thumb": [
+   "c01",
+   1.0
+  ],
+  "visual": "Bạn lội ngược suối phía trước, nước chảy xiết.",
+  "sub": "Oh my gosh, it's crazy! · Trời ơi, điên thật!",
+  "stk": [
+   [
+    "l",
+    "Chặng 1: Lội suối 🌊",
+    "#FFFFFF",
+    "#141414",
+    -3
+   ]
+  ],
+  "key": "Chặng 1: Lội suối 🌊",
+  "req": "Giữ tiếng gốc “Oh my gosh, it's crazy” (0–2 s), subtitle karaoke tiếng Anh kèm dòng dịch tiếng Việt nhỏ bên dưới. Nhạc nhỏ xuống khi có lời.",
+  "t0": 1.8,
+  "t1": 6.4,
+  "dur": 4.6
+ },
+ {
+  "id": "S3",
+  "name": "Chân lội nước",
+  "pieces": [
+   [
+    "c01",
+    29.6,
+    30.9,
+    1
+   ],
+   [
+    "c01",
+    33.4,
+    34.7,
+    1
+   ]
+  ],
+  "thumb": [
+   "c01",
+   30.2
+  ],
+  "visual": "2 shot POV nhanh: chân lội nước bắn tung, rồi bước lên bãi sỏi.",
+  "sub": "",
+  "stk": [],
+  "key": "(không chữ)",
+  "req": "Cắt nhịp nhanh 1,3 s/shot theo bước chân. SFX: tiếng “vút” nhỏ ở cú cắt.",
+  "t0": 6.4,
+  "t1": 9.0,
+  "dur": 2.6
+ },
+ {
+  "id": "S4",
+  "name": "Chặng 2: băng rừng",
+  "pieces": [
+   [
+    "c02",
+    47.0,
+    51.2,
+    1
+   ]
+  ],
+  "thumb": [
+   "c02",
+   49.0
+  ],
+  "visual": "Lá môn khổng lồ ở tiền cảnh, nhóm bạn lần lượt đi qua phía sau.",
+  "sub": "",
+  "stk": [
+   [
+    "r",
+    "Chặng 2: Băng rừng 🌿",
+    "#3BE07A",
+    "#141414",
+    3
+   ]
+  ],
+  "key": "Chặng 2: Băng rừng 🌿",
+  "req": "Đẩy máy chậm 100 → 108% cho cảnh có chiều sâu. Bỏ 47 giây chờ đầu clip (cảnh tĩnh, ngón tay che ống kính).",
+  "t0": 9.0,
+  "t1": 13.2,
+  "dur": 4.2
+ },
+ {
+  "id": "S5",
+  "name": "Qua cầu đỏ",
+  "pieces": [
+   [
+    "c03",
+    3.0,
+    4.8,
+    1
+   ],
+   [
+    "c03",
+    9.0,
+    10.8,
+    1
+   ],
+   [
+    "c03",
+    21.0,
+    22.8,
+    1
+   ]
+  ],
+  "thumb": [
+   "c03",
+   9.6
+  ],
+  "visual": "Montage 3 shot trên cây cầu thang sắt đỏ bắc qua suối: bước lên, bạn đi trước, tới cuối cầu.",
+  "sub": "",
+  "stk": [
+   [
+    "l",
+    "Qua cầu đỏ 🌉",
+    "#FF4F9A",
+    "#FFFFFF",
+    -4
+   ]
+  ],
+  "key": "Qua cầu đỏ 🌉",
+  "req": "Shot giữa punch-in 115% vào chân bạn đi trước. SFX swoosh ở cú zoom.",
+  "t0": 13.2,
+  "t1": 18.6,
+  "dur": 5.4
+ },
+ {
+  "id": "S6",
+  "name": "Đường rừng cùng hội bạn",
+  "pieces": [
+   [
+    "c04",
+    5.0,
+    8.2,
+    1
+   ],
+   [
+    "c04",
+    10.4,
+    12.6,
+    1
+   ]
+  ],
+  "thumb": [
+   "c04",
+   11.0
+  ],
+  "visual": "Hội bạn đi về phía camera, một bạn cười. Cuối shot bàn tay che ống kính.",
+  "sub": "",
+  "stk": [
+   [
+    "r",
+    "Đi cùng hội bạn 🤝",
+    "#8B5CF6",
+    "#FFFFFF",
+    3
+   ]
+  ],
+  "key": "Đi cùng hội bạn 🤝",
+  "req": "Bàn tay che ống kính (12,0–12,6 s) là điểm cắt sang cảnh sau, kèm whoosh quét stereo.",
+  "t0": 18.6,
+  "t1": 24.0,
+  "dur": 5.4
+ },
+ {
+  "id": "S7",
+  "name": "Leo đá rêu",
+  "pieces": [
+   [
+    "c05",
+    15.6,
+    19.6,
+    1
+   ]
+  ],
+  "thumb": [
+   "c05",
+   18.2
+  ],
+  "visual": "Bạn leo qua tảng đá phủ rêu, tiến sát camera.",
+  "sub": "",
+  "stk": [
+   [
+    "l",
+    "Leo đá rêu 🪨",
+    "#FFD21F",
+    "#141414",
+    -3
+   ]
+  ],
+  "key": "Leo đá rêu 🪨",
+  "req": "Cắt đúng lúc bạn bước qua đá gần camera nhất.",
+  "t0": 24.0,
+  "t1": 28.0,
+  "dur": 4.0
+ },
+ {
+  "id": "S8",
+  "name": "Đường mòn trơn",
+  "pieces": [
+   [
+    "c07",
+    0.0,
+    2.6,
+    1
+   ],
+   [
+    "c07",
+    6.8,
+    8.4,
+    1
+   ]
+  ],
+  "thumb": [
+   "c07",
+   1.0
+  ],
+  "visual": "POV theo sau bạn trên đường mòn dốc, nhiều dương xỉ.",
+  "sub": "Ôi trời ơi! … Khỉ thật!",
+  "stk": [],
+  "key": "(subtitle là điểm nhấn)",
+  "req": "Giữ tiếng gốc “Ôi trời ơi” và “Khỉ thật” (nghe như trượt chân). Subtitle karaoke to, từ đang nói chuyển vàng.",
+  "t0": 28.0,
+  "t1": 32.2,
+  "dur": 4.2
+ },
+ {
+  "id": "S9",
+  "name": "Selfie cười",
+  "pieces": [
+   [
+    "c06",
+    0.0,
+    1.2,
+    1
+   ]
+  ],
+  "thumb": [
+   "c06",
+   0.4
+  ],
+  "visual": "Selfie cười lớn giữa rừng tre (quay 4K 60 fps).",
+  "sub": "Ha ha!",
+  "stk": [
+   [
+    "r",
+    "Mệt nhưng vui 😆",
+    "#22C7F0",
+    "#141414",
+    4
+   ]
+  ],
+  "key": "Mệt nhưng vui 😆",
+  "req": "Giữ tiếng cười. Sticker nảy vào ngay frame đầu.",
+  "t0": 32.2,
+  "t1": 33.4,
+  "dur": 1.2
+ },
+ {
+  "id": "S10",
+  "name": "Tới thác",
+  "pieces": [
+   [
+    "c09",
+    0.0,
+    0.39,
+    0.25
+   ],
+   [
+    "c08",
+    0.0,
+    2.6,
+    1
+   ]
+  ],
+  "thumb": [
+   "c08",
+   1.0
+  ],
+  "visual": "Clip 120 fps (0,4 s) chạy chậm 4 lần thành 1,6 s, rồi cảnh bạn ngồi dưới làn nước thác.",
+  "sub": "",
+  "stk": [
+   [
+    "c",
+    "ĐÍCH ĐẾN: THÁC 💦",
+    "#FFD21F",
+    "#141414",
+    -3
+   ]
+  ],
+  "key": "ĐÍCH ĐẾN: THÁC 💦",
+  "req": "Đoạn slow-motion tắt nhạc 1 nhịp, chỉ còn tiếng thác, rồi nhạc vào lại cùng sticker. SFX riser vào sticker.",
+  "t0": 33.4,
+  "t1": 37.56,
+  "dur": 4.16
+ },
+ {
+  "id": "S11",
+  "name": "Trượt thác (đủ pha)",
+  "pieces": [
+   [
+    "c08",
+    7.2,
+    11.0,
+    1
+   ]
+  ],
+  "thumb": [
+   "c08",
+   10.0
+  ],
+  "visual": "Lấy đà rồi trượt hết pha, camera lia xuống mặt nước.",
+  "sub": "",
+  "stk": [
+   [
+    "r",
+    "Trượt thác! 🛝",
+    "#FF4F9A",
+    "#FFFFFF",
+    4
+   ]
+  ],
+  "key": "Trượt thác! 🛝",
+  "req": "Bản đầy đủ của cảnh hook. SFX whoosh lúc trượt, splash khi chạm nước. Hạ tiếng thác gốc (đang rất to: -5,6 LUFS).",
+  "t0": 37.56,
+  "t1": 41.36,
+  "dur": 3.8
+ },
+ {
+  "id": "S12",
+  "name": "Kết: cảm nhận",
+  "pieces": [
+   [
+    "c10",
+    0.0,
+    11.6,
+    1
+   ]
+  ],
+  "thumb": [
+   "c10",
+   1.5
+  ],
+  "visual": "Quay 2 camera: cảnh đá suối giữa rừng, mặt bạn ở góc trên phải, bạn nói tiếng Anh.",
+  "sub": "Oh my god, you can see… I love the small details here, the moss as well, and the wet rocks. The forest is so beautiful and [time] just slows down. · Trời ơi nhìn nè… mình mê từng chi tiết nhỏ ở đây, cả rêu và đá ướt. Khu rừng đẹp quá, mọi thứ như chậm lại.",
+  "stk": [
+   [
+    "c",
+    "Follow để xem chuyến sau 👇",
+    "#FFD21F",
+    "#141414",
+    -2
+   ]
+  ],
+  "key": "Follow để xem chuyến sau 👇 (2 giây cuối)",
+  "req": "Giọng nói qua chuỗi lọc ồn đã duyệt; nhạc nhỏ dưới lời. Subtitle karaoke tiếng Anh + dòng dịch tiếng Việt. Sticker kêu gọi chỉ hiện ở 2 giây cuối để không che mặt góc trên phải. SFX sparkle.",
+  "t0": 41.36,
+  "t1": 52.96,
+  "dur": 11.6
+ }
+]

@@ -29,15 +29,25 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - So sánh/đo lường → thẻ màu có **thanh mức chuyển màu xanh→vàng→đỏ**.
 - Quy tắc "một màu nhấn" ở mục 1 **không áp dụng** cho kiểu này.
 
-**Âm thanh — phải sạch, ít ồn, giọng rõ** (người dùng duyệt đúng chuỗi xử lý này)
-- Chuỗi xử lý giọng (FFmpeg):
-  `highpass=f=90,afftdn=nf=-25:nr=12,equalizer=f=280:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=3.5,equalizer=f=9000:t=h:w=0.7:g=1.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=160:makeup=3dB,volume=<chỉnh để đạt -14 LUFS>,alimiter=limit=0.89:level=false`
-  - Phòng ồn hơn (quạt, điều hòa) → tăng `nr` lên 15–20 và nâng `nf` (vd. -30); nghe kỹ để không méo giọng.
-  - Ghép đoạn: fade 10 ms ở mỗi mối nối để không bị "tách".
-- Tổng **-14 LUFS**, đỉnh ≤ -0,6 dBFS. Đo bằng `ebur128` trước khi giao.
-- Nếu nội dung là **so sánh âm lượng** (vd. giọng cổ vs giọng bụng): bộ nén làm giảm độ chênh → bù lại bằng `volume=-XdB:enable='between(t,a,b)'` cho đoạn nhỏ để độ chênh gần bản gốc; báo số dB cho người dùng.
-- Nhạc nền nhỏ hơn giọng ~16–18 dB (volume ~0.12 với nhạc -15,5 LUFS), **tắt hẳn** ở đoạn thị phạm/nghe so sánh, vào lại ở cảnh kết.
-- **SFX phải to, rõ** (người dùng chê "hơi bé"): volume 0.6–1.0 trong Remotion. Bộ chuẩn tạo bằng `tools/sfx2.py <thư mục>`: impact (giây 0 + khi hook dòng 2), riser trước impact, pop cho mỗi sticker, swoosh cho mỗi cú zoom vào, whoosh quét stereo khi chuyển cảnh bằng động tác, click khi hiện thẻ, ding khi gạch chữ, sparkle ở câu kết. Nhạc lo-fi tự tạo: `tools/audio_gen.py <thư mục>` (không bản quyền; người dùng có thể gửi nhạc riêng).
+**Âm thanh — sạch, rõ, KHÔNG ồm** (cập nhật 18/12/2026: người dùng chê bản "Giọng cổ vs giọng bụng" bị **ồm**, nhạc và impact hơi to)
+- Nguyên nhân đo được ở bản cũ: dải 150–300 Hz chiếm 14,6% năng lượng, trên 6 kHz chỉ 0,8% (đục, ồm); nhạc lo-fi cũ gần như toàn dải dưới 300 Hz; impact cũ toàn sub 20–80 Hz. **Không dùng lại `tools/audio_gen.py` (lo-fi) và impact cũ của `sfx2.py`.**
+- Chuỗi giọng chống ồm (dùng mặc định):
+  `highpass=f=110:poles=2,afftdn=nf=-25:nr=10,equalizer=f=250:t=q:w=1.0:g=-4.5,equalizer=f=500:t=q:w=1.2:g=-1.5,equalizer=f=3500:t=q:w=1.0:g=4,equalizer=f=9000:t=h:w=0.7:g=3,acompressor=threshold=-24dB:ratio=3:attack=8:release=160:makeup=3dB`
+  - Câu cảm thán lẫn tiếng nước/gió: `nr=5` (lọc mạnh làm tiếng nước méo).
+  - Phòng ồn hơn (quạt, điều hòa) → `nr` 15–20; nghe kỹ để không méo giọng. Ghép đoạn: fade 10–20 ms ở mối nối.
+- Tiếng môi trường (suối, thác, rừng): `highpass=f=150:poles=2,equalizer=f=260:t=q:w=1.0:g=-3.5,equalizer=f=8000:t=h:w=0.7:g=1.5,acompressor=threshold=-26dB:ratio=2` — bỏ gió/rung, **không** lọc ồn mạnh. Chuẩn từng shot về một mức (thác -20/-21, rừng -22/-24 LUFS), giới hạn tăng ≤ +12 dB.
+- **Nhạc & SFX chỉ to ở hook** (người dùng yêu cầu):
+  - Hook: nhạc ~0.6 (nhạc -15,8 LUFS) + impact 0.85 + pop/whoosh 0.75–0.85 → hook to hơn thân bài ~5 dB.
+  - Thân bài: nhạc ~0.38; SFX nhỏ 0.3–0.45 (pop sticker 0.4, swoosh 0.3, whoosh 0.4).
+  - Có lời: nhạc hạ còn 0.14–0.2 (thấp hơn giọng 16–18 dB). Slow-motion/đoạn thị phạm: tắt nhạc 1 nhịp.
+- Nhạc tự tạo: `tools/music_trek.py <out.wav> <giây>` (112 BPM, marimba + pluck + clap + hat, bass ngắn, cắt dưới 70 Hz, giảm 220 Hz). Impact gọn: `tools/impact_tight.py <out.wav>` (cắt dưới 45 Hz). Các SFX khác vẫn lấy từ `tools/sfx2.py`.
+- Master: render audio riêng (`--codec=wav`), tăng gain về **-14,5 ±0,5 LUFS**, `alimiter=limit=0.72` để **true peak ≤ -1 dBTP sau AAC** (limit 0.89 cho ra +0,8 dBTP — bị clip), rồi ghép với hình.
+- So sánh âm lượng (vd. giọng cổ vs giọng bụng): bù độ chênh bằng `volume=-XdB:enable='between(t,a,b)'`, báo số dB cho người dùng.
+
+**Khung dọc (footage quay dọc)** — ví dụ đã giao: `projects/ao-vua-trekking/`
+- Giữ dọc 1080×1920. Vùng chữ: ngang 5%–86% (tránh cột nút phải), sticker ở 13–64% chiều cao tùy chỗ trống của cảnh; nhãn địa điểm "📍" góc trái trên (top 150 px).
+- Subtitle karaoke Montserrat 800 62 px (câu cảm thán 92 px), đáy khối ở **bottom 22%**; lời tiếng Anh có dòng dịch tiếng Việt Be Vietnam Pro 700 42 px màu `#FFF3B0` bên dưới.
+- Hook kiểu "**ĐỪNG** làm điều này ❌ / khi đến <địa điểm>" (chữ ĐỪNG đỏ `#FF2E4D` 150 px) rồi **giải thích ngay ở cảnh 2** ("Đi sâu vào trong rừng 👣 / có 1 góc RẤT ÍT KHÁCH 🤫") và trả lời lại ở cảnh cao trào.
 
 **Chất lượng hình**
 - Phóng ≤ 2 lần (vd. 624p → 1080p ngang): `hqdn3d=2:2:3:3,scale=…:flags=lanczos,unsharp=5:5:0.8:3:3:0.0,eq=contrast=1.05:saturation=1.12:gamma=1.02`.

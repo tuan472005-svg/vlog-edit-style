@@ -1,0 +1,168 @@
+{
+ "fps": 30,
+ "total": 1607,
+ "edl": [
+  {
+   "i": 0,
+   "scene": "S1",
+   "clip": "c08",
+   "srcIn": 8.5,
+   "sp": 1,
+   "from_": 0,
+   "dur": 61
+  },
+  {
+   "i": 1,
+   "scene": "S2",
+   "clip": "c01",
+   "srcIn": 0.0,
+   "sp": 1,
+   "from_": 61,
+   "dur": 138
+  },
+  {
+   "i": 2,
+   "scene": "S3",
+   "clip": "c01",
+   "srcIn": 29.6,
+   "sp": 1,
+   "from_": 199,
+   "dur": 40
+  },
+  {
+   "i": 3,
+   "scene": "S3",
+   "clip": "c01",
+   "srcIn": 33.4,
+   "sp": 1,
+   "from_": 239,
+   "dur": 40
+  },
+  {
+   "i": 4,
+   "scene": "S4",
+   "clip": "c02",
+   "srcIn": 47.0,
+   "sp": 1,
+   "from_": 279,
+   "dur": 127
+  },
+  {
+   "i": 5,
+   "scene": "S5",
+   "clip": "c03",
+   "srcIn": 3.0,
+   "sp": 1,
+   "from_": 406,
+   "dur": 55
+  },
+  {
+   "i": 6,
+   "scene": "S5",
+   "clip": "c03",
+   "srcIn": 9.0,
+   "sp": 1,
+   "from_": 461,
+   "dur": 55
+  },
+  {
+   "i": 7,
+   "scene": "S5",
+   "clip": "c03",
+   "srcIn": 21.0,
+   "sp": 1,
+   "from_": 516,
+   "dur": 55
+  },
+  {
+   "i": 8,
+   "scene": "S6",
+   "clip": "c04",
+   "srcIn": 5.0,
+   "sp": 1,
+   "from_": 571,
+   "dur": 97
+  },
+  {
+   "i": 9,
+   "scene": "S6",
+   "clip": "c04",
+   "srcIn": 10.4,
+   "sp": 1,
+   "from_": 668,
+   "dur": 67
+  },
+  {
+   "i": 10,
+   "scene": "S7",
+   "clip": "c05",
+   "srcIn": 15.6,
+   "sp": 1,
+   "from_": 735,
+   "dur": 121
+  },
+  {
+   "i": 11,
+   "scene": "S8",
+   "clip": "c07",
+   "srcIn": 0.0,
+   "sp": 1,
+   "from_": 856,
+   "dur": 78
+  },
+  {
+   "i": 12,
+   "scene": "S8",
+   "clip": "c07",
+   "srcIn": 6.8,
+   "sp": 1,
+   "from_": 934,
+   "dur": 49
+  },
+  {
+   "i": 13,
+   "scene": "S9",
+   "clip": "c06",
+   "srcIn": 0.0,
+   "sp": 1,
+   "from_": 983,
+   "dur": 36
+  },
+  {
+   "i": 14,
+   "scene": "S10",
+   "clip": "c09",
+   "srcIn": 0.0,
+   "sp": 0.25,
+   "from_": 1019,
+   "dur": 46
+  },
+  {
+   "i": 15,
+   "scene": "S10",
+   "clip": "c08",
+   "srcIn": 0.0,
+   "sp": 1,
+   "from_": 1065,
+   "dur": 78
+  },
+  {
+   "i": 16,
+   "scene": "S11",
+   "clip": "c08",
+   "srcIn": 7.2,
+   "sp": 1,
+   "from_": 1143,
+   "dur": 115
+  },
+  {
+   "i": 17,
+   "scene": "S12",
+   "clip": "c10",
+   "srcIn": 0.0,
+   "sp": 1,
+   "from_": 1258,
+   "dur": 349
+  }
+ ]
+}
