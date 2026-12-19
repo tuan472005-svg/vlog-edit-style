@@ -221,6 +221,22 @@
    ]
   },
   {
+   "id": "S10",
+   "ten": "Hỏi từng người",
+   "loi": [
+    [
+     "phung",
+     "Hoàng thượng dặn hỏi từng người. Triệu Quý phi, nương nương đã thấy gì?",
+     "lanh"
+    ],
+    [
+     "tqp",
+     "Vương Quý phi đánh thần thiếp, ngay trước ngai Hoàng hậu!",
+     "khoc"
+    ]
+   ]
+  },
+  {
    "id": "S11",
    "ten": "Bỏ ngang khẩu dụ",
    "loi": [

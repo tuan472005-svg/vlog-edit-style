@@ -54,6 +54,11 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - Phóng ~3 lần (crop dọc từ bản ngang): AI Real-ESRGAN `tools/upscale.py` (realesr-general-x4v3, CPU ~2,3 s/khung với 352×624). **Không** chạy ESRGAN trên ảnh đã thu nhỏ — mặt bị như tranh vẽ.
 - Kích thước crop phải là số chẵn (yuv420) — 351 px gây hình bị xé chéo.
 
+## Phim/truyện có nhiều vai (cập nhật 19/12/2026, "Phượng Khuyết Ký")
+- Phim cung đấu 90 tập dựng từ game → **dùng skill `phim-cung-dau`** (quy trình đầy đủ, giọng, nhạc, intro).
+- **Nhạc phải đổi theo không khí cảnh**, không một bản chạy suốt: gay cấn → nhịp nhanh, trống dồn; nhẹ nhàng → dịu, thưa; bình thường → đều. Đề xuất bảng nhạc theo cảnh và hỏi duyệt.
+- **Tốc độ đọc phải cân giữa các vai**: đo chữ/giây từng vai sau khi lồng. Vai chính không được nhanh hơn hẳn (người dùng chê 4,3 chữ/giây là "quá nhanh, chưa có điểm nhấn"; 2,6 chữ/giây là "chậm"). Mức ổn: 3,0–3,5 chữ/giây; câu đanh đá cần **ngừng trước chữ nhấn**, không phải nói nhanh.
+
 ## 0. Quy trình bắt buộc khi nhận footage
 
 1. `ffprobe` từng file → độ dài, hướng (dọc/ngang), fps, có tiếng nói hay không.

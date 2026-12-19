@@ -1,0 +1,139 @@
+---
+name: phim-cung-dau
+description: Dựng từng tập video "Phượng Khuyết Ký" (phim cung đấu 90 tập) từ lượt chơi thật của game cung đấu — sân khấu 2D của game, người kể ngôi thứ ba, lồng tiếng giọng Nam theo vai, nhạc cổ trang đổi theo cảnh, sticker màu, phụ đề karaoke, SFX tát/khóc/chén vỡ. Dùng khi người dùng nhờ làm tập mới (Tập 2, 3… 90), sửa một tập, đổi giọng/nhạc/nhịp, hoặc nói "làm tiếp phim cung đấu".
+---
+
+# Phim cung đấu "Phượng Khuyết Ký" — quy trình cho cả 90 tập
+
+Dự án mẫu đã giao: `projects/phuong-khuyet-ky-tap-1/` (Tập 1, lượt 1–27, ~5 phút).
+Mọi công cụ nằm trong `projects/phuong-khuyet-ky-tap-1/tools/`. **Tập mới = chép thư mục dự án Tập 1 → `projects/phuong-khuyet-ky-tap-N/`**, thay `kichban.json`, `nhac.json`, `src/daodien.ts`, giữ nguyên phần còn lại.
+Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống ồm, master −14,5 LUFS) theo skill `vlog-edit-style`.
+
+## 0. Quy tắc bắt buộc với người dùng
+- **"Trước khi đưa bản final, hãy hỏi thật kỹ, tuyệt đối không cho bản final khi chưa hỏi hết và được duyệt."** Hỏi bằng AskUserQuestion (có phương án "Đề xuất" kèm lý do), hỏi xong thì làm luôn.
+- Người dùng là đạo diễn cùng Claude; khán giả lướt TikTok/YouTube **không biết nhân vật** → phải có intro giới thiệu.
+- Đây là phim **90 tập**, không phải một video lẻ: mỗi tập phải nối mạch, kết bằng móc sang tập sau, và nhắc "90 tập" trong intro.
+- Kể như **xem phim** (người kể ngôi thứ ba), **không** kiểu xuyên không/"tôi".
+- **Bí mật của GM** trong game không bao giờ lộ trong video; chỉ được gợi mơ hồ ("có kẻ mượn danh nàng", "bạn hay thù?").
+  - Ví dụ Tập 1: Thái hậu + Hoàng thượng gây vô sinh bằng trà Tuyết Sơn; Dao tần mua chuộc Tiền quản sự cắt than; Hoàng hậu gài bẫy chậu than.
+- Không nhân bản giọng diễn viên lồng tiếng có thật.
+- Độ dài: **4–6 phút đều được**, Tập 1 ~5:00. YouTube Shorts tối đa 3 phút → trên YouTube đăng video thường.
+- Nói "đã tạo/cập nhật artifact", không nói "published".
+
+## 1. Lấy dữ liệu tập từ game
+- Game: artifact "Phượng Khuyết Ký" (repo `phuong-khuyet-ky`), dữ liệu lượt ở collection `luot` (`db_list`).
+- Trường cần dùng: `san` (`buoc` = nhịp diễn ai/dien/thoai/doi, `vai` = vị trí), `songHanh` (cảnh song hành), `tenCanh`, `gio`, `nen`, `bienNien`.
+- Mỗi tập = một khoảng lượt (Tập 1 = lượt 1–27). Hỏi người dùng tập này đến lượt nào.
+- Vị trí/tư thế/biểu cảm trong video **chép đúng như app**: SLOT chu-toa, canh-toa, giua-1..5, truoc-*, ngoai-*; tư thế TT; biểu cảm bc.
+
+## 2. Kịch bản (`kichban.json`)
+- Cấu trúc đã duyệt:
+  1. **Hook** 5–8 s: tua nhanh khoảnh khắc mạnh nhất, kèm câu hỏi treo.
+  2. **Intro phim**: bản đồ Tử Cấm Thành → "Triều Đại Khải · Cảnh Hòa năm thứ 5" → thẻ tên phim "PHƯỢNG KHUYẾT KÝ · 90 TẬP · TẬP N" → zoom từng nhân vật (thẻ tên + trống), nữ chính có sticker "⭐ NỮ CHÍNH".
+     - Tập 1: giới thiệu cả 14 người.
+     - Tập sau: đề xuất intro ngắn (tên phim + "Tập trước…" + chỉ giới thiệu nhân vật mới hoặc nhân vật chính của tập), **hỏi người dùng trước**.
+  3. **Truyện**: lượt chính, cắt chi tiết không giúp mạch.
+  4. **3–4 cảnh song hành** ngắn ("⏱️ CÙNG LÚC ĐÓ").
+  5. **Kết**: móc sang tập sau ("TẬP N+1: … 👇", "COMMENT DỰ ĐOÁN 👇").
+- Nhân vật chính:
+  - Nữ chính: Lục Thường tại · Lục Tiểu Vân.
+  - Vương Quý phi: là vai người chơi điều khiển; trình bày là **"Quý phi quyền khuynh"**, không gắn nhãn phản diện.
+  - AI không bao giờ tự viết quyết định của Quý phi.
+- Câu: `[vai, lời, cảm xúc]`. Chữ cần nhấn đánh dấu `*` (vd. `"Hoàng hậu *già *yếu rồi"`): to thêm 5 dB, phụ đề tô hồng, Quý phi được ngừng + kéo chữ trước cụm nhấn.
+- Tránh từ máy đọc sai giọng Nam: "Câm mồm!" bị đọc thành "Cám ơn" → dùng "Ngươi câm miệng cho ta!". Câu cảm thán quá ngắn (≤2 chữ) dễ hỏng → kéo dài thành 4–5 chữ.
+
+## 3. Giọng (đã duyệt: **giọng Nam cho mọi vai**)
+- Bộ `bo_giong.nam` (VieNeu-TTS preset), cao độ tính bằng semitone:
+
+  | Vai | Giọng | Cao độ |
+  |---|---|---|
+  | Người kể (dan) | Thái Sơn | |
+  | Vương Quý phi (vqp) | Thùy Dung | |
+  | Triệu Quý phi (tqp) | Kim Thanh | |
+  | Hoàng hậu (hh) | Thục Đoan | −1 |
+  | Lan phi (lan) | Mỹ Duyên | −1,5 |
+  | Dao tần (dao) | Kim Thanh | +2 |
+  | Lục Tiểu Vân (van) | Mỹ Duyên | |
+  | Thẩm Lệ (thamle) | Thục Đoan | +1,5 |
+  | Phùng (phung) | Đức Trí | +4 |
+  | Giang Phúc (giangphuc) | Thái Sơn | +3 |
+  | Hoàng thượng (ht) | Adam | −1 |
+  | Ba Đức (badu) | Minh Triết | +3 |
+  | Tiền quản sự (tienquansu) | Adam | +2 |
+  | Tiểu Bảo (tieubao) | Đức Trí | +6 |
+
+- Lồng: `BO=nam SO_BAN=5 NGUONG=0.08 python3 tools/long_tieng.py kichban.json out/a_tho [S7_0,S4_0]`.
+  - Mỗi câu đọc K lần, chọn bản rõ chữ nhất, rồi bản lên xuống giọng nhiều nhất.
+  - Whisper nghe giọng Nam sai ("tr" → "ch"), nên điểm rõ ~0,8 vẫn chấp nhận; dưới 0,6 thì đọc lại hoặc đổi chữ.
+- **Cân nhịp (góp ý 19/12/2026):** Quý phi từng đọc 4,3 chữ/giây, "quá nhanh, chưa có điểm nhấn", trong khi vai khác 2,6–3,2 chữ/giây, "hơi chậm".
+  - Bắt buộc chạy `python3 tools/rut_nhip.py out/a_tho public/a_final kichban.json`. Script đưa từng câu về tốc độ mục tiêu.
+  - Quý phi: 2,75–3,25 chữ/giây, không nén lặng, ngừng 0,17 s trước cụm nhấn, cụm nhấn đọc chậm còn ×0,88.
+  - Vai khác: 3,1–3,6 chữ/giây, nén lặng trong câu >0,5 s còn 0,4 s.
+  - Giới hạn tăng tốc ×1,25 (câu khóc ×1,15) để tiếng không méo.
+  - Sau khi chạy: đo lại chữ/giây theo vai. Không vai nào được lệch hẳn nhóm.
+- Cảm xúc (`cam_xuc`): `danh`/`quat` (đanh đá, quát: nhanh, cao, to, nhiệt 1,0), `doa` (dọa: trầm, chậm), `mia`, `lanh`, `sau`, `khoc`, `thi` (thì thầm), `xuong` (thái giám xướng), `ke`/`kephim` (người kể).
+
+## 4. Nhạc — **đổi theo cảnh, không một bản chạy suốt** (góp ý 19/12/2026)
+- Chất nhạc đã duyệt: **cổ trang cung đấu**.
+  - Ngũ cung D-F-G-A-C.
+  - Nhạc cụ: đàn tranh, nhị, sáo, trống trận, mõ, chũm chọe, cồng, pad.
+  - Gay cấn → nhịp nhanh, trống dồn; nhẹ nhàng → dịu, thưa; bình thường → đều.
+- `nhac.json` của từng tập ghi đoạn nhạc theo mốc thoại: `{"tu": "T:S4_0:-0.6", "kieu": "cang", "a": 0.15, "b": 0.55}` (a→b là cường độ tăng dần).
+- Các kiểu:
+
+  | Kiểu | Nhịp | Dùng cho |
+  |---|---|---|
+  | `gaycan` | 138 BPM | hook, sau cú tát |
+  | `hungtrang` | 80 | intro phim |
+  | `cang` | 104, tăng dần | đối đầu dồn tới cao trào |
+  | `trangnghiem` | 66 | khẩu dụ, nghi lễ |
+  | `bian` | 88 | cảnh thường, hơi bí ẩn |
+  | `utoi` | 96, dồn dần | âm mưu, đe dọa |
+  | `diunhe` | 72, không trống | cảnh dịu, che chở |
+  | `treo` | 70 | kết lửng lơ |
+
+- Bảng Tập 1 đã duyệt: hook gaycan → intro hungtrang → Khôn Ninh cang tăng dần → tát → gaycan → khẩu dụ trangnghiem → song hành bian → Trữ Tú utoi dồn dần → Diên Hy diunhe → kết treo. **Tập mới: đề xuất bảng nhạc theo cảnh và hỏi duyệt.**
+- Tạo nhạc:
+  ```bash
+  python3 tools/nhac_cung.py nhac.json src/loi.json src/thoigian.ts public/s/nhac_moi.wav
+  ```
+  Sau đó chỉnh về −16 LUFS với `alimiter=limit=0.89` → `public/s/nhac.wav`.
+- Kiểm tra phổ chống ồm: dưới 150 Hz ≲ 15–20%, 2–6 kHz ≥ 12%. Bản đầu bị 43% trầm, 3% sáng → phải cắt trống, thêm chũm chọe, shelf +5 dB ở 3,5 kHz, −4,5 dB ở 250 Hz.
+- Độ to trong video (`Tap1.tsx` → `amNhac`): hook 0,6; intro 0,5; thân bài 0,36; dưới lời còn 0,13–0,2. Lặng một nhịp sau cú tát, hạ sau chén vỡ, mờ dần 1,5 s cuối.
+
+## 5. Hình (Remotion, 1080×1920, 30 fps)
+- `src/thoigian.ts`: dòng thời gian bám độ dài thật của giọng.
+  - Mốc: `T` = đầu câu, `E` = cuối câu, `W` = lúc nói tới một chữ.
+  - `NGHI` = nghỉ thêm sau câu. Mặc định giữa câu 0,3 s, giữa cảnh 0,5 s; thẻ tên phim 1,8; sau cú tát 1,7; chén vỡ 1,3.
+- `src/daodien.ts`: các shot.
+  - Loại shot: `loai: 'bando'` cho bản đồ; `nen.loai: 'phong'` = phòng không có phượng tọa (Nội Vụ Phủ, Ngự Thiện Phòng).
+  - Nhịp diễn `nhip` bám `T/E/W`; máy `cam` zoom ≤1,2.
+  - Sticker 2–4 chữ + emoji, rung máy `LAC`, chớp trắng `CHOP`.
+  - Thẻ nhân vật `THE_TEN`, thẻ tên phim `TUA_DE`.
+- `src/Tap1.tsx`:
+  - Nhãn "PHƯỢNG KHUYẾT KÝ · TẬP N" + 📍 địa điểm · giờ.
+  - Phụ đề karaoke: chip tên vai, chữ đang nói vàng, chữ nhấn hồng.
+- Kiểm tra trước khi render:
+  - `node stills.mjs <khung…>` → ghép contact sheet, soát sticker đè mặt, thẻ chồng nhau, người chụm.
+  - `W(...)` tìm chữ theo tiền tố có dấu, sai chữ là rơi về đầu câu → thẻ hiện sớm.
+- Render: `npx remotion render … --concurrency=4` (máy 4 nhân, đặt cao hơn sẽ lỗi), khoảng 30 phút cho 5 phút video.
+
+## 6. Âm thanh & master
+- SFX:
+  - Tát (`sfx_tat_manh`) và khóc thật (`sfx_khoc1-3`): CC0, FSD50K.
+  - Trống, chén vỡ, hộp gỗ, bạc: `tools/sfx_moi.py`.
+  - Pop/whoosh/sparkle/chiêng/cửa/bước chân/bút: các file sẵn trong `public/s`.
+- Master:
+  - Tách tiếng, tăng gain về −14,5 LUFS, dùng `alimiter=limit=0.72`.
+  - Ghép lại AAC 192k, `+faststart`.
+  - Kiểm tra: tích hợp −14,5 ±0,5 LUFS, đỉnh ≤ −1 dB.
+  - Đo từng đoạn: hook, intro, thân bài lệch nhau ≤1,5 LU.
+- Video ~100 MB, vượt giới hạn GitHub → không commit file mp4. Giao bằng SendUserFile từ `out/` (đã gitignore).
+
+## 7. Lệnh nhanh (trong thư mục tập)
+```bash
+BO=nam SO_BAN=5 NGUONG=0.08 python3 tools/long_tieng.py kichban.json out/a_tho
+python3 tools/rut_nhip.py out/a_tho public/a_final kichban.json
+python3 tools/nhac_cung.py nhac.json src/loi.json src/thoigian.ts public/s/nhac_moi.wav
+tools/dung.sh            # render + master -> out/tap1.mp4
+```

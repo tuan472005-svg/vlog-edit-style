@@ -3,20 +3,24 @@
 set -euo pipefail
 SKILL=../../.claude/skills/vlog-edit-style/tools
 mkdir -p public/a public/s out
-# 1. Nhạc + SFX tổng hợp (tát mạnh và tiếng khóc thật CC0 nằm sẵn trong public/s, không bị ghi đè) (am_thanh.py có seed cố định -> ra y hệt). Nhạc nâng lên -15,8 LUFS, chặn đỉnh -1 dB.
-python3 tools/am_thanh.py public/s 300
+# 1. SFX tổng hợp (tát mạnh và tiếng khóc thật CC0 nằm sẵn trong public/s, không bị ghi đè; am_thanh.py có seed cố định -> ra y hệt).
+python3 tools/am_thanh.py public/s 10      # chỉ để tạo các SFX tổng hợp; nhạc nền làm ở bước 2b
 # pop/whoosh/swoosh/sparkle lấy từ sfx2.py của dự án giong-co-vs-giong-bung (impact của nó bị thay ngay sau)
 sed "s#OUT='[^']*'#OUT='public/s/'#" ../giong-co-vs-giong-bung/tools/sfx2.py | python3 -
 python3 $SKILL/impact_tight.py public/s/sfx_impact.wav
 # trống thẻ nhân vật, chén sứ vỡ, hộp gỗ, bạc leng keng (seed cố định)
 python3 tools/sfx_moi.py public/s
-ffmpeg -v error -y -i public/s/nhac.wav -af "volume=2.8dB,alimiter=limit=0.89:attack=3:release=60:level=false" -ar 48000 public/s/nhac_n.wav && mv public/s/nhac_n.wav public/s/nhac.wav
 # 2. Giọng: bản final dùng public/a_final (giọng Nam toàn bộ, đã rút nhịp). public/a_bac, public/a_nam là bản nháp v2 (kịch bản cũ storyboard/kichban_v2.json).
-#    Lồng lại bản final: BO=nam SO_BAN=5 NGUONG=0.08 python3 tools/long_tieng.py kichban.json out/a_tho && python3 tools/rut_nhip.py out/a_tho public/a_final
+#    Bản thô đã chọn nằm ở public/a_tho; cân nhịp theo vai: python3 tools/rut_nhip.py public/a_tho public/a_final kichban.json
+#    Lồng lại từ đầu: BO=nam SO_BAN=5 NGUONG=0.08 python3 tools/long_tieng.py kichban.json public/a_tho
 #    Đọc lại vài câu: BO=bac SO_BAN=8 python3 tools/long_tieng.py kichban.json public/a_bac S7_0,S2_0
 #    Thử giọng cho một câu: python3 tools/long_tieng.py kichban.json public/a_vc --thu S4_1 "Mỹ Duyên,Thục Đoan:1.5"
 BO=${BO:-final}
 rm -f public/a/*.wav; cp public/a_$BO/*.wav public/a/; cp public/a_$BO/loi.json src/loi.json
+# 2b. Nhạc cổ trang đổi theo cảnh (nhac.json), chuẩn -16 LUFS
+python3 tools/nhac_cung.py nhac.json src/loi.json src/thoigian.ts public/s/nhac_moi.wav
+G=$(python3 -c "import soundfile as sf,pyloudnorm as p;x,r=sf.read('public/s/nhac_moi.wav');print(round(-16-p.Meter(r).integrated_loudness(x),2))")
+ffmpeg -v error -y -i public/s/nhac_moi.wav -af "volume=${G}dB,alimiter=limit=0.89:attack=3:release=60:level=false" -ar 48000 public/s/nhac.wav
 # 3. Hình + tiếng (mix thô)
 npx remotion render src/index.ts Tap1 out/tap1_raw.mp4 --browser-executable=/opt/pw-browsers/chromium --concurrency=4 --crf=18 --audio-bitrate=320k
 # 4. Master tiếng: -14,5 LUFS, alimiter 0,72 -> true peak <= -1 dBTP sau AAC
