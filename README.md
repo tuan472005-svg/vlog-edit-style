@@ -8,6 +8,7 @@ Skill cho Claude Code: phong cách edit video ngắn dọc (TikTok/Reels/Shorts 
 - `.claude/skills/vlog-edit-style/templates/StickerStyle-example.tsx`: kiểu sticker màu + subtitle karaoke (mặc định hiện tại)
 - `.claude/skills/vlog-edit-style/tools/`: tạo nhạc lo-fi, bộ SFX, AI upscale
 - `projects/giong-co-vs-giong-bung/`: project hoàn chỉnh (storyboard, code dựng, nhạc, SFX, script)
+- `content-app/`: app **Kho content** – phiếu quay mỗi ngày, lịch 4 mảng, kho tham khảo, số liệu (xem `content-app/README.md`)
 
 Mở phiên Claude Code với repo này là skill tự được nạp.
 

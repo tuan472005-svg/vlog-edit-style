@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kho content Anh Quân</title>
+<meta name="claude:search" content="Ứng dụng kho content cho một kênh TikTok cá nhân của MC kiêm hướng dẫn viên du lịch: mỗi ngày một phiếu quay gồm 2 câu hook, câu thương hiệu, dàn ý 3 phần, cách quay, caption và hashtag. Có lịch 4 mảng nội dung, kho video tham khảo có chấm điểm, kho ý tưởng, săn xu hướng, ô nhập số liệu tuần và tiến độ follower. Giao diện kiểu sticker màu vàng viền đen, dùng trên điện thoại. Còn gọi là content calendar, content planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#f4f1ea);--mute:light-dark(#5d584f,#b8b1a5);
+--card:light-dark(#ffffff,#1f1e1c);--soft:light-dark(#f6f2e7,#2a2825);--line:light-dark(#141414,#5a554c);--shadow:light-dark(#141414,#000000);
+--band:light-dark(#FFD21F,#221e09);--bandink:light-dark(#141414,#FFD21F);
+--y:#FFD21F;--pk:#FF4F9A;--cy:#22C7F0;--rd:#D93A2B;--ok:light-dark(#11804a,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.chip,.tab,.big{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif}
+h2{font-size:clamp(26px,5.5vw,38px);line-height:1.08;margin:.2em 0 .4em}
+h3{font-size:18px;margin:1.3em 0 .4em;line-height:1.2}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{resize:vertical}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.top{background:var(--band);color:var(--bandink);padding:14px max(16px,env(safe-area-inset-left,0px)) 14px;border-bottom:3px solid var(--shadow)}
+.top .row{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(24px,5vw,34px);margin:0;line-height:1}
+.top .who{font-size:14px;font-weight:600;opacity:.85;flex:1 1 220px}
+claude-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--band);border-top:3px solid var(--shadow);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{border:0;background:none;min-height:56px;font-weight:800;font-size:15px;line-height:1.1;color:var(--bandink);padding:6px 2px;cursor:pointer}
+.tab[aria-current=page]{background:var(--shadow);color:var(--y)}
+@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(5,auto);justify-content:center;gap:6px;padding:8px;border-top:0;border-bottom:3px solid var(--shadow)}.tab{min-height:44px;padding:6px 18px;border-radius:999px;font-size:17px}}
+main{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.view[hidden]{display:none}
+.card{background:var(--card);border:3px solid var(--line);box-shadow:6px 6px 0 var(--shadow);border-radius:20px;padding:18px clamp(16px,3vw,28px) 22px}
+.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;font-weight:800;font-size:16px;line-height:1.2;padding:4px 14px;border:2px solid #141414;border-radius:999px;background:var(--pc);color:var(--pt);transform:rotate(-2deg);box-shadow:3px 3px 0 #141414}
+.p-mc{--pc:#FFD21F;--pt:#141414}.p-kai{--pc:#22C7F0;--pt:#141414}.p-vlog{--pc:#FF4F9A;--pt:#141414}.p-bac{--pc:#D93A2B;--pt:#ffffff}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--pc);border:2px solid #141414;flex:none;vertical-align:-2px}
+.fmt{font-weight:600;color:var(--mute);font-size:15px}
+.hooks{display:grid;gap:10px}
+.hook{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:17px;line-height:1.4;min-height:44px}
+.hook b{font-size:13px;color:var(--mute)}
+.hook.on{background:var(--y);color:#141414;border-color:#141414;box-shadow:3px 3px 0 #141414}
+.hook.on b{color:#141414}
+.slogan{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;line-height:1.25;margin:0;padding:10px 14px;border-left:6px solid var(--pc,#FFD21F);background:var(--soft);border-radius:0 12px 12px 0}
+.outline{padding-left:1.3em;margin:0}.outline>li{margin:.5em 0}.outline>li>b{font-size:17px}
+.outline ul{margin:.2em 0 0;padding-left:1.1em}.outline ul li{margin:.15em 0}
+.cap{background:var(--soft);padding:10px 14px;border-radius:12px;margin:0}
+.tags{color:var(--mute);font-weight:600;font-size:15px}
+.src{margin:0;padding-left:1.2em;font-size:15px}
+.why{font-size:15px;color:var(--mute);border-top:2px dashed var(--line);padding-top:10px;margin-top:16px}
+.daybar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.daybar>div{flex:1;text-align:center}
+.dlabel{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+.dsub{font-size:14px;color:var(--mute);font-weight:600}
+.nav-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:28px;line-height:1;cursor:pointer;flex:none}
+.btn{border:2px solid #141414;background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--shadow)}
+.btn.main{background:var(--y);color:#141414}
+.btn.pink{background:var(--pk);color:#141414}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.panel{background:var(--soft);border-radius:18px;padding:14px 16px 16px;margin-top:16px}
+.panel>h3:first-child{margin-top:0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 90px;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;font-weight:700;cursor:pointer;padding:6px 12px}
+.seg button[aria-pressed=true]{background:#141414;color:var(--y);border-color:#141414}
+.small{font-size:14px;color:var(--mute);margin:.6em 0 0}
+.aiout{margin-top:12px;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:12px 14px;white-space:pre-wrap}
+.aiout[hidden]{display:none}
+.empty{text-align:center;padding:26px 8px}
+.empty .big{font-size:28px;font-weight:800;line-height:1.15;margin:0 0 8px}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.head p{margin:0;color:var(--mute);font-weight:600}
+.week{margin:18px 0 8px;font-weight:800;font-family:"Baloo 2",sans-serif;font-size:19px}
+.days{display:grid;gap:8px}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:56px}
+.day.today{box-shadow:4px 4px 0 var(--shadow);border-width:3px}
+.day .wd{font-weight:800;font-family:"Baloo 2",sans-serif;line-height:1.05;font-size:17px}
+.day .wd small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:13px;color:var(--mute)}
+.day .tt{display:flex;gap:8px;align-items:flex-start}
+.day .tt span{font-weight:600;line-height:1.3}
+.day .tt em{color:var(--mute);font-style:normal}
+.tag{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;border:2px solid var(--line);white-space:nowrap}
+.tag.shot{background:var(--cy);color:#141414;border-color:#141414}.tag.posted{background:#141414;color:var(--y);border-color:#141414}
+.subs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.subs button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;min-height:44px;padding:6px 16px;font-weight:700;cursor:pointer}
+.subs button[aria-pressed=true]{background:var(--y);color:#141414;border-color:#141414}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.form{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 16px 16px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:0 12px}
+.list{display:grid;gap:12px;margin-top:12px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.item .top2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.item p{margin:.4em 0}
+.score{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;line-height:1;background:#141414;color:var(--y);border-radius:12px;padding:6px 10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;font-family:"Baloo 2",sans-serif;font-size:18px;min-height:44px;display:flex;align-items:center;gap:10px}
+.topics{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.topics li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--soft);padding-top:6px}
+.topics li span{line-height:1.35}
+.topics li small{display:block;color:var(--mute)}
+.used{text-decoration:line-through;opacity:.6}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:stretch}
+.kpi{background:var(--y);color:#141414;border:3px solid #141414;border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:16px 18px}
+.kpi .big{font-size:clamp(44px,10vw,64px);font-weight:800;line-height:1}
+.kpi p{margin:.3em 0}
+.meter{height:18px;border:2px solid #141414;border-radius:999px;background:#fff;overflow:hidden;margin:10px 0}
+.meter span{display:block;height:100%;background:#141414;border-radius:999px;min-width:6px}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:72px 72px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.step .bt{height:12px}
+.bt{display:block;height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bt span{display:block;height:100%;background:var(--ink);border-radius:999px}
+.step.done .bt span{background:var(--ok)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bl{display:flex;gap:8px;align-items:center;font-weight:600}
+.bv{font-weight:700;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+td.n{font-variant-numeric:tabular-nums}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.persona{border:3px solid #141414;border-radius:20px;padding:16px 18px;background:var(--pc);color:var(--pt);box-shadow:6px 6px 0 var(--shadow)}
+.persona h2{margin:.1em 0}.persona p{margin:.4em 0}
+.persona ul{margin:.4em 0;padding-left:1.2em}
+.rules{display:grid;gap:10px;padding:0;list-style:none}
+.rules li{background:var(--soft);border-radius:14px;padding:10px 14px}
+.weekrot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekrot div{border:2px solid #141414;border-radius:12px;background:var(--pc);color:var(--pt);padding:8px 4px;text-align:center;font-weight:700;font-size:13px;line-height:1.2}
+.weekrot b{display:block;font-family:"Baloo 2",sans-serif;font-size:17px}
+@media(max-width:520px){.weekrot{grid-template-columns:repeat(4,minmax(0,1fr))}.step{grid-template-columns:70px 66px minmax(0,1fr);row-gap:0}.step .st{grid-column:1/-1}.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#141414;color:var(--y);padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;max-width:min(92vw,460px);text-align:center}
+.toast[hidden]{display:none}
+.ai[hidden]{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <claude-header>
+      <h1>Kho content</h1>
+      <div class="who">Anh Quân · MC &nbsp;|&nbsp; Kai · Tour guide</div>
+    </claude-header>
+  </div>
+</header>
+<nav class="tabs" aria-label="Các mục">
+  <button class="tab" data-view="hom-nay">Hôm nay</button>
+  <button class="tab" data-view="lich">Lịch</button>
+  <button class="tab" data-view="kho">Kho</button>
+  <button class="tab" data-view="so-lieu">Số liệu</button>
+  <button class="tab" data-view="thuong-hieu">Thương hiệu</button>
+</nav>
+
+<main>
+<!-- HÔM NAY -->
+<section class="view" id="v-hom-nay">
+  <div class="daybar">
+    <button id="prev" class="nav-btn" aria-label="Ngày trước">‹</button>
+    <div><div id="dlabel" class="dlabel">Hôm nay</div><div id="dsub" class="dsub"></div></div>
+    <button id="next" class="nav-btn" aria-label="Ngày sau">›</button>
+  </div>
+  <article id="card" class="card" aria-live="polite"></article>
+  <div class="acts" id="acts">
+    <button id="cp-script" class="btn main">Copy kịch bản</button>
+    <button id="cp-cap" class="btn">Copy caption</button>
+    <button id="ai-hook" class="btn pink ai" hidden>Gợi ý 2 hook khác</button>
+  </div>
+  <div id="ai-hook-out" class="aiout" hidden></div>
+  <div class="panel">
+    <h3>Trạng thái video</h3>
+    <div class="seg" id="st-seg">
+      <button data-st="todo" aria-pressed="false">Chưa quay</button>
+      <button data-st="shot" aria-pressed="false">Đã quay</button>
+      <button data-st="posted" aria-pressed="false">Đã đăng</button>
+    </div>
+    <label for="note">Ghi chú của bạn (tự lưu)</label>
+    <textarea id="note" rows="3" placeholder="Câu chốt nghĩ ra lúc quay, chỗ muốn sửa…"></textarea>
+    <p id="dbnote" class="small">Đang kết nối dữ liệu…</p>
+  </div>
+</section>
+
+<!-- LỊCH -->
+<section class="view" id="v-lich" hidden>
+  <div class="head"><h2>Lịch quay</h2><p>Mỗi tuần: MC 3 · Kai 2 · Vlog 1 · Bác 1</p></div>
+  <div id="plan-list"></div>
+</section>
+
+<!-- KHO -->
+<section class="view" id="v-kho" hidden>
+  <div class="head"><h2>Kho content</h2><p>Góp nhặt, chấm điểm, chuyển thể</p></div>
+  <div class="subs" role="group" aria-label="Mục trong kho">
+    <button data-sub="refs" aria-pressed="true">Video tham khảo</button>
+    <button data-sub="gen" aria-pressed="false">Tạo phiếu</button>
+    <button data-sub="ideas" aria-pressed="false">Ý tưởng</button>
+    <button data-sub="trends" aria-pressed="false">Xu hướng</button>
+  </div>
+
+  <div id="b-refs" class="sub">
+    <div class="grid2">
+      <form id="ref-form" class="form">
+        <h3>Thêm video tham khảo</h3>
+        <label for="r-url">Link video</label>
+        <input id="r-url" type="url" inputmode="url" placeholder="https://www.tiktok.com/@…">
+        <div class="row2">
+          <div><label for="r-src">Nguồn</label>
+            <select id="r-src"><option>TikTok Việt Nam</option><option>TikTok thế giới</option><option>YouTube</option><option>Facebook</option><option>Khác</option></select></div>
+          <div><label for="r-p">Mảng</label>
+            <select id="r-p"><option value="mc">MC</option><option value="kai">Tour guide</option><option value="vlog">Vlog</option><option value="bac">Bác Hồ</option></select></div>
+        </div>
+        <label for="r-hook">Câu hook của video (ghi lại nguyên văn)</label>
+        <input id="r-hook" type="text" placeholder="Câu mở đầu 3 giây đầu">
+        <label for="r-why">Vì sao video này hay?</label>
+        <textarea id="r-why" rows="2" placeholder="Cách mở, nhịp, chữ trên màn hình, cảm xúc…"></textarea>
+        <h3>Chấm điểm (1 = yếu, 5 = rất mạnh)</h3>
+        <div class="row2">
+          <div><label for="r-h">Hook 3 giây</label><select id="r-h"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="r-g">Giữ chân</label><select id="r-g"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="r-t">Hợp thương hiệu</label><select id="r-t"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="r-d">Dễ làm lại</label><select id="r-d"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        </div>
+        <p class="small">Điểm /100 = Hook 35% + Giữ chân 25% + Hợp thương hiệu 25% + Dễ làm lại 15%.</p>
+        <div class="btns"><button class="btn main" type="submit">Lưu vào kho</button></div>
+      </form>
+      <div>
+        <h3>Đã góp nhặt <span id="ref-count"></span></h3>
+        <div id="ref-list" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="b-gen" class="sub" hidden>
+    <div class="grid2">
+      <form id="gen-form" class="form">
+        <h3>Tạo phiếu quay bằng Claude</h3>
+        <div class="row2">
+          <div><label for="g-p">Mảng</label>
+            <select id="g-p"><option value="mc">MC Anh Quân</option><option value="kai">Tour guide Kai</option><option value="vlog">Daily vlog</option><option value="bac">100 bài học theo Bác</option></select></div>
+          <div><label for="g-f">Dạng</label><select id="g-f"></select></div>
+        </div>
+        <label for="g-topic">Chủ đề, ý tưởng hoặc video tham khảo</label>
+        <textarea id="g-topic" rows="4" placeholder="Ví dụ: Ngọ Môn và Đoan Môn khác nhau thế nào; hoặc dán link + mô tả video bạn muốn chuyển thể"></textarea>
+        <label for="g-date">Dự định quay ngày</label>
+        <input id="g-date" type="date">
+        <div class="btns"><button id="g-go" class="btn main ai" type="submit" hidden>Tạo phiếu</button></div>
+        <p id="g-off" class="small">Tạo phiếu bằng Claude chỉ chạy khi mở app trong Claude. Phiếu cho những ngày chưa có cũng được tạo tự động mỗi sáng.</p>
+      </form>
+      <div>
+        <div id="g-out"></div>
+        <div id="g-save" class="btns" hidden>
+          <button id="g-save-day" class="btn main">Lưu vào ngày đã chọn</button>
+          <button id="g-save-idea" class="btn">Cất vào kho ý tưởng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="b-ideas" class="sub" hidden>
+    <h3>Ý tưởng đã cất</h3>
+    <div id="idea-list" class="list"></div>
+    <h3>Ngân hàng chủ đề</h3>
+    <p class="small">Chủ đề đã thành phiếu bị gạch ngang. Bấm “Tạo phiếu” để Claude viết phiếu từ chủ đề đó.</p>
+    <div id="topic-bank"></div>
+  </div>
+
+  <div id="b-trends" class="sub" hidden>
+    <div class="form">
+      <h3>Săn xu hướng TikTok tuần này</h3>
+      <p>Claude tìm trên web các dạng video và chủ đề đang lên ở Việt Nam và thế giới, liên quan tới MC, luyện giọng, hướng dẫn viên, văn hoá Việt, rồi gợi ý cách áp dụng cho kênh.</p>
+      <div class="btns"><button id="t-go" class="btn main ai" hidden>Tìm xu hướng</button></div>
+      <p id="t-off" class="small">Chỉ chạy khi mở app trong Claude.</p>
+    </div>
+    <div id="trend-out" class="list"></div>
+    <h3>Từ khoá tự tìm trên TikTok mỗi tuần</h3>
+    <div id="kw"></div>
+  </div>
+</section>
+
+<!-- SỐ LIỆU -->
+<section class="view" id="v-so-lieu" hidden>
+  <div class="head"><h2 id="s-title">Tiến độ follower</h2><p>Nhập số liệu mỗi tuần</p></div>
+  <div class="hero">
+    <div class="kpi" id="kpi"></div>
+    <div class="form"><h3>Các mốc đề xuất</h3><div id="steps" class="steps"></div>
+      <p class="small">Mốc 50.000 và 100.000 là mục tiêu của bạn; các mốc giữa là lộ trình mình đề xuất (tăng nhanh dần, vì follower TikTok thường tăng theo vài video bùng nổ).</p></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <form id="w-form" class="form">
+      <h3>Cập nhật follower</h3>
+      <div class="row2">
+        <div><label for="w-date">Ngày</label><input id="w-date" type="date"></div>
+        <div><label for="w-tt">TikTok</label><input id="w-tt" type="number" inputmode="numeric" min="0" placeholder="134"></div>
+        <div><label for="w-fb">Facebook</label><input id="w-fb" type="number" inputmode="numeric" min="0" placeholder="1000"></div>
+      </div>
+      <div class="btns"><button class="btn main" type="submit">Lưu</button></div>
+    </form>
+    <form id="v-form" class="form">
+      <h3>Số liệu một video (xem trong TikTok Analytics)</h3>
+      <label for="v-date">Video ngày</label><select id="v-date"></select>
+      <div class="row2">
+        <div><label for="v-views">Lượt xem</label><input id="v-views" type="number" inputmode="numeric" min="0"></div>
+        <div><label for="v-watch">Xem TB (giây)</label><input id="v-watch" type="number" inputmode="decimal" min="0" step="0.1"></div>
+        <div><label for="v-comp">Xem hết (%)</label><input id="v-comp" type="number" inputmode="decimal" min="0" max="100" step="0.1"></div>
+        <div><label for="v-fol">Follow mới</label><input id="v-fol" type="number" inputmode="numeric" min="0"></div>
+        <div><label for="v-like">Thích</label><input id="v-like" type="number" inputmode="numeric" min="0"></div>
+        <div><label for="v-cmt">Bình luận</label><input id="v-cmt" type="number" inputmode="numeric" min="0"></div>
+        <div><label for="v-share">Chia sẻ</label><input id="v-share" type="number" inputmode="numeric" min="0"></div>
+        <div><label for="v-save">Lưu</label><input id="v-save" type="number" inputmode="numeric" min="0"></div>
+      </div>
+      <div class="btns"><button class="btn main" type="submit">Lưu số liệu</button></div>
+    </form>
+  </div>
+  <h3>Theo mảng</h3>
+  <div class="grid2">
+    <div class="form"><h3>Lượt xem trung bình</h3><div id="bars-v" class="bars"></div></div>
+    <div class="form"><h3>Follow mới trên 1.000 lượt xem</h3><div id="bars-f" class="bars"></div></div>
+  </div>
+  <h3>Các video đã nhập</h3>
+  <div class="scroll"><table class="stack" id="vtable"><thead><tr><th>Ngày</th><th>Mảng</th><th>Video</th><th>Xem</th><th>Xem hết</th><th>Follow</th></tr></thead><tbody></tbody></table></div>
+  <div class="panel">
+    <h3>Nhận xét tuần của Claude</h3>
+    <p class="small">Đọc số liệu bạn đã nhập, chỉ ra mảng và kiểu hook đang hiệu quả, việc nên làm tuần tới.</p>
+    <div class="btns"><button id="rv-go" class="btn main ai" hidden>Phân tích tuần này</button></div>
+    <div id="rv-out" class="aiout" hidden></div>
+  </div>
+</section>
+
+<!-- THƯƠNG HIỆU -->
+<section class="view" id="v-thuong-hieu" hidden>
+  <div class="head"><h2>Một kênh, hai vai “người dẫn”</h2><p>Trên sân khấu là Anh Quân, khi dẫn đoàn là Kai</p></div>
+  <div class="brand-grid">
+    <div class="persona p-mc">
+      <h2>MC Anh Quân</h2>
+      <p><b>“Mình là Anh Quân – MC năng lượng nhất Việt Nam!”</b><br>Nói ngay sau câu hook, mọi video MC, vlog, Bác.</p>
+      <p><b>Năng lượng nghĩa là:</b></p>
+      <ul><li>Giọng nói rõ ràng</li><li>Đôi mắt biết cười</li><li>Không bao giờ mệt</li><li>Kết nối, tương tác với khán giả</li><li>Nhận xét hài hước, không vô duyên</li></ul>
+      <p><b>Người xem:</b> người mới vào nghề MC và người đang tìm thuê MC (sự kiện, gameshow, Year End Party, tất niên).</p>
+      <p><b>Tinh thần tham khảo:</b> Trấn Thành, Thanh Thanh Huyền, MC đêm Countdown.</p>
+    </div>
+    <div class="persona p-kai">
+      <h2>Tour guide Kai</h2>
+      <p><b>“Mình là Kai – tour guide chân thành nhất Việt Nam.”</b><br>Nói ngay sau câu hook, mọi video Sổ tay Kai.</p>
+      <p><b>Chân thành nghĩa là:</b></p>
+      <ul><li>Kể những câu chuyện chưa ai kể</li><li>Giải thích đúng, có nguồn, dám sửa thông tin sai</li><li>Tôn trọng văn hoá, không phán xét</li></ul>
+      <p><b>Sổ tay Kai:</b> một khái niệm văn hoá Việt (của hồi môn, vu quy, vàng mã…) → nghĩa đúng → câu tiếng Anh để nói với khách → một chạm chân thành.</p>
+      <p><b>Người xem:</b> hướng dẫn viên, sinh viên du lịch, nhà tuyển dụng. Khách inbound, tiếng Anh, phố cổ Hà Nội.</p>
+    </div>
+  </div>
+
+  <h3>Lịch tuần</h3>
+  <div class="weekrot">
+    <div class="p-mc"><b>T2</b>MC · bài luyện nói</div>
+    <div class="p-kai"><b>T3</b>Sổ tay Kai</div>
+    <div class="p-mc"><b>T4</b>MC · shadowing</div>
+    <div class="p-kai"><b>T5</b>Sổ tay Kai</div>
+    <div class="p-mc"><b>T6</b>MC · dẫn thử</div>
+    <div class="p-vlog"><b>T7</b>Một ngày của mình</div>
+    <div class="p-bac"><b>CN</b>Bài học theo Bác</div>
+  </div>
+
+  <h3>Khung một video (45–75 giây)</h3>
+  <ul class="rules">
+    <li><b>0–3 giây · Hook:</b> một câu gây tò mò hoặc chạm nỗi đau. Chữ to trên màn hình.</li>
+    <li><b>3–6 giây · Câu thương hiệu:</b> nói đúng nguyên văn, cùng một động tác tay mỗi lần để thành dấu hiệu nhận diện.</li>
+    <li><b>Thân bài 3 phần:</b> chỉ nói theo ý chính trong phiếu, không đọc thuộc.</li>
+    <li><b>Kết:</b> một câu hỏi để người xem bình luận, hoặc lời mời nhắn tin (với video dành cho người thuê MC).</li>
+  </ul>
+
+  <h3>Quy tắc từng dạng</h3>
+  <ul class="rules">
+    <li><b>Shadowing:</b> khung clip gốc ở trên, bạn ở dưới, nói lại đúng tông giọng. Ưu tiên tính năng Duet/Stitch của TikTok. Clip gốc tối đa khoảng 10 giây, ghi rõ nguồn trên màn hình. Luôn kết bằng “điều mình học được”.</li>
+    <li><b>Dẫn thử chương trình:</b> chọn tình huống người thuê MC thật sự cần (Year End Party, tất niên, gameshow, khai trương, đám cưới). Mặc như đi show, cầm mic.</li>
+    <li><b>Sổ tay Kai:</b> nghĩa đúng, có nguồn → câu tiếng Anh mẫu (phụ đề Anh–Việt) → chạm chân thành. Không bịa giai thoại, không bịa lời khách.</li>
+    <li><b>100 bài học theo Bác:</b> chỉ dùng câu nói, câu chuyện có nguồn chính thống; tra nguyên văn trong <i>Hồ Chí Minh Toàn tập</i> (NXB Chính trị quốc gia Sự thật) trước khi quay. Giọng ấm, trang trọng, không đùa cợt, không gắn quảng cáo. Không bắt buộc ra mỗi ngày.</li>
+    <li><b>Daily vlog:</b> 15–25 cảnh ngắn có giờ trong ngày, gửi toàn bộ clip thô để Claude dựng theo phong cách sticker màu đã duyệt.</li>
+  </ul>
+
+  <h3>Không làm</h3>
+  <ul class="rules"><li>Bóng đá · hài vô duyên · chê bai người khác · drama. Đi lên từ sự trong sạch.</li></ul>
+
+  <h3>Quy trình 1 giờ mỗi ngày</h3>
+  <ul class="rules">
+    <li><b>10 phút:</b> đọc phiếu, chọn 1 trong 2 hook, tập nói câu thương hiệu.</li>
+    <li><b>25 phút:</b> quay ở nhà, mỗi đoạn quay 2–3 lần, giữ bản tốt nhất.</li>
+    <li><b>Gửi clip thô</b> cho Claude dựng (vào phiên Claude Code của repo vlog-edit-style).</li>
+    <li><b>10 phút:</b> đăng, dán caption, bấm “Đã đăng”.</li>
+    <li><b>Chủ nhật, 5 phút:</b> nhập số liệu tuần ở mục Số liệu. Ngày rảnh: quay gộp 2–3 video.</li>
+  </ul>
+
+  <h3>Góc quay ở nhà</h3>
+  <ul class="rules">
+    <li>Điện thoại dọc 9:16, ngang tầm mắt, ánh sáng cửa sổ chiếu từ phía trước mặt.</li>
+    <li>Mic cài áo nếu có. Phòng yên, tắt quạt khi quay để giọng không bị ồm.</li>
+    <li>Nền gọn, có một điểm nhận diện màu vàng (gối, đèn, poster), lặp lại ở mọi video.</li>
+  </ul>
+
+  <h3>Lập trường của mình</h3>
+  <ul class="rules">
+    <li><b>Kể thật hành trình:</b> “2 tháng, 2 show” là sức mạnh, không phải điểm yếu. “Nhất Việt Nam” là lời tuyên bố mục tiêu, được chứng minh dần qua từng video. Không bao giờ bịa thành tích hay lời khen.</li>
+    <li><b>Đúng mùa:</b> từ nay đến Tết Nguyên Đán (6/2/2027) là mùa Year End Party, tất niên, đám cưới. Video “dẫn thử” nhắm thẳng vào người thuê MC.</li>
+    <li><b>Mảng Kai nói tiếng Việt kèm câu tiếng Anh:</b> chạm cả hướng dẫn viên lẫn người học tiếng Anh, một tệp rất lớn ở Việt Nam.</li>
+    <li><b>Mục tiêu 50.000 follower trong 6 tháng là rất tham vọng</b> (khoảng 1.900 follower mỗi tuần từ mức 134). Theo dõi tỷ lệ xem hết và số follow trên 1.000 lượt xem mỗi tuần: hai con số đó tăng thì follower sẽ đến.</li>
+  </ul>
+</section>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+{
+/* ---------- tiện ích ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const okDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
+const TODAY=ds(new Date());
+const WD=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const WS=['CN','T2','T3','T4','T5','T6','T7'];
+const longD=s=>{const d=pd(s);return `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
+const shortD=s=>{const d=pd(s);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`};
+const nf=n=>Number(n||0).toLocaleString('vi-VN');
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const link=x=>{const s=String(x||'');return /^https:\/\//.test(s)?`<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https:\/\/(www\.)?/,'').slice(0,60))}</a>`:esc(s)};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
+
+/* ---------- thương hiệu ---------- */
+const SM='Mình là Anh Quân – MC năng lượng nhất Việt Nam!';
+const SK='Mình là Kai – tour guide chân thành nhất Việt Nam.';
+const SB=n=>`Mình là Anh Quân – MC năng lượng nhất Việt Nam. Đây là bài số ${n} trong 100 bài học theo Bác.`;
+const PIL={
+  mc:{n:'MC Anh Quân',c:'p-mc',f:['Bài luyện nói','Shadowing','Dẫn thử chương trình']},
+  kai:{n:'Tour guide Kai',c:'p-kai',f:['Sổ tay Kai']},
+  vlog:{n:'Daily vlog',c:'p-vlog',f:['Một ngày của mình']},
+  bac:{n:'100 bài học theo Bác',c:'p-bac',f:['100 bài học theo Bác']}
+};
+const ROT={1:['mc','Bài luyện nói'],2:['kai','Sổ tay Kai'],3:['mc','Shadowing'],4:['kai','Sổ tay Kai'],5:['mc','Dẫn thử chương trình'],6:['vlog','Một ngày của mình'],0:['bac','100 bài học theo Bác']};
+const BASE={date:'2026-12-19',tt:134,fb:1000};
+const MILES=[['2027-01-31',1000],['2027-02-28',3000],['2027-03-31',8000],['2027-04-30',15000],['2027-05-31',30000],['2027-06-19',50000],['2027-12-19',100000]];
+
+/* ---------- 28 phiếu quay đầu tiên ---------- */
+const PLAN=[
+{d:'2026-12-19',p:'bac',f:'100 bài học theo Bác',t:'80 năm Toàn quốc kháng chiến: “nhất định không chịu”',len:'45–60 giây',
+h:['Đúng 80 năm trước, tối 19/12/1946, đèn điện cả Hà Nội vụt tắt cùng một lúc.','Có một lời kêu gọi mà 80 năm sau người Việt vẫn thuộc lòng một câu.'],s:SB(1),
+o:[['Phần 1 – Câu chuyện',['20 giờ ngày 19/12/1946, nhà máy điện Yên Phụ cắt điện: hiệu lệnh toàn quốc kháng chiến bắt đầu ở Hà Nội.','Lời kêu gọi Bác viết ở làng Vạn Phúc (Hà Đông), phát trên đài sáng 20/12/1946.']],
+['Phần 2 – Câu đáng nhớ',['“Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.”','Nói chậm, nhấn vào hai chữ “nhất định”.']],
+['Phần 3 – Bài học hôm nay',['Tinh thần “nhất định không chịu” trong đời thường: không bỏ cuộc giữa chừng.','Kết: “Hôm nay bạn nhất định không chịu bỏ cuộc điều gì? Bình luận cho mình biết.”']]],
+q:'Quay chính diện, giọng trầm và chậm hơn bình thường. Nếu có, chèn cảnh Hà Nội về đêm hoặc lá cờ.',
+c:'80 năm trước, tối 19/12/1946, Hà Nội tắt đèn… Bạn “nhất định không chịu” bỏ cuộc điều gì?',tags:'#19thang12 #toanquockhangchien #bacho #100baihoctheobac #hanoi',
+src:['Lời kêu gọi toàn quốc kháng chiến (19/12/1946) – tra nguyên văn trong Hồ Chí Minh Toàn tập','Khu di tích nơi Bác viết Lời kêu gọi, làng Vạn Phúc, Hà Đông'],
+why:'Đúng ngày kỷ niệm tròn 80 năm: chủ đề được nhắc nhiều, dễ được đề xuất.'},
+
+{d:'2026-12-20',p:'vlog',f:'Một ngày của mình',t:'Một ngày của MC mới vào nghề 2 tháng',len:'40–60 giây',
+h:['Làm MC được 2 tháng, mình mới có đúng 2 show. Đây là một ngày của mình.','Muốn thành MC năng lượng nhất Việt Nam thì một ngày phải làm gì?'],s:SM,
+o:[['Phần 1 – Sáng',['Khởi động giọng, tập thở bụng (hiện giờ trên màn hình, ví dụ 6:30).']],
+['Phần 2 – Trong ngày',['Đi làm hoặc đi tour, tranh thủ xem 1 clip MC giỏi và ghi chú.']],
+['Phần 3 – Tối',['Quay thử một đoạn dẫn, xem lại, tự chấm điểm.','Kết: “Hành trình từ 0 đến MC năng lượng nhất Việt Nam bắt đầu từ hôm nay. Theo dõi để xem mình đi được đến đâu.”']]],
+q:'Quay 15–25 cảnh ngắn 2–4 giây suốt ngày. Gửi toàn bộ clip thô, Claude dựng kiểu vlog có giờ.',
+c:'2 tháng, 2 show và một mục tiêu hơi điên: MC năng lượng nhất Việt Nam. Ngày 1 của hành trình.',tags:'#motngaycuatoi #dailyvlog #mc #hanhtrinhmc #hanoi',
+src:['Công thức A trong skill vlog-edit-style (vlog có giờ)'],
+why:'Kể thật con số “2 tháng, 2 show”: người mới vào nghề thấy mình trong đó, người thuê thấy sự nghiêm túc.'},
+
+{d:'2026-12-21',p:'mc',f:'Bài luyện nói',t:'Khởi động giọng 3 phút trước khi cầm mic',len:'45–60 giây',
+h:['3 phút này quyết định giọng bạn có khàn sau 3 tiếng dẫn hay không.','MC chuyên nghiệp không cầm mic khi chưa làm 3 việc này.'],s:SM,
+o:[['Phần 1 – Rung môi',['Rung môi “brrr” trượt từ thấp lên cao (30 giây) cho dây thanh mềm ra.']],
+['Phần 2 – Ngân “ừm”',['Ngậm miệng ngân “ừm”, cảm nhận rung ở môi và mũi (30 giây).','Mở ra: “ma – me – mi – mo – mu”.']],
+['Phần 3 – Ngậm bút',['Ngậm bút ngang miệng đọc một câu, bỏ bút đọc lại: khẩu hình rõ hơn hẳn.','Kết: “Làm 3 ngày rồi quay lại so sánh. Bạn hay bị khàn giọng sau bao lâu?”']]],
+q:'Quay chính diện, mỗi bài tập là một cảnh, chữ to tên bài tập. Thị phạm thật, nói ít.',
+c:'Lưu lại để làm trước mỗi show nhé. Bạn hay bị khàn giọng sau bao lâu?',tags:'#luyengiong #khoidonggiong #mc #danchuongtrinh #giongnoi',
+src:['Bài tập rung môi (lip trill) và ngân (humming) – khởi động giọng phổ biến của ca sĩ, MC','Bài tập ngậm bút luyện khẩu hình'],
+why:'Dạng bài tập ngắn, áp dụng ngay: lượt lưu cao, nối tiếp video “Giọng cổ vs giọng bụng”.'},
+
+{d:'2026-12-22',p:'kai',f:'Sổ tay Kai',t:'“Vu Quy” là gì? Tấm biển đỏ trước cửa nhà',len:'60–75 giây',
+h:['Nếu khách Tây hỏi chữ “Vu Quy” trên tấm biển đỏ nghĩa là gì, bạn trả lời được không?','Vu Quy hay Thành Hôn? Nhiều người Việt còn nhầm, nói gì với khách Tây?'],s:SK,
+o:[['Phần 1 – Nghĩa đúng',['“Vu quy” gốc từ câu “Chi tử vu quy” trong Kinh Thi: cô gái về nhà chồng.','Biển “Lễ Vu Quy” đặt ở nhà gái; nhà trai đặt “Lễ Thành Hôn”. Cuối năm là mùa cưới.']],
+['Phần 2 – Nói với khách',['“This red gate means a wedding is happening here. Vu Quy is the ceremony at the bride\'s house, the day she leaves her family. At the groom\'s house you will see Thành Hôn.”','Từ khoá: bride\'s family, groom\'s family, wedding procession.']],
+['Phần 3 – Chạm chân thành',['Đừng chỉ dịch, hãy kể cảm xúc: ngày bố mẹ cô dâu vừa vui vừa khóc.','Kết: “Bạn muốn Kai giải thích từ nào tiếp theo?”']]],
+q:'Quay chính diện; chèn ảnh cổng cưới đỏ nếu gặp ngoài phố. Câu tiếng Anh hiện phụ đề 2 dòng Anh – Việt.',
+c:'Biển đỏ “Vu Quy” – giải thích cho khách Tây sao cho đúng và có hồn?',tags:'#sotaykai #tourguide #huongdanvien #tienganhdulich #vanhoavietnam',
+src:['“Chi tử vu quy” – Kinh Thi (nguồn gốc từ “vu quy”)','Phong tục cưới truyền thống người Việt: dạm ngõ, ăn hỏi, rước dâu'],
+why:'Đúng mùa cưới cuối năm; câu hỏi mà khách đi phố hay gặp thật.'},
+
+{d:'2026-12-23',p:'mc',f:'Shadowing',t:'Shadowing #1: nói theo Trấn Thành ở Rap Việt',len:'30–45 giây',
+h:['Mình thử nói lại 10 giây của Trấn Thành và học được một điều về năng lượng.','Vì sao Trấn Thành nói nhanh mà khán giả vẫn nghe rõ từng chữ?'],s:SM,
+o:[['Phần 1 – Clip gốc',['8–12 giây đoạn mở màn hoặc giới thiệu thí sinh (khung trên).']],
+['Phần 2 – Quân nói lại',['Cùng tông, cùng nhịp (khung dưới), 2 lần: lần 1 còn vụng, lần 2 tốt hơn.']],
+['Phần 3 – Điều học được',['Tự rút ra 1 điều, ví dụ: nhấn ở từ cuối câu, dừng nửa giây trước khi gọi tên.','Kết: “Bạn muốn mình nhại MC nào tiếp theo?”']]],
+q:'Ưu tiên Duet/Stitch với clip gốc trên TikTok. Nếu tự ghép: clip gốc tối đa 10 giây, ghi nguồn trên màn hình.',
+c:'Shadowing #1: thử nói như Trấn Thành. Lần 2 có khá hơn không?',tags:'#shadowing #mc #tranthanh #luyennoi #danchuongtrinh',
+src:['Tìm trên TikTok: “Trấn Thành Rap Việt mở màn”','Ghi nguồn: Rap Việt – Vie Channel'],
+why:'Tên người nổi tiếng giúp được tìm thấy; cấu trúc “lần 1 vs lần 2” giữ người xem tới cuối.'},
+
+{d:'2026-12-24',p:'kai',f:'Sổ tay Kai',t:'Người Việt có đón Giáng sinh không?',len:'60–75 giây',
+h:['Chỉ khoảng 6% người Việt theo Công giáo, vậy sao tối nay cả Hà Nội đổ ra đường?','Khách Tây hỏi: “Do Vietnamese celebrate Christmas?” Trả lời “Yes” là chưa đủ.'],s:SK,
+o:[['Phần 1 – Sự thật',['Công giáo khoảng 6% dân số (Tổng điều tra 2019), nhưng Noel đã thành lễ hội chung của giới trẻ.','25/12 không phải ngày nghỉ lễ chính thức.']],
+['Phần 2 – Nói với khách',['“For most Vietnamese, Christmas is a festival, not a religious holiday. Young people go out and take photos at St. Joseph\'s Cathedral. But we still go to work on the 25th.”']],
+['Phần 3 – Chạm chân thành',['Mẹo: hỏi lại khách “How do you celebrate at home?” để câu hỏi thành cuộc trò chuyện.','Kết: “Bạn sẽ giải thích Noel ở Việt Nam thế nào?”']]],
+q:'Quay ở nhà; chèn 2–3 cảnh Nhà thờ Lớn hoặc phố Hàng Mã tối Noel nếu bạn đi qua.',
+c:'Merry Christmas từ Kai! Người Việt đón Noel thế nào – bạn sẽ giải thích ra sao với khách?',tags:'#sotaykai #noel #giangsinh #tourguide #hanoi #tienganhdulich',
+src:['Kết quả Tổng điều tra dân số và nhà ở 2019 – Tổng cục Thống kê','Nhà thờ Lớn Hà Nội (St. Joseph\'s Cathedral), phố Nhà Chung'],
+why:'Đăng đúng đêm Noel, câu hỏi khách hỏi nhiều nhất tuần này.'},
+
+{d:'2026-12-25',p:'mc',f:'Dẫn thử chương trình',t:'30 giây mở màn Year End Party',len:'45–60 giây',
+h:['Sếp thuê MC cho Year End Party: 30 giây đầu tiên phải nói gì?','Đây là cách MC năng lượng nhất Việt Nam mở màn tiệc cuối năm.'],s:SM,
+o:[['Phần 1 – Tình huống',['Chữ trên màn hình: “Giả sử đây là Year End Party công ty 200 người”.']],
+['Phần 2 – Dẫn thật 30–40 giây',['Chào bùng nổ → gọi tên công ty → một câu tương tác (“Ai sẵn sàng quẩy hết mình, cho mình nghe tiếng vỗ tay!”) → một câu hài nhẹ về năm qua → mời tiết mục đầu tiên.']],
+['Phần 3 – Công thức',['Tóm tắt 4 bước: Chào – Gọi tên – Tương tác – Chuyển.','Kết: “Công ty bạn sắp có Year End Party? Nhắn mình nhé.”']]],
+q:'Mặc như đi show, cầm mic, quay trung cảnh. Khi dựng thêm tiếng vỗ tay đám đông.',
+c:'Mùa Year End Party đến rồi! Đây là 30 giây mở màn của mình – bạn chấm mấy điểm?',tags:'#yearendparty #yep #mcsukien #mc #tatnien',
+src:['Các clip mở màn Year End Party trên TikTok (tìm “mc year end party”)'],
+why:'Nhắm thẳng người thuê MC đúng mùa cao điểm sự kiện trước Tết.'},
+
+{d:'2026-12-26',p:'vlog',f:'Một ngày của mình',t:'Một ngày đi tour phố cổ cùng khách Tây',len:'45–60 giây',
+h:['Một ngày làm hướng dẫn viên cho khách Tây ở phố cổ Hà Nội trông như thế nào?','Có một vị khách đã về nước rồi mà vẫn viết thư cho mình.'],s:SK,
+o:[['Phần 1 – Sáng',['Chuẩn bị đồ nghề, kiểm tra lịch, đón khách (hiện giờ trên màn hình).']],
+['Phần 2 – Trong tour',['3–5 điểm dừng (Hồ Gươm, một phố “Hàng”, món ăn), mỗi điểm một câu chuyện ngắn bằng tiếng Anh, phụ đề Việt.']],
+['Phần 3 – Tối',['Kể chuyện vị khách đã về nước vẫn viết thư, đọc một câu trong thư hoặc review.','Kết: “Đó là lý do mình muốn làm tour guide chân thành nhất Việt Nam.”']]],
+q:'Xin phép khách trước khi quay mặt họ; nếu không, quay từ phía sau, tay, món ăn. Gửi clip thô.',
+c:'Một ngày của Kai ở phố cổ. Cuối video là lá thư mình giữ mãi.',tags:'#tourguide #motngaycuatoi #phoco #hanoi #sotaykai',
+src:['Thư hoặc review thật của khách (chỉ đọc khi được phép, che thông tin cá nhân)'],
+why:'Cảnh thật và câu chuyện thật là bằng chứng cho chữ “chân thành”.'},
+
+{d:'2026-12-27',p:'bac',f:'100 bài học theo Bác',t:'“Tôi nói đồng bào nghe rõ không?”',len:'45–60 giây',
+h:['7 chữ của Bác ở Quảng trường Ba Đình là bài học kết nối khán giả hay nhất mình từng biết.','Trước hàng chục vạn người, Bác dừng lại hỏi một câu khiến cả quảng trường đồng thanh.'],s:SB(2),
+o:[['Phần 1 – Câu chuyện',['Ngày 2/9/1945, đang đọc Tuyên ngôn Độc lập, Bác dừng lại hỏi: “Tôi nói đồng bào nghe rõ không?” Cả quảng trường đáp: “Có!”']],
+['Phần 2 – Vì sao chạm',['Một câu hỏi giản dị biến buổi lễ trang nghiêm thành cuộc trò chuyện; người nghe thấy mình được quan tâm.']],
+['Phần 3 – Bài học',['Người dẫn giỏi nói “với” khán giả chứ không nói “vào” khán giả.','Kết: “Lần tới cầm mic, hãy hỏi khán giả một câu thật lòng.”']]],
+q:'Giọng ấm, chậm. Có thể chèn ảnh tư liệu lễ Độc lập (ảnh công khai, ghi nguồn).',
+c:'7 chữ của Bác – bài học kết nối mà người làm MC nào cũng nên nhớ.',tags:'#bacho #hochiminh #100baihoctheobac #2thang9 #kynanggiaotiep',
+src:['Hồi ức về Lễ Độc lập 2/9/1945 tại Quảng trường Ba Đình','Khu di tích Chủ tịch Hồ Chí Minh tại Phủ Chủ tịch'],
+why:'Nối giá trị của Bác với nghề dẫn một cách tự nhiên.'},
+
+{d:'2026-12-28',p:'mc',f:'Bài luyện nói',t:'Ngắt nghỉ: một câu, hai nghĩa',len:'45–60 giây',
+h:['Cùng một câu, ngắt sai chỗ là khán giả hiểu thành nghĩa khác hoàn toàn.','Bí mật của MC nói có hồn không nằm ở giọng, mà ở chỗ dừng.'],s:SM,
+o:[['Phần 1 – Ví dụ vui',['“Con ngựa đá / con ngựa đá” – ngắt khác nhau, nghĩa khác nhau.']],
+['Phần 2 – Quy tắc',['Dừng 0,5–1 giây trước thông tin quan trọng: tên người, con số, giải thưởng.','Nhấn vào từ khoá, không nhấn đều mọi chữ.']],
+['Phần 3 – Thực hành',['Đọc “Và người chiến thắng giải nhất đêm nay là…” hai cách: vội và có dừng.','Kết: “Đọc câu này theo cách của bạn rồi duet với mình nhé.”']]],
+q:'Chữ trên màn hình đánh dấu chỗ dừng bằng dấu “/”. Thị phạm hai phiên bản liền nhau.',
+c:'Dừng đúng chỗ, khán giả nín thở. Bạn đọc câu này thế nào?',tags:'#luyengiong #ngatnghi #mc #danchuongtrinh #kynangnoi',
+src:['Câu đố ngắt nghỉ dân gian “Con ngựa đá con ngựa đá”'],
+why:'Dạng “trước – sau” thấy ngay khác biệt, dễ được duet.'},
+
+{d:'2026-12-29',p:'kai',f:'Sổ tay Kai',t:'Vì sao người Việt đốt iPhone bằng giấy?',len:'60–75 giây',
+h:['Khách Tây sững người khi thấy người Việt đốt cả iPhone, xe máy… bằng giấy.','Phố Hàng Mã bán thứ gì mà khách nước ngoài đi qua cũng dừng lại chụp?'],s:SK,
+o:[['Phần 1 – Nghĩa đúng',['“Mã” là đồ giấy dùng trong cúng lễ; người Việt tin người đã khuất cũng cần đồ dùng nên đốt vàng mã gửi xuống.','Phố Hàng Mã chuyên đồ mã và đồ trang trí lễ hội (Trung thu, Tết, Noel).']],
+['Phần 2 – Nói với khách',['“It\'s called votive paper, or joss paper. We believe our ancestors still need things in the afterlife – money, clothes, even phones – so we burn paper versions to send to them.”']],
+['Phần 3 – Chạm chân thành',['Giải thích không phán xét; có thể nói thật rằng ngày nay nhiều người kêu gọi đốt ít lại để bảo vệ môi trường.','Kết: hỏi khách nước họ có phong tục tương tự không.']]],
+q:'Nếu đi qua Hàng Mã, quay 4–6 cảnh đồ mã (xin phép chủ hàng). Phụ đề Anh – Việt.',
+c:'Votive paper – giải thích sao cho khách Tây hiểu mà không thấy “kỳ lạ”?',tags:'#sotaykai #hangma #vangma #tourguide #phoco #vanhoavietnam',
+src:['Phố Hàng Mã, phố cổ Hà Nội'],
+why:'Hình ảnh lạ mắt giữ người xem; gần Tết đồ mã bày khắp phố.'},
+
+{d:'2026-12-30',p:'mc',f:'Shadowing',t:'Shadowing #2: 10 giây đếm ngược như MC Countdown',len:'30–45 giây',
+h:['10 giây cuối năm là 10 giây khó dẫn nhất của MC. Mình thử nói lại.','Đếm ngược thì ai chả biết đếm? Nghe MC chuyên nghiệp làm này.'],s:SM,
+o:[['Phần 1 – Clip gốc',['10 giây đếm ngược của MC Countdown bạn thích (bạn nhắc MC đêm Countdown 2025).']],
+['Phần 2 – Quân nói lại',['Tăng dần âm lượng và tốc độ từ 10 về 1, bùng nổ ở “Chúc mừng năm mới!”.']],
+['Phần 3 – Điều học được',['Giữ hơi cho câu cuối: lấy hơi bụng ở số 3.','Kết: “Mai giao thừa rồi, bạn đếm ngược ở đâu?”']]],
+q:'Duet/Stitch clip gốc. Mặc đẹp, đứng, cầm mic; đèn màu nếu có để giống không khí đêm hội.',
+c:'Tập trước cho đêm mai. Bạn đếm ngược ở đâu năm nay?',tags:'#countdown #countdown2027 #shadowing #mc #namoi',
+src:['Clip MC đêm Countdown bạn chọn – ghi nguồn chương trình trên màn hình'],
+why:'Đăng ngay trước giao thừa, chủ đề cả mạng đang nói.'},
+
+{d:'2026-12-31',p:'kai',f:'Sổ tay Kai',t:'Người Việt có hai lần Tết?',len:'60–75 giây',
+h:['Khách Tây chúc “Happy New Year” – đáp sao để họ biết Tết thật của người Việt còn 37 ngày nữa?','Người Việt đón năm mới hai lần, và lần thứ hai mới là lần quan trọng.'],s:SK,
+o:[['Phần 1 – Sự thật',['1/1 dương lịch nghỉ 1 ngày. Tết Nguyên Đán theo âm lịch, năm 2027 rơi vào 6/2, năm Đinh Mùi, nghỉ dài nhiều ngày.']],
+['Phần 2 – Nói với khách',['“January 1st is just a one-day holiday. Our real New Year is Tết, the Lunar New Year. In 2027 it falls on February 6th. Everyone goes home to their family.”']],
+['Phần 3 – Chạm chân thành',['Mẹo cho hướng dẫn viên: nhắc khách đặt dịch vụ trước vì nhiều hàng quán đóng cửa dịp Tết.','Kết: “Năm nay bạn ăn Tết ở đâu?”']]],
+q:'Quay ở nhà; chữ to “1/1 vs 6/2”.',
+c:'Happy New Year 2027! Nhưng Tết thật của người Việt còn ở phía trước…',tags:'#sotaykai #tetnguyendan #tet2027 #tourguide #tienganhdulich',
+src:['Lịch âm 2027: mùng 1 Tết Đinh Mùi là 6/2/2027'],
+why:'Đúng ngày 31/12, câu hỏi khách quốc tế hỏi nhiều.'},
+
+{d:'2027-01-01',p:'mc',f:'Dẫn thử chương trình',t:'Lễ trao giải cho năm 2026 của chính mình',len:'45–60 giây',
+h:['Mình tự tổ chức lễ trao giải cho năm 2026 của mình, và đây là giải lớn nhất.','Năm 2026 của bạn xứng đáng nhận giải gì? Xem MC tự trao giải cho chính mình.'],s:SM,
+o:[['Phần 1 – Mở màn kiểu gala',['Nhạc lớn, chào bùng nổ: “Chào mừng đến với lễ trao giải Năm 2026 của Anh Quân!”']],
+['Phần 2 – Trao 3 giải',['Bạn tự chọn, ví dụ: “Quyết định dũng cảm nhất: bắt đầu làm MC”, “Khoảnh khắc đáng nhớ nhất: show đầu tiên”, “Người đồng hành của năm”.']],
+['Phần 3 – Giải lớn nhất',['“Giải dành cho bạn, người đang xem video này.”','Kết: “Năm 2026 của bạn nhận giải gì? Bình luận nhé.”']]],
+q:'Đứng, cầm mic, dùng một phong bì để “mở giải”. Khi dựng: tiếng trống, vỗ tay, chữ tên giải thật to.',
+c:'Lễ trao giải năm 2026 – bạn sẽ trao cho mình giải gì?',tags:'#namoi2027 #tongketnam #mc #danchuongtrinh #anhquanmc',
+src:['Format lễ trao giải truyền hình (mở phong bì, công bố, chúc mừng)'],
+why:'Ngày đầu năm ai cũng tổng kết; khoe khả năng dẫn gala cho người thuê.'},
+
+{d:'2027-01-02',p:'vlog',f:'Một ngày của mình',t:'Một ngày luyện giọng của MC mới',len:'40–60 giây',
+h:['Mình luyện giọng mỗi ngày thế nào khi chưa có show?','Không có show thì MC làm gì cả ngày? Đây là câu trả lời thật.'],s:SM,
+o:[['Phần 1 – Sáng',['Tập thở bụng, khởi động giọng (bài ngày 21/12).']],
+['Phần 2 – Chiều',['Đọc to một bài báo, ghi âm, nghe lại; xem một clip MC và ghi chú.']],
+['Phần 3 – Tối',['Quay thử một đoạn dẫn, so với tuần trước.','Kết: “Tiến bộ 1% mỗi ngày. Bạn luyện kỹ năng gì mỗi ngày?”']]],
+q:'Hiện giờ ở mỗi cảnh. Gửi clip thô.',
+c:'Ngày không có show của một MC mới. Bạn luyện kỹ năng gì mỗi ngày?',tags:'#motngaycuatoi #dailyvlog #luyengiong #mc #hanhtrinhmc',
+src:['Công thức A trong skill vlog-edit-style (vlog có giờ)'],
+why:'Tiếp mạch “hành trình từ 0”, cho thấy sự chăm chỉ phía sau.'},
+
+{d:'2027-01-03',p:'bac',f:'100 bài học theo Bác',t:'Bác Hồ tự học ngoại ngữ thế nào?',len:'45–60 giây',
+h:['Không app, không lớp học, Bác vẫn dùng được nhiều ngoại ngữ. Bí quyết là gì?','Theo tư liệu kể lại, Bác học từ mới bằng cách viết lên cánh tay.'],s:SB(3),
+o:[['Phần 1 – Câu chuyện',['Những năm bôn ba (làm phụ bếp trên tàu, làm việc ở London, Paris), Bác tự học tiếng Pháp, tiếng Anh và nhiều thứ tiếng khác.','Theo sách của Trần Dân Tiên, Bác viết từ mới lên cánh tay để vừa làm vừa nhẩm.']],
+['Phần 2 – Ý nghĩa',['Học ở mọi lúc, gắn với việc đang làm; mỗi ngày một ít nhưng không bỏ ngày nào.']],
+['Phần 3 – Thử thách',['Mỗi ngày 5 từ tiếng Anh gắn với công việc. Hôm nay 5 từ cho tour phố cổ: alley, shrine, incense, guild, lantern.','Kết: “Thử thách 7 ngày, bạn chơi không?”']]],
+q:'Cảnh mở đầu: viết một từ tiếng Anh lên tay mình. Giọng ấm.',
+c:'Bác học ngoại ngữ không cần app. Thử thách 7 ngày: 5 từ mỗi ngày, bạn chơi không?',tags:'#bacho #hocngoaingu #tienganh #100baihoctheobac #hoctapvalamtheobac',
+src:['“Những mẩu chuyện về đời hoạt động của Hồ Chủ tịch” – Trần Dân Tiên (kiểm tra lại đoạn kể trước khi quay)','Bảo tàng Hồ Chí Minh – tư liệu thời kỳ bôn ba'],
+why:'Nối mảng Bác với mảng Kai: một video chạm hai tệp người xem.'},
+
+{d:'2027-01-04',p:'mc',f:'Bài luyện nói',t:'Đôi mắt biết cười',len:'45–60 giây',
+h:['Miệng cười mà mắt không cười, khán giả nhận ra ngay trong 1 giây.','Bí quyết “đôi mắt biết cười” của MC: tập 1 phút trước gương.'],s:SM,
+o:[['Phần 1 – Vấn đề',['Cười gượng chỉ dùng cơ miệng; nụ cười thật làm khoé mắt nheo lại.']],
+['Phần 2 – Bài tập',['Che nửa dưới mặt bằng tờ giấy, chỉ dùng mắt để cười với camera; nghĩ về một kỷ niệm vui thật; làm 5 lần.']],
+['Phần 3 – Áp dụng',['Trước câu chào, cười bằng mắt một nhịp rồi mới mở miệng.','Kết: “Che miệng lại và cười với mình đi, bình luận một biểu tượng để mình biết bạn đã tập.”']]],
+q:'Khung từ vai trở lên, ánh sáng cửa sổ phía trước để mắt có điểm sáng. Dùng tờ giấy che miệng.',
+c:'Mắt bạn có biết cười không? Thử bài tập này 1 phút.',tags:'#mc #kynanggiaotiep #nucuoi #luyennoi #danchuongtrinh',
+src:['Nụ cười Duchenne – nụ cười có cơ quanh mắt tham gia'],
+why:'Chính là một trong 5 định nghĩa “năng lượng” của bạn: xây thương hiệu bằng nội dung.'},
+
+{d:'2027-01-05',p:'kai',f:'Sổ tay Kai',t:'Vì sao người Việt hỏi tuổi ngay lần đầu gặp?',len:'60–75 giây',
+h:['“How old are you?” – bất lịch sự với khách Tây, nhưng rất bình thường ở Việt Nam. Giải thích sao đây?','Khách Tây phật ý khi bị hỏi tuổi – hướng dẫn viên nên nói gì?'],s:SK,
+o:[['Phần 1 – Lý do',['Tiếng Việt xưng hô theo tuổi và vai vế (anh, chị, em, cô, chú, bác…); biết tuổi mới biết gọi nhau cho đúng.']],
+['Phần 2 – Nói với khách',['“In Vietnamese there\'s no simple you. We choose words like anh, chị, em based on age. So when we ask your age, we\'re not being rude – we\'re finding the right way to respect you.”']],
+['Phần 3 – Chạm chân thành',['Dạy khách 3 từ anh – chị – em; xin phép trước khi hỏi tuổi.','Kết: “Khách của bạn từng phản ứng khi bị hỏi tuổi chưa?”']]],
+q:'Chữ to: ANH – CHỊ – EM kèm hình minh hoạ.',
+c:'Hỏi tuổi không phải tò mò – đó là cách người Việt tìm đúng cách tôn trọng.',tags:'#sotaykai #xungho #tourguide #tienganhdulich #vanhoavietnam',
+src:['Hệ thống từ xưng hô trong tiếng Việt'],
+why:'Khác biệt văn hoá gây tranh luận nhẹ nhàng, dễ có bình luận.'},
+
+{d:'2027-01-06',p:'mc',f:'Shadowing',t:'Shadowing #3: giọng chuẩn của MC Thanh Thanh Huyền',len:'30–45 giây',
+h:['Nói theo MC Thanh Thanh Huyền 10 giây: giọng truyền hình khác giọng sự kiện ở đâu?','Giọng ấm và rõ như MC truyền hình – mình thử shadowing 3 lần.'],s:SM,
+o:[['Phần 1 – Clip gốc',['10 giây một đoạn dẫn của chị.']],
+['Phần 2 – Quân nói lại 3 lần',['Chú ý: tròn vành rõ chữ, âm cuối, nhịp đều.']],
+['Phần 3 – So sánh',['Giọng sự kiện, gameshow (năng lượng cao) và giọng truyền hình (ấm, chuẩn mực): MC giỏi cần cả hai.','Kết: “Mình nên giữ phong cách nào?”']]],
+q:'Duet/Stitch hoặc ghép khung trên – dưới, ghi nguồn chương trình và đài phát sóng.',
+c:'Shadowing #3 – giọng truyền hình chuẩn mực. Mình nên giữ phong cách nào?',tags:'#shadowing #mc #thanhthanhhuyen #luyengiong #danchuongtrinh',
+src:['Tìm trên TikTok/YouTube: “MC Thanh Thanh Huyền dẫn chương trình”'],
+why:'Cho thấy bạn học cả hai màu giọng, tăng độ tin cậy với người thuê.'},
+
+{d:'2027-01-07',p:'kai',f:'Sổ tay Kai',t:'Của hồi môn là gì? “Dowry” kiểu Việt',len:'60–75 giây',
+h:['Dịch “của hồi môn” là “dowry” – đúng, nhưng khách Tây có thể hiểu sai nếu bạn dừng ở đó.','Đám cưới Việt: vì sao cô dâu đeo nhiều vàng thế?'],s:SK,
+o:[['Phần 1 – Nghĩa đúng',['Của hồi môn là tài sản bố mẹ, họ hàng nhà gái cho con gái khi về nhà chồng, thường là vàng, trao trong lễ cưới: vốn riêng, chỗ dựa cho cô dâu.']],
+['Phần 2 – Nói với khách',['“In Vietnam, the dowry is a gift from the bride\'s parents to their daughter, usually gold jewelry. It\'s her own safety net in her new life.”','Lưu ý: ở một số nước “dowry” gợi chuyện nhà trai đòi hỏi – nói rõ đây là quà của bố mẹ cho con gái.']],
+['Phần 3 – Chạm chân thành',['Kể khoảnh khắc trao vàng ở một đám cưới bạn từng dự hoặc dẫn (nếu có).','Kết: “Bạn sẽ giải thích từ này thế nào?”']]],
+q:'Chữ to: “Của hồi môn ≠ Dowry 100%”.',
+c:'Của hồi môn – nói với khách Tây sao cho đúng nghĩa và đúng tình.',tags:'#sotaykai #cuahoimon #damcuoi #tourguide #tienganhdulich',
+src:['Phong tục cưới truyền thống người Việt'],
+why:'Ví dụ chính bạn nêu; đúng mùa cưới; có chiều sâu về dịch thuật.'},
+
+{d:'2027-01-08',p:'mc',f:'Dẫn thử chương trình',t:'Gameshow 10 giây: đố vui về Hà Nội',len:'45–60 giây',
+h:['Bạn có 10 giây cho mỗi câu hỏi. Sẵn sàng chưa? 3… 2… 1…','Mình biến phòng ngủ thành trường quay gameshow. Bạn trả lời được mấy câu?'],s:SM,
+o:[['Phần 1 – Mở màn',['Nhạc, chào, luật chơi trong một câu.']],
+['Phần 2 – 3 câu đố (đồng hồ 10 giây)',['Hồ Gươm còn có tên nào khác? (Hồ Hoàn Kiếm)','Cầu Thê Húc màu gì? (Đỏ)','Phố cổ Hà Nội thường gọi là bao nhiêu phố phường? (36)']],
+['Phần 3 – Đáp án',['Công bố từng đáp án kèm phản ứng hài hước, không chê người trả lời sai.','Kết: “Bình luận số câu bạn đúng!”']]],
+q:'Đứng giữa khung, cầm mic. Claude dựng đồng hồ 10 giây, tiếng “ding” và “buzz”.',
+c:'Gameshow 10 giây! Bạn đúng mấy câu? Bình luận ngay!',tags:'#gameshow #dovui #mc #hanoi #anhquanmc',
+src:['Kiến thức phổ thông về Hồ Hoàn Kiếm, cầu Thê Húc, phố cổ'],
+why:'Câu đố kéo bình luận; khoe khả năng dẫn gameshow cho người thuê.'},
+
+{d:'2027-01-09',p:'vlog',f:'Một ngày của mình',t:'Hậu trường trước giờ lên sân khấu',len:'40–60 giây',
+h:['Trước khi lên sân khấu 1 tiếng, MC làm gì? Đây là hậu trường thật.','Từ lúc chuẩn bị đến lúc cầm mic: một ngày đi show của MC mới.'],s:SM,
+o:[['Phần 1 – Chuẩn bị',['Kịch bản, trang phục, khởi động giọng.']],
+['Phần 2 – Tại địa điểm',['Thử mic, gặp ban tổ chức, đứng thử sân khấu.']],
+['Phần 3 – Sau show',['Tự nhận xét 1 điều làm tốt, 1 điều cần sửa.','Nếu tuần này chưa có show: đổi sang một ngày đi tour hoặc một ngày chuẩn bị cho show sắp tới.']]],
+q:'Xin phép ban tổ chức trước khi quay. Gửi clip thô.',
+c:'Hậu trường thật của một MC mới. Điều gì làm bạn bất ngờ nhất?',tags:'#hautruong #mc #mcsukien #motngaycuatoi #hanhtrinhmc',
+src:['Công thức A trong skill vlog-edit-style (vlog có giờ)'],
+why:'Hậu trường là thứ người mới vào nghề tò mò nhất.'},
+
+{d:'2027-01-10',p:'bac',f:'100 bài học theo Bác',t:'Cần, Kiệm, Liêm, Chính: thử sống theo trong một ngày',len:'45–60 giây',
+h:['Mình thử sống đúng 4 chữ Bác viết năm 1949 trong một ngày.','Cần, Kiệm, Liêm, Chính – nghe quen, nhưng bạn giải thích được từng chữ không?'],s:SB(4),
+o:[['Phần 1 – Giới thiệu',['Tác phẩm “Cần, kiệm, liêm, chính” Bác viết năm 1949, bút danh Lê Quyết Thắng.','Cần: siêng năng. Kiệm: tiết kiệm thời gian, tiền của. Liêm: trong sạch, không tham. Chính: ngay thẳng.']],
+['Phần 2 – Một ngày áp dụng',['Cần: dậy sớm luyện giọng. Kiệm: không mua đồ không cần. Liêm: không nhận thứ không phải của mình. Chính: nói thật với khách và đối tác.']],
+['Phần 3 – Cảm nhận',['Chữ nào khó nhất với mình, vì sao.','Kết: “Bạn thấy chữ nào khó nhất?”']]],
+q:'Dạng vlog ngắn 4 cảnh, mỗi chữ một cảnh, chữ to.',
+c:'Cần – Kiệm – Liêm – Chính: bạn thấy chữ nào khó nhất?',tags:'#bacho #cankiemliemchinh #100baihoctheobac #hoctapvalamtheobac',
+src:['“Cần, kiệm, liêm, chính” (1949) – Hồ Chí Minh, bút danh Lê Quyết Thắng; tra trong Hồ Chí Minh Toàn tập'],
+why:'Dạng thử thách cá nhân gần gũi hơn bài giảng.'},
+
+{d:'2027-01-11',p:'mc',f:'Bài luyện nói',t:'Nói nhanh mà vẫn rõ: 3 câu xoắn lưỡi',len:'45–60 giây',
+h:['Đọc nhanh 3 lần câu này mà không vấp, bạn có tố chất làm MC.','MC gameshow nói nhanh như gió mà vẫn rõ từng chữ – tập bằng 3 câu này.'],s:SM,
+o:[['Phần 1 – Câu 1 (l/n)',['“Lúa nếp là lúa nếp làng, lúa lên lớp lớp lòng nàng lâng lâng.”']],
+['Phần 2 – Câu 2 và 3',['“Nồi đồng nấu ốc, nồi đất nấu ếch.”','“Buổi trưa ăn bưởi chua.”']],
+['Phần 3 – Cách tập',['Đọc chậm rõ từng âm → tăng tốc dần → nhanh nhất mà vẫn rõ; ghi âm nghe lại.','Kết: “Đọc nhanh hơn mình đi, duet ngay!”']]],
+q:'Chữ câu nói chạy theo tốc độ đọc; quay 3 tốc độ.',
+c:'Thử thách: đọc nhanh hơn mình! Duet ngay.',tags:'#xoanluoi #luyengiong #mc #thuthach #danchuongtrinh',
+src:['Câu nói lái, xoắn lưỡi dân gian tiếng Việt'],
+why:'Thử thách dễ tham gia, dễ được duet và chia sẻ.'},
+
+{d:'2027-01-12',p:'kai',f:'Sổ tay Kai',t:'Cầu Long Biên do Eiffel xây? Điều nhiều người vẫn kể sai',len:'60–75 giây',
+h:['“Cầu Long Biên do Eiffel thiết kế” – rất nhiều người vẫn kể cho khách. Sự thật thì khác.','Chân thành với khách là dám nói: câu chuyện bạn đọc trên mạng chưa đúng.'],s:SK,
+o:[['Phần 1 – Sự thật',['Cầu xây 1898–1902 thời Pháp thuộc, tên ban đầu là cầu Paul Doumer.','Đơn vị thi công là công ty Daydé & Pillé, không phải Gustave Eiffel.']],
+['Phần 2 – Nói với khách',['“Many people say Eiffel built this bridge, but it was built by a French company called Daydé & Pillé, between 1898 and 1902. It survived many bombings in the war, and today it carries trains, motorbikes and people on foot.”']],
+['Phần 3 – Chạm chân thành',['Khi khách nói thông tin sai, đừng cười chê: “That\'s a popular story! Here\'s what the records say…”','Kết: “Bạn từng nghe câu chuyện nào về Hà Nội mà hoá ra sai?”']]],
+q:'Nếu được, quay 3–4 cảnh đi bộ trên cầu. Chữ to: EIFFEL ✗ / DAYDÉ & PILLÉ ✓.',
+c:'Hướng dẫn viên chân thành là người dám sửa sai – kể cả câu chuyện ai cũng kể.',tags:'#sotaykai #caulongbien #hanoi #tourguide #lichsu',
+src:['Lịch sử cầu Long Biên (1898–1902), công ty Daydé & Pillé'],
+why:'Bóc một hiểu lầm phổ biến: chứng minh chữ “chân thành” bằng sự chính xác.'},
+
+{d:'2027-01-13',p:'mc',f:'Shadowing',t:'Shadowing #4: phản ứng hài kiểu Steve Harvey (tiếng Anh)',len:'30–45 giây',
+h:['MC Mỹ chỉ cần một ánh mắt là cả trường quay cười – mình thử nói lại Steve Harvey.','Muốn hài mà không vô duyên? Học cách Steve Harvey phản ứng ở Family Feud.'],s:SM,
+o:[['Phần 1 – Clip gốc',['Một khoảnh khắc Steve Harvey phản ứng với câu trả lời bất ngờ ở Family Feud. Chọn đoạn sạch, không tục.']],
+['Phần 2 – Quân nói lại',['Nhại biểu cảm và câu nói tiếng Anh, phụ đề Việt.']],
+['Phần 3 – Điều học được',['Hài đến từ phản ứng thật, không chê bai người chơi – đúng nguyên tắc “không vô duyên” của kênh.','Kết: “Bạn muốn mình nhại MC nước ngoài nào tiếp?”']]],
+q:'Duet/Stitch hoặc ghép khung trên – dưới, ghi nguồn: Family Feud.',
+c:'Shadowing #4 – học Steve Harvey cách phản ứng hài mà không làm ai tổn thương.',tags:'#shadowing #steveharvey #familyfeud #mc #tienganh',
+src:['Tìm: “Steve Harvey Family Feud reactions” trên kênh YouTube chính thức của Family Feud'],
+why:'Vừa luyện MC vừa luyện tiếng Anh: chạm cả tệp người xem của Kai.'},
+
+{d:'2027-01-14',p:'kai',f:'Sổ tay Kai',t:'Bàn thờ nhỏ dưới chân quầy: Thần Tài – Ông Địa',len:'60–75 giây',
+h:['Khách Tây hỏi: “Sao cửa hàng nào cũng có cái bàn thờ nhỏ dưới đất?”','Đi phố cổ, để ý dưới chân quầy: có hai vị thần ở đó.'],s:SK,
+o:[['Phần 1 – Nghĩa đúng',['Bàn thờ Thần Tài (thần tiền tài) và Ông Địa (thần đất) đặt sát đất, hướng ra cửa; chủ hàng thắp hương mỗi sáng cầu buôn bán thuận lợi.','Ngày vía Thần Tài là mùng 10 tháng Giêng.']],
+['Phần 2 – Nói với khách',['“That small altar is for the God of Wealth and the Earth God. Shop owners light incense every morning to pray for good business. It sits on the floor because the Earth God protects the land.”']],
+['Phần 3 – Chạm chân thành',['Nhắc khách không chạm vào đồ cúng, không đặt đồ lên bàn thờ; muốn chụp thì hỏi chủ hàng.','Kết: “Bạn đã giải thích điều này cho khách bao giờ chưa?”']]],
+q:'Quay bàn thờ Thần Tài trong cửa hàng (xin phép) hoặc dùng ảnh minh hoạ.',
+c:'Vị thần dưới chân quầy – bạn đã giải thích cho khách bao giờ chưa?',tags:'#sotaykai #thantai #ongdia #tourguide #phoco #vanhoavietnam',
+src:['Tín ngưỡng thờ Thần Tài – Thổ Địa trong buôn bán của người Việt'],
+why:'Chi tiết khách nào cũng thấy mà ít hướng dẫn viên giải thích kỹ.'},
+
+{d:'2027-01-15',p:'mc',f:'Dẫn thử chương trình',t:'Mở màn tiệc tất niên công ty',len:'45–60 giây',
+h:['Tiệc tất niên mà MC nói như đọc báo cáo là cả hội trường buồn ngủ. Xem cách mình làm.','Còn hơn 3 tuần nữa là Tết – công ty bạn đã có MC cho tiệc tất niên chưa?'],s:SM,
+o:[['Phần 1 – Mở màn 20 giây',['Chào năm cũ, khen cả tập thể (không khen riêng ai quá đà).']],
+['Phần 2 – Màn tương tác',['“Ai đi làm đúng giờ cả năm, giơ tay!” – trò chuyện vui với khán giả.']],
+['Phần 3 – Mời sếp phát biểu',['Câu giới thiệu trang trọng mà ấm.','Kết: “Nhắn mình để có một đêm tất niên năng lượng nhất.”']]],
+q:'Trang phục lịch sự, cầm mic; khi dựng thêm tiếng đám đông.',
+c:'Mùa tất niên! Đây là cách mở màn của MC năng lượng nhất Việt Nam. Nhắn tin nếu công ty bạn cần MC.',tags:'#tatnien #yearendparty #mcsukien #mc #anhquanmc',
+src:['Các clip MC tất niên trên TikTok (tìm “mc tất niên công ty”)'],
+why:'Cao điểm đặt MC tất niên 3 tuần trước Tết.'}
+];
+const PLANMAP=Object.fromEntries(PLAN.map(c=>[c.d,c]));
+
+/* ---------- ngân hàng chủ đề ---------- */
+const BANK=[
+{p:'mc',f:'Bài luyện nói',n:'MC · bài luyện nói',items:['Thở bụng 4-4-8 để bớt run trước khi lên sân khấu','Cầm mic đúng: khoảng cách, góc, tay','5 câu “chữa cháy” khi quên kịch bản','Mic hỏng giữa chừng: nói gì để giữ không khí','Gọi khán giả vỗ tay mà không gượng','5 mẫu câu chuyển giữa các tiết mục','Đọc tên khách mời, nhà tài trợ không vấp','Thang năng lượng 1–10: khi nào nói to, khi nào nói nhỏ','Khoảng lặng 2 giây: sức mạnh của im lặng','Tư thế đứng: chân, tay, ánh mắt trên sân khấu','Giữ giọng khi dẫn liên tục 3 tiếng','Ứng biến “Yes, and…” khi khán giả trả lời bất ngờ','Âm cuối -n/-ng, -t/-c: nói rõ, không nuốt chữ','Sửa ngọng l/n trong 7 ngày','Đọc kịch bản mà như đang trò chuyện','MC đám cưới vs MC gameshow: một câu, hai năng lượng','Kết chương trình sao cho khán giả nhớ','Tạo câu cửa miệng của riêng mình','Giọng cổ vs giọng bụng – phần 2: bài tập mỗi sáng','Tập trước gương hay trước camera?']},
+{p:'mc',f:'Shadowing',n:'MC · shadowing',items:['Steve Harvey – sự cố Miss Universe 2015: xử lý khi đọc nhầm tên','Ryan Seacrest – câu mở “This… is American Idol”','Oprah – “You get a car!”: năng lượng đỉnh điểm','Jimmy Fallon – The Tonight Show: năng lượng và tiếng cười','Lại Văn Sâm – Ai là triệu phú: giọng chậm tạo hồi hộp','Một MC đám cưới đang nổi trên TikTok (bạn chọn)','10 giây bản tin thời sự: giọng chuẩn','MC hoạt náo sự kiện âm nhạc: kéo đám đông']},
+{p:'mc',f:'Dẫn thử chương trình',n:'MC · dẫn thử',items:['Khai trương cửa hàng: 60 giây trước giờ cắt băng','MC đám cưới: lời mở màn lễ thành hôn','Trao giải “Nhân viên của năm”','Minigame cho sự kiện 500 người','Đếm ngược giao thừa Tết Nguyên Đán (đêm 30 tháng Chạp)','Talkshow phỏng vấn khách mời 60 giây','Hoạt náo mở đầu team building','Sinh nhật công ty, kỷ niệm ngày thành lập','Livestream bán hàng 60 giây']},
+{p:'kai',f:'Sổ tay Kai',n:'Sổ tay Kai',items:['Đình, đền, chùa, phủ khác nhau thế nào?','Vì sao chùa có chữ Vạn (卍)? Giải thích để khách không hiểu nhầm','Phố cổ “36 phố phường” và chữ “Hàng”','Nhà ống: vì sao nhà phố cổ hẹp và sâu?','Truyền thuyết trả gươm ở Hồ Gươm','Cầu Thê Húc nghĩa là gì?','Đền Ngọc Sơn thờ ai?','Ô Quan Chưởng – cửa ô cổ còn lại của Hà Nội','Văn Miếu – Quốc Tử Giám: trường đại học đầu tiên (1076)','Cà phê trứng ra đời từ thời thiếu sữa','Phở Hà Nội vs phở Sài Gòn','Bia hơi và ghế nhựa vỉa hè','Vì sao không cắm đũa dựng đứng trên bát cơm','Xông đất đầu năm','Lì xì và bao đỏ','Mâm ngũ quả ngày Tết','Ông Công Ông Táo và cá chép (23 tháng Chạp)','Tết Trung thu – Tết của trẻ em','Rằm, mùng 1 và mâm cúng trên vỉa hè','“Ăn cơm chưa?” – lời chào kiểu Việt','Áo dài và nón lá','Múa rối nước – nghệ thuật sinh ra từ ruộng lúa','Qua đường ở Hà Nội: đi chậm, đều, đừng chạy','Mặc cả ở chợ Đồng Xuân sao cho lịch sự','Nhà 48 Hàng Ngang – nơi Bác soạn Tuyên ngôn Độc lập','Viếng Lăng Bác: trang phục và quy định','Chuyện vị khách đã về nước vẫn viết thư cho Kai']},
+{p:'bac',f:'100 bài học theo Bác',n:'100 bài học theo Bác',note:'Mục có dấu * cần tra nguyên văn và nguồn trước khi quay.',items:['“Không có gì quý hơn độc lập, tự do” – Lời kêu gọi 17/7/1966','“Vì lợi ích mười năm thì phải trồng cây, vì lợi ích trăm năm thì phải trồng người” – năm 1958','Thư gửi học sinh nhân ngày khai trường đầu tiên (9/1945)','“Dân vận kém thì việc gì cũng kém, dân vận khéo thì việc gì cũng thành công” – bài “Dân vận” (1949)','“Sửa đổi lối làm việc” (1947) – dám tự nhận khuyết điểm','“Đời sống mới” (1947) – nếp sống văn minh','Năm điều Bác Hồ dạy thiếu niên, nhi đồng','“Ham muốn tột bậc” – trả lời nhà báo, tháng 1/1946','Lời kêu gọi toàn dân tập thể dục (27/3/1946) – sức khoẻ là gốc của năng lượng','“Mùa xuân là Tết trồng cây” – phong trào Tết trồng cây*','Thơ chúc Tết của Bác (ví dụ Xuân 1968)','Ra đi tìm đường cứu nước 5/6/1911 từ Bến Nhà Rồng, làm phụ bếp trên tàu','Nhà 48 Hàng Ngang – soạn Tuyên ngôn Độc lập (8/1945)','Nhà sàn Bác Hồ – sống giản dị','Cây vú sữa miền Nam ở Phủ Chủ tịch','Di chúc – “muôn vàn tình thân yêu”','Câu chuyện giữ lời hứa với em bé (chiếc vòng bạc)*','“Thi đua là yêu nước, yêu nước thì phải thi đua”*','“Một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền”*','“Học hỏi là một việc phải tiếp tục suốt đời”*','“Đoàn kết, đoàn kết, đại đoàn kết”*']},
+{p:'vlog',f:'Một ngày của mình',n:'Daily vlog',items:['Một ngày đón khách ở sân bay Nội Bài','Một ngày chuẩn bị Tết của MC','Một ngày học tiếng Anh cho tour','Một ngày đi xem show của MC khác để học','Buổi sáng 5 giờ của MC năng lượng','Một ngày đi Hàng Mã mùa Tết','Một ngày không điện thoại','Một ngày đi chợ, nấu ăn và tập giọng']}
+];
+const KW={vn:['mc sự kiện','mc đám cưới','luyện giọng mc','kỹ năng dẫn chương trình','mc year end party','hướng dẫn viên du lịch','tour guide hà nội','tiếng anh du lịch','văn hoá việt nam'],
+world:['public speaking tips','voice training exercise','game show host funny moments','tour guide life','vietnam culture explained','english shadowing practice'],
+people:['Vinh Giang – kỹ năng giao tiếp, giọng nói (YouTube, TikTok)','Julian Treasure – TED “How to speak so that people want to listen”','Charisma on Command – phân tích người nói cuốn hút (YouTube)','Jefferson Fisher – mẹo giao tiếp ngắn (TikTok)','Rick Steves – cách kể chuyện điểm đến (YouTube)']};
+
+const BRIEF=`Kênh TikTok/Facebook là một kênh chung của MC Anh Quân, sống và làm việc ở Hà Nội. Hai định vị ưu tiên:
+1) MC Anh Quân – "MC năng lượng nhất Việt Nam". Mới làm MC 2 tháng, 2 show; hướng tới sự kiện, gameshow, chương trình cần năng lượng. Năng lượng = giọng nói rõ ràng, đôi mắt biết cười, không bao giờ mệt, kết nối và tương tác, nhận xét hài hước (không vô duyên). Người xem: người mới vào nghề MC và người đang muốn thuê MC. Dạng: "Bài luyện nói" (giọng bụng/giọng cổ, ngắt nghỉ, khẩu hình…), "Shadowing" (khung clip gốc, Quân nói lại theo đúng tông giọng của MC đó, ưu tiên Duet/Stitch, ghi nguồn), "Dẫn thử chương trình" (tự dựng một chương trình như Year End Party, tất niên, gameshow, khai trương rồi dẫn). Câu thương hiệu nói ngay sau hook: "${SM}"
+2) Tour guide Kai – "Tour guide chân thành nhất Việt Nam". Dẫn khách inbound bằng tiếng Anh quanh phố cổ Hà Nội. Chân thành = kể chuyện chưa ai kể, giải thích đúng, dám sửa thông tin sai. Dạng "Sổ tay Kai": một khái niệm văn hoá Việt (của hồi môn, vu quy, vàng mã…) → nghĩa đúng → câu tiếng Anh mẫu để nói với khách → một chạm chân thành. Video nói tiếng Việt kèm câu tiếng Anh. Người xem: hướng dẫn viên, sinh viên du lịch, nhà tuyển dụng. Câu thương hiệu sau hook: "${SK}"
+Mảng phụ: "Một ngày của mình" (daily vlog, dùng câu thương hiệu MC); "100 bài học theo Bác" (giá trị, đạo đức Hồ Chí Minh; chỉ dùng câu nói, câu chuyện có nguồn chính thống, ghi nguồn, nhắc tra nguyên văn trong Hồ Chí Minh Toàn tập; câu thương hiệu: "Mình là Anh Quân – MC năng lượng nhất Việt Nam. Đây là bài số N trong 100 bài học theo Bác.").
+Không làm: bóng đá, hài vô duyên, chê bai người khác, drama. Hình ảnh sạch.
+Sản xuất: 1 người, khoảng 1 giờ/ngày, quay ở nhà bằng điện thoại dọc; Claude dựng từ clip thô.
+Phiếu quay gồm: 2 hook tâm đắc nhất, câu thương hiệu, dàn ý 3 phần (chỉ ý chính, phần 3 có câu kết hỏi người xem hoặc lời mời nhắn tin), cách quay ở nhà, caption, hashtag, nguồn tham khảo, lý do chọn. Không bịa số liệu, thành tích, lời khen hay giai thoại về khách.`;
+const SHAPE=`{"p":"mc|kai|vlog|bac","f":"tên dạng","t":"tiêu đề ngắn","len":"45–60 giây","h":["hook 1","hook 2"],"s":"câu thương hiệu","o":[["Phần 1 – tên",["ý chính","ý chính"]],["Phần 2 – tên",["ý chính"]],["Phần 3 – tên",["ý chính","Kết: câu hỏi cho người xem"]]],"q":"cách quay ở nhà","c":"caption","tags":"#a #b #c","src":["nguồn tham khảo"],"why":"vì sao chọn"}`;
+
+/* ---------- trạng thái ---------- */
+const S={cur:TODAY,status:{},cards:{},refs:[],videos:{},weeks:{},ideas:[],trends:[],db:null,sample:null,web:false,live:false,genCard:null,sub:'refs'};
+const cardOf=d=>S.cards[d]||PLANMAP[d]||null;
+const usedTitles=()=>[...PLAN.map(c=>c.t),...Object.values(S.cards).map(c=>c.t)];
+
+/* ---------- ghi dữ liệu (một lần mỗi tài liệu) ---------- */
+const Q={};
+function put(path,data,quiet){
+  if(!S.db){if(!quiet)toast('Chưa kết nối dữ liệu, chưa lưu được');return Promise.resolve(false)}
+  Q[path]=(Q[path]||Promise.resolve()).then(()=>S.db.doc(path).set(data)).then(()=>true).catch(e=>{toast(e?.code==='invalid_argument'?'Bạn chỉ có quyền xem, không lưu được':'Lỗi lưu: '+(e?.code||'không rõ'));return false});
+  return Q[path];
+}
+function del(path){if(!S.db)return;S.db.doc(path).delete().catch(e=>toast('Lỗi xoá: '+(e?.code||'')))}
+
+/* ---------- phiếu quay ---------- */
+function cardHTML(c,st){
+  const pl=PIL[c.p]||PIL.mc;const sel=st?.hook??0;
+  const hooks=(c.h||[]).map((h,i)=>`<button type="button" class="hook${i===sel?' on':''}" data-hook="${i}"><b>Hook ${i+1}</b><span>${esc(h)}</span></button>`).join('')+(st?.hookText?`<button type="button" class="hook${sel===9?' on':''}" data-hook="9"><b>Hook bạn chọn thêm</b><span>${esc(st.hookText)}</span></button>`:'');
+  const o=(c.o||[]).map(x=>`<li><b>${esc(x?.[0])}</b><ul>${(x?.[1]||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul></li>`).join('');
+  const src=(c.src||[]).map(x=>`<li>${link(x)}</li>`).join('');
+  return `<div class="${pl.c}"><div class="chips"><span class="chip ${pl.c}">${esc(pl.n)}</span><span class="fmt">${[c.f!==pl.n?esc(c.f):'',esc(c.len||''),c.by?'Claude viết':''].filter(Boolean).join(' · ')}</span></div>
+<h2>${esc(c.t)}</h2>
+<h3>Hook – chọn một câu nói ở giây đầu tiên</h3><div class="hooks">${hooks}</div>
+<h3>Câu thương hiệu – nói ngay sau hook</h3><p class="slogan">${esc(c.s)}</p>
+<h3>Dàn ý 3 phần</h3><ol class="outline">${o}</ol>
+<h3>Cách quay</h3><p>${esc(c.q)}</p>
+<h3>Caption</h3><p class="cap">${esc(c.c)}<br><span class="tags">${esc(c.tags)}</span></p>
+${src?`<h3>Nguồn tham khảo</h3><ul class="src">${src}</ul>`:''}
+${c.why?`<p class="why"><b>Vì sao chọn:</b> ${esc(c.why)}</p>`:''}</div>`;
+}
+function scriptText(c,st){
+  const sel=st?.hook??0;const hook=sel===9&&st?.hookText?st.hookText:(c.h||[])[sel]||(c.h||[])[0]||'';
+  return [c.t,'','HOOK: '+hook,'THƯƠNG HIỆU: '+c.s,'',...(c.o||[]).flatMap(x=>[x[0],...(x[1]||[]).map(b=>'  • '+b)]),'','QUAY: '+c.q].join('\n');
+}
+
+/* ---------- HÔM NAY ---------- */
+function renderToday(){
+  const d=S.cur,c=cardOf(d),st=S.status[d]||{};
+  $('dlabel').textContent=longD(d);
+  const rel=d===TODAY?'Hôm nay':d===addD(TODAY,1)?'Ngày mai':d===addD(TODAY,-1)?'Hôm qua':'';
+  const r=ROT[pd(d).getDay()];
+  $('dsub').textContent=[rel,c?'':`Theo lịch: ${PIL[r[0]].n} · ${r[1]}`].filter(Boolean).join(' · ');
+  if(c){$('card').innerHTML=cardHTML(c,st);$('acts').hidden=false}
+  else{$('acts').hidden=true;$('card').innerHTML=`<div class="empty"><p class="big">Chưa có phiếu cho ngày này</p><p>Theo lịch tuần: <b>${esc(PIL[r[0]].n)} · ${esc(r[1])}</b>.</p><p class="small">Mỗi sáng Claude tự viết phiếu cho những ngày sắp tới còn trống. Muốn có ngay thì tạo ở mục Kho.</p><div class="btns" style="justify-content:center"><button class="btn main" id="mk-now" type="button">Tạo phiếu cho ngày này</button></div></div>`}
+  for(const b of $('st-seg').querySelectorAll('button'))b.setAttribute('aria-pressed',String((st.state||'todo')===b.dataset.st));
+  const n=$('note');if(document.activeElement!==n)n.value=st.note||'';
+  if(S.hookFor!==d){$('ai-hook-out').hidden=true;S.hookFor=null}
+}
+$('prev').onclick=()=>{S.cur=addD(S.cur,-1);renderToday()};
+$('next').onclick=()=>{S.cur=addD(S.cur,1);renderToday()};
+$('card').addEventListener('click',e=>{
+  const h=e.target.closest('[data-hook]');
+  if(h){const i=Number(h.dataset.hook);const st={...(S.status[S.cur]||{}),hook:i,at:Date.now()};S.status[S.cur]=st;renderToday();put('status/'+S.cur,st,true);return}
+  if(e.target.id==='mk-now'){const r=ROT[pd(S.cur).getDay()];openGen(r[0],r[1],'',S.cur)}
+});
+$('st-seg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-st]');if(!b)return;
+  const st={...(S.status[S.cur]||{}),state:b.dataset.st,at:Date.now()};S.status[S.cur]=st;renderToday();renderPlan();put('status/'+S.cur,st,true);
+});
+let nt;$('note').addEventListener('input',()=>{clearTimeout(nt);const d=S.cur;nt=setTimeout(()=>{const v=$('note').value;const st={...(S.status[d]||{}),note:v,at:Date.now()};S.status[d]=st;put('status/'+d,st,true)},900)});
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Đã copy')}catch{toast('Không copy được – nhấn giữ để chọn chữ')}}
+$('cp-script').onclick=()=>{const c=cardOf(S.cur);if(c)copy(scriptText(c,S.status[S.cur]))};
+$('cp-cap').onclick=()=>{const c=cardOf(S.cur);if(c)copy(c.c+'\n\n'+c.tags)};
+
+$('ai-hook').onclick=async()=>{
+  const d=S.cur,c=cardOf(d);if(!S.sample||!c)return;const out=$('ai-hook-out'),b=$('ai-hook');
+  out.hidden=false;S.hookFor=d;out.textContent='Claude đang nghĩ hook…';b.disabled=true;
+  const prompt=`Bạn là biên tập viên TikTok tiếng Việt.\nHồ sơ kênh:\n${BRIEF}\nVideo: "${c.t}" (${PIL[c.p].n}, ${c.f}).\nDàn ý: ${JSON.stringify(c.o)}\nHai hook hiện có: ${JSON.stringify(c.h)}\nViết 2 câu hook MỚI, khác hẳn hai câu trên, mỗi câu nói được trong 3 giây, gây tò mò, không bịa số liệu hay chuyện chưa xảy ra. Trả lời CHỈ bằng mảng JSON 2 chuỗi.`;
+  try{
+    const x=await S.sample.json(prompt,{cache:false});
+    const L=(Array.isArray(x)?x:[]).map(v=>String(v).slice(0,300)).filter(Boolean).slice(0,2);
+    if(!L.length)throw {code:'empty'};
+    if(S.cur!==d)return;
+    out.innerHTML=L.map((h,i)=>`<div class="item" style="margin-bottom:8px"><p><b>${esc(h)}</b></p><div class="btns"><button type="button" class="btn sm main" data-use="${i}">Dùng câu này</button></div></div>`).join('');
+    out.dataset.hooks=JSON.stringify(L);
+  }catch(err){out.textContent=err?.code==='rate_limited'?'Đang bị giới hạn lượt dùng, thử lại sau.':'Chưa nghĩ được hook mới, bấm lại lần nữa.'}
+  finally{b.disabled=false}
+};
+$('ai-hook-out').addEventListener('click',e=>{
+  const u=e.target.closest('[data-use]');if(!u)return;let L=[];try{L=JSON.parse($('ai-hook-out').dataset.hooks||'[]')}catch{}
+  const h=L[Number(u.dataset.use)];if(!h)return;const st={...(S.status[S.cur]||{}),hookText:h,hook:9,at:Date.now()};S.status[S.cur]=st;
+  $('ai-hook-out').hidden=true;S.hookFor=null;renderToday();put('status/'+S.cur,st);toast('Đã chọn hook mới');
+});
+
+/* ---------- LỊCH ---------- */
+function renderPlan(){
+  const dates=[PLAN[0].d,PLAN[PLAN.length-1].d,addD(TODAY,6),...Object.keys(S.cards).filter(okDate)].sort();
+  let d=dates[0]<TODAY?dates[0]:TODAY;const end=dates[dates.length-1];
+  let html='',wk='',guard=0;
+  while(d<=end&&guard++<400){
+    const dw=pd(d).getDay();
+    if(dw===1||!wk){if(wk)html+='</div>';wk=d;const mon=addD(d,-((dw+6)%7));html+=`<div class="week">Tuần ${shortD(mon)} – ${shortD(addD(mon,6))}</div><div class="days">`}
+    const c=cardOf(d),st=S.status[d]||{},r=ROT[dw],p=c?.p||r[0];
+    const tag=st.state==='posted'?'<span class="tag posted">Đã đăng</span>':st.state==='shot'?'<span class="tag shot">Đã quay</span>':c?'':'<span class="tag">Trống</span>';
+    html+=`<button type="button" class="day${d===TODAY?' today':''}" data-go="${d}"><span class="wd">${WS[dw]}<small>${shortD(d)}</small></span><span class="tt"><i class="dot ${PIL[p].c}"></i>${c?`<span>${esc(c.t)}</span>`:`<span><em>${esc(PIL[r[0]].n)} · ${esc(r[1])}</em></span>`}</span>${tag}</button>`;
+    d=addD(d,1);
+  }
+  html+='</div>';$('plan-list').innerHTML=html;
+}
+$('plan-list').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.cur=b.dataset.go;go('hom-nay')});
+
+/* ---------- KHO: tham khảo ---------- */
+const total=s=>Math.round((num(s.h)*35+num(s.g)*25+num(s.t)*25+num(s.d)*15)/5);
+function renderRefs(){
+  const L=[...S.refs].sort((a,b)=>num(b.total)-num(a.total));
+  $('ref-count').textContent=L.length?`(${L.length})`:'';
+  $('ref-list').innerHTML=L.length?L.map(r=>`<div class="item"><div class="top2"><span class="chips"><span class="chip ${PIL[r.p]?.c||'p-mc'}">${esc(PIL[r.p]?.n||'MC')}</span><span class="fmt">${esc(r.src)}</span></span><span class="score" title="Điểm /100">${esc(num(r.total))}</span></div>
+<p><b>${esc(r.hook||'(chưa ghi hook)')}</b></p>${r.why?`<p>${esc(r.why)}</p>`:''}${r.url?`<p class="small">${link(r.url)}</p>`:''}
+<p class="small">Hook ${esc(r.sc?.h)} · Giữ chân ${esc(r.sc?.g)} · Hợp thương hiệu ${esc(r.sc?.t)} · Dễ làm lại ${esc(r.sc?.d)}</p>
+<div class="btns"><button type="button" class="btn sm main ai" data-adapt="${esc(r.id)}" ${S.sample?'':'hidden'}>Chuyển thể thành phiếu</button><button type="button" class="btn sm" data-delref="${esc(r.id)}">Xoá</button></div></div>`).join(''):`<div class="item"><p><b>Kho còn trống.</b> Lướt TikTok thấy video hay ở mảng MC hoặc tour guide, dán link, ghi lại câu hook và chấm điểm. Video điểm cao sẽ đứng đầu để chuyển thể.</p></div>`;
+}
+$('ref-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const sc={h:num($('r-h').value),g:num($('r-g').value),t:num($('r-t').value),d:num($('r-d').value)};
+  const url=$('r-url').value.trim(),hook=$('r-hook').value.trim();
+  if(!url&&!hook){toast('Nhập link hoặc câu hook');return}
+  if(!S.db){toast('Chưa kết nối dữ liệu, chưa lưu được');return}
+  const id='r'+Date.now().toString(36);
+  const ok=await put('refs/'+id,{url,src:$('r-src').value,p:$('r-p').value,hook,why:$('r-why').value.trim(),sc,total:total(sc),at:Date.now()});
+  if(ok){e.target.reset();toast('Đã lưu vào kho')}
+});
+$('ref-list').addEventListener('click',e=>{
+  const a=e.target.closest('[data-adapt]'),x=e.target.closest('[data-delref]');
+  if(x){if(x.dataset.sure){del('refs/'+x.dataset.delref)}else{x.dataset.sure='1';x.textContent='Bấm lần nữa để xoá'}return}
+  if(a){const r=S.refs.find(z=>z.id===a.dataset.adapt);if(!r)return;const pf=PIL[r.p]||PIL.mc;openGen(r.p,pf.f[0],`Chuyển thể video tham khảo (${r.src}) thành phiên bản của kênh, không sao chép nguyên văn.\nLink: ${r.url}\nHook gốc: ${r.hook}\nVì sao hay: ${r.why}`,nextEmpty())}
+});
+
+/* ---------- KHO: tạo phiếu ---------- */
+function fillFormats(p,f){$('g-f').innerHTML=(PIL[p]||PIL.mc).f.map(x=>`<option${x===f?' selected':''}>${esc(x)}</option>`).join('')}
+$('g-p').addEventListener('change',()=>fillFormats($('g-p').value));
+function nextEmpty(){let d=TODAY;for(let i=0;i<120;i++){if(!cardOf(d))return d;d=addD(d,1)}return TODAY}
+function openGen(p,f,topic,date){$('g-p').value=p;fillFormats(p,f);$('g-topic').value=topic||'';$('g-date').value=date||nextEmpty();go('kho');sub('gen');$('g-topic').focus()}
+function perfNote(){
+  const rows=Object.entries(S.videos).map(([d,v])=>({d,v,c:cardOf(d)})).filter(r=>r.c&&num(r.v.views)>0);
+  if(!rows.length)return 'Chưa có số liệu video.';
+  rows.sort((a,b)=>num(b.v.fol)/num(b.v.views)-num(a.v.fol)/num(a.v.views));
+  return 'Video hiệu quả nhất (follow trên lượt xem): '+rows.slice(0,3).map(r=>`"${r.c.t}" (${r.c.p}, ${nf(r.v.views)} xem, xem hết ${r.v.comp||'?'}%, ${nf(r.v.fol)} follow)`).join('; ');
+}
+function normCard(x,p,f){
+  if(!x||typeof x!=='object')throw new Error('bad');
+  const str=v=>String(v??'').slice(0,600);
+  const h=(Array.isArray(x.h)?x.h:[]).map(str).filter(Boolean).slice(0,2);
+  const o=(Array.isArray(x.o)?x.o:[]).slice(0,3).map(z=>[str(z?.[0]),(Array.isArray(z?.[1])?z[1]:[]).map(str).slice(0,5)]);
+  if(h.length<2||o.length<3)throw new Error('bad');
+  return {p:PIL[x.p]?x.p:p,f:str(x.f||f),t:str(x.t),len:str(x.len||'45–60 giây'),h,s:str(x.s),o,q:str(x.q),c:str(x.c),tags:str(x.tags),src:(Array.isArray(x.src)?x.src:[]).map(str).slice(0,4),why:str(x.why)};
+}
+$('gen-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!S.sample)return;
+  const p=$('g-p').value,f=$('g-f').value,topic=$('g-topic').value.trim(),date=$('g-date').value;
+  const ex=PLAN.find(c=>c.p===p&&c.f===f)||PLAN.find(c=>c.p===p);
+  const bac=p==='bac'?`Số bài tiếp theo trong chuỗi Bác: ${4+Object.values(S.cards).filter(c=>c.p==='bac').length+1}.`:'';
+  const prompt=`Bạn là biên tập viên content TikTok tiếng Việt.\n\nHỒ SƠ KÊNH:\n${BRIEF}\n\nNHIỆM VỤ: viết một phiếu quay cho mảng "${PIL[p].n}", dạng "${f}"${date?`, dự định quay ngày ${date}`:''}.\nChủ đề/ghi chú của người dùng: ${topic||'(tự chọn chủ đề hay, chưa có trong danh sách đã làm)'}\n${bac}\nĐã làm rồi, không lặp lại: ${usedTitles().join(' | ')}\n${perfNote()}\n\nVÍ DỤ PHIẾU ĐÃ DUYỆT (cùng mảng):\n${JSON.stringify(ex)}\n\nTrả lời CHỈ bằng một đối tượng JSON đúng dạng:\n${SHAPE}`;
+  const out=$('g-out');$('g-go').disabled=true;$('g-save').hidden=true;out.innerHTML='<div class="card"><p class="big" style="font-family:Baloo 2,sans-serif;font-weight:800;font-size:22px">Claude đang viết phiếu…</p><p class="small">Thường mất 20–60 giây.</p></div>';
+  try{
+    const x=await S.sample.json(prompt,{cache:false});
+    S.genCard={...normCard(x,p,f),topic:topic.slice(0,300)};out.innerHTML=`<article class="card">${cardHTML(S.genCard,null)}</article>`;$('g-save').hidden=false;
+  }catch(err){S.genCard=null;out.innerHTML=`<div class="item"><p>${esc(err?.code==='rate_limited'?'Đang bị giới hạn lượt dùng, thử lại sau ít phút.':err?.code==='not_granted'?'Bạn chưa cho phép app dùng Claude.':'Chưa tạo được phiếu, bấm Tạo phiếu lần nữa.')}</p></div>`;if(err?.code==='not_granted')setAI(null)}
+  finally{$('g-go').disabled=false}
+});
+$('g-save-day').onclick=async()=>{const d=$('g-date').value;if(!S.genCard)return;if(!okDate(d)){toast('Chọn ngày trước');return}
+  if(cardOf(d)&&!$('g-save-day').dataset.sure){$('g-save-day').dataset.sure='1';$('g-save-day').textContent='Ngày này đã có phiếu – bấm lần nữa để thay';return}
+  delete $('g-save-day').dataset.sure;$('g-save-day').textContent='Lưu vào ngày đã chọn';
+  if(await put('cards/'+d,{...S.genCard,by:'app',at:Date.now()})){toast('Đã lưu vào '+shortD(d));S.cur=d}};
+$('g-save-idea').onclick=async()=>{if(!S.genCard)return;const id='i'+Date.now().toString(36);if(await put('ideas/'+id,{card:S.genCard,at:Date.now()}))toast('Đã cất vào kho ý tưởng')};
+
+/* ---------- KHO: ý tưởng ---------- */
+function renderIdeas(){
+  const L=[...S.ideas].sort((a,b)=>num(b.at)-num(a.at));
+  $('idea-list').innerHTML=L.length?L.map(i=>{const c=i.card||{};return `<div class="item"><div class="top2"><span class="chip ${PIL[c.p]?.c||'p-mc'}">${esc(PIL[c.p]?.n||'')}</span><span class="fmt">${esc(c.f)}</span></div><p><b>${esc(c.t)}</b></p><p class="small">${esc((c.h||[])[0])}</p>
+<div class="btns"><input type="date" id="id-${esc(i.id)}" aria-label="Ngày quay" style="max-width:190px" value="${nextEmpty()}"><button type="button" class="btn sm main" data-sched="${esc(i.id)}">Đưa vào lịch</button><button type="button" class="btn sm" data-delidea="${esc(i.id)}">Xoá</button></div></div>`}).join(''):'<div class="item"><p>Chưa có ý tưởng nào được cất. Tạo phiếu ở mục “Tạo phiếu” rồi bấm “Cất vào kho ý tưởng”.</p></div>';
+  const used=new Set([...Object.values(S.cards).map(c=>c.topic),...S.ideas.map(i=>i.card?.topic)].filter(Boolean));
+  $('topic-bank').innerHTML=BANK.map((g,gi)=>`<details${gi===0?' open':''}><summary><i class="dot ${PIL[g.p].c}"></i>${esc(g.n)} <span class="fmt">(${g.items.length})</span></summary>${g.note?`<p class="small">${esc(g.note)}</p>`:''}<ul class="topics">${g.items.map((t,ti)=>{const u=used.has(t);return `<li><span class="${u?'used':''}">${esc(t)}</span><button type="button" class="btn sm ai" data-topic="${gi}:${ti}" ${S.sample?'':'hidden'}>Tạo phiếu</button></li>`}).join('')}</ul></details>`).join('');
+}
+$('b-ideas').addEventListener('click',async e=>{
+  const s=e.target.closest('[data-sched]'),x=e.target.closest('[data-delidea]'),t=e.target.closest('[data-topic]');
+  if(t){const[gi,ti]=t.dataset.topic.split(':').map(Number);const g=BANK[gi];openGen(g.p,g.f,g.items[ti],nextEmpty());return}
+  if(x){if(x.dataset.sure)del('ideas/'+x.dataset.delidea);else{x.dataset.sure='1';x.textContent='Bấm lần nữa để xoá'}return}
+  if(s){const i=S.ideas.find(z=>z.id===s.dataset.sched);const d=$('id-'+s.dataset.sched)?.value;if(!i||!okDate(d)){toast('Chọn ngày');return}
+    if(await put('cards/'+d,{...i.card,by:'app',at:Date.now()})){del('ideas/'+i.id);toast('Đã đưa vào '+shortD(d))}}
+});
+
+/* ---------- KHO: xu hướng ---------- */
+function renderTrends(){
+  const latest=[...S.trends].sort((a,b)=>String(b.id).localeCompare(String(a.id)))[0];
+  $('trend-out').innerHTML=latest?`<p class="small">Lần tìm gần nhất: ${esc(okDate(latest.id)?shortD(latest.id):'')}</p>`+(latest.items||[]).map(t=>`<div class="item"><div class="top2"><b>${esc(t.name)}</b>${PIL[t.p]?`<span class="chip ${PIL[t.p].c}">${esc(PIL[t.p].n)}</span>`:''}</div><p>${esc(t.desc)}</p><p><b>Áp dụng:</b> ${esc(t.apply)}</p>${t.url?`<p class="small">${link(t.url)}</p>`:''}<div class="btns"><button type="button" class="btn sm main ai" data-trend="${esc(t.name)}" data-tp="${esc(t.p)}" ${S.sample?'':'hidden'}>Tạo phiếu từ xu hướng này</button></div></div>`).join(''):'';
+  $('kw').innerHTML=`<div class="grid2"><div class="item"><b>Việt Nam</b><p>${KW.vn.map(esc).join(' · ')}</p></div><div class="item"><b>Thế giới</b><p>${KW.world.map(esc).join(' · ')}</p></div><div class="item"><b>Người nói hay để học cách nói</b><ul class="src">${KW.people.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+}
+$('trend-out').addEventListener('click',e=>{const b=e.target.closest('[data-trend]');if(!b)return;const p=PIL[b.dataset.tp]?b.dataset.tp:'mc';openGen(p,PIL[p].f[0],'Áp dụng xu hướng: '+b.dataset.trend,nextEmpty())});
+$('t-go').onclick=async()=>{
+  if(!S.sample)return;const b=$('t-go');b.disabled=true;b.textContent='Đang tìm… (có thể mất 1–2 phút)';
+  const prompt=`Tìm trên web các xu hướng video ngắn (TikTok, Reels, Shorts) đang lên trong khoảng 2–3 tuần gần đây, ở Việt Nam và thế giới, liên quan tới: MC, dẫn chương trình, luyện giọng, kỹ năng nói; hướng dẫn viên du lịch, văn hoá Việt Nam, du lịch Hà Nội; daily vlog. Hôm nay là ${TODAY}.\nHồ sơ kênh để gợi ý cách áp dụng:\n${BRIEF}\nTrả lời CHỈ bằng một mảng JSON 6 phần tử, mỗi phần tử: {"name":"tên xu hướng ngắn","desc":"mô tả 1–2 câu, nêu nơi thấy xu hướng","apply":"cách áp dụng cụ thể cho kênh","p":"mc|kai|vlog|bac","url":"https://… nguồn bạn đã đọc"}. Viết tiếng Việt.`;
+  try{
+    const x=await S.sample.json(prompt,{webSearch:S.web,cache:false});
+    const items=(Array.isArray(x)?x:[]).slice(0,8).map(t=>({name:String(t?.name||'').slice(0,160),desc:String(t?.desc||'').slice(0,500),apply:String(t?.apply||'').slice(0,500),p:String(t?.p||''),url:/^https:\/\//.test(String(t?.url||''))?String(t.url).slice(0,400):''})).filter(t=>t.name);
+    if(!items.length)throw {code:'empty'};
+    S.trends=[...S.trends.filter(t=>t.id!==TODAY),{id:TODAY,items}];renderTrends();
+    put('trends/'+TODAY,{items,web:S.web,at:Date.now()});
+  }catch(err){toast(err?.code==='rate_limited'?'Đang bị giới hạn lượt dùng, thử lại sau.':'Chưa tìm được, thử lại sau.')}
+  finally{b.disabled=false;b.textContent='Tìm xu hướng'}
+};
+
+/* ---------- SỐ LIỆU ---------- */
+function curFollowers(){const W=Object.entries(S.weeks).filter(([d,w])=>okDate(d)&&num(w.tt)>0).sort((a,b)=>a[0].localeCompare(b[0]));return W.length?{date:W[W.length-1][0],tt:num(W[W.length-1][1].tt),fb:num(W[W.length-1][1].fb)}:BASE}
+function renderStats(){
+  const f=curFollowers(),goal=50000,end='2027-06-19';
+  const daysLeft=Math.max(1,Math.round((pd(end)-pd(TODAY))/864e5));
+  const need=Math.max(0,goal-f.tt),perWeek=Math.ceil(need/(daysLeft/7));
+  const nx=MILES.find(m=>m[1]>f.tt);
+  $('kpi').innerHTML=`<p><b>Follower TikTok</b> · cập nhật ${esc(shortD(f.date))}${f===BASE?' (số bạn cung cấp)':''}</p><div class="big">${nf(f.tt)}</div><p>trên mục tiêu <b>50.000</b> trước 19/06/2027</p><div class="meter" role="img" aria-label="${(f.tt/goal*100).toFixed(1)}% mục tiêu"><span style="width:${Math.min(100,f.tt/goal*100)}%"></span></div>
+<p>${nx?`Mốc kế tiếp: <b>${nf(nx[1])}</b> trước ${shortD(nx[0])}/${nx[0].slice(0,4)} – còn ${nf(nx[1]-f.tt)}.`:'Đã vượt mọi mốc!'}</p><p>Cần trung bình <b>${nf(perWeek)}</b> follower mỗi tuần để chạm 50.000 đúng hạn. Facebook: ${nf(f.fb)}.</p>`;
+  $('steps').innerHTML=MILES.map(([d,t])=>{const done=f.tt>=t;const w=Math.min(100,f.tt/t*100);return `<div class="step${done?' done':''}"><span>${shortD(d)}/${d.slice(2,4)}</span><b>${nf(t)}</b><span class="bt" title="${nf(f.tt)} / ${nf(t)}"><span style="width:${w}%"></span></span><span class="st small" style="margin:0">${done?'Đạt':'Còn '+nf(t-f.tt)}</span></div>`}).join('');
+  const rows=Object.entries(S.videos).filter(([d])=>okDate(d)).map(([d,v])=>({d,v,c:cardOf(d)})).sort((a,b)=>b.d.localeCompare(a.d));
+  $('vtable').tBodies[0].innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(shortD(r.d))}</td><td>${esc(PIL[r.c?.p]?.n||'')}</td><td>${esc(r.c?.t||'')}</td><td class="n">${nf(r.v.views)}</td><td class="n">${r.v.comp!==''&&r.v.comp!=null?esc(r.v.comp)+'%':''}</td><td class="n">${nf(r.v.fol)}</td></tr>`).join(''):'<tr><td colspan="6">Chưa có số liệu. Mỗi Chủ nhật mở TikTok Analytics, nhập số của từng video ở ô bên trên.</td></tr>';
+  const agg={};for(const r of rows){const p=r.c?.p;if(!p)continue;const a=agg[p]||(agg[p]={n:0,v:0,f:0});a.n++;a.v+=num(r.v.views);a.f+=num(r.v.fol)}
+  const P=Object.keys(PIL).filter(p=>agg[p]);
+  const bars=(get,fmt)=>{if(!P.length)return '<p class="small">Hiện ra khi có số liệu.</p>';const vals=P.map(p=>get(agg[p]));const mx=Math.max(...vals,1e-9);return P.map((p,i)=>`<div class="bar" title="${esc(PIL[p].n)}: ${fmt(vals[i])} (${agg[p].n} video)"><span class="bl"><i class="dot ${PIL[p].c}"></i>${esc(PIL[p].n)}</span><span class="bt"><span style="width:${vals[i]/mx*100}%"></span></span><span class="bv">${fmt(vals[i])}</span></div>`).join('')};
+  $('bars-v').innerHTML=bars(a=>a.v/a.n,v=>nf(Math.round(v)));
+  $('bars-f').innerHTML=bars(a=>a.v?a.f/a.v*1000:0,v=>v.toFixed(1).replace('.',','));
+  const opts=[...new Set([...PLAN.map(c=>c.d),...Object.keys(S.cards).filter(okDate),...Object.keys(S.videos).filter(okDate)])].filter(d=>d<=TODAY).sort().reverse();
+  const sel=$('v-date'),keep=sel.value;sel.innerHTML=opts.map(d=>`<option value="${d}">${shortD(d)} · ${esc((cardOf(d)?.t||'').slice(0,48))}</option>`).join('');if(keep&&opts.includes(keep))sel.value=keep;
+}
+$('w-form').addEventListener('submit',async e=>{e.preventDefault();const d=$('w-date').value;if(!okDate(d)||!num($('w-tt').value)){toast('Nhập ngày và số follower TikTok');return}
+  if(await put('weeks/'+d,{tt:num($('w-tt').value),fb:num($('w-fb').value),at:Date.now()}))toast('Đã lưu follower')});
+function fillVideo(){const v=S.videos[$('v-date').value]||{};for(const k of['views','watch','comp','fol','like','cmt','share','save'])$('v-'+k).value=v[k]??''}
+$('v-date').addEventListener('change',fillVideo);
+$('v-form').addEventListener('submit',async e=>{e.preventDefault();const d=$('v-date').value;if(!okDate(d)){toast('Chọn video');return}
+  const v={at:Date.now()};for(const k of['views','watch','comp','fol','like','cmt','share','save']){const x=$('v-'+k).value;v[k]=x===''?'':num(x)}
+  if(await put('videos/'+d,v))toast('Đã lưu số liệu '+shortD(d))});
+$('rv-go').onclick=async()=>{
+  if(!S.sample)return;const out=$('rv-out'),b=$('rv-go');out.hidden=false;out.textContent='Claude đang đọc số liệu…';b.disabled=true;
+  const data=Object.entries(S.videos).filter(([d])=>okDate(d)).sort().map(([d,v])=>({ngay:d,mang:cardOf(d)?.p,tieu_de:cardOf(d)?.t,hook:(cardOf(d)?.h||[])[(S.status[d]?.hook)??0],...v}));
+  const fol=Object.entries(S.weeks).filter(([d])=>okDate(d)).sort().map(([d,w])=>({ngay:d,tiktok:w.tt,facebook:w.fb}));
+  const prompt=`Bạn là cố vấn tăng trưởng TikTok, nói tiếng Việt, thẳng thắn, có lập trường.\nHồ sơ kênh:\n${BRIEF}\nMục tiêu: 50.000 follower TikTok trước 19/06/2027, 100.000 trước 19/12/2027. Mốc ban đầu 134 follower ngày 19/12/2026. Hôm nay ${TODAY}.\nSố liệu video (views, watch = giây xem trung bình, comp = % xem hết, fol = follow mới):\n${JSON.stringify(data)}\nFollower theo ngày: ${JSON.stringify(fol)}\nViết nhận xét ngắn gọn, văn bản thuần, gạch đầu dòng bằng dấu "•":\n1. Kết luận 1 câu: tuần này đi đúng hướng hay không.\n2. 3 điều đang hiệu quả (dẫn số liệu cụ thể).\n3. 3 điều cần sửa (hook, độ dài, mảng, giờ đăng…).\n4. 3 việc cụ thể cho tuần tới.\nNếu số liệu quá ít, nói thẳng và chỉ ra cần nhập thêm gì. Không bịa số.`;
+  try{await S.sample(prompt,{cache:false,onText:({text})=>{out.textContent=text}})}
+  catch(err){out.textContent=err?.text||(err?.code==='rate_limited'?'Đang bị giới hạn lượt dùng, thử lại sau.':'Chưa phân tích được, thử lại sau.')}
+  finally{b.disabled=false}
+};
+
+/* ---------- điều hướng ---------- */
+const VIEWS=['hom-nay','lich','kho','so-lieu','thuong-hieu'];
+function show(v){if(!VIEWS.includes(v))v='hom-nay';for(const x of VIEWS)$('v-'+x).hidden=x!==v;for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.view===v?'page':'false');
+  if(v==='hom-nay')renderToday();if(v==='lich')renderPlan();if(v==='so-lieu')renderStats();if(v==='kho'){renderRefs();renderIdeas();renderTrends()}}
+function go(v){if(location.hash!=='#'+v)location.hash=v;else show(v);window.scrollTo(0,0)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+for(const t of document.querySelectorAll('.tab'))t.onclick=()=>go(t.dataset.view);
+function sub(n){S.sub=n;for(const b of document.querySelectorAll('[data-sub]'))b.setAttribute('aria-pressed',String(b.dataset.sub===n));for(const x of['refs','gen','ideas','trends'])$('b-'+x).hidden=x!==n}
+for(const b of document.querySelectorAll('[data-sub]'))b.onclick=()=>sub(b.dataset.sub);
+
+function renderAll(){const v=location.hash.slice(1)||'hom-nay';show(v)}
+
+/* ---------- khởi động ---------- */
+fillFormats('mc');$('g-date').value=nextEmpty();$('w-date').value=TODAY;
+renderAll();renderStats();fillVideo();
+
+function setAI(s){S.sample=s;for(const el of document.querySelectorAll('.ai'))el.hidden=!s;$('g-off').hidden=!!s;$('t-off').hidden=!!s}
+const W=window.claude;
+if(W&&W.use){
+  W.use('sample').then(async s=>{if(!s)return;setAI(s);try{const l=await s.limits();S.web=!!l?.webSearch}catch{}renderRefs();renderIdeas();renderTrends()}).catch(()=>{});
+  W.use('db').then(db=>{
+    if(!db){$('dbnote').textContent='Đang xem ở chế độ chỉ đọc: trạng thái và ghi chú chưa được lưu.';return}
+    S.db=db;let confirmed=false;
+    const timer=setTimeout(()=>{if(!confirmed)$('dbnote').textContent='Chưa kết nối được dữ liệu, có thể đang hiển thị bản cũ.'},10000);
+    const subC=(name,apply)=>db.collection(name).onSnapshot(snap=>{
+      apply(snap.docs.map(d=>({id:d.id,...d.data()})));
+      if(!snap.metadata.fromCache&&!confirmed){confirmed=true;clearTimeout(timer);$('dbnote').textContent='Đã đồng bộ. Trạng thái và ghi chú tự lưu.'}
+      renderAll();
+    },e=>{clearTimeout(timer);$('dbnote').textContent='Mất kết nối dữ liệu ('+(e?.code||'')+'). Mở lại app để thử lại.'});
+    subC('status',L=>{S.status=Object.fromEntries(L.map(x=>[x.id,x]))});
+    subC('cards',L=>{S.cards=Object.fromEntries(L.filter(x=>okDate(x.id)&&Array.isArray(x.h)&&Array.isArray(x.o)).map(x=>[x.id,x]))});
+    subC('refs',L=>{S.refs=L});
+    subC('videos',L=>{S.videos=Object.fromEntries(L.map(x=>[x.id,x]));if(document.activeElement?.closest?.('#v-form')==null)fillVideo()});
+    subC('weeks',L=>{S.weeks=Object.fromEntries(L.map(x=>[x.id,x]))});
+    subC('ideas',L=>{S.ideas=L});
+    subC('trends',L=>{S.trends=L});
+  }).catch(()=>{$('dbnote').textContent='Đang xem ở chế độ chỉ đọc.'});
+}else{$('dbnote').textContent='Mở app trong Claude để lưu trạng thái, ghi chú và số liệu.'}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea:not(#note),select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
