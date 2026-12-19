@@ -65,7 +65,7 @@ const lac = (t: number) => {   // rung máy khi tát
 
 export const shotLuc = (t: number) => SHOTS.find((s) => t >= s.a && t < s.b) ?? SHOTS[SHOTS.length - 1];
 
-const tenHien = (id: string) => (id === 'vqp' ? 'Tôi · Vương Quý phi' : (NV[id] || {}).ten || id);
+const tenHien = (id: string) => (NV[id] || {}).ten || id;
 
 export function veSanKhau(t: number): string {
   const s = shotLuc(t);

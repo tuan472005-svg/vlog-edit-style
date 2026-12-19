@@ -6,7 +6,8 @@ export type Loi = {ten: string; canh: string; ai: string; chu: string; dai: numb
 export const LOI = loi as unknown as Loi[];
 
 // nghỉ thêm sau một số câu (giây): chờ cú tát, cả điện quỳ, bước ra khỏi điện
-const NGHI: Record<string, number> = {S7_0: 1.0, S9_0: 0.75, S11_0: 0.85, S12_0: 0.35};
+// S7_0: cú tát + nấc khóc; S7_1: tiếng khóc kéo dài trước khi Hoàng hậu quát; S10_0: Triệu nấc trước khi tố
+const NGHI: Record<string, number> = {S7_0: 1.7, S7_1: 0.9, S9_0: 0.75, S10_0: 0.8, S11_0: 0.85, S12_0: 0.35};
 const BAT_DAU = 0.9;        // lời dẫn mở đầu vào sau cú tát ở hook
 const GIUA_CAU = 0.22, GIUA_CANH = 0.4, CUOI = 4.6;
 

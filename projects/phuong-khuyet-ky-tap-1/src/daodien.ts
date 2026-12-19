@@ -151,14 +151,15 @@ export const SHOTS: Shot[] = [hook, kn, cungdao, kn2, vinhtho];
 // ---------- Sticker (Baloo 2, viền đen 6px, bóng đặc, nghiêng, nảy vào) ----------
 const den = (ten: string) => E(ten, 0.25);
 export const STICKERS: Sticker[] = [
-  {a: 0, b: HOOK_END, chu: 'TỈNH DẬY\nTHÀNH QUÝ PHI 👑', nen: C.vang, co: 78, xoay: -4, top: 13, canh: 'flex-start'},
-  {a: 0.45, b: HOOK_END, chu: 'BỊ MƯỢN DANH\nHẠI NGƯỜI 😱', nen: C.hong, mau: C.trang, co: 68, xoay: 3, top: 54, canh: 'flex-end'},
+  {a: 0, b: W('S1_0', 'nhưng', -0.1), chu: 'QUÝ PHI ĐÁNH NGƯỜI 💥', nen: C.vang, co: 70, xoay: -4, top: 10.5, canh: 'flex-start'},
+  {a: 0.45, b: W('S1_0', 'nhưng', -0.1), chu: 'GIỮA MẶT\nHOÀNG HẬU 😱', nen: C.hong, mau: C.trang, co: 72, xoay: 3, top: 54, canh: 'flex-end'},
+  {a: W('S1_0', 'mượn'), b: HOOK_END, chu: 'AI ĐANG MƯỢN\nDANH NÀNG? 🎭', nen: C.tim, mau: C.trang, co: 58, xoay: -3, top: 9, canh: 'center'},
   {a: T('S2_0', -0.15), b: E('S2_0', 0.3), chu: '⏪ SÁNG HÔM ĐÓ', nen: C.trang, co: 58, xoay: -2, top: 16.5, canh: 'flex-start'},
-  {a: W('S2_1', 'ghế', 0, 2), b: den('S2_1'), chu: 'GHẾ CỦA TÔI 🪑', nen: C.vang, co: 68, xoay: -3, top: 15.5, canh: 'flex-start'},
+  {a: W('S2_1', 'ghế', 0, 2), b: den('S2_1'), chu: 'GHẾ CỦA QUÝ PHI 🪑', nen: C.vang, co: 68, xoay: -3, top: 15.5, canh: 'flex-start'},
   {a: W('S2_1', 'đã'), b: den('S2_1'), chu: 'ĐÃ CÓ NGƯỜI NGỒI?! 😤', nen: C.hong, mau: C.trang, co: 62, xoay: 3, top: 23.5, canh: 'flex-end'},
   {a: W('S3_0', 'cắt'), b: den('S3_0'), chu: '❄️ CẮT NỬA THAN\nDỰC KHÔN CUNG', nen: C.xanh, co: 54, xoay: -2, top: 15.5, canh: 'flex-start'},
-  {a: T('S3_1', 0.1), b: den('S3_1'), chu: 'NHIẾP LỤC CUNG SỰ = TÔI 🫵', nen: C.vang, co: 62, xoay: -3, top: 15.5, canh: 'flex-start'},
-  {a: W('S3_1', 'nhưng'), b: den('S3_1'), chu: 'AI MƯỢN DANH TÔI? 🤔', nen: C.hong, mau: C.trang, co: 66, xoay: 3, top: 23.5, canh: 'flex-end'},
+  {a: T('S3_1', 0.1), b: den('S3_1'), chu: 'NHIẾP LỤC CUNG SỰ\n= VƯƠNG QUÝ PHI 🫵', nen: C.vang, co: 58, xoay: -3, top: 15.5, canh: 'flex-start'},
+  {a: W('S3_1', 'nhưng'), b: den('S3_1'), chu: 'AI MƯỢN DANH NÀNG? 🤔', nen: C.hong, mau: C.trang, co: 66, xoay: 3, top: 23.5, canh: 'flex-end'},
   {a: T('S4_0', 0.3), b: den('S4_1'), chu: 'NỮ CHÍNH 👀', nho: 'Lục Thường tại', nen: C.xanh, co: 62, xoay: -3, top: 15.5, canh: 'flex-start'},
   {a: W('S4_0', 'vệt'), b: E('S4_0', 0.2), chu: 'VỆT TRO 🔥?', nen: C.trang, co: 60, xoay: 4, top: 24.5, canh: 'flex-end'},
   {a: T('S5_1'), b: den('S5_1'), chu: 'TIỆN TỲ?! 😤', nen: C.hong, mau: C.trang, co: 76, xoay: -4, top: 16.5, canh: 'flex-end'},
@@ -169,13 +170,13 @@ export const STICKERS: Sticker[] = [
   {a: T('S8_1', 1.0), b: den('S8_1'), chu: 'LAN PHI KHÔNG CÚI 🙅‍♀️', nen: C.tim, mau: C.trang, co: 60, xoay: 3, top: 16.5, canh: 'flex-end'},
   {a: T('S9_0', -0.2), b: E('S9_0', 0.4), chu: '📜 KHẨU DỤ\nHOÀNG THƯỢNG', nen: C.vang, co: 60, xoay: -2, top: 15.5, canh: 'center'},
   {a: T('S9_1', 0.05), b: den('S9_1'), chu: 'CẢ ĐIỆN QUỲ 🙇', nen: C.trang, co: 64, xoay: -3, top: 15.5, canh: 'flex-start'},
-  {a: W('S9_1', 'chỉ'), b: den('S9_1'), chu: 'CHỈ MÌNH TÔI ĐỨNG 🧍‍♀️', nen: C.vang, co: 64, xoay: 3, top: 23.5, canh: 'flex-end'},
+  {a: W('S9_1', 'chỉ'), b: den('S9_1'), chu: 'CHỈ QUÝ PHI ĐỨNG 🧍‍♀️', nen: C.vang, co: 64, xoay: 3, top: 23.5, canh: 'flex-end'},
   {a: W('S10_2', 'nói'), b: den('S10_2'), chu: 'RẮN ĐỘC? 🐍', nen: C.la, co: 66, xoay: 4, top: 16.5, canh: 'flex-end'},
   {a: W('S11_1', 'bỏ'), b: den('S11_1'), chu: 'BỎ NGANG KHẨU DỤ 😳', nen: C.hong, mau: C.trang, co: 66, xoay: -3, top: 16.5, canh: 'flex-start'},
   {a: C1 + 0.05, b: C2, chu: 'HOÀNG HẬU?', nen: C.trang, co: 60, xoay: -3, top: 16.5, canh: 'flex-start'},
   {a: C2 + 0.05, b: C3, chu: 'THẨM LỆ?', nen: C.trang, co: 60, xoay: 3, top: 16.5, canh: 'flex-end'},
   {a: C3 + 0.05, b: T('S13_0', -0.2), chu: 'HAY DAO TẦN? 🐍', nen: C.la, co: 64, xoay: -3, top: 16.5, canh: 'center'},
-  {a: T('S13_0'), b: 9999, chu: 'GIỜ TÔI NÊN LÀM GÌ? 🤔', nen: C.vang, co: 70, xoay: -3, top: 15.0, canh: 'center'},
+  {a: T('S13_0'), b: 9999, chu: 'NẾU LÀ QUÝ PHI,\nBẠN SẼ LÀM GÌ? 🤔', nen: C.vang, co: 64, xoay: -3, top: 15.0, canh: 'center'},
   {a: E('S13_0', 0.15), b: 9999, chu: 'A. Quỳ ở Dưỡng Tâm điện xin tội 🙇‍♀️', nen: C.trang, co: 46, xoay: -2, top: 23.0, canh: 'flex-start'},
   {a: E('S13_0', 0.45), b: 9999, chu: 'B. Viết thư cho anh trai ✉️', nen: C.xanh, co: 46, xoay: 2, top: 29.0, canh: 'flex-end'},
   {a: E('S13_0', 0.75), b: 9999, chu: 'C. Tra ra kẻ cắt than 🔍', nen: C.hong, mau: C.trang, co: 46, xoay: -2, top: 35.0, canh: 'flex-start'},
@@ -193,13 +194,16 @@ export const VONG: Vong[] = [
 
 // ---------- SFX (to ở hook, nhỏ ở thân bài) ----------
 const pops: Sfx[] = STICKERS.filter((s) => s.a > 0.6 && s.chu !== 'CHÁT!! 💥').map((s) => ({t: s.a, f: 'sfx_pop', v: 0.4}));
+export const KHOC = (): [number, number][] => SFX.filter((s) => s.f.startsWith('sfx_khoc')).map((s) => [s.t, s.t + 2.0]);
 export const SFX: Sfx[] = [
   {t: 0, f: 'sfx_impact', v: 0.85}, {t: 0.06, f: 'sfx_pop', v: 0.55}, {t: 0.45, f: 'sfx_pop', v: 0.75},
-  {t: 0.55, f: 'sfx_tat', v: 0.75},
+  {t: 0.55 - 0.16, f: 'sfx_tat_manh', v: 0.9},          // file tát mới: cú chạm ở 0,16 s
   {t: HOOK_END - 0.15, f: 'sfx_whoosh', v: 0.5},
   {t: T('S6_0', -0.2), f: 'sfx_chen', v: 0.3},
-  {t: SLAP - 0.02, f: 'sfx_tat', v: 0.95},
-  {t: E('S7_1', 0.05), f: 'sfx_nac', v: 0.5},
+  {t: SLAP - 0.16, f: 'sfx_tat_manh', v: 1.0},
+  {t: SLAP + 0.3, f: 'sfx_khoc1', v: 0.85},            // nấc khóc thật (CC0) ngay sau cú tát
+  {t: E('S7_1', 0.0), f: 'sfx_khoc2', v: 0.8},
+  {t: T('S10_1', -0.75), f: 'sfx_khoc3', v: 0.75},
   {t: T('S7_2', -0.18), f: 'sfx_chen', v: 0.7},
   {t: W('S8_0', 'chân', 0.25), f: 'sfx_hut', v: 0.45},
   {t: T('S9_0', -1.6), f: 'sfx_cua', v: 0.45},

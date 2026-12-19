@@ -5,7 +5,7 @@ import {loadFont as loadBaloo} from '@remotion/google-fonts/Baloo2';
 import {loadFont as loadMont} from '@remotion/google-fonts/Montserrat';
 import {loadFont as loadBVP} from '@remotion/google-fonts/BeVietnamPro';
 import {FPS, LOI, MOC, T, E, TONG_GIAY, DANG_NOI, fr} from './thoigian';
-import {STICKERS, SFX, SLAP_T, MAU, Sticker} from './daodien';
+import {STICKERS, SFX, SLAP_T, MAU, Sticker, KHOC} from './daodien';
 import {veSanKhau, shotLuc} from './SanKhau';
 
 const {fontFamily: BALOO} = loadBaloo('normal', {weights: ['700', '800'], subsets: ['latin', 'vietnamese']});
@@ -63,12 +63,12 @@ const TRANG: Trang[] = (() => {
   return out;
 })();
 const NHAN: Record<string, [string, string, string]> = {   // tên, nền, chữ
-  dan: ['🎙️ Tôi kể', '#FFFFFF', '#141414'], giangphuc: ['Thái giám xướng', '#2b3450', '#fff'],
+  dan: ['🎙️ Người kể', '#FFFFFF', '#141414'], giangphuc: ['Thái giám xướng', '#2b3450', '#fff'],
 };
 const nhanCua = (ai: string): [string, string, string] => {
   if (NHAN[ai]) return NHAN[ai];
   const n = TG.nv[ai] || {ten: ai}; const p = DC.PHUC[n.phuc] || {ao: '#444'};
-  return [ai === 'vqp' ? 'Tôi · Vương Quý phi' : n.ten, p.ao, '#fff'];
+  return [n.ten, p.ao, '#fff'];
 };
 const Subtitle: React.FC = () => {
   const f = useCurrentFrame(); const t = f / FPS;
@@ -114,7 +114,7 @@ const Sfx: React.FC<{t: number; f: string; v: number}> = ({t, f, v}) => (
 const HOOK_END = T('S2_0', -0.25);
 const dangNoi = (t: number) => DANG_NOI.some(([a, b]) => t >= a - 0.1 && t < b + 0.15);
 // nhạc nhường lời: vào câu hạ dần 0,25 s, hết câu nhả lại 0,35 s (không giật theo từng chữ)
-const nhuong = (t: number) => DANG_NOI.reduce((k, [a, b]) => Math.max(k, interpolate(t, [a - 0.25, a, b, b + 0.35], [0, 1, 1, 0], clamp)), 0);
+const nhuong = (t: number) => [...DANG_NOI, ...KHOC()].reduce((k, [a, b]) => Math.max(k, interpolate(t, [a - 0.25, a, b, b + 0.35], [0, 1, 1, 0], clamp)), 0);
 const amNhac = (f: number) => {
   const t = f / FPS, k = nhuong(t);
   if (t < HOOK_END) return interpolate(t, [0, 0.1], [0, 1], clamp) * (0.6 - 0.32 * k);          // hook: to (0,6), dưới lời 0,28

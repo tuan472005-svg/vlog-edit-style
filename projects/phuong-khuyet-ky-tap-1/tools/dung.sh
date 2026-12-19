@@ -3,14 +3,17 @@
 set -euo pipefail
 SKILL=../../.claude/skills/vlog-edit-style/tools
 mkdir -p public/a public/s out
-# 1. Nhạc + SFX (am_thanh.py có seed cố định -> ra y hệt). Nhạc nâng lên -15,8 LUFS, chặn đỉnh -1 dB.
+# 1. Nhạc + SFX tổng hợp (tát mạnh và tiếng khóc thật CC0 nằm sẵn trong public/s, không bị ghi đè) (am_thanh.py có seed cố định -> ra y hệt). Nhạc nâng lên -15,8 LUFS, chặn đỉnh -1 dB.
 python3 tools/am_thanh.py public/s 125
 # pop/whoosh/swoosh/sparkle lấy từ sfx2.py của dự án giong-co-vs-giong-bung (impact của nó bị thay ngay sau)
 sed "s#OUT='[^']*'#OUT='public/s/'#" ../giong-co-vs-giong-bung/tools/sfx2.py | python3 -
 python3 $SKILL/impact_tight.py public/s/sfx_impact.wav
 ffmpeg -v error -y -i public/s/nhac.wav -af "volume=2.8dB,alimiter=limit=0.89:attack=3:release=60:level=false" -ar 48000 public/s/nhac_n.wav && mv public/s/nhac_n.wav public/s/nhac.wav
-# 2. Giọng: các bản đã chọn nằm sẵn trong public/a. Chỉ chạy lại khi muốn đọc lại câu nào đó (vd S7_0,S2_0):
-#    SO_BAN=8 python3 tools/tts.py kichban.json public/a S7_0,S2_0 && cp public/a/loi.json src/loi.json
+# 2. Giọng: chọn bộ giọng (BO=bac mặc định, hoặc BO=nam). Các bản đã chọn nằm sẵn trong public/a_bac, public/a_nam.
+#    Đọc lại vài câu: BO=bac SO_BAN=8 python3 tools/long_tieng.py kichban.json public/a_bac S7_0,S2_0
+#    Thử giọng cho một câu: python3 tools/long_tieng.py kichban.json public/a_vc --thu S4_1 "Mỹ Duyên,Thục Đoan:1.5"
+BO=${BO:-bac}
+rm -f public/a/*.wav; cp public/a_$BO/*.wav public/a/; cp public/a_$BO/loi.json src/loi.json
 # 3. Hình + tiếng (mix thô)
 npx remotion render src/index.ts Tap1 out/tap1_raw.mp4 --browser-executable=/opt/pw-browsers/chromium --concurrency=4
 # 4. Master tiếng: -14,5 LUFS, alimiter 0,72 -> true peak <= -1 dBTP sau AAC
