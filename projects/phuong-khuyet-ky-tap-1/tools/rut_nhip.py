@@ -1,7 +1,8 @@
 # Cân nhịp giọng sau khi lồng: đưa mỗi câu về tốc độ mục tiêu (chữ/giây) theo vai + cảm xúc, giữ cao độ.
 #   - Các vai thường: nén khoảng lặng >0,5 s trong câu còn 0,4 s rồi chỉnh tốc độ.
-#   - Vương Quý phi: KHÔNG nén lặng; trước mỗi cụm chữ nhấn (*) chèn một nhịp ngừng, cụm nhấn đọc chậm lại (kéo chữ),
-#     rồi mới chỉnh tốc độ cả câu -> chậm hơn, có điểm nhấn.
+#   - Vương Quý phi: KHÔNG cắt ghép, KHÔNG nén lặng. Độ chậm và chỗ ngừng nhấn đã làm ngay lúc lồng
+#     (bo_giong.vqp: tempo 0.84, nhiệt 0.85, gian +0.5; dấu "…" trước chữ nhấn), ở đây chỉ chỉnh nhẹ tốc độ (0.92–1.18).
+#     (Bản 3 cắt câu để chèn ngừng + kéo chữ rồi kéo chậm ×0.8 -> bị nuốt chữ; NHAN_VQP=1 để bật lại cách đó.)
 # Dùng: python3 tools/rut_nhip.py <thư mục giọng thô> <thư mục ra> [kichban.json]
 import json, sys, os, subprocess, numpy as np, soundfile as sf
 SRC, DST = sys.argv[1], sys.argv[2]; os.makedirs(DST, exist_ok=True)
@@ -81,8 +82,9 @@ for x in L:
     a, sr = sf.read(f"{SRC}/{x['ten']}.wav")
     so = len(x['chu'].split())
     if x['ai'] == 'vqp':
-        y, ws = nhan_vqp(a, sr, x['w'], x.get('nhan') or [])
-        r = min(1.12, max(0.8, MUC_VQP.get(x['cam'], 3.1) * (len(y)/sr) / so))
+        y, ws = nhan_vqp(a, sr, x['w'], x.get('nhan') or []) if os.environ.get('NHAN_VQP') else (a, x['w'])
+        r = min(1.18, max(0.92, MUC_VQP.get(x['cam'], 3.1) * (len(y)/sr) / so))
+        if so <= 6: r = min(r, 1.0)        # câu quát ngắn: giữ nguyên tốc độ, tăng tốc làm dính chữ
     else:
         y, ws = nen_lang(a, sr, x['w'])
         r = min(1.15 if x['cam'] == 'khoc' else 1.25, max(0.88, MUC.get(x['cam'], 3.3) * (len(y)/sr) / so))

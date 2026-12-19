@@ -40,6 +40,7 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
   - Vương Quý phi: là vai người chơi điều khiển; trình bày là **"Quý phi quyền khuynh"**, không gắn nhãn phản diện.
   - AI không bao giờ tự viết quyết định của Quý phi.
 - Câu: `[vai, lời, cảm xúc]`. Chữ cần nhấn đánh dấu `*` (vd. `"Hoàng hậu *già *yếu rồi"`): to thêm 5 dB, phụ đề tô hồng, Quý phi được ngừng + kéo chữ trước cụm nhấn.
+- Điểm nhấn của Quý phi = **dấu "…" trước chữ nhấn** trong lời (vd. `"chỉ là… *tiện *tỳ ngoại lai!"`) để máy tự ngừng lúc lồng; KHÔNG cắt ghép sau.
 - Tránh từ máy đọc sai giọng Nam: "Câm mồm!" bị đọc thành "Cám ơn" → dùng "Ngươi câm miệng cho ta!". Câu cảm thán quá ngắn (≤2 chữ) dễ hỏng → kéo dài thành 4–5 chữ.
 
 ## 3. Giọng (đã duyệt: **giọng Nam cho mọi vai**)
@@ -48,7 +49,7 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
   | Vai | Giọng | Cao độ |
   |---|---|---|
   | Người kể (dan) | Thái Sơn | |
-  | Vương Quý phi (vqp) | Thùy Dung | |
+  | Vương Quý phi (vqp) | Thùy Dung | (tempo ×0,84, nhiệt 0,85, gian +0,5) |
   | Triệu Quý phi (tqp) | Kim Thanh | |
   | Hoàng hậu (hh) | Thục Đoan | −1 |
   | Lan phi (lan) | Mỹ Duyên | −1,5 |
@@ -62,12 +63,24 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
   | Tiền quản sự (tienquansu) | Adam | +2 |
   | Tiểu Bảo (tieubao) | Đức Trí | +6 |
 
-- Lồng: `BO=nam SO_BAN=5 NGUONG=0.08 python3 tools/long_tieng.py kichban.json out/a_tho [S7_0,S4_0]`.
+- `bo_giong` nhận chỉnh riêng theo vai: `tempo` (nhân thêm), `nhiet` (thay nhiệt độ TTS), `gian` (cộng thêm độ kéo chỗ ngắt).
+- Lồng: `BO=nam SO_BAN=6 NGUONG=0.02 python3 tools/long_tieng.py kichban.json out/a_tho [S7_0,S4_0]` (ASR mặc định Whisper **medium**, chấm rõ chữ bỏ dấu thanh; NGUONG nhỏ = ưu tiên bản rõ chữ hơn bản "diễn").
   - Mỗi câu đọc K lần, chọn bản rõ chữ nhất, rồi bản lên xuống giọng nhiều nhất.
   - Whisper nghe giọng Nam sai ("tr" → "ch"), nên điểm rõ ~0,8 vẫn chấp nhận; dưới 0,6 thì đọc lại hoặc đổi chữ.
+- **Nuốt chữ (góp ý 19/12/2026, lần 2):** người dùng nghe ra Quý phi bị nuốt chữ. Nguyên nhân:
+  - cắt câu chèn ngừng, kéo chữ, rồi kéo chậm thêm ×0,8 sau khi lồng;
+  - nhiệt TTS 1,0;
+  - chọn bản "diễn nhất" thay vì bản rõ nhất;
+  - Whisper small chấm sai giọng Nam.
+
+  Cách làm đúng:
+  - làm chậm ngay lúc lồng (rubberband giữ formant) qua `bo_giong`;
+  - nhấn bằng "…";
+  - chọn bằng Whisper medium;
+  - **trước khi giao luôn chạy `python3 tools/soat.py <thư mục giọng>`** (Whisper medium, so từng chữ với kịch bản). Dưới 0,8 thì lồng lại; còn lệch do giọng Nam ("tr"→"ch", "d"→"y", "s"→"x") thì chấp nhận.
 - **Cân nhịp (góp ý 19/12/2026):** Quý phi từng đọc 4,3 chữ/giây, "quá nhanh, chưa có điểm nhấn", trong khi vai khác 2,6–3,2 chữ/giây, "hơi chậm".
   - Bắt buộc chạy `python3 tools/rut_nhip.py out/a_tho public/a_final kichban.json`. Script đưa từng câu về tốc độ mục tiêu.
-  - Quý phi: 2,75–3,25 chữ/giây, không nén lặng, ngừng 0,17 s trước cụm nhấn, cụm nhấn đọc chậm còn ×0,88.
+  - Quý phi: 2,75–3,25 chữ/giây, không nén lặng, **không cắt ghép**, chỉ chỉnh tốc độ nhẹ ×0,92–1,1.
   - Vai khác: 3,1–3,6 chữ/giây, nén lặng trong câu >0,5 s còn 0,4 s.
   - Giới hạn tăng tốc ×1,25 (câu khóc ×1,15) để tiếng không méo.
   - Sau khi chạy: đo lại chữ/giây theo vai. Không vai nào được lệch hẳn nhóm.
@@ -92,7 +105,11 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
   | `diunhe` | 72, không trống | cảnh dịu, che chở |
   | `treo` | 70 | kết lửng lơ |
 
-- Bảng Tập 1 đã duyệt: hook gaycan → intro hungtrang → Khôn Ninh cang tăng dần → tát → gaycan → khẩu dụ trangnghiem → song hành bian → Trữ Tú utoi dồn dần → Diên Hy diunhe → kết treo. **Tập mới: đề xuất bảng nhạc theo cảnh và hỏi duyệt.**
+- **Nhạc lai (góp ý 19/12/2026, lần 2):** đoạn yên ả "chưa xảy ra chuyện gì" người dùng thích **nhạc bản đầu** (`am_thanh.py`, đỡ dồn dập) hơn; đoạn dồn dập/cao trào thì nhạc cổ trang mới hay hơn. Trong `nhac.json` dùng `{"kieu": "cu", "tep": "public/s/nhac_cu.wav"}` cho đoạn yên ả. Nhạc cũ giữ độ to gốc; các kiểu mới có sẵn mức LUFS cuối, không chuẩn hóa lại cả bài.
+  - Tập 1:
+    - nhạc cũ: intro, đầu Khôn Ninh, ba cảnh song hành, lúc Quý phi mới đến Trữ Tú, Diên Hy;
+    - nhạc mới: hook, căng dần tới cú tát, sau tát, khẩu dụ, Trữ Tú từ "Lui hết", kết.
+- Bảng Tập 1 bản 3 (trước khi lai): hook gaycan → intro hungtrang → Khôn Ninh cang tăng dần → tát → gaycan → khẩu dụ trangnghiem → song hành bian → Trữ Tú utoi dồn dần → Diên Hy diunhe → kết treo. **Tập mới: đề xuất bảng nhạc theo cảnh và hỏi duyệt.**
 - Tạo nhạc:
   ```bash
   python3 tools/nhac_cung.py nhac.json src/loi.json src/thoigian.ts public/s/nhac_moi.wav

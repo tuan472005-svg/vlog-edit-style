@@ -1,12 +1,13 @@
 [
- {"tu": "0", "kieu": "gaycan", "ghi": "hook: cú tát"},
- {"tu": "T:S2_0:-0.35", "kieu": "hungtrang", "ghi": "intro phim: triều đại, tên phim, 14 nhân vật"},
- {"tu": "T:S4_0:-0.6", "kieu": "cang", "a": 0.15, "b": 0.55, "ghi": "Khôn Ninh: ghế của Quý phi, vệt tro"},
+ {"tu": "0", "kieu": "gaycan", "ghi": "hook: cú tát (nhạc mới, dồn dập)"},
+ {"tu": "T:S2_0:-0.35", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "intro phim: nhạc bản đầu (đỡ dồn dập)"},
+ {"tu": "T:S4_0:-0.6", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Khôn Ninh: ghế của Quý phi, vệt tro — chưa xảy ra chuyện"},
  {"tu": "T:S5_0:-0.2", "kieu": "cang", "a": 0.55, "b": 1.0, "ghi": "tiện tỳ, Hoàng hậu già yếu: căng dần tới cú tát"},
  {"tu": "T:S7_0:0.6", "kieu": "gaycan", "ghi": "sau cú tát: khóc, quát, lau chân"},
  {"tu": "T:S9_0:-1.6", "kieu": "trangnghiem", "ghi": "khẩu dụ, hỏi từng người, Quý phi bỏ đi"},
- {"tu": "T:S12_0:-0.2", "kieu": "bian", "ghi": "Dưỡng Tâm, Vĩnh Thọ, Nội Vụ Phủ"},
- {"tu": "T:S15_0:-0.2", "kieu": "utoi", "a": 0.25, "b": 1.0, "ghi": "Trữ Tú: đe dọa, chén vỡ, lệnh trừ khử"},
- {"tu": "T:S19_0:-0.2", "kieu": "diunhe", "ghi": "Ngự Thiện Phòng, Diên Hy: Lan phi che chở"},
+ {"tu": "T:S12_0:-0.2", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Dưỡng Tâm, Vĩnh Thọ, Nội Vụ Phủ"},
+ {"tu": "T:S15_0:-0.2", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Trữ Tú: Quý phi đến, chào hỏi"},
+ {"tu": "T:S16_0:-0.1", "kieu": "utoi", "a": 0.35, "b": 1.0, "ghi": "Lui hết → đe dọa, chén vỡ, lệnh trừ khử (dồn dần)"},
+ {"tu": "T:S19_0:-0.2", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Ngự Thiện Phòng, Diên Hy: Lan phi che chở"},
  {"tu": "T:S20_0:-0.2", "kieu": "treo", "a": 0.4, "b": 1.0, "ghi": "kết: bạn hay thù?"}
 ]

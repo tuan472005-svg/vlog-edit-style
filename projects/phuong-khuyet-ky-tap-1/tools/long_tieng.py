@@ -16,14 +16,17 @@ K = int(os.environ.get('SO_BAN', '4'))
 kb = json.load(open(sys.argv[1])); OUT = sys.argv[2].rstrip('/') + '/'; os.makedirs(OUT, exist_ok=True)
 BO = kb['bo_giong'][os.environ.get('BO', 'bac')]
 CX = kb['cam_xuc']
-tts = Vieneu(); meter = pyln.Meter(SR); asr = WhisperModel('small', device='cpu', compute_type='int8')
+tts = Vieneu(); meter = pyln.Meter(SR); asr = WhisperModel(os.environ.get('ASR', 'medium'), device='cpu', compute_type='int8')   # medium nghe giọng Nam đúng hơn hẳn small
 CHUOI = ('highpass=f=95:poles=2,equalizer=f=250:t=q:w=1.0:g=-3,equalizer=f=3500:t=q:w=1.0:g=2.5,'
          'equalizer=f=9000:t=h:w=0.7:g=1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2dB')
 GAT = ',equalizer=f=2500:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=3.5:attack=4:release=120:makeup=2dB'
 RUN = ',vibrato=f=6.2:d=0.09,tremolo=f=5.2:d=0.22'
 HOI = ',highpass=f=150:poles=2,equalizer=f=7500:t=h:w=0.7:g=3'
 sach = lambda s: ' '.join(t.lstrip('*') for t in s.split())
-chuan = lambda s: re.sub(r'[^\w\s]', ' ', s.lower()).split()
+import unicodedata
+def chuan(s):   # bỏ dấu thanh + dấu câu: chấm rõ chữ không phạt giọng Nam (Whisper hay nghe sai thanh điệu)
+    s = unicodedata.normalize('NFD', s.lower().replace('đ', 'd'))
+    return re.sub(r'[^a-z0-9\s]', ' ', ''.join(c for c in s if unicodedata.category(c) != 'Mn')).split()
 
 # vang điện: đáp ứng xung tổng hợp (RT60 ~0,8 s, trễ đầu 18 ms, tắt dần, cắt cao 6 kHz) — cố định để mọi câu cùng một "phòng"
 _rng = np.random.default_rng(3); _n = int(0.9 * SR)
@@ -83,11 +86,14 @@ def bieu_cam(x):
 
 def nghe(x, tmp):
     sf.write(tmp, np.clip(x, -0.98, 0.98), SR)
-    segs, _ = asr.transcribe(tmp, language='vi', word_timestamps=True, beam_size=5)
+    segs, _ = asr.transcribe(tmp, language='vi', word_timestamps=True, beam_size=5, initial_prompt='Quý phi, bổn cung, nương nương, Hoàng hậu, tần thiếp, Triệu thị, Dao muội')
     return [w for s in segs for w in s.words]
 
 def tao(ten, g, chu0, cam, k):
-    c = CX[cam]; tho, xong = f'{OUT}{ten}_t{k}_tho.wav', f'{OUT}{ten}_t{k}.wav'
+    c = dict(CX[cam])                       # chỉnh riêng theo vai (bo_giong): tempo nhân thêm, nhiệt, độ kéo chỗ ngắt cộng thêm
+    c['tempo'] *= g.get('tempo', 1.0); c['gian'] += g.get('gian', 0.0)
+    if 'nhiet' in g: c['nhiet'] = g['nhiet']
+    tho, xong = f'{OUT}{ten}_t{k}_tho.wav', f'{OUT}{ten}_t{k}.wav'
     chi = [i for i, t in enumerate(chu0.split()) if t.startswith('*')]; chu = sach(chu0)
     a = tts.infer(chu, voice=g['voice'], temperature=c.get('nhiet', 0.9)); tts.save(a, tho)
     st = g.get('pitch', 0) + c.get('pitch', 0)

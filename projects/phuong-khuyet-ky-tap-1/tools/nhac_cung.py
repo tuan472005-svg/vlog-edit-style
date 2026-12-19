@@ -7,6 +7,9 @@
 #   kieu: gaycan (gay cấn, nhanh) · hungtrang (trang nghiêm hùng tráng, intro) · cang (căng dần) · trangnghiem (khẩu dụ)
 #         bian (bình thường, hơi bí ẩn) · utoi (u tối, dồn dần) · diunhe (dịu nhẹ) · treo (lửng lơ, kết)
 #   a, b: cường độ đầu/cuối đoạn (0..1) — tăng mật độ trống, đàn, độ rung.
+#   kieu "cu" + "tep": lấy nguyên nhạc nền cũ (bản đầu, am_thanh.py) ở đúng khoảng thời gian đó, giữ độ to gốc —
+#   người dùng thích nhạc cũ cho đoạn yên ả (chưa xảy ra chuyện gì), nhạc mới cho đoạn dồn dập/cao trào.
+# Độ to mỗi kiểu (LUFS) đã là mức cuối cùng; KHÔNG chuẩn hóa lại cả bài, chỉ alimiter 0.89.
 import json, re, sys, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, fftconvolve, lfilter
 
@@ -264,8 +267,8 @@ def treo(dai, a=0.4, b=1):
         t += bar; k += 1
     return R
 
-KIEU = dict(gaycan=(gaycan, -15.5), hungtrang=(hungtrang, -16), cang=(cang, -17), trangnghiem=(trangnghiem, -17.5),
-            bian=(bian, -18.5), utoi=(utoi, -17), diunhe=(diunhe, -19.5), treo=(treo, -18.5))
+KIEU = dict(gaycan=(gaycan, -14.8), hungtrang=(hungtrang, -15.3), cang=(cang, -16.3), trangnghiem=(trangnghiem, -16.8),
+            bian=(bian, -17.8), utoi=(utoi, -16.3), diunhe=(diunhe, -18.8), treo=(treo, -17.8))
 
 # ---------- mốc thời gian: chép đúng cách tính của src/thoigian.ts ----------
 def moc(loi, ts):
@@ -292,18 +295,25 @@ if __name__ == '__main__':
     for i, (a, c) in enumerate(ds):
         b = ds[i + 1][0] if i + 1 < len(ds) else TONG + 1
         dai = b - a + XF
-        f, lufs = KIEU[c['kieu']]
-        R = f(dai, c.get('a', 1), c.get('b', 1))
-        x = np.stack([R.L, R.R], 1)[: int(dai * SR)]
-        # vang điện
-        ir_n = int(1.9 * SR); ir = rng.standard_normal((ir_n, 2)) * np.exp(-np.arange(ir_n) / SR / 0.45)[:, None]
-        ir[:, 0] = loc(ir[:, 0], 'lp', 6000); ir[:, 1] = loc(ir[:, 1], 'lp', 6000)
-        wet = np.stack([fftconvolve(x[:, j], ir[:, j])[: len(x)] for j in range(2)], 1)
-        x = x + 0.22 * wet / np.max(np.abs(wet)) * np.max(np.abs(x))
-        # EQ chống ồm: cắt dưới 60 Hz, giảm 250 Hz
-        for j in range(2):
-            x[:, j] = bq(bq(loc(x[:, j], 'hp', 75), 'peak', 250, -4.5, 1.0), 'shelf', 3500, 5)
-        x = x * 10 ** ((lufs - meter.integrated_loudness(x)) / 20)
+        if c['kieu'] == 'cu':
+            cu, sr0 = sf.read(c['tep']); assert sr0 == SR
+            s0 = int(max(0, a - XF / 2) * SR); idx = (np.arange(int(dai * SR)) + s0) % len(cu)
+            x = cu[idx] if cu.ndim == 2 else np.stack([cu[idx], cu[idx]], 1)
+            lufs = None
+        else:
+            f, lufs = KIEU[c['kieu']]
+            R = f(dai, c.get('a', 1), c.get('b', 1))
+            x = np.stack([R.L, R.R], 1)[: int(dai * SR)]
+        if lufs is not None:
+            # vang điện
+            ir_n = int(1.9 * SR); ir = rng.standard_normal((ir_n, 2)) * np.exp(-np.arange(ir_n) / SR / 0.45)[:, None]
+            ir[:, 0] = loc(ir[:, 0], 'lp', 6000); ir[:, 1] = loc(ir[:, 1], 'lp', 6000)
+            wet = np.stack([fftconvolve(x[:, j], ir[:, j])[: len(x)] for j in range(2)], 1)
+            x = x + 0.22 * wet / np.max(np.abs(wet)) * np.max(np.abs(x))
+            # EQ chống ồm: cắt dưới 60 Hz, giảm 250 Hz
+            for j in range(2):
+                x[:, j] = bq(bq(loc(x[:, j], 'hp', 75), 'peak', 250, -4.5, 1.0), 'shelf', 3500, 5)
+            x = x * 10 ** ((lufs - meter.integrated_loudness(x)) / 20)
         n = len(x); fi = int(XF * SR)
         env = np.ones(n)
         if i > 0: env[:fi] = np.sin(np.linspace(0, np.pi / 2, fi)) ** 2
@@ -311,8 +321,7 @@ if __name__ == '__main__':
         s0 = int(max(0, a - (XF / 2 if i else 0)) * SR)
         m = min(n, len(L) - s0)
         L[s0:s0 + m] += x[:m, 0] * env[:m]; Rr[s0:s0 + m] += x[:m, 1] * env[:m]
-        print(f"{a:7.2f}–{b:7.2f}  {c['kieu']:11} a={c.get('a', 1)} b={c.get('b', 1)}")
+        print(f"{a:7.2f}–{b:7.2f}  {c['kieu']:11} a={c.get('a', 1)} b={c.get('b', 1)}  LUFS {meter.integrated_loudness(x):.1f}")
     y = np.stack([L, Rr], 1)[: int(TONG * SR)]
-    y = y / max(1e-9, np.max(np.abs(y))) * 0.89
     sf.write(ra, y.astype(np.float32), SR)
     print('xong', ra, round(TONG, 1), 's', 'LUFS', round(meter.integrated_loudness(y), 1))

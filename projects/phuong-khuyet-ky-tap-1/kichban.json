@@ -126,7 +126,7 @@
    "loi": [
     [
      "vqp",
-     "Triệu thị, ngươi cũng chỉ là *tiện *tỳ ngoại lai. A Trúc, *đẩy nó xuống!",
+     "Triệu thị, ngươi cũng chỉ là… *tiện *tì ngoại lai! A Trúc, *đẩy nó xuống!",
      "danh"
     ],
     [
@@ -136,7 +136,7 @@
     ],
     [
      "vqp",
-     "Do bổn cung làm đó. *Thì *sao?",
+     "Do bổn cung làm đó… *Thì *sao?",
      "danh"
     ]
    ]
@@ -147,7 +147,7 @@
    "loi": [
     [
      "vqp",
-     "Hoàng hậu *già *yếu rồi. Bổn cung là Nhiếp lục cung sự, quyền quản lục cung là *của *bổn *cung!",
+     "Hoàng hậu… *già *yếu rồi. Bổn cung là Nhiếp lục cung sự, quyền quản lục cung… là *của *bổn *cung!",
      "danh"
     ],
     [
@@ -168,7 +168,7 @@
    "loi": [
     [
      "vqp",
-     "Ngươi *câm *miệng cho ta!",
+     "Ngươi… *câm *miệng cho ta!",
      "danh"
     ],
     [
@@ -189,7 +189,7 @@
    "loi": [
     [
      "vqp",
-     "Lan muội, mau đến *lau *chân cho bổn cung.",
+     "Lan muội, mau đến… *lau *chân cho bổn cung.",
      "mia"
     ],
     [
@@ -242,7 +242,7 @@
    "loi": [
     [
      "vqp",
-     "Công công có gì truyền nhanh. Bổn cung còn phải đi nói chuyện với *anh *trai.",
+     "Công công có gì truyền nhanh. Bổn cung còn phải đi nói chuyện… với *anh *trai.",
      "mia"
     ],
     [
@@ -284,7 +284,7 @@
     ],
     [
      "vqp",
-     "Nghi giá đến *Trữ *Tú cung! Bổn cung có quyền cai quản lục cung.",
+     "Nghi giá đến *Trữ *Tú cung! Bổn cung… có quyền cai quản lục cung.",
      "danh"
     ]
    ]
@@ -321,7 +321,7 @@
     ],
     [
      "vqp",
-     "Muội cũng là ngoại tộc, con cháu đủ cả, sao mãi chỉ là *tần *vị? À, quên mất. Bình thân đi.",
+     "Muội cũng là ngoại tộc, con cháu đủ cả, sao mãi chỉ là… *tần *vị? À, quên mất. Bình thân đi.",
      "mia"
     ],
     [
@@ -337,7 +337,7 @@
    "loi": [
     [
      "vqp",
-     "Lui hết. Chỉ để ta và Dao muội.",
+     "Lui hết. Chỉ để ta… và Dao muội.",
      "lanh"
     ],
     [
@@ -352,7 +352,7 @@
     ],
     [
      "vqp",
-     "Bổn cung *nói *thẳng! Trong cung này, *một là ả ta, *hai là ngươi. Chỉ có *một người ngoại tộc!",
+     "Bổn cung *nói *thẳng! Trong cung này, *một là ả ta, *hai là ngươi. Chỉ có… *một người ngoại tộc!",
      "danh"
     ],
     [
@@ -368,7 +368,7 @@
    "loi": [
     [
      "vqp",
-     "Không theo ta, ngươi chỉ có *đường *chết. Theo ta, ngươi ngồi vào chỗ của Triệu thị. Đừng quên, anh trai ta đang nắm *tộc *của *ngươi.",
+     "Không theo ta, ngươi chỉ có… *đường *chết. Theo ta, ngươi ngồi vào chỗ của Triệu thị. Đừng quên, anh trai ta… đang nắm *tộc *của *ngươi.",
      "doa"
     ],
     [
@@ -389,7 +389,7 @@
     ],
     [
      "vqp",
-     "Thông minh đấy. Trước tiên, hãy *tiêu *diệt *Lục *Tiểu *Vân. Làm cho kín kẽ.",
+     "Thông minh đấy. Trước tiên, hãy *tiêu *diệt… *Lục *Tiểu *Vân. Làm cho kín kẽ.",
      "doa"
     ]
    ]
@@ -440,7 +440,10 @@
    },
    "vqp": {
     "ten": "Vương Quý phi",
-    "voice": "Thùy Dung"
+    "voice": "Thùy Dung",
+    "tempo": 0.84,
+    "nhiet": 0.85,
+    "gian": 0.5
    },
    "tqp": {
     "ten": "Triệu Quý phi",

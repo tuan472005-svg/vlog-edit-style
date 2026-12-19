@@ -1,6 +1,6 @@
 # Phượng Khuyết Ký · Tập 1 — video dọc từ game cung đấu
 
-Video dọc 1080×1920, **~5:03**, dựng từ 27 lượt chơi thật (Tập 1) của game “Phượng Khuyết Ký” (repo `phuong-khuyet-ky`).
+Video dọc 1080×1920, **~5:07**, dựng từ 27 lượt chơi thật (Tập 1) của game “Phượng Khuyết Ký” (repo `phuong-khuyet-ky`).
 Kể như một bộ phim: người kể ngôi thứ ba, **mọi vai giọng Nam**, đọc kiểu lồng tiếng phim cung đấu.
 Hình là sân khấu 2D của chính game (`src/engine/dong-co.js`, `the-gioi.js` chép từ app): cùng vị trí, trang phục, tư thế, biểu cảm.
 
@@ -11,6 +11,7 @@ Hình là sân khấu 2D của chính game (`src/engine/dong-co.js`, `the-gioi.j
 - Bí mật của GM (ai thật sự cắt than, chuyện vô sinh, bẫy chậu than) không lộ; video chỉ gợi “có kẻ mượn danh nàng”.
 - Giọng: `kichban.json` → `bo_giong.nam` (14 vai); cảm xúc đẩy mạnh (`danh`/`quat` nhanh hơn, cao hơn, to hơn, nhiệt độ TTS 1.0; `doa` thấp và chậm); chữ đánh dấu `*` trong lời được nhấn to thêm 5 dB và tô hồng trong phụ đề.
 - `tools/rut_nhip.py` (bản 3, theo góp ý “Quý phi quá nhanh, vai khác hơi chậm”): đưa từng câu về tốc độ mục tiêu theo vai. Quý phi 2,75–3,25 chữ/giây (trước 4,3), ngừng trước cụm nhấn và kéo chữ nhấn; vai khác 3,1–3,6 chữ/giây. Giọng thô đã chọn ở `public/a_tho`, bản đã cân ở `public/a_final`.
+- Bản 4 (góp ý: nhạc đoạn yên ả thích bản đầu hơn; Quý phi bị nuốt chữ): nhạc lai — đoạn yên ả dùng lại nhạc bản đầu (`kieu: cu`), đoạn dồn dập dùng nhạc cổ trang mới; 13 câu Quý phi lồng lại chậm ngay từ đầu (bo_giong tempo 0.84, nhiệt 0.85, nhấn bằng “…”), bỏ cắt ghép; chọn bản bằng Whisper medium; `tools/soat.py` soát toàn bộ 62 câu (đều đủ chữ). “tiện tỳ” viết “tiện tì” cho máy đọc rõ.
 - Nhạc (bản 3): cổ trang đổi theo cảnh, `tools/nhac_cung.py` + `nhac.json` (gay cấn → hùng tráng → căng dần → gay cấn → trang nghiêm → bí ẩn → u tối dồn → dịu nhẹ → treo).
 - “Câm mồm!” đổi thành “Ngươi câm miệng cho ta!”: giọng Nam của máy đọc hai chữ “Câm mồm” thành “Cám ơn” ở cả 8 lần thử. Cảnh “hỏi từng người” (S10) đã khôi phục ở bản 3 (người dùng cho phép 5–6 phút).
 - SFX mới (`tools/sfx_moi.py`): trống thẻ nhân vật, chén sứ vỡ, hộp gỗ, bạc leng keng.
