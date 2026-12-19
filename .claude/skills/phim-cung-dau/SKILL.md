@@ -25,6 +25,15 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
 - Trường cần dùng: `san` (`buoc` = nhịp diễn ai/dien/thoai/doi, `vai` = vị trí), `songHanh` (cảnh song hành), `tenCanh`, `gio`, `nen`, `bienNien`.
 - Mỗi tập = một khoảng lượt (Tập 1 = lượt 1–27). Hỏi người dùng tập này đến lượt nào.
 - Vị trí/tư thế/biểu cảm trong video **chép đúng như app**: SLOT chu-toa, canh-toa, giua-1..5, truoc-*, ngoai-*; tư thế TT; biểu cảm bc.
+- **Game đã nâng cấp 90 tập (19/12/2026), áp dụng từ lượt 43; lượt 1–42 giữ nguyên:**
+  - Lịch: Tập 1 = 8/10, Tập 2 = 9/10 năm Cảnh Hòa thứ 5; lượt mới có `lich` {nam, thang, ngay}; `ngay` = số tập. Giữa hai tập có thể tua nhiều ngày.
+  - Lượt `moTap: true` là lượt mở tập: `tomTatNgay` = đoạn "Trong những ngày qua…" (công khai) → dùng cho intro "Tập trước…".
+  - `nguoiChoi.boQua: true` = người chơi bấm "Tôi không cần diễn": nhịp đầu là lời kể "Mọi chuyện cứ thế trôi đi." → bỏ khi dựng; cảnh chính có thể không có Quý phi.
+  - `doi` có thêm `cam` (đồ cầm tay: khăn, quạt, thư, bút, dao, kiếm, thuốc, bát, chén rượu, lá, cành, hoa, gương, chuỗi hạt, chim, mèo…; `bo` = buông). 82 tư thế (khoc-lon, gao-khoc, an-va, ngoi-bet, quy-om, om, vuot-ve, om-meo, xe-thu, dot-thu, uong-thuoc, ke-dao, ban-cung…), 19 biểu cảm (thêm buon, vui, thuong, nghi, dau, xauho, tuyetvong, dien, met, hiem, say).
+  - `san.vat` có đồ vật và con vật (mèo, chó, thỏ, chim, quạ, bướm, hạc, cá, ngựa, rắn, khay ban chết, quan tài, linh vị, cờ trận…). Bối cảnh mới `quandoanh` (biên ải), `pho` (phố kinh thành); nhân vật ngoài cung: Quốc sư, Vương Đại tướng quân, Vương phu nhân, Đổng Ngạc Thượng thư, Lang trung Nữu Hỗ Lộc, Nạp Lan thị vệ, Triệu sứ thần, Đồ Lỗ Khả hãn.
+  - `ghiSo` của lượt = sổ sách công khai (thăng giáng, phạt, thưởng, chỉ dụ) → hợp làm sticker. SFX gợi ý: tiếng mèo, chim, ngựa hí, trống trận theo `vat`.
+  - Dựng Tập 2 trở đi: chép `app/the-gioi.js`, `app/dong-co.js` mới vào `src/engine/` của dự án tập đó và lấy lại `defs` từ thẻ `<svg class="defs">` của `app/index.html`. Không sửa engine của Tập 1.
+  - **Tuyệt đối không dùng trong video:** `ban/giaidoan` (kế hoạch ngầm 90 tập), `G.mat` (sổ mưu, vụ án, sủng ẩn, lịch ngầm, điều chỉnh kế hoạch), dòng `M`, `KH`, `MUU`, `AN`, `SU`.
 
 ## 2. Kịch bản (`kichban.json`)
 - Cấu trúc đã duyệt:
