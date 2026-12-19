@@ -14,7 +14,79 @@
   },
   {
    "id": "S2",
-   "ten": "Ghế bị chiếm",
+   "ten": "Intro: triều đại",
+   "loi": [
+    [
+     "dan",
+     "Triều Đại Khải, niên hiệu Cảnh Hòa năm thứ năm.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Chín mươi tập. Một hậu cung. Không ai đứng mãi trên đỉnh.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "ten": "Intro: nhân vật",
+   "loi": [
+    [
+     "dan",
+     "Hoàng thượng Tiêu Thừa Diễn. Hai mươi tám tuổi, chưa lập Thái tử.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Thái hậu. Cán cân của cả hậu cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Hoàng hậu Đổng Ngạc thị. Do Thái hậu chọn, chưa có con.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Vương Quý phi, Nhiếp lục cung sự. Cha là Quốc sư, anh là Đại tướng quân. Nàng muốn ai quỳ, người đó phải quỳ.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Triệu Quý phi. Ngoại tộc, mẹ của Tam a ca.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Lan phi. Ôn hòa, không tranh.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Dao tần. Cũng là ngoại tộc, và một nụ cười không bao giờ tắt.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Lưu tần. Mã Quý nhân.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Và tân nhân: Hách Quý nhân, Quách Thường tại, Tô Thường tại, Hà Đáp ứng.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Và nữ chính: Lục Thường tại, Lục Tiểu Vân. Nàng chỉ có đôi mắt nhìn thấy điều người khác bỏ qua.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "ten": "Ghế của Quý phi",
    "loi": [
     [
      "giangphuc",
@@ -23,15 +95,9 @@
     ],
     [
      "dan",
-     "Buổi thỉnh an đầu tiên ở Khôn Ninh cung. Ghế đầu bên trái, ghế của Vương Quý phi, đã có người ngồi.",
+     "Khôn Ninh cung. Ghế của Vương Quý phi, đã có người ngồi.",
      "ke"
-    ]
-   ]
-  },
-  {
-   "id": "S3",
-   "ten": "Lệnh cắt than",
-   "loi": [
+    ],
     [
      "tqp",
      "Quản sự Nội Vụ Phủ nói, cắt một nửa than của Dực Khôn cung là lệnh của Nhiếp lục cung sự.",
@@ -40,18 +106,12 @@
     [
      "dan",
      "Nhiếp lục cung sự… chính là Vương Quý phi. Nhưng nàng chưa từng ra lệnh đó.",
-     "ke"
-    ]
-   ]
-  },
-  {
-   "id": "S4",
-   "ten": "Nữ chính nhìn thấy",
-   "loi": [
+     "sau"
+    ],
     [
      "dan",
-     "Cả điện chỉ có một người để ý: vệt tro trên tay áo Thẩm Lệ, cung nữ thân cận của Hoàng hậu.",
-     "ke"
+     "Chỉ một người để ý: vệt tro trên tay áo Thẩm Lệ.",
+     "sau"
     ],
     [
      "van",
@@ -62,49 +122,54 @@
   },
   {
    "id": "S5",
-   "ten": "Tiện tỳ",
+   "ten": "Tiện tỳ ngoại lai",
    "loi": [
     [
      "vqp",
-     "Triệu thị, ngươi cũng chỉ là tiện tỳ ngoại lai. A Trúc, đẩy nó xuống!",
-     "quat"
+     "Triệu thị, ngươi cũng chỉ là *tiện *tỳ ngoại lai. A Trúc, *đẩy nó xuống!",
+     "danh"
     ],
     [
      "tqp",
-     "Ngươi nói ai là tiện tỳ? Bổn cung do Hoàng thượng đích thân sắc phong!",
+     "Ngươi nói ai là tiện tỳ? Bổn cung do Hoàng thượng *đích *thân sắc phong!",
      "quat"
     ],
     [
-     "dao",
-     "Hai vị tỷ tỷ bớt giận, đừng để tân nhân chê cười…",
-     "mia"
+     "vqp",
+     "Do bổn cung làm đó. *Thì *sao?",
+     "danh"
     ]
    ]
   },
   {
    "id": "S6",
-   "ten": "Hoàng hậu lên tiếng",
+   "ten": "Hoàng hậu già yếu",
    "loi": [
     [
-     "hh",
-     "Trong Khôn Ninh cung, cung nữ mà dám động tay lên chủ vị sao?",
-     "lanh"
+     "vqp",
+     "Hoàng hậu *già *yếu rồi. Bổn cung là Nhiếp lục cung sự, quyền quản lục cung là *của *bổn *cung!",
+     "danh"
     ],
     [
-     "dan",
-     "Hoàng hậu cười. Nhưng mắt thì không.",
-     "ke"
+     "hh",
+     "Quyền ấy dùng để hầu hạ lục cung… hay để áp chế lục cung?",
+     "sau"
+    ],
+    [
+     "tqp",
+     "Bổn cung sẽ tâu Hoàng thượng!",
+     "quat"
     ]
    ]
   },
   {
    "id": "S7",
-   "ten": "Cái tát",
+   "ten": "Cú tát",
    "loi": [
     [
      "vqp",
-     "Câm mồm!",
-     "quat"
+     "Ngươi *câm *miệng cho ta!",
+     "danh"
     ],
     [
      "tqp",
@@ -113,7 +178,7 @@
     ],
     [
      "hh",
-     "Đủ rồi! Ai còn dám giơ tay, bổn cung chặt tay kẻ đó!",
+     "*Đủ *rồi! Ai còn dám giơ tay, bổn cung *chặt *tay kẻ đó!",
      "quat"
     ]
    ]
@@ -124,7 +189,7 @@
    "loi": [
     [
      "vqp",
-     "Lan muội, mau đến lau chân cho bổn cung.",
+     "Lan muội, mau đến *lau *chân cho bổn cung.",
      "mia"
     ],
     [
@@ -136,7 +201,7 @@
   },
   {
    "id": "S9",
-   "ten": "Khẩu dụ tới",
+   "ten": "Khẩu dụ",
    "loi": [
     [
      "phung",
@@ -146,7 +211,7 @@
     [
      "dan",
      "Cả điện quỳ xuống. Chỉ mình Quý phi đứng.",
-     "ke"
+     "sau"
     ],
     [
      "phung",
@@ -156,111 +221,202 @@
    ]
   },
   {
-   "id": "S10",
-   "ten": "Hỏi từng người",
-   "loi": [
-    [
-     "phung",
-     "Hoàng thượng dặn hỏi từng người. Triệu Quý phi, nương nương đã thấy gì?",
-     "lanh"
-    ],
-    [
-     "tqp",
-     "Vương Quý phi đánh thần thiếp, ngay trước ngai Hoàng hậu!",
-     "khoc"
-    ],
-    [
-     "dao",
-     "Tần thiếp chỉ mong Quý phi nương nương nói thật…",
-     "mia"
-    ]
-   ]
-  },
-  {
    "id": "S11",
    "ten": "Bỏ ngang khẩu dụ",
    "loi": [
     [
      "vqp",
-     "Công công có gì truyền nhanh. Bổn cung còn phải đi nói chuyện với anh trai.",
+     "Công công có gì truyền nhanh. Bổn cung còn phải đi nói chuyện với *anh *trai.",
      "mia"
     ],
     [
      "dan",
      "Và Quý phi bỏ đi, khi khẩu dụ của Hoàng thượng còn chưa tuyên xong.",
-     "ke"
-    ],
-    [
-     "phung",
-     "Nô tài đã hỏi ba lần. Nô tài sẽ tâu đúng như vậy.",
-     "lanh"
+     "sau"
     ]
    ]
   },
   {
    "id": "S12",
-   "ten": "Về Dưỡng Tâm điện",
+   "ten": "Dưỡng Tâm điện",
    "loi": [
     [
-     "dan",
-     "Phùng công công đã về Dưỡng Tâm điện. Còn kẻ mượn danh Quý phi… vẫn đang cười trong điện đó.",
-     "ke"
+     "ht",
+     "Câu nhắc đến anh trai… nàng nói với ai?",
+     "sau"
+    ],
+    [
+     "phung",
+     "Bẩm, nói giữa cả điện.",
+     "lanh"
+    ],
+    [
+     "ht",
+     "Ban cao ngự dược cho Triệu Quý phi. Vĩnh Thọ cung… *một *chữ cũng đừng đưa.",
+     "sau"
     ]
    ]
   },
   {
    "id": "S13",
-   "ten": "Giờ tôi nên làm gì?",
+   "ten": "Vĩnh Thọ cung",
    "loi": [
     [
      "dan",
-     "Nếu là Quý phi, bạn sẽ làm gì?",
+     "Vĩnh Thọ cung. Người của Hoàng hậu đã đứng canh ngoài cổng.",
      "ke"
+    ],
+    [
+     "vqp",
+     "Nghi giá đến *Trữ *Tú cung! Bổn cung có quyền cai quản lục cung.",
+     "danh"
+    ]
+   ]
+  },
+  {
+   "id": "S14",
+   "ten": "Hộp gỗ trầm",
+   "loi": [
+    [
+     "badu",
+     "Hộp này ngài nhận *từ *ai?",
+     "quat"
+    ],
+    [
+     "tienquansu",
+     "Quà tết của bạn cũ! Đừng nói bậy.",
+     "quat"
+    ],
+    [
+     "dan",
+     "Một hộp đầy bạc, ngay nơi đã cắt than của Dực Khôn cung.",
+     "sau"
+    ]
+   ]
+  },
+  {
+   "id": "S15",
+   "ten": "Trữ Tú cung",
+   "loi": [
+    [
+     "dao",
+     "Tần thiếp cung nghênh Quý phi nương nương.",
+     "ngot"
+    ],
+    [
+     "vqp",
+     "Muội cũng là ngoại tộc, con cháu đủ cả, sao mãi chỉ là *tần *vị? À, quên mất. Bình thân đi.",
+     "mia"
+    ],
+    [
+     "dao",
+     "Tần thiếp xuất thân bộ tộc nhỏ, đâu dám sánh với nương nương.",
+     "ngot"
+    ]
+   ]
+  },
+  {
+   "id": "S16",
+   "ten": "Chén vỡ",
+   "loi": [
+    [
+     "vqp",
+     "Lui hết. Chỉ để ta và Dao muội.",
+     "lanh"
+    ],
+    [
+     "vqp",
+     "Người ta là Quý phi, còn muội chỉ là tần. Con của cô ta ốm yếu quanh năm… Ngươi *hiểu ý ta chứ?",
+     "doa"
+    ],
+    [
+     "dao",
+     "Hoàng tử ốm hay khỏe đều là mệnh hoàng gia. Tần thiếp nào dám bàn.",
+     "lanh"
+    ],
+    [
+     "vqp",
+     "Bổn cung *nói *thẳng! Trong cung này, *một là ả ta, *hai là ngươi. Chỉ có *một người ngoại tộc!",
+     "danh"
+    ],
+    [
+     "dao",
+     "Nương nương muốn tần thiếp hiểu điều gì… xin nói rõ tên.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S17",
+   "ten": "Mảnh sứ",
+   "loi": [
+    [
+     "vqp",
+     "Không theo ta, ngươi chỉ có *đường *chết. Theo ta, ngươi ngồi vào chỗ của Triệu thị. Đừng quên, anh trai ta đang nắm *tộc *của *ngươi.",
+     "doa"
+    ],
+    [
+     "dan",
+     "Dao tần siết mảnh sứ. Máu rỉ qua kẽ tay. Và sau cửa phụ, có người đã nghe thấy tất cả.",
+     "sau"
+    ]
+   ]
+  },
+  {
+   "id": "S18",
+   "ten": "Lệnh trừ khử",
+   "loi": [
+    [
+     "dao",
+     "Tần thiếp chọn sống. Nhưng xin nương nương ban một vật làm tin.",
+     "sau"
+    ],
+    [
+     "vqp",
+     "Thông minh đấy. Trước tiên, hãy *tiêu *diệt *Lục *Tiểu *Vân. Làm cho kín kẽ.",
+     "doa"
+    ]
+   ]
+  },
+  {
+   "id": "S19",
+   "ten": "Ngự Thiện Phòng · Diên Hy",
+   "loi": [
+    [
+     "thamle",
+     "Than bếp dễ bám áo lắm. Lục tiểu chủ có thấy không?",
+     "mia"
+    ],
+    [
+     "van",
+     "Ta chỉ thấy cháo sắp trào thôi.",
+     "lanh"
+    ],
+    [
+     "lan",
+     "Tiểu Vân mới vào cung, mắt còn non. Cô cô về tâu Hoàng hậu, bổn cung đã nhận ý tốt.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S20",
+   "ten": "Vật làm tin",
+   "loi": [
+    [
+     "dao",
+     "Tần thiếp tạ ân. Việc nương nương dặn… tần thiếp ghi tạc.",
+     "sau"
+    ],
+    [
+     "dan",
+     "Nữ chính còn chưa kịp làm gì, đã thành cái gai trong mắt Quý phi. Còn Dao tần… là bạn, hay là thù?",
+     "sau"
     ]
    ]
   }
  ],
  "bo_giong": {
-  "bac": {
-   "dan": {
-    "ten": "Người kể (ngôi thứ ba, giọng kể phim)",
-    "voice": "Thiện Minh"
-   },
-   "vqp": {
-    "ten": "Vương Quý phi",
-    "voice": "Mai Anh"
-   },
-   "tqp": {
-    "ten": "Triệu Quý phi",
-    "voice": "Trúc Ly"
-   },
-   "hh": {
-    "ten": "Hoàng hậu",
-    "voice": "Ngọc Huyền"
-   },
-   "lan": {
-    "ten": "Lan phi",
-    "voice": "Quỳnh Anh"
-   },
-   "dao": {
-    "ten": "Dao tần",
-    "voice": "Đoan Trang"
-   },
-   "van": {
-    "ten": "Lục Thường tại (nữ chính)",
-    "voice": "Mỹ Duyên"
-   },
-   "phung": {
-    "ten": "Phùng công công",
-    "voice": "Phạm Tuyên",
-    "pitch": 4
-   },
-   "giangphuc": {
-    "ten": "Giang Phúc (thái giám xướng)",
-    "voice": "Xuân Vĩnh",
-    "pitch": 5
-   }
-  },
   "nam": {
    "dan": {
     "ten": "Người kể (ngôi thứ ba, giọng kể phim)",
@@ -286,12 +442,17 @@
    },
    "dao": {
     "ten": "Dao tần",
-    "voice": "Thùy Dung",
+    "voice": "Kim Thanh",
     "pitch": 2
    },
    "van": {
     "ten": "Lục Thường tại (nữ chính)",
     "voice": "Mỹ Duyên"
+   },
+   "thamle": {
+    "ten": "Thẩm Lệ",
+    "voice": "Thục Đoan",
+    "pitch": 1.5
    },
    "phung": {
     "ten": "Phùng công công",
@@ -299,18 +460,38 @@
     "pitch": 4
    },
    "giangphuc": {
-    "ten": "Giang Phúc (thái giám xướng)",
+    "ten": "Giang Phúc",
+    "voice": "Thái Sơn",
+    "pitch": 3
+   },
+   "ht": {
+    "ten": "Hoàng thượng",
+    "voice": "Adam",
+    "pitch": -1
+   },
+   "badu": {
+    "ten": "Ba Đồ",
     "voice": "Minh Triết",
-    "pitch": 5
+    "pitch": 3
+   },
+   "tienquansu": {
+    "ten": "Tiền quản sự",
+    "voice": "Adam",
+    "pitch": 2
+   },
+   "tieubao": {
+    "ten": "Tiểu Bảo",
+    "voice": "Đức Trí",
+    "pitch": 6
    }
   }
  },
  "cam_xuc": {
   "ke": {
    "mo": "người kể phim: chậm, ngắt rõ",
-   "tempo": 0.94,
-   "gian": 1.5,
-   "vang": 0.06,
+   "tempo": 0.93,
+   "gian": 1.55,
+   "vang": 0.07,
    "lufs": -17
   },
   "lanh": {
@@ -322,19 +503,20 @@
   },
   "mia": {
    "mo": "mỉa, kéo dài",
-   "tempo": 0.91,
+   "tempo": 0.92,
    "gian": 1.6,
    "vang": 0.1,
-   "lufs": -17
+   "lufs": -16
   },
   "quat": {
    "mo": "quát: lên giọng, gắt",
-   "tempo": 1.0,
-   "pitch": 1,
-   "gian": 1.1,
+   "tempo": 1.02,
+   "pitch": 1.5,
+   "gian": 1.05,
    "vang": 0.12,
-   "lufs": -15.5,
-   "gat": 1
+   "lufs": -14.5,
+   "gat": 1,
+   "nhiet": 1.0
   },
   "khoc": {
    "mo": "nghẹn khóc: run giọng",
@@ -358,6 +540,49 @@
    "gian": 1.3,
    "vang": 0.16,
    "lufs": -16
+  },
+  "kephim": {
+   "mo": "giới thiệu phim: trầm, chậm, ngắt dài",
+   "tempo": 0.89,
+   "pitch": -1,
+   "gian": 1.8,
+   "vang": 0.12,
+   "lufs": -16.5
+  },
+  "sau": {
+   "mo": "sâu lắng: chậm, trầm, khoảng lặng dài",
+   "tempo": 0.87,
+   "pitch": -1,
+   "gian": 1.9,
+   "vang": 0.12,
+   "lufs": -17
+  },
+  "danh": {
+   "mo": "đanh đá: nhanh, cao, gắt, to",
+   "tempo": 1.05,
+   "pitch": 1.5,
+   "gian": 1.05,
+   "vang": 0.08,
+   "lufs": -14.5,
+   "gat": 1,
+   "nhiet": 1.0
+  },
+  "doa": {
+   "mo": "thì thầm đe dọa: chậm, trầm, sát tai",
+   "tempo": 0.88,
+   "pitch": -1.5,
+   "gian": 1.7,
+   "vang": 0.05,
+   "lufs": -17,
+   "hoi": 1
+  },
+  "ngot": {
+   "mo": "ngọt giả lả: mềm, kéo dài",
+   "tempo": 0.92,
+   "pitch": 1,
+   "gian": 1.5,
+   "vang": 0.08,
+   "lufs": -17
   }
  }
 }

@@ -22,6 +22,7 @@ CHUOI = ('highpass=f=95:poles=2,equalizer=f=250:t=q:w=1.0:g=-3,equalizer=f=3500:
 GAT = ',equalizer=f=2500:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=3.5:attack=4:release=120:makeup=2dB'
 RUN = ',vibrato=f=6.2:d=0.09,tremolo=f=5.2:d=0.22'
 HOI = ',highpass=f=150:poles=2,equalizer=f=7500:t=h:w=0.7:g=3'
+sach = lambda s: ' '.join(t.lstrip('*') for t in s.split())
 chuan = lambda s: re.sub(r'[^\w\s]', ' ', s.lower()).split()
 
 # vang điện: đáp ứng xung tổng hợp (RT60 ~0,8 s, trễ đầu 18 ms, tắt dần, cắt cao 6 kHz) — cố định để mọi câu cùng một "phòng"
@@ -34,13 +35,13 @@ NGAT = {',': 0.16, ';': 0.2, ':': 0.24, '.': 0.3, '!': 0.28, '?': 0.3, '…': 0.
 def ngat(x, tu, ws, he):
     """chèn khoảng lặng đúng chỗ dấu câu (vị trí chữ lấy từ Whisper); trả về âm thanh mới + mốc bắt đầu từng chữ đã dời"""
     bd = [w.start for w in ws]
-    if he <= 1.0 or not ws: return x, bd
     # ghép chữ kịch bản với chữ Whisper nghe được (khớp mờ, vì Whisper có thể tách/gộp chữ)
     A = [re.sub(r'[^\w]', '', t.lower()) for t in tu]; Bw = [re.sub(r'[^\w]', '', w.word.lower()) for w in ws]
     ghep = {}
     for blk in difflib.SequenceMatcher(None, A, Bw, autojunk=False).get_matching_blocks():
         for j in range(blk.size): ghep[blk.a + j] = blk.b + j
     if len(ws) == len(tu): ghep = {i: i for i in range(len(tu))}
+    if he <= 1.0 or not ws: return x, bd, ghep
     k = (he - 1) / 0.5; f = 480; out, pos, them = [], 0, 0.0; doi = []     # doi: (giây gốc, giây thêm)
     for i, t in enumerate(tu[:-1]):
         dau = t.rstrip()[-1]
@@ -58,7 +59,20 @@ def ngat(x, tu, ws, he):
         if pos < len(x): x = x.copy(); fi = min(240, len(x) - pos); x[pos:pos + fi] *= np.linspace(0, 1, fi)
     out.append(x[pos:])
     moi = [b + sum(d for g, d in doi if g <= b + 0.01) for b in bd]                  # dời mốc chữ theo các khoảng đã chèn
-    return np.concatenate(out), moi
+    return np.concatenate(out), moi, ghep
+
+NHAN_DB = float(os.environ.get('NHAN_DB', '5'))
+def nhan(x, ws, bd, ghep, chi):
+    """nhấn chữ (đánh dấu * trong kịch bản): to hơn NHAN_DB dB, vào/ra mềm 15 ms"""
+    g = np.ones(len(x)); r = int(0.015 * SR)
+    for i in chi:
+        if i not in ghep: continue
+        j = ghep[i]; a = bd[j] - 0.03; b = (bd[j + 1] - 0.02) if j + 1 < len(bd) else bd[j] + (ws[j].end - ws[j].start) + 0.05
+        ia, ib = max(0, int(a * SR)), min(len(x), int(b * SR))
+        if ib - ia < 3 * r: continue
+        k = 10 ** (NHAN_DB / 20); seg = np.full(ib - ia, k); seg[:r] = np.linspace(1, k, r); seg[-r:] = np.linspace(k, 1, r)
+        g[ia:ib] = np.maximum(g[ia:ib], seg)
+    return x * g
 
 def bieu_cam(x):
     """độ lên xuống của cao độ (độ lệch chuẩn F0, đơn vị nửa cung) — càng lớn càng có diễn"""
@@ -72,9 +86,10 @@ def nghe(x, tmp):
     segs, _ = asr.transcribe(tmp, language='vi', word_timestamps=True, beam_size=5)
     return [w for s in segs for w in s.words]
 
-def tao(ten, g, chu, cam, k):
+def tao(ten, g, chu0, cam, k):
     c = CX[cam]; tho, xong = f'{OUT}{ten}_t{k}_tho.wav', f'{OUT}{ten}_t{k}.wav'
-    a = tts.infer(chu, voice=g['voice'], temperature=0.9); tts.save(a, tho)
+    chi = [i for i, t in enumerate(chu0.split()) if t.startswith('*')]; chu = sach(chu0)
+    a = tts.infer(chu, voice=g['voice'], temperature=c.get('nhiet', 0.9)); tts.save(a, tho)
     st = g.get('pitch', 0) + c.get('pitch', 0)
     rb = f"rubberband=tempo={c['tempo']:.3f}:pitch={2 ** (st / 12):.4f}:formant=preserved,"
     af = rb + CHUOI + (GAT if c.get('gat') else '') + (RUN if c.get('run') else '') + (HOI if c.get('hoi') else '')
@@ -82,7 +97,8 @@ def tao(ten, g, chu, cam, k):
     x, _ = sf.read(xong); os.remove(tho)
     m = np.where(np.abs(x) > 0.01 * np.abs(x).max())[0]; x = x[max(0, m[0] - 2880): m[-1] + 2880]
     ws = nghe(x, xong)                                             # Whisper: chữ nào nói lúc nào (để ngắt đúng dấu câu)
-    tu = chu.split(); x, bd = ngat(x, tu, ws, c['gian'])
+    tu = chu.split(); x, bd, ghep = ngat(x, tu, ws, c['gian'])
+    if chi: x = nhan(x, ws, bd, ghep, chi)
     uot = sg.fftconvolve(x, IR)[:len(x) + int(0.35 * SR)]; kho = np.concatenate([x, np.zeros(len(uot) - len(x))])
     x = kho * (1 - c['vang']) + uot * c['vang'] * 0.6
     x = pyln.normalize.loudness(x, meter.integrated_loudness(x), c['lufs'])
@@ -92,9 +108,9 @@ def tao(ten, g, chu, cam, k):
     return xong, (ws, bd), ro, bieu_cam(x)
 
 def chon(ban):
-    """bỏ bản đọc sai chữ rõ rệt (kém bản rõ nhất > 0,05), trong số còn lại lấy bản biểu cảm nhất"""
+    """bỏ bản đọc sai chữ rõ rệt (kém bản rõ nhất > NGUONG, mặc định 0,05), trong số còn lại lấy bản biểu cảm nhất"""
     tot = max(b[2] for b in ban)
-    return max([b for b in ban if b[2] >= tot - 0.05], key=lambda b: b[3])
+    return max([b for b in ban if b[2] >= tot - float(os.environ.get('NGUONG', '0.05'))], key=lambda b: b[3])
 
 def moc_chu(chu, wb, dai):
     ws, bd = wb; tu = chu.split()
@@ -124,14 +140,14 @@ for ten, (canh, (ai, chu, cam)) in LOI.items():
     if CHI is not None and ten not in CHI and ten in cu and os.path.exists(OUT + ten + '.wav'):
         ra.append(cu[ten]); continue
     ban = [tao(ten, BO[ai], chu, cam, k) for k in range(K)]
-    xong, ws, ro, bc = chon(ban)
+    xong, ws, ro, bc = chon(ban); nhan_chu = [i for i, t in enumerate(chu.split()) if t.startswith('*')]; chu = sach(chu)
     os.replace(xong, OUT + ten + '.wav')
     for b in ban:
         if os.path.exists(b[0]): os.remove(b[0])
     dai = round(sf.info(OUT + ten + '.wav').duration, 3)
     x2, _ = sf.read(OUT + ten + '.wav'); w2 = nghe(x2, OUT + ten + '_nghe.wav'); os.remove(OUT + ten + '_nghe.wav')
     if len(w2) == len(chu.split()): ws = (w2, [w.start for w in w2])   # mốc chữ nghe lại trên bản cuối (đã có khoảng ngắt) — chính xác hơn
-    x = {'ten': ten, 'canh': canh, 'ai': ai, 'cam': cam, 'chu': chu, 'dai': dai, 'diem': round(ro, 3), 'dien': round(bc, 2),
+    x = {'ten': ten, 'canh': canh, 'ai': ai, 'cam': cam, 'chu': chu, 'nhan': nhan_chu, 'dai': dai, 'diem': round(ro, 3), 'dien': round(bc, 2),
          'cac_diem': [[round(b[2], 2), round(b[3], 2)] for b in ban], 'asr': ' '.join(w.word.strip() for w in ws[0]), 'w': moc_chu(chu, ws, dai)}
     ra.append(x)
     print(f"{ten:6s} {ai:9s} {cam:5s} {dai:5.2f}s rõ {ro:.2f} diễn {bc:.2f} | {x['asr']}", flush=True)

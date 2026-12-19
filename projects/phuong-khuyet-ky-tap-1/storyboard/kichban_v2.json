@@ -1,0 +1,363 @@
+{
+ "ten": "Phượng Khuyết Ký · Tập 1",
+ "canh": [
+  {
+   "id": "S1",
+   "ten": "Hook",
+   "loi": [
+    [
+     "dan",
+     "Quý phi đánh người ngay giữa mặt Hoàng hậu. Nhưng nàng không biết: có kẻ đang mượn danh nàng để hại người.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "ten": "Ghế bị chiếm",
+   "loi": [
+    [
+     "giangphuc",
+     "Vương Quý phi nương nương giá đáo!",
+     "xuong"
+    ],
+    [
+     "dan",
+     "Buổi thỉnh an đầu tiên ở Khôn Ninh cung. Ghế đầu bên trái, ghế của Vương Quý phi, đã có người ngồi.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "ten": "Lệnh cắt than",
+   "loi": [
+    [
+     "tqp",
+     "Quản sự Nội Vụ Phủ nói, cắt một nửa than của Dực Khôn cung là lệnh của Nhiếp lục cung sự.",
+     "mia"
+    ],
+    [
+     "dan",
+     "Nhiếp lục cung sự… chính là Vương Quý phi. Nhưng nàng chưa từng ra lệnh đó.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "ten": "Nữ chính nhìn thấy",
+   "loi": [
+    [
+     "dan",
+     "Cả điện chỉ có một người để ý: vệt tro trên tay áo Thẩm Lệ, cung nữ thân cận của Hoàng hậu.",
+     "ke"
+    ],
+    [
+     "van",
+     "Đừng ngẩng đầu. Khói than này… có người cố ý.",
+     "thi"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "ten": "Tiện tỳ",
+   "loi": [
+    [
+     "vqp",
+     "Triệu thị, ngươi cũng chỉ là tiện tỳ ngoại lai. A Trúc, đẩy nó xuống!",
+     "quat"
+    ],
+    [
+     "tqp",
+     "Ngươi nói ai là tiện tỳ? Bổn cung do Hoàng thượng đích thân sắc phong!",
+     "quat"
+    ],
+    [
+     "dao",
+     "Hai vị tỷ tỷ bớt giận, đừng để tân nhân chê cười…",
+     "mia"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "ten": "Hoàng hậu lên tiếng",
+   "loi": [
+    [
+     "hh",
+     "Trong Khôn Ninh cung, cung nữ mà dám động tay lên chủ vị sao?",
+     "lanh"
+    ],
+    [
+     "dan",
+     "Hoàng hậu cười. Nhưng mắt thì không.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "ten": "Cái tát",
+   "loi": [
+    [
+     "vqp",
+     "Câm mồm!",
+     "quat"
+    ],
+    [
+     "tqp",
+     "Ngươi… dám đánh ta? Ngay trước mặt Hoàng hậu?",
+     "khoc"
+    ],
+    [
+     "hh",
+     "Đủ rồi! Ai còn dám giơ tay, bổn cung chặt tay kẻ đó!",
+     "quat"
+    ]
+   ]
+  },
+  {
+   "id": "S8",
+   "ten": "Lau chân",
+   "loi": [
+    [
+     "vqp",
+     "Lan muội, mau đến lau chân cho bổn cung.",
+     "mia"
+    ],
+    [
+     "lan",
+     "Ngoài cửa là khẩu dụ của Hoàng thượng. Tần thiếp nào dám để chân người dính bụi trần.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S9",
+   "ten": "Khẩu dụ tới",
+   "loi": [
+    [
+     "phung",
+     "Hoàng thượng có khẩu dụ!",
+     "xuong"
+    ],
+    [
+     "dan",
+     "Cả điện quỳ xuống. Chỉ mình Quý phi đứng.",
+     "ke"
+    ],
+    [
+     "phung",
+     "Quý phi nương nương, lễ nghênh chỉ là lễ gì, người còn nhớ chứ?",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "ten": "Hỏi từng người",
+   "loi": [
+    [
+     "phung",
+     "Hoàng thượng dặn hỏi từng người. Triệu Quý phi, nương nương đã thấy gì?",
+     "lanh"
+    ],
+    [
+     "tqp",
+     "Vương Quý phi đánh thần thiếp, ngay trước ngai Hoàng hậu!",
+     "khoc"
+    ],
+    [
+     "dao",
+     "Tần thiếp chỉ mong Quý phi nương nương nói thật…",
+     "mia"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "ten": "Bỏ ngang khẩu dụ",
+   "loi": [
+    [
+     "vqp",
+     "Công công có gì truyền nhanh. Bổn cung còn phải đi nói chuyện với anh trai.",
+     "mia"
+    ],
+    [
+     "dan",
+     "Và Quý phi bỏ đi, khi khẩu dụ của Hoàng thượng còn chưa tuyên xong.",
+     "ke"
+    ],
+    [
+     "phung",
+     "Nô tài đã hỏi ba lần. Nô tài sẽ tâu đúng như vậy.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "ten": "Về Dưỡng Tâm điện",
+   "loi": [
+    [
+     "dan",
+     "Phùng công công đã về Dưỡng Tâm điện. Còn kẻ mượn danh Quý phi… vẫn đang cười trong điện đó.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S13",
+   "ten": "Giờ tôi nên làm gì?",
+   "loi": [
+    [
+     "dan",
+     "Nếu là Quý phi, bạn sẽ làm gì?",
+     "ke"
+    ]
+   ]
+  }
+ ],
+ "bo_giong": {
+  "bac": {
+   "dan": {
+    "ten": "Người kể (ngôi thứ ba, giọng kể phim)",
+    "voice": "Thiện Minh"
+   },
+   "vqp": {
+    "ten": "Vương Quý phi",
+    "voice": "Mai Anh"
+   },
+   "tqp": {
+    "ten": "Triệu Quý phi",
+    "voice": "Trúc Ly"
+   },
+   "hh": {
+    "ten": "Hoàng hậu",
+    "voice": "Ngọc Huyền"
+   },
+   "lan": {
+    "ten": "Lan phi",
+    "voice": "Quỳnh Anh"
+   },
+   "dao": {
+    "ten": "Dao tần",
+    "voice": "Đoan Trang"
+   },
+   "van": {
+    "ten": "Lục Thường tại (nữ chính)",
+    "voice": "Mỹ Duyên"
+   },
+   "phung": {
+    "ten": "Phùng công công",
+    "voice": "Phạm Tuyên",
+    "pitch": 4
+   },
+   "giangphuc": {
+    "ten": "Giang Phúc (thái giám xướng)",
+    "voice": "Xuân Vĩnh",
+    "pitch": 5
+   }
+  },
+  "nam": {
+   "dan": {
+    "ten": "Người kể (ngôi thứ ba, giọng kể phim)",
+    "voice": "Thái Sơn"
+   },
+   "vqp": {
+    "ten": "Vương Quý phi",
+    "voice": "Thùy Dung"
+   },
+   "tqp": {
+    "ten": "Triệu Quý phi",
+    "voice": "Kim Thanh"
+   },
+   "hh": {
+    "ten": "Hoàng hậu",
+    "voice": "Thục Đoan",
+    "pitch": -1
+   },
+   "lan": {
+    "ten": "Lan phi",
+    "voice": "Mỹ Duyên",
+    "pitch": -1.5
+   },
+   "dao": {
+    "ten": "Dao tần",
+    "voice": "Thùy Dung",
+    "pitch": 2
+   },
+   "van": {
+    "ten": "Lục Thường tại (nữ chính)",
+    "voice": "Mỹ Duyên"
+   },
+   "phung": {
+    "ten": "Phùng công công",
+    "voice": "Đức Trí",
+    "pitch": 4
+   },
+   "giangphuc": {
+    "ten": "Giang Phúc (thái giám xướng)",
+    "voice": "Minh Triết",
+    "pitch": 5
+   }
+  }
+ },
+ "cam_xuc": {
+  "ke": {
+   "mo": "người kể phim: chậm, ngắt rõ",
+   "tempo": 0.94,
+   "gian": 1.5,
+   "vang": 0.06,
+   "lufs": -17
+  },
+  "lanh": {
+   "mo": "lạnh, chậm rãi",
+   "tempo": 0.95,
+   "gian": 1.4,
+   "vang": 0.1,
+   "lufs": -17
+  },
+  "mia": {
+   "mo": "mỉa, kéo dài",
+   "tempo": 0.91,
+   "gian": 1.6,
+   "vang": 0.1,
+   "lufs": -17
+  },
+  "quat": {
+   "mo": "quát: lên giọng, gắt",
+   "tempo": 1.0,
+   "pitch": 1,
+   "gian": 1.1,
+   "vang": 0.12,
+   "lufs": -15.5,
+   "gat": 1
+  },
+  "khoc": {
+   "mo": "nghẹn khóc: run giọng",
+   "tempo": 0.92,
+   "gian": 1.5,
+   "vang": 0.1,
+   "lufs": -16.5,
+   "run": 1
+  },
+  "thi": {
+   "mo": "thì thầm: nhỏ, hơi",
+   "tempo": 0.92,
+   "gian": 1.4,
+   "vang": 0.05,
+   "lufs": -18.5,
+   "hoi": 1
+  },
+  "xuong": {
+   "mo": "thái giám xướng: ngân dài, vang",
+   "tempo": 0.88,
+   "gian": 1.3,
+   "vang": 0.16,
+   "lufs": -16
+  }
+ }
+}

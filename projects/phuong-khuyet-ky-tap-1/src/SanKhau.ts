@@ -2,7 +2,7 @@
 import './engine/the-gioi.js';
 import './engine/dong-co.js';
 import DEFS from './engine/defs';
-import {SHOTS, Shot, VONG, NGUOI_NOI, SLAP_T} from './daodien';
+import {SHOTS, Shot, VONG, NGUOI_NOI, LAC} from './daodien';
 
 const DC = (window as any).DC;
 const TG = (window as any).TG;
@@ -55,10 +55,10 @@ function camLuc(s: Shot, t: number): [number, number, number] {
   return [0, 1, 2].map((i) => prev[i] + (cur.c[i] - prev[i]) * p) as [number, number, number];
 }
 
-const lac = (t: number) => {   // rung máy khi tát
-  for (const a of [0.55, SLAP_T]) {
+const lac = (t: number) => {   // rung máy khi tát / chén vỡ
+  for (const a of LAC) {
     const d = t - a;
-    if (d >= 0 && d < 0.4) { const m = 5 * (1 - d / 0.4); return [m * Math.sin(t * 95), m * Math.cos(t * 81)]; }
+    if (d >= 0 && d < 0.45) { const m = 6 * (1 - d / 0.45); return [m * Math.sin(t * 95), m * Math.cos(t * 81)]; }
   }
   return [0, 0];
 };
@@ -69,14 +69,20 @@ const tenHien = (id: string) => (NV[id] || {}).ten || id;
 
 export function veSanKhau(t: number): string {
   const s = shotLuc(t);
-  const st = trangThaiLuc(s, t);
   const [cx, cy, z] = camLuc(s, t);
   const [dx, dy] = lac(t);
   const w = 400 / z, h = 460 / z;
+  if (s.loai === 'bando') {   // bản đồ Tử Cấm Thành 400×700, máy đi từ Ngọ Môn lên hậu cung
+    const y0 = kep(cy - h / 2, 0, 700 - h), x0 = kep(cx - w / 2, 0, 400 - w);
+    const sang: Record<string, number> = {'khon-ninh': 1, 'vinh-tho': 1, 'duc-khon': 1, 'tru-tu': 1, 'dien-hy': 1, 'chung-tuy': 1, 'ham-phuc': 1, 'canh-duong': 1, 'duong-tam': 1, 'tu-ninh': 1};
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(2)} ${y0.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${DC.banDo(TG.cung, sang, '', '')}</svg>`;
+  }
+  const st = trangThaiLuc(s, t);
   const x0 = kep(cx - w / 2, 0, 400 - w) + dx, y0 = kep(cy - h / 2, 0, 460 - h) + dy;
   const noi = NGUOI_NOI(t);
   const ds = Object.entries(st).filter(([, v]) => v.op > 0.02 && v.x > -60 && v.x < 460).sort((a, b) => a[1].y - b[1].y);
-  const nen = DC.veNen(s.nen) + DC.noiThat({nen: s.nen, vat: s.vat});
+  const phong = s.nen.loai === 'phong';   // phòng làm việc / bếp: nền điện nhưng không có phượng tọa
+  const nen = DC.veNen(phong ? {...s.nen, loai: 'dien'} : s.nen) + DC.noiThat({nen: s.nen, vat: s.vat});
   const nguoi = ds.map(([id, v]) => DC.nguoi(NV[id] || {ten: id, phuc: 'cungnu'}, v, false, id === noi)).join('');
   let vong = '';
   for (const v of VONG) {

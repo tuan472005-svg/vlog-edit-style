@@ -2,14 +2,17 @@
 import loi from './loi.json';
 
 export const FPS = 30;
-export type Loi = {ten: string; canh: string; ai: string; chu: string; dai: number; w: [string, number][]};
+export type Loi = {ten: string; canh: string; ai: string; chu: string; dai: number; w: [string, number][]; nhan?: number[]};
 export const LOI = loi as unknown as Loi[];
 
-// nghỉ thêm sau một số câu (giây): chờ cú tát, cả điện quỳ, bước ra khỏi điện
-// S7_0: cú tát + nấc khóc; S7_1: tiếng khóc kéo dài trước khi Hoàng hậu quát; S10_0: Triệu nấc trước khi tố
-const NGHI: Record<string, number> = {S7_0: 1.7, S7_1: 0.9, S9_0: 0.75, S10_0: 0.8, S11_0: 0.85, S12_0: 0.35};
+// nghỉ thêm sau một số câu (giây): thẻ tên phim, từng thẻ nhân vật, cú tát, cả điện quỳ, chén vỡ, cuối các cảnh
+const NGHI: Record<string, number> = {
+  S1_0: 0.3, S2_1: 1.6, S3_0: 0.2, S3_1: 0.2, S3_2: 0.2, S3_3: 0.3, S3_4: 0.2, S3_5: 0.2, S3_6: 0.25, S3_7: 0.2, S3_8: 0.25, S3_9: 0.7,
+  S4_0: 0.4, S7_0: 1.6, S7_1: 0.8, S9_0: 0.7, S9_2: 1.0, S11_0: 1.0, S11_1: 0.7, S12_2: 0.5, S13_1: 0.9, S14_2: 0.3,
+  S16_0: 0.9, S16_2: 1.2, S17_0: 0.4, S17_1: 0.5, S18_1: 1.0, S19_2: 0.4, S20_0: 0.9,
+};
 const BAT_DAU = 0.9;        // lời dẫn mở đầu vào sau cú tát ở hook
-const GIUA_CAU = 0.22, GIUA_CANH = 0.4, CUOI = 4.6;
+const GIUA_CAU = 0.16, GIUA_CANH = 0.32, CUOI = 4.2;
 
 export const MOC: Record<string, {a: number; b: number}> = {};
 let t = BAT_DAU, truoc = '';

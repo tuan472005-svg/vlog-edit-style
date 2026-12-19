@@ -1,23 +1,27 @@
 # Phượng Khuyết Ký · Tập 1 — video dọc từ game cung đấu
 
-Video dọc 1080×1920, ~2:06 (bộ giọng Bắc) hoặc ~2:22 (bộ giọng Nam), dựng từ 16 lượt chơi thật của game “Phượng Khuyết Ký” (repo `phuong-khuyet-ky`).
-Kể như một bộ phim: người kể ngôi thứ ba, mọi vai đọc theo kiểu lồng tiếng phim cung đấu.
+Video dọc 1080×1920, **4:37**, dựng từ 27 lượt chơi thật (Tập 1) của game “Phượng Khuyết Ký” (repo `phuong-khuyet-ky`).
+Kể như một bộ phim: người kể ngôi thứ ba, **mọi vai giọng Nam**, đọc kiểu lồng tiếng phim cung đấu.
 Hình là sân khấu 2D của chính game (`src/engine/dong-co.js`, `the-gioi.js` chép từ app): cùng vị trí, trang phục, tư thế, biểu cảm.
 
-**Trạng thái:** storyboard bản 2 chờ duyệt (`storyboard/index.html`; bản đầy đủ có hai video nháp, nghe từng câu ở cả hai bộ giọng, thử giọng nữ chính và SFX nằm ở artifact “Storyboard Phượng Khuyết Ký tập 1”). Chưa dựng bản cuối.
+**Trạng thái:** bản final đã dựng (`tools/dung.sh`). Bản 2 (storyboard, giọng Bắc/Nam, kịch bản `storyboard/kichban_v2.json`) giữ để tham khảo.
 
-## Bản 2 thay đổi gì
-- Hook mới: “Quý phi đánh người ngay giữa mặt Hoàng hậu. Nhưng nàng không biết: có kẻ đang mượn danh nàng để hại người.” Kết: “Nếu là Quý phi, bạn sẽ làm gì?”.
-- Bỏ người kể “tôi” (xuyên không); sticker và nhãn không còn chữ “tôi”.
-- Hai bộ giọng (`kichban.json` → `bo_giong.bac`, `bo_giong.nam`); nữ chính Lục Thường tại đổi từ Kim Thanh sang Mỹ Duyên.
-- Tiếng tát mới to hơn ~10 dB; tiếng khóc là bản thu thật; nhạc tắt sau cú tát và nhường tiếng khóc.
+## Bản final
+- Mạch: hook cú tát (0–7 s) → intro phim: bản đồ Tử Cấm Thành, “Triều Đại Khải · Cảnh Hòa năm thứ 5”, thẻ tên phim “Phượng Khuyết Ký · 90 tập · Tập 1”, giới thiệu 14 nhân vật (zoom từng người, thẻ tên + trống) → Khôn Ninh (lượt 1–16, cú tát, khẩu dụ) → Dưỡng Tâm (song hành) → Vĩnh Thọ → Nội Vụ Phủ (song hành, hộp bạc) → Trữ Tú (lượt 20–27: chén vỡ, đe dọa, mảnh sứ, kẻ nghe lén, lệnh trừ khử Lục Tiểu Vân) → Ngự Thiện Phòng/Diên Hy (song hành) → kết “nữ chính bị nhắm”, “Dao tần… bạn hay thù?”, sticker “Tập 2”.
+- Bí mật của GM (ai thật sự cắt than, chuyện vô sinh, bẫy chậu than) không lộ; video chỉ gợi “có kẻ mượn danh nàng”.
+- Giọng: `kichban.json` → `bo_giong.nam` (14 vai); cảm xúc đẩy mạnh (`danh`/`quat` nhanh hơn, cao hơn, to hơn, nhiệt độ TTS 1.0; `doa` thấp và chậm); chữ đánh dấu `*` trong lời được nhấn to thêm 5 dB và tô hồng trong phụ đề.
+- `tools/rut_nhip.py`: nén khoảng lặng >0,5 s trong câu và tăng tốc 5–10% (giữ cao độ) để bớt kéo lê kiểu máy và đưa video về ~4,5 phút.
+- “Câm mồm!” đổi thành “Ngươi câm miệng cho ta!”: giọng Nam của máy đọc hai chữ “Câm mồm” thành “Cám ơn” ở cả 8 lần thử. Cảnh “hỏi từng người” (S10) bị cắt để giữ độ dài.
+- SFX mới (`tools/sfx_moi.py`): trống thẻ nhân vật, chén sứ vỡ, hộp gỗ, bạc leng keng. Nhạc 300 s.
+- Lưu ý: YouTube Shorts tối đa 3 phút → trên YouTube đăng dạng video thường; TikTok/Facebook đăng nguyên bản.
 
 ## Cấu trúc
-- `kichban.json` — 13 cảnh, 28 câu `[vai, lời, cảm xúc]`; `bo_giong` (9 vai × 2 bộ, có nâng/hạ tông); `cam_xuc` (kể phim, lạnh, mỉa, quát, nghẹn khóc, thì thầm, xướng: tốc độ, độ kéo chỗ ngắt, độ vang, độ to, chuỗi lọc riêng).
+- `kichban.json` — 19 cảnh, 60 câu `[vai, lời, cảm xúc]`; `bo_giong` (9 vai × 2 bộ, có nâng/hạ tông); `cam_xuc` (kể phim, lạnh, mỉa, quát, nghẹn khóc, thì thầm, xướng: tốc độ, độ kéo chỗ ngắt, độ vang, độ to, chuỗi lọc riêng).
 - `tools/long_tieng.py` — giọng kiểu lồng tiếng: VieNeu-TTS đọc K lần (`SO_BAN`), làm chậm giữ formant, chuỗi chống ồm, nhấn/rung giọng theo cảm xúc, chèn khoảng lặng ở dấu câu theo vị trí chữ của Whisper, vang điện, chuẩn độ to; giữ bản rõ chữ nhất rồi bản lên xuống giọng nhiều nhất; ghi `loi.json` (mốc từng chữ cho karaoke). `--thu` để thử nhiều giọng cho một câu.
 - `public/a_bac/`, `public/a_nam/` — 28 câu đã chọn của mỗi bộ + `loi.json`. `public/a_vc/` — 5 giọng thử cho nữ chính. TTS ngẫu nhiên nên không tạo lại được y hệt.
 - `public/s/sfx_tat_manh.wav`, `sfx_khoc1-3.wav`, `sfx_khocB.wav` — dựng từ bản thu FSD50K giấy phép CC0: tiếng vỗ tay 180770, 180760 (tát); “crying woman” 172738 của AlucardsBride (khóc A); “CryingGirl” 404142 của Topschool (khóc B). Các SFX còn lại tổng hợp bằng `tools/am_thanh.py`.
-- `tools/dung.sh` — dựng bản cuối: `BO=bac tools/dung.sh` (hoặc `BO=nam`), master −14,5 LUFS, alimiter 0,72.
+- `tools/dung.sh` — dựng bản final: `tools/dung.sh` (mặc định `BO=final` → `public/a_final`), master −14,5 LUFS, alimiter 0,72.
+- `public/a_final/` — 60 câu giọng Nam đã chọn và rút nhịp + `loi.json` (có `nhan`: chữ được nhấn).
 - `tools/xemtruoc.sh bac|nam` — video nháp nửa độ phân giải (hook + cảnh 5–7), đã master.
 - `tools/moc.py` — tính mốc thời gian như `src/thoigian.ts` (để biết khung nào cần xuất ảnh).
 - `tools/lam_sb.py`, `tools/xong_sb2.py`, `tools/sb2_mau.html`, `storyboard/de_xuat.json` — ráp storyboard bản 2 vào `out/sb2/`.
@@ -33,5 +37,5 @@ Hình là sân khấu 2D của chính game (`src/engine/dong-co.js`, `the-gioi.j
 tools/xemtruoc.sh bac                       # video nháp bộ Bắc -> out/xem_bac.mp4
 python3 tools/lam_sb.py x                   # danh sách khung ảnh cho storyboard
 python3 tools/xong_sb2.py                   # ráp storyboard -> out/sb2/index.html
-BO=bac tools/dung.sh                        # bản cuối (chỉ chạy sau khi storyboard được duyệt)
+tools/dung.sh                               # bản final -> out/tap1.mp4
 ```
