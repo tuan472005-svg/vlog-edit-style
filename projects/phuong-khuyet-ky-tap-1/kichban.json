@@ -1,0 +1,235 @@
+{
+ "ten": "Phượng Khuyết Ký · Tập 1",
+ "giong": {
+  "dan": {
+   "voice": "Ngọc Linh",
+   "ten": "Người dẫn chuyện (tôi)"
+  },
+  "vqp": {
+   "voice": "Mai Anh",
+   "ten": "Vương Quý phi"
+  },
+  "tqp": {
+   "voice": "Trúc Ly",
+   "ten": "Triệu Quý phi"
+  },
+  "hh": {
+   "voice": "Ngọc Huyền",
+   "ten": "Hoàng hậu"
+  },
+  "lan": {
+   "voice": "Quỳnh Anh",
+   "ten": "Lan phi"
+  },
+  "dao": {
+   "voice": "Đoan Trang",
+   "ten": "Dao tần"
+  },
+  "van": {
+   "voice": "Kim Thanh",
+   "ten": "Lục Thường tại (nữ chính)"
+  },
+  "phung": {
+   "voice": "Phạm Tuyên",
+   "ten": "Phùng công công",
+   "pitch": 4
+  },
+  "giangphuc": {
+   "voice": "Xuân Vĩnh",
+   "ten": "Giang Phúc (thái giám xướng)",
+   "pitch": 5
+  }
+ },
+ "canh": [
+  {
+   "id": "S1",
+   "ten": "Hook",
+   "loi": [
+    [
+     "dan",
+     "Tự nhiên tôi tỉnh dậy thành Quý phi… và phát hiện ra: có kẻ đang mượn danh tôi để hại người."
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "ten": "Ghế bị chiếm",
+   "loi": [
+    [
+     "giangphuc",
+     "Vương Quý phi nương nương giá đáo!"
+    ],
+    [
+     "dan",
+     "Buổi thỉnh an đầu tiên ở Khôn Ninh cung. Ghế đầu bên trái, ghế của tôi, đã có người ngồi."
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "ten": "Lệnh cắt than",
+   "loi": [
+    [
+     "tqp",
+     "Quản sự Nội Vụ Phủ nói, cắt một nửa than của Dực Khôn cung là lệnh của Nhiếp lục cung sự."
+    ],
+    [
+     "dan",
+     "Nhiếp lục cung sự… chính là tôi. Nhưng tôi chưa từng ra lệnh đó."
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "ten": "Nữ chính nhìn thấy",
+   "loi": [
+    [
+     "dan",
+     "Cả điện chỉ có một người để ý: vệt tro trên tay áo Thẩm Lệ, cung nữ thân cận của Hoàng hậu."
+    ],
+    [
+     "van",
+     "Đừng ngẩng đầu. Khói than này… có người cố ý."
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "ten": "Tiện tỳ",
+   "loi": [
+    [
+     "vqp",
+     "Triệu thị, ngươi cũng chỉ là tiện tỳ ngoại lai. A Trúc, đẩy nó xuống!"
+    ],
+    [
+     "tqp",
+     "Ngươi nói ai là tiện tỳ? Bổn cung do Hoàng thượng đích thân sắc phong!"
+    ],
+    [
+     "dao",
+     "Hai vị tỷ tỷ bớt giận, đừng để tân nhân chê cười…"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "ten": "Hoàng hậu lên tiếng",
+   "loi": [
+    [
+     "hh",
+     "Trong Khôn Ninh cung, cung nữ mà dám động tay lên chủ vị sao?"
+    ],
+    [
+     "dan",
+     "Hoàng hậu cười. Nhưng mắt thì không."
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "ten": "Cái tát",
+   "loi": [
+    [
+     "vqp",
+     "Câm mồm!"
+    ],
+    [
+     "tqp",
+     "Ngươi… dám đánh ta? Ngay trước mặt Hoàng hậu?"
+    ],
+    [
+     "hh",
+     "Đủ rồi! Ai còn dám giơ tay, bổn cung chặt tay kẻ đó!"
+    ]
+   ]
+  },
+  {
+   "id": "S8",
+   "ten": "Lau chân",
+   "loi": [
+    [
+     "vqp",
+     "Lan muội, mau đến lau chân cho bổn cung."
+    ],
+    [
+     "lan",
+     "Ngoài cửa là khẩu dụ của Hoàng thượng. Tần thiếp nào dám để chân người dính bụi trần."
+    ]
+   ]
+  },
+  {
+   "id": "S9",
+   "ten": "Khẩu dụ tới",
+   "loi": [
+    [
+     "phung",
+     "Hoàng thượng có khẩu dụ!"
+    ],
+    [
+     "dan",
+     "Cả điện quỳ xuống. Chỉ mình tôi đứng."
+    ],
+    [
+     "phung",
+     "Quý phi nương nương, lễ nghênh chỉ là lễ gì, người còn nhớ chứ?"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "ten": "Hỏi từng người",
+   "loi": [
+    [
+     "phung",
+     "Hoàng thượng dặn hỏi từng người. Triệu Quý phi, nương nương đã thấy gì?"
+    ],
+    [
+     "tqp",
+     "Vương Quý phi đánh thần thiếp, ngay trước ngai Hoàng hậu!"
+    ],
+    [
+     "dao",
+     "Tần thiếp chỉ mong Quý phi nương nương nói thật…"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "ten": "Bỏ ngang khẩu dụ",
+   "loi": [
+    [
+     "vqp",
+     "Công công có gì truyền nhanh. Bổn cung còn phải đi nói chuyện với anh trai."
+    ],
+    [
+     "dan",
+     "Và tôi bỏ đi, khi khẩu dụ của Hoàng thượng còn chưa tuyên xong."
+    ],
+    [
+     "phung",
+     "Nô tài đã hỏi ba lần. Nô tài sẽ tâu đúng như vậy."
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "ten": "Về Dưỡng Tâm điện",
+   "loi": [
+    [
+     "dan",
+     "Phùng công công đã về Dưỡng Tâm điện. Còn kẻ mượn danh tôi… vẫn đang cười trong điện đó."
+    ]
+   ]
+  },
+  {
+   "id": "S13",
+   "ten": "Giờ tôi nên làm gì?",
+   "loi": [
+    [
+     "dan",
+     "Giờ tôi nên làm gì?"
+    ]
+   ]
+  }
+ ]
+}
