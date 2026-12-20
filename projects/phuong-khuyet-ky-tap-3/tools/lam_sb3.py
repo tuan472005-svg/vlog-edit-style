@@ -95,7 +95,7 @@ for i, (t, cid) in enumerate(KHUC):
 D = {'tong': tg(tong), 'giay': round(tong), 'canh': canh, 'nhac': nhac, 'vai': list(vai.values()), 'khuc': khuc, 'duyet': DUYET,
      'so': {'canh': len(canh), 'shot': len(M['shot']), 'cau': sum(1 for c in canh for x in c['loi'] if x['ai'] != '_'), 'the': len(C['tag']), 'st': len(C['sticker']),
             'cung': len(C['cung']), 'vai': len(vai), 'am': len(co_tieng), 'chuong': len(C['chuong'])},
-     'hero': ['S1_0', 'S5_4', 'S8_4', 'S10_1', 'S12_2', 'S13_3'], 'mach': json.load(open('storyboard/mach.json'))}
+     'hero': ['S1_0', 'S5_3', 'S8_4', 'S10_1', 'S12_2', 'S13_3'], 'mach': json.load(open('storyboard/mach.json'))}
 s = open('tools/sb3.html').read().replace('__DATA__', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 open(f'{OUT}/index.html', 'w').write(s)
 print('ok', D['so'], D['tong'])

@@ -17,7 +17,7 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
 - **Bí mật của GM** trong game không bao giờ lộ trong video; chỉ được gợi mơ hồ ("có kẻ mượn danh nàng", "bạn hay thù?").
   - Ví dụ Tập 1: Thái hậu + Hoàng thượng gây vô sinh bằng trà Tuyết Sơn; Dao tần mua chuộc Tiền quản sự cắt than; Hoàng hậu gài bẫy chậu than.
 - Không nhân bản giọng diễn viên lồng tiếng có thật.
-- Độ dài: Tập 1 ~5:00. **Từ Tập 2: 14–15 phút** (bản 9:25 bị chê "xem chả hiểu gì" → người dùng đòi "cho hẳn lên 14 15 phút", 20/12/2026), cắt ít, mỗi lượt đủ keytext, vai phụ nào cũng có ít nhất một câu tự nói để khán giả hiểu tính cách. YouTube Shorts tối đa 3 phút → trên YouTube đăng video thường.
+- Độ dài: Tập 1 ~5:00. Tập 2: 14–15 phút. **Từ Tập 3: ~7 phút** (người dùng: "cho 7-8' thôi, làm cho khoa học, logic… đẩy mạnh nhân vật chính và phụ liên quan", rồi chọn cắt tiếp còn ~7 phút; 20/12/2026). Tập 2: (bản 9:25 bị chê "xem chả hiểu gì" → người dùng đòi "cho hẳn lên 14 15 phút", 20/12/2026), cắt ít, mỗi lượt đủ keytext, vai phụ nào cũng có ít nhất một câu tự nói để khán giả hiểu tính cách. YouTube Shorts tối đa 3 phút → trên YouTube đăng video thường.
 - Người dùng có thể tự đặt nội dung hook (Tập 2: "Quý phi dám thăng vị, giáng cả chủ vị — hoang đường — Lục Tiểu Vân lâm nguy") và bảo "xuất final luôn" → coi là duyệt; điểm chưa trả lời làm theo đề xuất trong storyboard và nói rõ khi giao.
 - Nói "đã tạo/cập nhật artifact", không nói "published".
 
@@ -150,6 +150,14 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
   - `W(...)` tìm chữ theo tiền tố có dấu, sai chữ là rơi về đầu câu → thẻ hiện sớm.
 - Render: `npx remotion render … --concurrency=4` (máy 4 nhân, đặt cao hơn sẽ lỗi), khoảng 30 phút cho 5 phút video.
 - Tập 2 bản 3 (14–15 phút): `canh(..., khuc='gioithieu')` cho phần giới thiệu; tuỳ chọn câu `chuong: (so, ten, phu)` → thẻ chương; `daodien.ts` xuất `GIOI_THIEU`, `CHUONG`; băng "⏱️ TRONG LÚC ĐÓ" giữ 2,6 s. Tái dùng giọng cũ khi đổi thứ tự cảnh: `tools/doi_khoa.py kb_cu.json kichban.json a_tho_cu a_tho_moi` (127/207 câu dùng lại) rồi `CHI_DUNG=1` lồng phần còn lại. Lồng ~1,5–2 phút/câu với 5 bản → người kể 2 bản, thoại 4 bản; chạy nền phải đặt timeout 7200000 (mặc định 30 phút sẽ bị giết).
+- **Tập 3 (`projects/phuong-khuyet-ky-tap-3/`, lượt 50–58, ~7 phút, 79 câu) — cách làm cho dễ hiểu:**
+  - 3 chương, mỗi chương một chuyện trọn vẹn; cuối chương một câu người kể "Kết quả: …" chốt ai được ai mất.
+  - Câu người kể giải thích nhân vật lạ ngay khi nhắc tới (vd. "Vương Chiêu Liệt là anh trai Quý phi…").
+  - Băng thời gian có chữ tuỳ chọn: câu `{'cung': '⏪ TRƯỚC ĐÓ ÍT PHÚT'}` (cảnh xảy ra trước, kể lùi) hoặc `{'cung': True}` → "⏱️ TRONG LÚC ĐÓ". `canh.json` lưu `cung` dạng `{key, chu}`.
+  - Giới thiệu chỉ những người có mặt trong tập (~40 s, 6 câu).
+  - Storyboard: `tools/lam_sb3.py` + `tools/sb3.html` — mỗi câu một ảnh, khối "Mạch nhân quả" (`storyboard/mach.json`, vì A → nên B), dòng "Kết quả" nền xanh, nghe thử giọng vai mới.
+  - Dữ liệu game có thể mâu thuẫn (cùng sự việc kể ở hai lượt, nhân vật ở hai nơi cùng lúc): chọn một bản, bản kia kể thành "trước đó" hoặc bỏ; không ghép cả hai.
+  - Cắt câu: đánh số lại khoá Sx_y → sửa mốc trong `nhac.json` và `hero`; câu bị bỏ mà là câu cuối của `canh(...)` thì dòng trước phải đóng `])`.
 - **Từ Tập 2 dựng bằng đạo diễn tự động** (`projects/phuong-khuyet-ky-tap-2/`): chỉ viết `kichban_nguon.py` (câu `[vai, lời, cảm, {n, b, k, tag, sfx, nghi, cung, z, nhin}]`), chạy nó ra `kichban.json` + `src/canh.json`; `src/daodien.ts` tự sinh shot, máy quay toàn cảnh (chỉ đẩy ở câu có z), thẻ tên 2 ô, sticker né thẻ/băng, SFX.
   - `nhin: 'van'` ở câu người kể: máy quay nhìn vào nhân vật đó + vòng sáng.
   - `DOI_VT` trong `kichban_nguon.py`: dịch một nhân vật sang ô khác khi bị người đứng trước che hết (Tập 2: nữ chính quỳ `giua-3` ngay sau Quý phi `truoc-giua` ở lượt 35–36 → dời `giua-4`).

@@ -109,7 +109,7 @@ const MAU = {gaycan: '#d63031', hungtrang: '#b8860b', cang: '#e17055', trangnghi
 const KMAU = ['#ff4f9a', '#e8c488', '#f2c14e', '#22c7f0', '#8b5cf6'];
 const nut = (k, am) => `<button class="nghe" data-k="${esc(k)}" ${am ? '' : 'disabled'}>${am ? '▶ Nghe' : 'Chưa lồng'}</button>`;
 
-$('sub').textContent = `Storyboard · lượt 50–58 · dài khoảng ${D.tong} theo ước tính (giọng thật ~8 phút) · 3 chương · giọng Nam cho mọi vai`;
+$('sub').textContent = `Storyboard · lượt 50–58 · dài khoảng ${D.tong} theo ước tính (giọng thật ~7 phút) · 3 chương · giọng Nam cho mọi vai`;
 const capHero = ['Hook: ngọn đèn', 'Chương 1: kinh rơi', 'Chương 2: băng vỡ', 'Tô ho ra máu', 'Chương 3: Quốc sư', 'Sổ trắng của Phùng'];
 $('mach').innerHTML = D.mach.map((m) => `<article><h3>${esc(m.chuong)}</h3><ol>${m.buoc.map(([a, b]) => `<li>${esc(a)}<span class="kq">→ ${esc(b)}</span></li>`).join('')}</ol></article>`).join('');
 $('hero').innerHTML = D.hero.map((s, i) => `<figure><img src="img/${s}.jpg" alt="${capHero[i]}"><figcaption>${capHero[i]}</figcaption></figure>`).join('');

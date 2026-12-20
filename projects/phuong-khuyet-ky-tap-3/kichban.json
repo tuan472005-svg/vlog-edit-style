@@ -38,11 +38,6 @@
     ],
     [
      "dan",
-     "Đêm ấy, đèn Từ Ninh dừng trước cửa Vĩnh Thọ. Thái hậu đích thân tới.",
-     "kephim"
-    ],
-    [
-     "dan",
      "Tám ngày sau, Quý phi được phục quyền, nhưng mọi việc thưởng phạt phải cùng Hoàng hậu đóng ấn.",
      "kephim"
     ]
@@ -63,11 +58,6 @@
    "id": "S4",
    "ten": "Nhân vật tập này",
    "loi": [
-    [
-     "dan",
-     "Tập này xoay quanh những người sau.",
-     "kephim"
-    ],
     [
      "dan",
      "Nữ chính Lục Thường tại, tên Lục Tiểu Vân, ở Diên Hy cung. Chủ vị Lan phi luôn che chở nàng.",
@@ -115,11 +105,6 @@
      "ke"
     ],
     [
-     "lan",
-     "Tiểu Vân, ném lệch thì đừng đổ cho cành mai. Ném nữa là bổn cung không tha đâu.",
-     "ngot"
-    ],
-    [
      "dan",
      "Đúng lúc Triệu Quý phi vào vườn. Nắm tuyết trúng cung nữ Mẫn Nhi, chồng kinh dâng Thái hậu rơi xuống tuyết.",
      "ke"
@@ -146,11 +131,6 @@
    "ten": "Tô Thường tại tới",
    "loi": [
     [
-     "tqp",
-     "Sao, Vương Quý phi câm rồi à? Hay chột dạ?",
-     "mia"
-    ],
-    [
      "dan",
      "Không ai đáp. Triệu Quý phi quay sang tát Mẫn Nhi.",
      "ke"
@@ -176,11 +156,6 @@
      "lanh"
     ],
     [
-     "tqp",
-     "Một kẻ ném kinh, một kẻ ho trước mặt bổn cung. Diên Hy toàn là hạng…",
-     "quat"
-    ],
-    [
      "phung",
      "Khẩu dụ: Triệu Quý phi để kinh rơi, tự tay chép lại một bộ. Tô Thường tại ban yến sào, truyền thái y bắt mạch. Vương Quý phi đến Dưỡng Tâm điện nghe Quốc sư giảng sách.",
      "xuong"
@@ -200,16 +175,6 @@
      "dan",
      "Còn vì sao Tô Thường tại đến muộn? Trước đó ít phút, Quách Thường tại ghé Hàm Phúc cung.",
      "ke"
-    ],
-    [
-     "nguyet",
-     "Tô tỷ tỷ chép kinh cầu cho ai thế?",
-     "mia"
-    ],
-    [
-     "ham",
-     "Chép cho chính mình. Muội muội trả giấy lại.",
-     "lanh"
     ],
     [
      "dan",
@@ -256,11 +221,6 @@
      "luu",
      "Xuân Đào! Người đâu, mau kéo nó lên!",
      "khoc"
-    ],
-    [
-     "sat",
-     "Hồ sâu thế này, chết người thì Kính Sự Phòng ghi vào sổ ai? Oanh Nhi, kéo nó lên.",
-     "lanh"
     ]
    ]
   },
@@ -340,11 +300,6 @@
      "khoc"
     ],
     [
-     "luu",
-     "Thường tại dùng cái này. Ta chịu lạnh quen rồi.",
-     "sau"
-    ],
-    [
      "ham",
      "Tiểu Vân, nếu một ngày tỷ phải leo cao… đừng quên Hàm Phúc còn một ngọn đèn chờ.",
      "sau"
@@ -418,11 +373,6 @@
     ],
     [
      "phung",
-     "Vật vào nội cung đều phải qua tay nô tài. Quản gia cứ coi như nô tài giữ giùm.",
-     "lanh"
-    ],
-    [
-     "phung",
      "Còn lời Quốc sư dặn Quý phi, xin cứ nói, nô tài sẽ ghi.",
      "lanh"
     ],
@@ -440,11 +390,6 @@
      "vqp",
      "Dạo này có những kẻ lộng hành, nhất là Triệu thị… gia tộc ả đang lên. Phụ thân nhớ cẩn thận. Con biết mình phải làm gì. Thôi, nữ nhi về trước. A Trúc, hồi cung.",
      "lanh"
-    ],
-    [
-     "quocsu",
-     "Lão thần xin vâng. Nương nương về đi, trời sắp đổ tuyết nặng.",
-     "sau"
     ]
    ]
   },
@@ -460,11 +405,6 @@
     [
      "thaihau",
      "Quốc sư tóc bạc rồi còn quỳ giữa tuyết, Phùng Bảo An không biết sai người dìu sao?",
-     "lanh"
-    ],
-    [
-     "thaihau",
-     "Về bảo Thôi thị, ngày hai mươi vào cung thăm con gái cho ấm lòng.",
      "lanh"
     ],
     [
@@ -495,11 +435,6 @@
     [
      "thaihau",
      "Ho thì về Vĩnh Thọ mà sắc thuốc, đừng đứng đó khom người diễn cho ai gia xem.",
-     "lanh"
-    ],
-    [
-     "khangmama",
-     "Giờ Dậu, Từ Ninh, xin nương nương nhớ.",
      "lanh"
     ]
    ]

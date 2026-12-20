@@ -1,8 +1,32 @@
 [
- ["Độ dài và nhịp", "Bạn yêu cầu 7–8 phút. Ước tính: 8 phút 26 giây theo tốc độ đọc trung bình, giọng thật thường ngắn hơn khoảng 5% → khoảng 8 phút. 92 câu, 15 cảnh, 3 chương. Mỗi chương diễn trọn một chuyện rồi mới sang chuyện khác. Máy quay đứng yên, chỉ đẩy chậm ở câu cao trào.", "Đề xuất: giữ 92 câu. Nếu giọng thật ra quá 8 phút, mình bỏ 2 câu ở phần giới thiệu nhân vật."],
- ["Cho dễ hiểu", "Mỗi chương kết bằng một câu người kể bắt đầu bằng “Kết quả: …” để chốt ai được, ai mất. Cảnh Tô Thường tại ở Hàm Phúc diễn ra trước cảnh vườn, nên có băng “⏪ TRƯỚC ĐÓ ÍT PHÚT” để khỏi rối thời gian. Cảnh ở nơi khác cùng giờ có băng “⏱️ TRONG LÚC ĐÓ”.", "Đề xuất: duyệt cả hai cách. Phần “Mạch nhân quả” ở trên tóm lại tập này theo kiểu vì A nên B."],
- ["Nhân vật được đẩy lên", "Chính: Lục Tiểu Vân, Tô Thường tại (ngọn đèn Hàm Phúc), Vương Quý phi, Thái hậu. Phụ có liên quan: Lan phi, Triệu Quý phi, Lưu tần, Quách Thường tại, Xuân Đào, Quốc sư, Phùng công công. Phần giới thiệu ~40 giây, chỉ nói về những người có mặt trong tập này.", "Đề xuất: duyệt danh sách này."],
- ["Lời Vương Quý phi", "Chỉ 2 câu, rút gọn nhẹ từ lời bạn nhập ở lượt 57 và 58: dặn Quốc sư về Triệu thị, rồi thỉnh an Thái hậu. Mình không tự viết thêm quyết định nào cho Quý phi.", "Đề xuất: giữ nguyên 2 câu."],
- ["Giọng vai mới", "Bốn vai lần đầu có lời: Tô Thường tại (Thùy Dung, cao hơn 1,5 nửa cung, chậm hơn một chút cho giọng yếu), Xuân Đào (Thục Đoan +6), Vương quản gia (Đức Trí −2), Nạp Lan thị vệ (Minh Triết). Vai cũ giữ nguyên giọng Tập 2.", "Đề xuất: duyệt. Bấm ▶ Nghe ở bảng giọng để nghe thử bốn vai mới."],
- ["Nhạc và kết", "18 đoạn nhạc đổi theo cảnh. Đoạn yên ả dùng nhạc bản đầu như bạn thích; băng vỡ dùng gay cấn; Hoàng thượng và Thái hậu dùng trang nghiêm. Thẻ kết: “TẬP 4 🏮 · GIỜ DẬU, QUÝ PHI ĐÁP SAO? · COMMENT DỰ ĐOÁN 👇”.", "Đề xuất: duyệt bảng nhạc và thẻ kết."]
+ [
+  "Độ dài (đã cắt theo ý bạn)",
+  "Đã bỏ 13 câu phụ, còn 79 câu. Ước tính 7 phút 30 giây theo tốc độ đọc trung bình; giọng thật thường ngắn hơn khoảng 5% → khoảng 7 phút. Câu đã bỏ: câu mở phần giới thiệu, “Đêm ấy đèn Từ Ninh…” ở Tập trước, câu đùa của Lan phi, hai câu móc mỉa thêm của Triệu Quý phi, hai câu Quách – Tô ở Hàm Phúc (người kể đã nói thay), câu của Hách Quý nhân bên hồ, câu Lưu tần tặng khăn, câu Phùng giữ hộp áo bông, câu “Lão thần xin vâng”, câu Thái hậu cho Thôi thị vào cung, câu Khang ma ma nhắc giờ Dậu. Mạch nhân quả giữ nguyên.",
+  "Đề xuất: duyệt bản 79 câu này."
+ ],
+ [
+  "Cho dễ hiểu",
+  "Mỗi chương kết bằng một câu người kể bắt đầu bằng “Kết quả: …” để chốt ai được, ai mất. Cảnh Tô Thường tại ở Hàm Phúc diễn ra trước cảnh vườn, nên có băng “⏪ TRƯỚC ĐÓ ÍT PHÚT” để khỏi rối thời gian. Cảnh ở nơi khác cùng giờ có băng “⏱️ TRONG LÚC ĐÓ”.",
+  "Đề xuất: duyệt cả hai cách. Phần “Mạch nhân quả” ở trên tóm lại tập này theo kiểu vì A nên B."
+ ],
+ [
+  "Nhân vật được đẩy lên",
+  "Chính: Lục Tiểu Vân, Tô Thường tại (ngọn đèn Hàm Phúc), Vương Quý phi, Thái hậu. Phụ có liên quan: Lan phi, Triệu Quý phi, Lưu tần, Quách Thường tại, Xuân Đào, Quốc sư, Phùng công công. Phần giới thiệu ~40 giây, chỉ nói về những người có mặt trong tập này.",
+  "Đề xuất: duyệt danh sách này."
+ ],
+ [
+  "Lời Vương Quý phi",
+  "Chỉ 2 câu, rút gọn nhẹ từ lời bạn nhập ở lượt 57 và 58: dặn Quốc sư về Triệu thị, rồi thỉnh an Thái hậu. Mình không tự viết thêm quyết định nào cho Quý phi.",
+  "Đề xuất: giữ nguyên 2 câu."
+ ],
+ [
+  "Giọng vai mới",
+  "Bốn vai lần đầu có lời: Tô Thường tại (Thùy Dung, cao hơn 1,5 nửa cung, chậm hơn một chút cho giọng yếu), Xuân Đào (Thục Đoan +6), Vương quản gia (Đức Trí −2), Nạp Lan thị vệ (Minh Triết). Vai cũ giữ nguyên giọng Tập 2.",
+  "Bạn đã chọn giữ cả 4 giọng."
+ ],
+ [
+  "Nhạc và kết",
+  "18 đoạn nhạc đổi theo cảnh. Đoạn yên ả dùng nhạc bản đầu như bạn thích; băng vỡ dùng gay cấn; Hoàng thượng và Thái hậu dùng trang nghiêm. Thẻ kết: “TẬP 4 🏮 · GIỜ DẬU, QUÝ PHI ĐÁP SAO? · COMMENT DỰ ĐOÁN 👇”.",
+  "Bạn đã chọn giữ thẻ kết này. Bảng nhạc: đề xuất duyệt."
+ ]
 ]
