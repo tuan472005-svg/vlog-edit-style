@@ -1,12 +1,12 @@
 // Phượng Khuyết Ký · Tập 2 "Mượn danh" (lượt 27–49) — video dọc 1080×1920: sân khấu 2D của game + sticker màu + thẻ tên nhân vật
-// + subtitle karaoke + giọng đọc + SFX. Thứ tự: hook → tập trước (hồi tưởng, ngả nâu) → tên tập → truyện (song hành có băng "cùng lúc đó") → kết.
+// + subtitle karaoke + giọng đọc + SFX. Thứ tự: hook → tập trước (hồi tưởng, ngả nâu) → tên tập → giới thiệu các phe → 4 chương (mỗi cảnh trọn vẹn; cảnh song hành gom cuối chương, có băng "trong lúc đó") → kết.
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {loadFont as loadBaloo} from '@remotion/google-fonts/Baloo2';
 import {loadFont as loadMont} from '@remotion/google-fonts/Montserrat';
 import {loadFont as loadBVP} from '@remotion/google-fonts/BeVietnamPro';
 import {FPS, LOI, MOC, T, TONG_GIAY, DANG_NOI, fr} from './thoigian';
-import {STICKERS, SFX, CHOP, LAC, MAU, Sticker, THE, The, CUNG, TUA_DE, TRUOC, MO_TRUYEN, HOOK_END, KET, NV} from './daodien';
+import {STICKERS, SFX, CHOP, LAC, MAU, Sticker, THE, The, CUNG, TUA_DE, TRUOC, MO_TRUYEN, HOOK_END, KET, NV, GIOI_THIEU, CHUONG} from './daodien';
 import {veSanKhau, shotLuc} from './SanKhau';
 
 const {fontFamily: BALOO} = loadBaloo('normal', {weights: ['700', '800'], subsets: ['latin', 'vietnamese']});
@@ -106,9 +106,12 @@ const Nhan: React.FC = () => {
   }
   if (t < MO_TRUYEN) return null;
   const o = interpolate(f, [fr(MO_TRUYEN), fr(MO_TRUYEN) + 8], [0, 1], clamp);
+  const gt = t >= GIOI_THIEU.a && t < GIOI_THIEU.b;
+  const ch = [...CHUONG].reverse().find((c) => t >= c.a);
   return (
     <div style={{position: 'absolute', top: 150, left: 48, opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 10}}>
-      <div style={chip('rgba(20,10,10,0.78)', MAU.vang)}>PHƯỢNG KHUYẾT KÝ · <span style={{color: MAU.vang}}>TẬP {TAP}</span></div>
+      {gt ? <div style={chip('rgba(20,10,10,0.78)', MAU.vang)}>👥 <span style={{color: MAU.vang}}>GIỚI THIỆU NHÂN VẬT</span></div>
+        : <div style={chip('rgba(20,10,10,0.78)', MAU.vang)}>TẬP {TAP}{ch ? <> · <span style={{color: MAU.vang}}>CHƯƠNG {ch.so}</span></> : null}</div>}
       <div style={{fontFamily: BVP, fontWeight: 700, fontSize: 30, color: '#FFF3B0', background: 'rgba(20,10,10,0.6)', borderRadius: 999, padding: '6px 20px'}}>📍 {shotLuc(t).noi}</div>
     </div>
   );
@@ -124,8 +127,27 @@ const CungLuc: React.FC = () => {
   return (
     <div style={{position: 'absolute', top: SAN_TOP + 22, left: 0, width: 1080, display: 'flex', justifyContent: 'center', opacity: ra}}>
       <div style={{fontFamily: BALOO, fontWeight: 800, fontSize: 52, background: MAU.xanh, color: MAU.den, padding: '12px 34px 4px', borderRadius: 22, border: '6px solid #141414',
-        boxShadow: '8px 10px 0 #141414', transform: `rotate(-2deg) scale(${k})`}}>⏱️ CÙNG LÚC ĐÓ</div>
+        boxShadow: '8px 10px 0 #141414', transform: `rotate(-2deg) scale(${k})`}}>⏱️ TRONG LÚC ĐÓ</div>
     </div>
+  );
+};
+
+// ---------- Thẻ chương: mỗi chương mở bằng một thẻ lớn (chiêng), để người xem biết đang ở đâu, giờ nào ----------
+const SO = ['', 'MỘT', 'HAI', 'BA', 'BỐN', 'NĂM'];
+const TheChuong: React.FC = () => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / FPS;
+  const c = CHUONG.find((x) => t >= x.a && t < x.b); if (!c) return null;
+  const k = spring({frame: f - fr(c.a), fps, config: {damping: 11, stiffness: 150, mass: 0.8}});
+  const k2 = spring({frame: f - fr(c.a + 0.35), fps, config: {damping: 9, stiffness: 170, mass: 0.7}});
+  const ra = interpolate(t, [c.b - 0.25, c.b], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{background: `rgba(15,5,3,${0.66 * ra})`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 30, opacity: ra}}>
+      <div style={{fontFamily: BALOO, fontWeight: 800, fontSize: 96, color: MAU.den, background: MAU.vang, padding: '14px 44px 2px', borderRadius: 26, border: '7px solid #141414',
+        boxShadow: '10px 12px 0 #141414', transform: `rotate(-3deg) scale(${k})`}}>CHƯƠNG {SO[c.so]}</div>
+      <div style={{fontFamily: BALOO, fontWeight: 800, fontSize: 84, lineHeight: 1.05, textAlign: 'center', color: '#fff', background: MAU.do, padding: '16px 40px 4px', borderRadius: 26,
+        border: '7px solid #141414', boxShadow: '10px 12px 0 #141414', maxWidth: 940, transform: `rotate(2deg) scale(${k2})`}}>{c.ten}</div>
+      <div style={{fontFamily: BVP, fontWeight: 800, fontSize: 40, color: '#FFF3B0', background: 'rgba(20,8,5,0.8)', padding: '10px 28px', borderRadius: 999, opacity: k2}}>🕰️ {c.phu}</div>
+    </AbsoluteFill>
   );
 };
 
@@ -230,6 +252,7 @@ export const Tap2: React.FC = () => {
       {STICKERS.map((s, i) => (t >= s.a && t < s.b ? <StickerView key={i} s={s} /> : null))}
       <Subtitle />
       <TenPhim />
+      <TheChuong />
       <TheKet />
       <AbsoluteFill style={{background: '#fff', opacity: chop, pointerEvents: 'none'}} />
 

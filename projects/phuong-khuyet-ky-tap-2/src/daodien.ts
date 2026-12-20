@@ -1,5 +1,5 @@
 // Đạo diễn Tập 2 (lượt 27–49): dựng shot tự động từ canh.json — vị trí, tư thế, biểu cảm, đồ vật lấy nguyên từ sân khấu của game,
-// mỗi câu thoại ứng với một nhịp diễn của cảnh nguồn. Máy quay: toàn cảnh khi người kể / nhịp im, đẩy nhẹ (≤1,2) về người đang nói.
+// mỗi câu thoại ứng với một nhịp diễn của cảnh nguồn. Máy quay: toàn cảnh đứng yên; chỉ đẩy chậm (≤1,10) ở câu cao trào có z.
 import './engine/the-gioi.js';
 import './engine/dong-co.js';
 import canh from './canh.json';
@@ -31,6 +31,9 @@ export const TRUOC = {a: HOOK_END, b: T(khuc('tuade').tu, -0.3)};
 export const TUA_DE = {a: T(khuc('tuade').tu, -0.1), b: T(CHUOI[CHUOI.findIndex((x) => x.ten === khuc('tuade').den) + 1].ten, -0.25)};
 export const MO_TRUYEN = TUA_DE.b;
 export const KET = E(khuc('ket').den, 0.2);
+const gts = D.khuc.filter((x: any) => x.khuc === 'gioithieu');
+export const GIOI_THIEU = {a: T(gts[0].tu, -0.25), b: E(gts[gts.length - 1].den, 0.3)};
+export const CHUONG: {a: number; b: number; so: number; ten: string; phu: string}[] = (D.chuong || []).map((c: any) => ({a: T(c.key, -0.15), b: E(c.key, 0.55), so: c.so, ten: c.ten, phu: c.phu}));
 
 // ---------- shot ----------
 const vtCua = (src: Nguon, k: number) => DC.trangThai(src, k, NV);
@@ -57,21 +60,25 @@ export const SHOTS: Shot[] = SH.map((s: any, i: number) => {
     }
     tTruoc = T(x.key) + 0.45 * (MOC[x.key].b - MOC[x.key].a);
   });
-  // máy quay
+  // máy quay (góp ý v2 "zoom tùm lum"): đứng yên TOÀN CẢNH cả cảnh, không đuổi theo người nói (người nói đã sáng lên + có nhãn tên).
+  // Chỉ câu có z (1–2 câu cao trào mỗi cảnh, hoặc phần giới thiệu nhân vật) mới đẩy máy CHẬM về người nói / người được nhắc, rồi giữ nguyên tới hết shot.
   const cam: Cam[] = [{t: a, c: [200, 300, 1.0], dur: 0}];
-  let last = '';
+  let cur: [number, number, number] = [200, 300, 1.0];
   s.loi.forEach((x: any) => {
+    if (x.z == null) return;
     const st = vtCua(src, Math.max(x.k, k0));
-    const id = x.ai || x.nhin;   // người kể: máy nhìn vào nhân vật được chỉ định (nhin)
+    const id = x.nhin || x.ai;
     const p = id && st[id];
     let c: [number, number, number];
-    if (p && p.op > 0.5 && p.x > 10 && p.x < 390) {
-      const z = x.z ?? 1.12;
+    const zMax = x.gt ? 1.25 : s.loi[0].key.startsWith('S1_') ? 1.18 : 1.10;
+    const z = Math.min(zMax, x.z);
+    if (z > 1.001 && p && p.op > 0.5 && p.x > 10 && p.x < 390) {
       c = [Math.max(200 / z, Math.min(400 - 200 / z, p.x)), Math.max(230 / z, Math.min(460 - 230 / z, p.y - 40 * (p.s || 1))), z];
-      if (last === id && !x.z) return;
-      last = id;
-    } else { c = [200, 300, x.z ?? 1.0]; last = ''; }
-    cam.push({t: T(x.key, -0.15), c, dur: 0.55});
+    } else c = [200, 300, 1.0];
+    if (Math.abs(c[0] - cur[0]) + Math.abs(c[1] - cur[1]) + 100 * Math.abs(c[2] - cur[2]) < 1) return;
+    const dai = MOC[x.key].b - MOC[x.key].a;
+    cam.push({t: T(x.key, x.gt ? -0.3 : 0), c, dur: x.gt ? 1.1 : Math.min(2.2, Math.max(1.2, dai * 0.7))});
+    cur = c;
   });
   return {id: s.id, a, b, src, nhip, k0, cam, noi: src.noi, cung: s.cung, khuc: null};
 });
@@ -81,7 +88,7 @@ for (const s of SHOTS) {   // khúc của từng shot (để tô màu hồi tư�
 }
 
 // ---------- băng "cùng lúc đó" ----------
-export const CUNG: {a: number; b: number}[] = D.cung.map((k: string) => ({a: T(k, -0.22), b: T(k, 1.25)}));
+export const CUNG: {a: number; b: number}[] = D.cung.map((k: string) => ({a: T(k, -0.22), b: T(k, 2.4)}));
 const cungLuc = (t: number) => CUNG.some((c) => t >= c.a && t < c.b);
 
 // ---------- thẻ tên nhân vật (lần đầu xuất hiện) + vòng sáng quanh người đó: 2 ô xếp dọc, hết ô thì chờ ô trống ----------
@@ -95,7 +102,8 @@ for (const g of D.tag) {
     o = [0, 1].find((k) => !ban.includes(k)) ?? -1;
     if (o < 0) a = Math.min(...THE.filter((x) => x.b > a).map((x) => x.b)) + 0.05;
   }
-  const b = a + DAI_THE;
+  const gt = T(g.key) >= GIOI_THIEU.a && T(g.key) < GIOI_THIEU.b;
+  const b = a + (gt ? Math.max(DAI_THE, Math.min(4.2, E(g.key) - a + 0.2)) : DAI_THE);
   THE.push({a, b, ten: g.ten, phu: g.phu, id: g.id, tang: Math.max(0, o), chinh: g.id === 'van', top: 330 + (cungLuc(a) ? 110 : 0) + Math.max(0, o) * 196});
   VONG.push({a, b, id: g.id});
 }
@@ -151,6 +159,7 @@ export const SFX: Sfx[] = [
   ...SHOTS.slice(1).filter((s) => !s.loai).map((s) => ({t: s.a - 0.05, f: s.cung ? 'sfx_whoosh' : 'sfx_swoosh', v: s.cung ? 0.42 : 0.3})),
   ...STICKERS.map((s) => ({t: s.a, f: 'sfx_pop', v: 0.38})),
   ...THE.map((x) => ({t: x.a, f: 'sfx_trong', v: 0.32})),
+  ...CHUONG.flatMap((c) => [{t: c.a + 0.1, f: 'sfx_chieng', v: 0.55}, {t: c.a + 0.12, f: 'sfx_impact', v: 0.45}]),
   {t: KET + 0.3, f: 'sfx_trong', v: 0.6}, {t: KET + 1.0, f: 'sfx_sparkle', v: 0.45},
 ];
 const MANH = D.sfx.filter((s: any) => s.f === 'sfx_tat_manh' || s.f === 'sfx_vo').map((s: any) => (typeof s.w === 'number' ? T(s.key, s.w) : W(s.key, s.w, -0.12)) + 0.1);

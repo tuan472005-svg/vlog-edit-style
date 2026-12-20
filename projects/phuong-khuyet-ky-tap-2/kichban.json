@@ -61,12 +61,165 @@
   },
   {
    "id": "S4",
-   "ten": "Khăn tay",
+   "ten": "Phe Vĩnh Thọ",
    "loi": [
     [
      "dan",
-     "Sáng hôm sau, Dao tần tay còn quấn vải, chủ động kết thân với nữ chính.",
+     "Trước khi vào truyện, cùng điểm qua các phe trong hậu cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Phe Vĩnh Thọ cung: Vương Quý phi, nắm quyền Nhiếp lục cung sự, thay Hoàng hậu quản việc hậu cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Cha nàng là Quốc sư, anh trai là Đại tướng quân trấn giữ biên ải.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Bên cạnh nàng có cung nữ A Trúc và thái giám Tiểu Bảo.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Ở cùng Vĩnh Thọ cung còn có Hách Quý nhân, tân nhân vừa được Hoàng thượng ban trâm.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "ten": "Phe Khôn Ninh",
+   "loi": [
+    [
+     "dan",
+     "Phe Khôn Ninh cung: Hoàng hậu Đổng Ngạc thị, chính cung. Việc gì xảy ra, Hoàng hậu cũng sai người ghi vào sổ.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Bên Hoàng hậu có cô cô Thẩm Lệ và thái giám Giang Phúc, người giữ sổ.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "ten": "Phe Dực Khôn",
+   "loi": [
+    [
+     "dan",
+     "Phe Dực Khôn cung: Triệu Quý phi, người ngoại tộc. Tập trước, nàng bị cắt than, lại bị Vương Quý phi tát giữa điện.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Theo hầu nàng có cung nữ Hồng Lăng, Mẫn Nhi, và Hà Đáp ứng vừa bị điều từ Trữ Tú sang.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "ten": "Trữ Tú",
+   "loi": [
+    [
+     "dan",
+     "Trữ Tú cung: Dao tần, cũng là người ngoại tộc. Tập trước, nàng đã nhận lệnh Vương Quý phi… trừ khử nữ chính.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S8",
+   "ten": "Diên Hy",
+   "loi": [
+    [
+     "dan",
+     "Diên Hy cung: nữ chính Lục Thường tại, tên thật Lục Tiểu Vân. Phẩm vị thấp, nhưng điềm tĩnh và biết nhẫn.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Chủ vị Diên Hy là Lan phi, người luôn che chở nàng.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S9",
+   "ten": "Chung Túy · Cảnh Dương",
+   "loi": [
+    [
+     "dan",
+     "Chung Túy cung: Lưu tần làm chủ vị, hiền lành, ít nói. Ở cùng là tân nhân Quách Thường tại, rất thích chưng diện.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Cảnh Dương cung: Mã Quý nhân, mẹ của Ngũ a ca, sống rất cẩn thận.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "ten": "Từ Ninh · Dưỡng Tâm",
+   "loi": [
+    [
+     "dan",
+     "Đứng trên tất cả là Thái hậu ở Từ Ninh cung, cùng tâm phúc Khang ma ma.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Và Hoàng thượng Tiêu Thừa Diễn ở Dưỡng Tâm điện, bên cạnh là tổng quản Phùng công công.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "ten": "Chung Túy · áo cáo",
+   "loi": [
+    [
+     "dan",
+     "Chương một. Buổi sáng thỉnh an.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Giờ Mão ở Chung Túy cung, Quách Thường tại khoác lên mình chiếc áo lông cáo… của Lưu tần.",
      "ke"
+    ],
+    [
+     "nguyet",
+     "Áo này ấm thật, tạ ơn Lưu tần tỷ tỷ nhường lại.",
+     "ngot"
+    ],
+    [
+     "luu",
+     "Muội muội thích thì cứ mặc, trời lạnh, đừng để nhiễm hàn.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "ten": "Trước cửa Khôn Ninh",
+   "loi": [
+    [
+     "dan",
+     "Trước cửa Khôn Ninh cung, Dao tần tay còn quấn vải, chủ động đến làm quen với nữ chính.",
+     "ke"
+    ],
+    [
+     "van",
+     "Tần thiếp bái kiến Dao tần nương nương.",
+     "lanh"
     ],
     [
      "dao",
@@ -77,39 +230,33 @@
      "thamle",
      "Lục Thường tại, trong điện nóng, để nô tỳ giữ áo choàng giúp người.",
      "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S5",
-   "ten": "Áo cáo · than xỉ",
-   "loi": [
+    ],
+    [
+     "van",
+     "Tạ ơn cô cô, tần thiếp tự giữ được.",
+     "lanh"
+    ],
     [
      "dan",
-     "Cùng lúc đó, Quách Thường tại khoác áo lông cáo… của Lưu tần.",
+     "Vương Quý phi tới. Dao tần lập tức quay sang đón nàng.",
      "ke"
     ],
     [
-     "nguyet",
-     "Áo này ấm thật, tạ ơn Lưu tần tỷ tỷ nhường lại.",
+     "dao",
+     "Quý phi nương nương, để tần thiếp mở đường cho người.",
      "ngot"
-    ],
-    [
-     "dan",
-     "Ở Nội Vụ Phủ, than phát bù cho Dực Khôn, bẻ ra toàn là xỉ.",
-     "ke"
-    ],
-    [
-     "badu",
-     "Nửa sọt toàn xỉ, ta mang cả sọt sang Khôn Ninh!",
-     "quat"
     ]
    ]
   },
   {
-   "id": "S6",
+   "id": "S13",
    "ten": "Ai đến muộn",
    "loi": [
+    [
+     "dan",
+     "Trong chính điện, Hoàng hậu đã ngồi trên. Người của Chung Túy cung vẫn chưa thấy đâu.",
+     "ke"
+    ],
     [
      "vqp",
      "Quách thị và Lưu muội… sao vẫn *chưa *tới nhỉ?",
@@ -121,32 +268,20 @@
      "ngot"
     ],
     [
-     "hh",
-     "Áo cáo này là hàng Nội Vụ Phủ phát cho Chung Túy cung. Ai ban cho muội?",
-     "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S7",
-   "ten": "Úp thẻ",
-   "loi": [
-    [
-     "phung",
-     "Khẩu dụ của Hoàng thượng: thẻ Vĩnh Thọ cung… tạm úp xuống.",
+     "giangphuc",
+     "Lưu tần nương nương, Quách Thường tại đến!",
      "xuong"
     ],
     [
-     "dan",
-     "Úp thẻ: Hoàng thượng không lật thẻ Quý phi nữa.",
-     "sau"
-    ]
-   ]
-  },
-  {
-   "id": "S8",
-   "ten": "Phạt năm tháng bổng",
-   "loi": [
+     "nguyet",
+     "Thần thiếp đến muộn, xin Hoàng hậu thứ tội.",
+     "so"
+    ],
+    [
+     "hh",
+     "Áo cáo này là hàng Nội Vụ Phủ phát cho Chung Túy cung. Ai ban cho muội?",
+     "lanh"
+    ],
     [
      "vqp",
      "Triệu Quý phi, Lan phi, Mã Quý nhân, Hà Đáp ứng… đâu hết rồi? Hoàng hậu quản hậu cung thế này sao? Ai không đến thỉnh an… *phạt *năm *tháng bổng lộc!",
@@ -170,18 +305,7 @@
    ]
   },
   {
-   "id": "S9",
-   "ten": "Sổ lương",
-   "loi": [
-    [
-     "ht",
-     "Lấy sổ phát lương của Hộ bộ. Đừng để ai biết là trẫm cần.",
-     "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S10",
+   "id": "S14",
    "ten": "Thăng vị",
    "loi": [
     [
@@ -193,13 +317,7 @@
      "hh",
      "Thăng vị là việc của Hoàng thượng và bổn cung. Giang Phúc, ghi lại.",
      "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S11",
-   "ten": "Quý phi rời điện",
-   "loi": [
+    ],
     [
      "vqp",
      "Quách muội lên chính điện, Lưu tần… *xuống *gian *nhỏ. Bổn cung mệt rồi, đi thôi.",
@@ -218,9 +336,14 @@
    ]
   },
   {
-   "id": "S12",
+   "id": "S15",
    "ten": "Phạt quỳ ba canh giờ",
    "loi": [
+    [
+     "dan",
+     "Quý phi ra tới sân. Lúc ấy nữ chính đang đỡ Lưu tần, chưa kịp hành lễ.",
+     "ke"
+    ],
     [
      "vqp",
      "Lục Thường tại không thỉnh an khi bổn cung rời đi. Phạt quỳ đọc tôn ti… *ba *canh *giờ!",
@@ -230,29 +353,7 @@
      "van",
      "Tần thiếp lĩnh phạt. Lúc ấy, tay tần thiếp còn đang đỡ Lưu tần tỷ tỷ.",
      "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S13",
-   "ten": "Giếng · bột nâu",
-   "loi": [
-    [
-     "dan",
-     "Ở Dực Khôn, Tiền quản sự dúi bạc, dụ Hồng Lăng trốn qua cửa tây.",
-     "ke"
     ],
-    [
-     "dan",
-     "Còn ở Từ Ninh, Thái hậu nhận một gói bột nâu, rơi từ tay Chu thái y.",
-     "ke"
-    ]
-   ]
-  },
-  {
-   "id": "S14",
-   "ten": "Lời thì thầm",
-   "loi": [
     [
      "vqp",
      "A Trúc, mua chuộc một tên thích khách, nằm dưới gầm giường Lục Tiểu Vân. Đêm nay… *bắt *gian.",
@@ -296,43 +397,17 @@
    ]
   },
   {
-   "id": "S15",
-   "ten": "Dao tần châm lửa",
-   "loi": [
-    [
-     "tqp",
-     "Chỉ có mình ngươi nhớ đến bổn cung.",
-     "sau"
-    ],
-    [
-     "dao",
-     "Người ta nói, lệnh cắt than… là từ Vĩnh Thọ cung.",
-     "ngot"
-    ],
-    [
-     "thaihau",
-     "Giờ Dậu, hai Quý phi đến Từ Ninh. Ai gia muốn nghe chính miệng nàng.",
-     "lanh"
-    ],
-    [
-     "sat",
-     "Lan phi sao biết chuyện trâm?",
-     "lanh"
-    ],
-    [
-     "lan",
-     "Vĩnh Thọ cung có người… không muốn trâm ấy yên.",
-     "lanh"
-    ]
-   ]
-  },
-  {
    "id": "S16",
    "ten": "Bỏ triều phục",
    "loi": [
     [
      "vqp",
      "Đến thỉnh an Hoàng thượng, rồi đến Thái hậu. Đi thôi.",
+     "lanh"
+    ],
+    [
+     "thamle",
+     "Quý phi cởi triều phục ngay giữa sân Hoàng hậu, ghi cho rõ.",
      "lanh"
     ],
     [
@@ -349,16 +424,151 @@
   },
   {
    "id": "S17",
-   "ten": "Tin giả · con tin",
+   "ten": "Nội Vụ Phủ · than xỉ",
    "loi": [
+    [
+     "dan",
+     "Trong lúc đó, ở Nội Vụ Phủ, than phát bù cho Dực Khôn, bẻ ra toàn là xỉ.",
+     "ke"
+    ],
+    [
+     "badu",
+     "Nửa sọt toàn xỉ, ta mang cả sọt sang Khôn Ninh!",
+     "quat"
+    ],
+    [
+     "tienquansu",
+     "Hàng nhập kho từ sớm, ngươi muốn vu thì phải có chứng.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S18",
+   "ten": "Dực Khôn · cả buổi sáng",
+   "loi": [
+    [
+     "dan",
+     "Còn ở Dực Khôn cung, Triệu Quý phi cáo bệnh, không đi thỉnh an.",
+     "ke"
+    ],
+    [
+     "tqp",
+     "Báo Khôn Ninh, ta nhức đầu, không đi. Hôm qua nhục chưa đủ sao?",
+     "quat"
+    ],
+    [
+     "tqp",
+     "Nội Vụ Phủ phát cho bổn cung thứ này sao? Hồng Lăng, ngươi run cái gì?",
+     "quat"
+    ],
+    [
+     "dan",
+     "Sau kho, Tiền quản sự dúi bạc, dụ Hồng Lăng trốn qua cửa tây.",
+     "ke"
+    ],
+    [
+     "tqp",
+     "Chỉ có mình ngươi nhớ đến bổn cung.",
+     "sau"
+    ],
+    [
+     "dao",
+     "Người ta nói, lệnh cắt than… là từ Vĩnh Thọ cung.",
+     "ngot"
+    ],
+    [
+     "tqp",
+     "Giờ Dậu, bọc xỉ này mang đến Từ Ninh, tâu Thái hậu bổn cung bị cắt than!",
+     "quat"
+    ]
+   ]
+  },
+  {
+   "id": "S19",
+   "ten": "Kính Sự Phòng · Dưỡng Tâm",
+   "loi": [
+    [
+     "phung",
+     "Khẩu dụ của Hoàng thượng: thẻ Vĩnh Thọ cung… tạm úp xuống.",
+     "xuong"
+    ],
+    [
+     "dan",
+     "Úp thẻ: Hoàng thượng không lật thẻ Quý phi nữa.",
+     "sau"
+    ],
+    [
+     "ht",
+     "Lấy sổ phát lương của Hộ bộ. Đừng để ai biết là trẫm cần.",
+     "lanh"
+    ],
     [
      "tieulotu",
      "Có kẻ đưa nửa lượng bạc, nhờ báo Tiểu Bảo: thẻ Vĩnh Thọ sẽ được lật.",
      "so"
     ],
     [
+     "ht",
+     "Kẻ nào nhờ? Nói tên.",
+     "lanh"
+    ],
+    [
      "tieulotu",
      "Nô tài chỉ thấy một tiểu thái giám áo xám, mặt lạ.",
+     "so"
+    ]
+   ]
+  },
+  {
+   "id": "S20",
+   "ten": "Từ Ninh · gói bột",
+   "loi": [
+    [
+     "dan",
+     "Ở Từ Ninh cung, Thái hậu nhận một gói bột nâu, rơi từ tay Chu thái y.",
+     "ke"
+    ],
+    [
+     "thaihau",
+     "Giờ Dậu, hai Quý phi đến Từ Ninh. Ai gia muốn nghe chính miệng nàng.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S21",
+   "ten": "Ngự Hoa Viên · cây trâm",
+   "loi": [
+    [
+     "sat",
+     "Lan phi sao biết chuyện trâm?",
+     "lanh"
+    ],
+    [
+     "lan",
+     "Vĩnh Thọ cung có người… không muốn trâm ấy yên.",
+     "lanh"
+    ],
+    [
+     "sat",
+     "Tần thiếp tự biết lo thân.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S22",
+   "ten": "Trữ Tú · con tin",
+   "loi": [
+    [
+     "dao",
+     "Tiểu Thất nói ngươi từng nghe vài chữ ở Vĩnh Thọ cung. Chữ nào?",
+     "ngot"
+    ],
+    [
+     "thuy",
+     "Tần thiếp chỉ nghe loáng thoáng, không dám bịa đặt.",
      "so"
     ],
     [
@@ -369,9 +579,19 @@
    ]
   },
   {
-   "id": "S18",
-   "ten": "Thỉnh an Từ Ninh",
+   "id": "S23",
+   "ten": "Từ Ninh · tạm đình quyền",
    "loi": [
+    [
+     "dan",
+     "Chương hai. Lời khai và tấm thẻ.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Quý phi mặc giản dị, đến thẳng Từ Ninh cung thỉnh an Thái hậu.",
+     "ke"
+    ],
     [
      "vqp",
      "Thần thiếp thỉnh an Thái hậu. Thái hậu vạn phúc kim an.",
@@ -381,81 +601,38 @@
      "thaihau",
      "Ăn mặc thế này là định cho ai xem? Từ giờ đến giờ Dậu, mọi lệnh của con… tạm đình.",
      "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S19",
-   "ten": "Chó nếm · phúc họa",
-   "loi": [
-    [
-     "ma",
-     "Tú Châu, cho chó trong viện nếm trước.",
-     "lanh"
     ],
     [
-     "lan",
-     "Phúc hay họa, còn xem ngươi cầm thế nào.",
-     "lanh"
-    ],
-    [
-     "ht",
-     "Chữ này không phải chữ Tiểu Bảo.",
+     "thaihau",
+     "Hoàng thượng triệu con giờ Ngọ. Đi đi, giờ Dậu ai gia đợi ở đây.",
      "lanh"
     ]
    ]
   },
   {
-   "id": "S20",
-   "ten": "Dưỡng Tâm điện",
+   "id": "S24",
+   "ten": "Dưỡng Tâm · hầu chờ",
    "loi": [
+    [
+     "dan",
+     "Giờ Ngọ, Dưỡng Tâm điện. Hoàng thượng chưa về, chỉ để lại khẩu dụ.",
+     "ke"
+    ],
     [
      "phung",
      "Khẩu dụ: Quý phi vào điện hầu chờ, nghĩ lại chuyện thăng vị.",
      "xuong"
     ],
     [
+     "tieubao",
+     "Lộ Tử? Sao huynh ở đây?",
+     "so"
+    ],
+    [
      "tieulotu",
      "Đừng nhìn ta! Ta bị oan, có kẻ gài thẻ!",
      "khoc"
-    ]
-   ]
-  },
-  {
-   "id": "S21",
-   "ten": "Ba nơi cùng lúc",
-   "loi": [
-    [
-     "tqp",
-     "Giấy dầu có hương Trữ Tú cung! Ba Đồ, trói cả hai!",
-     "quat"
     ],
-    [
-     "van",
-     "Lệnh thăng vị đã bị thu hồi. Áo này, chớ khoe quá sớm.",
-     "lanh"
-    ],
-    [
-     "nguyet",
-     "Ngươi là ai mà dám dạy ta?",
-     "quat"
-    ],
-    [
-     "luu",
-     "Muội muội, đây là Chung Túy cung, ta vẫn là chủ vị.",
-     "lanh"
-    ],
-    [
-     "ht",
-     "Chữ gài tin nghiêng trái, giống chữ nàng viết. Lan phi, cấm túc ba ngày.",
-     "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S22",
-   "ten": "Noãn các chờ giá",
-   "loi": [
     [
      "vqp",
      "Hoàng thượng… bao lâu nữa mới tới?",
@@ -474,23 +651,17 @@
    ]
   },
   {
-   "id": "S23",
-   "ten": "Tai mắt",
-   "loi": [
-    [
-     "dao",
-     "Ở Dực Khôn, mắt nàng là mắt ta, tai nàng là tai ta.",
-     "doa"
-    ]
-   ]
-  },
-  {
-   "id": "S24",
+   "id": "S25",
    "ten": "Che hay bỏ",
    "loi": [
     [
      "vqp",
      "Không biết… có chuyện gì, Hoàng thượng nhỉ?",
+     "lanh"
+    ],
+    [
+     "ht",
+     "Nàng không biết? Vậy để Tiểu Lộ Tử nói cho nàng biết.",
      "lanh"
     ],
     [
@@ -516,32 +687,6 @@
     [
      "ht",
      "Ngẩng đầu lên, nhìn trẫm. Người này là người của nàng… nàng muốn *che, hay muốn *bỏ?",
-     "lanh"
-    ]
-   ]
-  },
-  {
-   "id": "S25",
-   "ten": "Giấy đỏ · Ngũ a ca",
-   "loi": [
-    [
-     "dao",
-     "Giấy đỏ của Khôn Ninh, muội đốt không sạch rồi.",
-     "lanh"
-    ],
-    [
-     "thaihau",
-     "Ai gia không hỏi ngươi đốt, ai gia hỏi trong đó viết gì.",
-     "lanh"
-    ],
-    [
-     "ma",
-     "Giấy ấy… đòi giao Ngũ a ca cho Hoàng hậu nuôi.",
-     "khoc"
-    ],
-    [
-     "thaihau",
-     "Từ nay, Ngũ a ca về Từ Ninh. Ai gia tự nuôi.",
      "lanh"
     ]
    ]
@@ -579,6 +724,173 @@
   },
   {
    "id": "S27",
+   "ten": "Cảnh Dương · Ngũ a ca",
+   "loi": [
+    [
+     "ma",
+     "Tú Châu, cho chó trong viện nếm trước.",
+     "lanh"
+    ],
+    [
+     "dao",
+     "Giấy đỏ của Khôn Ninh, muội đốt không sạch rồi.",
+     "lanh"
+    ],
+    [
+     "ma",
+     "Tần thiếp không biết giấy gì cả!",
+     "so"
+    ],
+    [
+     "dao",
+     "Cháy rồi thì tốt, nhưng người thấy nó cháy thì không cháy theo được.",
+     "doa"
+    ],
+    [
+     "thaihau",
+     "Ai gia không hỏi ngươi đốt, ai gia hỏi trong đó viết gì.",
+     "lanh"
+    ],
+    [
+     "ma",
+     "Giấy ấy… đòi giao Ngũ a ca cho Hoàng hậu nuôi.",
+     "khoc"
+    ],
+    [
+     "thaihau",
+     "Từ nay, Ngũ a ca về Từ Ninh. Ai gia tự nuôi.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S28",
+   "ten": "Diên Hy · phúc hay họa",
+   "loi": [
+    [
+     "van",
+     "Nương nương, Hoàng thượng ban lò sưởi, chẳng biết là phúc hay họa.",
+     "lanh"
+    ],
+    [
+     "lan",
+     "Phúc hay họa, còn xem ngươi cầm thế nào.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S29",
+   "ten": "Dưỡng Tâm · nét chữ",
+   "loi": [
+    [
+     "ht",
+     "Chữ này không phải chữ Tiểu Bảo.",
+     "lanh"
+    ],
+    [
+     "ht",
+     "Lan Nhược, nàng vì Lục Thường tại mà đến, hay vì Vĩnh Thọ cung?",
+     "lanh"
+    ],
+    [
+     "lan",
+     "Thần thiếp chỉ lo Hoàng thượng đêm qua lao lực.",
+     "lanh"
+    ],
+    [
+     "ht",
+     "Chữ gài tin nghiêng trái, giống chữ nàng viết. Lan phi, cấm túc ba ngày.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S30",
+   "ten": "Dực Khôn · hương Trữ Tú",
+   "loi": [
+    [
+     "tienquansu",
+     "Nô tài đến đòi người, nghe nói cung nữ này trộm than.",
+     "lanh"
+    ],
+    [
+     "badu",
+     "Kẻ trộm chính là hắn, hộp gỗ trầm của hắn đầy bạc nén!",
+     "quat"
+    ],
+    [
+     "tqp",
+     "Giấy dầu có hương Trữ Tú cung! Ba Đồ, trói cả hai!",
+     "quat"
+    ]
+   ]
+  },
+  {
+   "id": "S31",
+   "ten": "Chung Túy · nữ chính đứng ra",
+   "loi": [
+    [
+     "nguyet",
+     "Quý phi nói muội ở chính điện, thì mặc gì cũng xứng.",
+     "ngot"
+    ],
+    [
+     "van",
+     "Lệnh thăng vị đã bị thu hồi. Áo này, chớ khoe quá sớm.",
+     "lanh"
+    ],
+    [
+     "nguyet",
+     "Ngươi là ai mà dám dạy ta?",
+     "quat"
+    ],
+    [
+     "luu",
+     "Muội muội, đây là Chung Túy cung, ta vẫn là chủ vị.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S32",
+   "ten": "Trữ Tú · tai mắt",
+   "loi": [
+    [
+     "dao",
+     "Hà muội muội, hôm qua nàng đổi cung, hôm nay đã quên ai giữ mạng cho nàng?",
+     "doa"
+    ],
+    [
+     "dao",
+     "Ở Dực Khôn, mắt nàng là mắt ta, tai nàng là tai ta.",
+     "doa"
+    ],
+    [
+     "dao",
+     "Chiều nay nàng ngồi cạnh Triệu Quý phi, thấy gì nghe gì đều nhớ kỹ.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S33",
+   "ten": "Khôn Ninh · Triệu Quý phi",
+   "loi": [
+    [
+     "tqp",
+     "Nương nương muốn bao che cho Vĩnh Thọ cắt than, bổn cung sẽ tâu thẳng Thái hậu!",
+     "quat"
+    ],
+    [
+     "hh",
+     "Giang Phúc, ghi Dực Khôn quát tháo trong điện. Hồng Lăng giao Thận Hình Ty.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S34",
    "ten": "Trâm bạc · kẻ khai thứ nhất",
    "loi": [
     [
@@ -600,13 +912,28 @@
      "honglang",
      "Nô tỳ chưa từng nghe lệnh của Vĩnh Thọ cung…",
      "so"
+    ],
+    [
+     "thamle",
+     "Dực Khôn đã bỏ ngươi, đừng cố che cho kẻ khác.",
+     "doa"
     ]
    ]
   },
   {
-   "id": "S28",
+   "id": "S35",
    "ten": "Hộp xỉ trước Từ Ninh",
    "loi": [
+    [
+     "dan",
+     "Chương ba. Giờ Dậu ở Từ Ninh cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Đúng giờ Dậu, Vương Quý phi, Triệu Quý phi và Hoàng hậu cùng đến Từ Ninh.",
+     "ke"
+    ],
     [
      "khangmama",
      "Thái hậu đang bận. Xin ba vị chờ ngoài này.",
@@ -640,38 +967,7 @@
    ]
   },
   {
-   "id": "S29",
-   "ten": "Phủ Quốc sư",
-   "loi": [
-    [
-     "dan",
-     "Phủ Quốc sư: cha, mẹ và anh trai của Quý phi.",
-     "kephim"
-    ],
-    [
-     "quocsu",
-     "Vĩnh Thọ úp thẻ rồi, con bé phải nhẫn.",
-     "lanh"
-    ],
-    [
-     "vuongphunhan",
-     "Con bé gầy lắm rồi…",
-     "khoc"
-    ],
-    [
-     "vuongtuong",
-     "Em ta bị úp thẻ, mà cha còn bảo nhẫn?",
-     "quat"
-    ],
-    [
-     "quocsu",
-     "Biên ải chưa có lương, ngươi đòi động đến Hoàng thượng?",
-     "quat"
-    ]
-   ]
-  },
-  {
-   "id": "S30",
+   "id": "S36",
    "ten": "Vào điện trước",
    "loi": [
     [
@@ -697,7 +993,7 @@
    ]
   },
   {
-   "id": "S31",
+   "id": "S37",
    "ten": "Dụ ý tiết kiệm",
    "loi": [
     [
@@ -733,33 +1029,7 @@
    ]
   },
   {
-   "id": "S32",
-   "ten": "Bỏ quân · bát cháo",
-   "loi": [
-    [
-     "lan",
-     "Muốn thắng, đừng giữ quân… mà hãy bỏ quân.",
-     "lanh"
-    ],
-    [
-     "van",
-     "Nương nương muốn thần thiếp bỏ ai?",
-     "lanh"
-    ],
-    [
-     "honglang",
-     "Nô tỳ… vẫn chưa hề ký tên.",
-     "so"
-    ],
-    [
-     "dao",
-     "Người lỡ lời, thì không sống được lâu.",
-     "doa"
-    ]
-   ]
-  },
-  {
-   "id": "S33",
+   "id": "S38",
    "ten": "Khẩu dụ ban thưởng",
    "loi": [
     [
@@ -769,13 +1039,13 @@
     ],
     [
      "ht",
-     "Ném đồ, hất tay Hoàng hậu, gạt gậy Khang ma ma. Ba lần bất kính.",
+     "Đứng dậy đi. Quỳ giữa đống xỉ này trẫm nhìn không nổi.",
      "lanh"
     ],
     [
-     "tqp",
-     "Thần thiếp bị oan! Than của thần thiếp bị cắt thật mà!",
-     "khoc"
+     "ht",
+     "Ném đồ, hất tay Hoàng hậu, gạt gậy Khang ma ma. Ba lần bất kính.",
+     "lanh"
     ],
     [
      "phung",
@@ -795,8 +1065,81 @@
    ]
   },
   {
-   "id": "S34",
-   "ten": "Kẻ khai thứ hai · chép lời hứa",
+   "id": "S39",
+   "ten": "Phủ Quốc sư",
+   "loi": [
+    [
+     "dan",
+     "Trong lúc đó, ngoài cung, ở phủ Quốc sư: cha, mẹ và anh trai của Quý phi.",
+     "kephim"
+    ],
+    [
+     "quocsu",
+     "Vĩnh Thọ úp thẻ rồi, con bé phải nhẫn.",
+     "lanh"
+    ],
+    [
+     "vuongphunhan",
+     "Con bé gầy lắm rồi…",
+     "khoc"
+    ],
+    [
+     "vuongtuong",
+     "Em ta bị úp thẻ, mà cha còn bảo nhẫn?",
+     "quat"
+    ],
+    [
+     "quocsu",
+     "Biên ải chưa có lương, ngươi đòi động đến Hoàng thượng?",
+     "quat"
+    ]
+   ]
+  },
+  {
+   "id": "S40",
+   "ten": "Diên Hy · bỏ quân",
+   "loi": [
+    [
+     "van",
+     "Tạ ơn nương nương ban thuốc. Thần thiếp không dám quên.",
+     "lanh"
+    ],
+    [
+     "lan",
+     "Muốn thắng, đừng giữ quân… mà hãy bỏ quân.",
+     "lanh"
+    ],
+    [
+     "van",
+     "Nương nương muốn thần thiếp bỏ ai?",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S41",
+   "ten": "Thận Hình Ty · bát cháo",
+   "loi": [
+    [
+     "dao",
+     "Tỷ muội cùng chủ, ta tới đưa bát cháo.",
+     "ngot"
+    ],
+    [
+     "honglang",
+     "Nô tỳ… vẫn chưa hề ký tên.",
+     "so"
+    ],
+    [
+     "dao",
+     "Người lỡ lời, thì không sống được lâu.",
+     "doa"
+    ]
+   ]
+  },
+  {
+   "id": "S42",
+   "ten": "Kẻ khai thứ hai",
    "loi": [
     [
      "chuthaiy",
@@ -809,6 +1152,22 @@
      "lanh"
     ],
     [
+     "thaihau",
+     "Lời vừa rồi, ai gia nhớ từng chữ.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S43",
+   "ten": "Tây trường nhai · áo mượn",
+   "loi": [
+    [
+     "dao",
+     "Quách muội đi vội thế, quên lễ với tần vị sao?",
+     "mia"
+    ],
+    [
      "dao",
      "Áo mượn, lời hứa thăng vị cũng mượn. Chỉ còn thể diện là của muội.",
      "mia"
@@ -817,13 +1176,28 @@
      "dao",
      "Chép lại từng chữ Quý phi hứa với muội. Sớm muộn có người cần.",
      "lanh"
+    ],
+    [
+     "nguyet",
+     "Chép xong, tần thiếp được gì?",
+     "lanh"
+    ],
+    [
+     "dao",
+     "Một người đứng cạnh muội khi gió đổi chiều.",
+     "ngot"
     ]
    ]
   },
   {
-   "id": "S35",
+   "id": "S44",
    "ten": "Đêm Vĩnh Thọ",
    "loi": [
+    [
+     "dan",
+     "Chương bốn. Đêm ở Vĩnh Thọ cung.",
+     "kephim"
+    ],
     [
      "vqp",
      "A Trúc… mọi việc sắp xếp sao rồi?",
@@ -835,11 +1209,6 @@
      "thi"
     ],
     [
-     "sat",
-     "Nương nương, nghe nói Từ Ninh hôm nay không yên, người có sao không?",
-     "ngot"
-    ],
-    [
      "dan",
      "Rồi một mảnh giấy đến từ ngõ Tây Tứ. A Trúc làm đổ trà nóng lên tay.",
      "sau"
@@ -847,7 +1216,7 @@
    ]
   },
   {
-   "id": "S36",
+   "id": "S45",
    "ten": "Bắt gian",
    "loi": [
     [
@@ -861,6 +1230,11 @@
      "quat"
     ],
     [
+     "sat",
+     "Thần thiếp thất lễ, chỉ lo nô tỳ làm phiền nương nương.",
+     "lanh"
+    ],
+    [
      "atruc",
      "Nương nương, mẹ nô tỳ ốm nặng…",
      "khoc"
@@ -868,22 +1242,75 @@
    ]
   },
   {
-   "id": "S37",
-   "ten": "Cùng đêm ấy",
+   "id": "S46",
+   "ten": "Thận Hình Ty · điểm chỉ",
    "loi": [
     [
+     "honglang",
+     "Cô cô, nô tỳ chỉ nhặt than về sưởi tay, nô tỳ không biết gì về Vĩnh Thọ.",
+     "khoc"
+    ],
+    [
      "dan",
-     "Cùng đêm ấy, Hồng Lăng điểm chỉ vào tờ khai.",
+     "Nhưng cùng đêm ấy, Hồng Lăng vẫn phải điểm chỉ vào tờ khai.",
      "sau"
+    ]
+   ]
+  },
+  {
+   "id": "S47",
+   "ten": "Đông trường nhai · gật đầu",
+   "loi": [
+    [
+     "dao",
+     "Giấy đỏ của Khôn Ninh, muội đốt chưa sạch, ta nhặt giúp.",
+     "doa"
+    ],
+    [
+     "ma",
+     "Dao tần muốn gì ở tần thiếp?",
+     "so"
+    ],
+    [
+     "dao",
+     "Mai Thái hậu hỏi Hoàng hậu vì sao ép muội, muội chỉ cần gật đầu.",
+     "ngot"
+    ]
+   ]
+  },
+  {
+   "id": "S48",
+   "ten": "Chung Túy · nhớ cả đời",
+   "loi": [
+    [
+     "nguyet",
+     "Bị đuổi xuống gian nhỏ mà vẫn hiền thế. Quý phi họ Vương coi ngài là gì?",
+     "mia"
+    ],
+    [
+     "luu",
+     "Hoàng hậu chưa chuẩn dời cung, ta vẫn ở chính điện. Lời đó đừng nói nữa.",
+     "lanh"
     ],
     [
      "luu",
      "Người đỡ ta ở Khôn Ninh, ta sẽ nhớ cả đời.",
      "sau"
-    ],
+    ]
+   ]
+  },
+  {
+   "id": "S49",
+   "ten": "Dưỡng Tâm · sổ lương",
+   "loi": [
     [
      "dongngac",
      "Người ghi sổ lương là môn sinh của Quốc sư.",
+     "lanh"
+    ],
+    [
+     "ht",
+     "Ngày kia khanh sai người sao riêng một bản dâng trẫm, đừng để Hộ bộ biết.",
      "lanh"
     ],
     [
@@ -894,7 +1321,7 @@
    ]
   },
   {
-   "id": "S38",
+   "id": "S50",
    "ten": "Kết",
    "loi": [
     [
@@ -1055,6 +1482,11 @@
     "ten": "Hồng Lăng",
     "voice": "Thùy Dung",
     "pitch": 2.5
+   },
+   "thuy": {
+    "ten": "Hà Đáp ứng",
+    "voice": "Thục Đoan",
+    "pitch": 5
    }
   }
  },
