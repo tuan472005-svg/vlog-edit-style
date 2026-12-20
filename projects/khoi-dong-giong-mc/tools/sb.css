@@ -1,0 +1,41 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e4e4e4,#2c2c2c);--y:#FFD21F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+header{background:#2B1E5C;color:#fff}
+h1{font:900 clamp(30px,5vw,52px)/1.05 Montserrat,"Be Vietnam Pro",sans-serif;margin:0 0 12px}
+h2{font-size:24px;line-height:1.2;margin:0 0 14px}
+.lead{font-size:18px;max-width:66ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px}.stats div{font-size:14px;color:#ddd6f5}.stats b{display:block;font-size:30px;line-height:1.1;color:#fff}
+.bar{display:flex;height:56px;margin-top:22px;border-radius:8px;overflow:hidden;gap:3px;background:#141414;border:3px solid #141414}
+.seg{display:flex;align-items:center;justify-content:center;color:#141414;text-decoration:none;font-weight:800;font-size:12px;overflow:hidden}.seg:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.decide ol{margin:0;padding-left:22px;display:grid;gap:10px;max-width:84ch}.decide li b{background:linear-gradient(transparent 55%,var(--y) 55%)}
+:root[data-theme=dark] .decide li b{color:#141414;background:var(--y)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .decide li b{color:#141414;background:var(--y)}}
+.note{color:var(--mute);margin:0 0 14px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.cmp figure{margin:0}.cmp img{width:100%;height:auto;display:block;border-radius:10px}.cmp figcaption{font-size:15px;margin-top:8px;color:var(--mute)}.cmp figcaption b{color:var(--ink)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px;margin:0}.spec div{border-top:2px solid var(--ink);padding-top:8px}.spec dt{font-weight:800}.spec dd{margin:0;color:var(--mute)}
+article{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr);gap:14px}}
+article>figure{position:relative;margin:0;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;align-self:start;container-type:inline-size}
+article>figure>img{width:100%;height:100%;object-fit:cover;display:block}
+.stk{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2.4cqw}
+.stk span{font:800 3.6cqw/1.05 "Baloo 2",sans-serif;padding:1cqw 2.2cqw .5cqw;border:.7cqw solid #141414;border-radius:1.8cqw;box-shadow:.9cqw 1.1cqw 0 #141414;text-align:center}
+.vs{position:absolute;left:50%;top:52%;width:9cqw;height:9cqw;margin-left:-4.5cqw;border-radius:50%;background:#FFD21F;border:.8cqw solid #141414;box-shadow:.9cqw 1.1cqw 0 #141414;display:flex;align-items:center;justify-content:center;font:900 4.6cqw/1 Montserrat,sans-serif;color:#141414;transform:rotate(-8deg)}
+.card{position:absolute;width:30%;border:.7cqw solid #141414;border-radius:2cqw;box-shadow:.9cqw 1.1cqw 0 #141414;padding:1.6cqw 2cqw;font-family:"Baloo 2",sans-serif;color:#141414}
+.ct{font:800 5cqw/1 "Baloo 2",sans-serif}.big{font:900 9cqw/1 Montserrat,sans-serif}
+.meter{margin-top:1.4cqw;height:2.4cqw;border-radius:2cqw;background:rgba(0,0,0,.25);border:.5cqw solid #141414;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#3BE07A,#FFD21F 60%,#FF5A3C)}
+.cs{display:flex;justify-content:space-between;font:700 2.2cqw/1.3 "Baloo 2",sans-serif}
+.ck{font:800 3cqw/1.5 "Baloo 2",sans-serif}
+.ff{position:absolute;right:3%;top:4%;background:#141414;color:#FFD21F;font:900 2.6cqw/1 Montserrat,sans-serif;padding:.8cqw 1.4cqw;border-radius:1cqw}
+.tag{position:absolute;left:2.2%;top:3.5%;background:rgba(20,20,20,.72);color:#fff;border:.3cqw solid #FFD21F;border-radius:99px;font:800 1.9cqw/1 "Baloo 2",sans-serif;padding:.7cqw 1.4cqw .4cqw}
+.sub{position:absolute;left:12%;right:12%;bottom:5%;text-align:center;font:800 2.9cqw/1.25 Montserrat,sans-serif}
+.sub b{color:#fff;-webkit-text-stroke:.6cqw #000;paint-order:stroke fill;font-weight:800}.sub b.y{color:var(--y)}
+h3{margin:0 0 4px;font-size:22px;line-height:1.2;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.n{font-size:14px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px}
+.tc{margin:0 0 12px;color:var(--mute);font-size:15px}.tc b{color:var(--ink);font-variant-numeric:tabular-nums}
+.info dl{margin:0;display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:8px 16px}
+@media(max-width:600px){.info dl{grid-template-columns:minmax(0,1fr)}.info dd{margin-bottom:6px}}
+.info dt{font-weight:800;font-size:15px}.info dd{margin:0}.q{color:var(--mute)}
+mark{background:var(--y);color:#141414;padding:1px 6px;border-radius:3px;font-weight:600;line-height:1.9}
+footer{color:var(--mute);font-size:14px}

@@ -49,10 +49,21 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - Subtitle karaoke Montserrat 800 62 px (câu cảm thán 92 px), đáy khối ở **bottom 22%**; lời tiếng Anh có dòng dịch tiếng Việt Be Vietnam Pro 700 42 px màu `#FFF3B0` bên dưới.
 - Hook kiểu "**ĐỪNG** làm điều này ❌ / khi đến <địa điểm>" (chữ ĐỪNG đỏ `#FF2E4D` 150 px) rồi **giải thích ngay ở cảnh 2** ("Đi sâu vào trong rừng 👣 / có 1 góc RẤT ÍT KHÁCH 🤫") và trả lời lại ở cảnh cao trào.
 
-**Chất lượng hình**
-- Phóng ≤ 2 lần (vd. 624p → 1080p ngang): `hqdn3d=2:2:3:3,scale=…:flags=lanczos,unsharp=5:5:0.8:3:3:0.0,eq=contrast=1.05:saturation=1.12:gamma=1.02`.
-- Phóng ~3 lần (crop dọc từ bản ngang): AI Real-ESRGAN `tools/upscale.py` (realesr-general-x4v3, CPU ~2,3 s/khung với 352×624). **Không** chạy ESRGAN trên ảnh đã thu nhỏ — mặt bị như tranh vẽ.
-- Kích thước crop phải là số chẵn (yuv420) — 351 px gây hình bị xé chéo.
+**Chất lượng hình** (cập nhật 20/12/2026 — người dùng yêu cầu "tập trung vào chất lượng video")
+- **Mặc định khi người dùng nhấn mạnh chất lượng** (đã duyệt qua storyboard "Khởi động giọng MC", `projects/khoi-dong-giong-mc/`):
+  lọc nhiễu thời gian `hqdn3d=1:1:4:4` → **Real-ESRGAN x4** (realesr-general-x4v3) → thu về **2560×1440** → **trộn 70% ESRGAN + 30% lanczos/unsharp** (ESRGAN 100% làm da bóng như nhựa) → cân màu → x264 CRF 12. Bản trung gian 2560×1440 giúp punch-in 112–115% vẫn nét trên khung 1920×1080.
+  - Công cụ: `tools/esr_hq.py <src> <t0> <t1> <out.mp4> [tốc_độ]`. Chạy **bf16 trên AMX**: ~1,7 s/khung (4 nhân, máy rảnh), ~2,5–3 s khi máy bận. Chỉ xử lý **đúng các frame được dùng** (đoạn tua x2/x4 thì tua trước rồi mới nâng nét).
+  - Luôn đưa **ảnh so sánh trước/sau** (cắt vùng mặt, cùng khung hình) vào storyboard để người dùng duyệt.
+- Cân màu: đo pixel tường gần trung tính (sáng, ít bão hòa) để tính hệ số kênh; phòng quay của người dùng ám hồng tím → `colorchannelmixer=gg=1.022:bb=0.99,curves=all='0/0 0.25/0.23 0.75/0.78 1/1',eq=saturation=1.08`.
+- Nhanh (không cần AI): `hqdn3d=2:2:3:3,scale=…:flags=lanczos,unsharp=5:5:0.8:3:3:0.0,eq=contrast=1.05:saturation=1.12:gamma=1.02`.
+- **Không** chạy ESRGAN trên ảnh đã thu nhỏ — mặt bị như tranh vẽ. Kích thước crop phải là số chẵn (yuv420).
+- Kỹ thuật: tiến trình chạy nền bằng `nohup` **bị dừng khi hết lượt trả lời** → chạy việc dài bằng chế độ chạy nền của công cụ Bash ngay trong lượt dựng. Mọi `ffmpeg` gọi từ script phải có `-nostdin` (nếu không nó "ăn" stdin của vòng lặp `while read`).
+
+**Video hướng dẫn / bài tập (nói trước camera)**
+- Thị phạm dài thì rút gọn bằng tua x2–x4 ở đoạn giữa (giọng tua bằng `atempo`, không méo cao độ) + nhãn "⏩ x4" góc phải trên; **đồng hồ/thanh tiến độ vẫn chạy theo thời gian thật**.
+- Thẻ màu: đồng hồ ⏱️ + thanh xanh→vàng→đỏ (bài giữ hơi), số đếm to nảy theo mốc Whisper từng số, checklist ✅ tổng kết (mỗi dấu tích + "ding" nhỏ).
+- Nhãn góc trái trên kèm tiến độ "· Bài x/3". Lời bị méo (ngậm đũa/bút) → không phụ đề, dùng sticker hướng dẫn.
+- Whisper không nhận ra âm phi ngôn ngữ (xì hơi, ngân, rung môi) và hay bịa chữ ở đó → đo phổ (trọng tâm phổ ~7–8 kHz = tiếng "xì") trước khi kết luận.
 
 ## 0. Quy trình bắt buộc khi nhận footage
 
