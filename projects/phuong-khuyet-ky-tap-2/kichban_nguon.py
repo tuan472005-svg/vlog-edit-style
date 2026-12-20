@@ -199,7 +199,7 @@ canh('S31', 'Dụ ý tiết kiệm', 'L45',
 canh('S32', 'Bỏ quân · bát cháo', 'L46.2',
      ['lan', 'Muốn thắng, đừng giữ quân… mà hãy bỏ quân.', 'lanh', {'cung': 1, 'b': 'Muốn thắng', 'k': [('♟️ BỎ QUÂN', V, 'bỏ')]}],
      ['van', 'Nương nương muốn thần thiếp bỏ ai?', 'lanh', {'b': 'bỏ ai'}],
-     ['honglang', 'Nô tỳ… vẫn chưa ký.', 'so', {'n': 'L46.3', 'b': 'chưa ký', 'k': [('✋ "CHƯA KÝ"', X, 'chưa')]}],
+     ['honglang', 'Nô tỳ… vẫn chưa hề ký tên.', 'so', {'n': 'L46.3', 'b': 'chưa ký', 'k': [('✋ "CHƯA KÝ"', X, 'chưa')]}],
      ['dao', 'Người lỡ lời, thì không sống được lâu.', 'doa', {'b': 'lỡ lời', 'k': [('🥣 BÁT CHÁO VÀO NGỤC', H, 'người')]}])
 canh('S33', 'Khẩu dụ ban thưởng', 'L47',
      ['vqp', 'Mong Hoàng thượng minh xét.', 'sau', {'b': 0}],
