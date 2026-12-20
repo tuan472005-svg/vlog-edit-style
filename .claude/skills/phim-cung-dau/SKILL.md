@@ -21,7 +21,25 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
 - Người dùng có thể tự đặt nội dung hook (Tập 2: "Quý phi dám thăng vị, giáng cả chủ vị — hoang đường — Lục Tiểu Vân lâm nguy") và bảo "xuất final luôn" → coi là duyệt; điểm chưa trả lời làm theo đề xuất trong storyboard và nói rõ khi giao.
 - Nói "đã tạo/cập nhật artifact", không nói "published".
 
-## 1. Lấy dữ liệu tập từ game
+## 0b. Chế độ đồng đạo diễn (từ 20/12/2026, làm lại phim từ Tập 1) — ƯU TIÊN HƠN mục 1
+Người dùng ra lệnh: "làm lại từ đầu… tôi với bạn là đạo diễn cùng nhau… bạn là người viết thoại… tôi không đóng vai Vương Quý phi nữa". Từ đây:
+- **Nguồn truyện không còn là lượt game** mà là **Phòng biên kịch** (artifact slug `4cf4378d-38ec-4365-ab8d-2855894177f8`, repo cục bộ `/home/user/phuong-khuyet-ky`, nhánh `nang-cap-90-tap`, không có remote → chỉ commit cục bộ).
+  - db: `bk/xuongsong` (xương sống 90 tập), `bk/hoso` (`nv` hồ sơ nhân vật + `biMat` bảng bí mật), `cum/01..18` (cụm 5 tập), `tap/NN` (dàn ý từng tập: `mo{hook,truoc,gioiThieu,giay,thoai}`, `canh[{noi,gio,giay,vai,chuyen,ketQua,thoai,gopY}]`, `mocKet`, `trangThai`, `gopY`).
+  - **db là nguồn sự thật** (người dùng sửa và góp ý trực tiếp trong trang). `bien-kich/noi_dung.py` chỉ là bản sinh ban đầu, đừng chạy lại đè lên db. Ghi bằng `db_write` có `ifVersion` sau khi `db_get`.
+  - Tải tệp lên artifact: chép vào `/home/user/vlog-edit-style/.pk_up/` (đã loại khỏi git qua `.git/info/exclude`) rồi `publish_files` — tệp ngoài thư mục làm việc bị từ chối.
+- **Claude viết toàn bộ truyện và thoại, cả lời Vương Quý phi.** Vương Quý phi = "Quý phi quyền khuynh", không phải phản diện.
+- Bí mật mở hết cho người dùng (xem `bk/hoso.biMat`); trong video chỉ gợi. Riêng việc **Dao tần đứng sau vụ than + bát yến độc là cố ý cho khán giả biết từ T1** (dramatic irony).
+- 90 tập, **cụm 5 tập**. Mỗi tập ~7 phút = mở ~2' (hook, tên tập, "Tập trước", giới thiệu nhân vật) + truyện ~5'. Tập 1 chốt 7:20.
+- Vòng làm một tập:
+  1. Duyệt dàn ý cụm (trang `cum/NN`) → 2. Claude viết thoại tập, đưa vào `tap/NN.thoai` (trang hiện thoại theo cảnh) → 3. Đọc **góp ý** người dùng ghi trong trang (`gopY` của tập/cảnh) và làm theo → 4. Storyboard artifact (ảnh từng shot + giọng mẫu + nhạc + điểm duyệt) → 5. AskUserQuestion chốt → 6. Final.
+- Dự án video mẫu của chế độ này: `projects/phuong-khuyet-ky-moi-tap-01/` (Tập 1 "Chậu than").
+  - `tap01.py` viết cảnh **gốc** (không từ lượt game): `SAN` = bối cảnh (nhãn nơi, `NEN(...)`, đồ vật, vai mặc định); `P(vt,tt,bc,h,cam,an)` = một trạng thái vai; mỗi câu kèm `doi` → sinh `kichban.json` + `src/canh.json` (đối tượng nguồn giả lập tương thích `daodien.ts`/`SanKhau.ts`). Khúc: `hook`, `truoc` (T1 = "Bối cảnh" trên bản đồ, không hồi tưởng sepia), `tuade`, `gioithieu`, các cảnh truyện, `ket`. Chia **chương** ("Chương một…") bằng câu `kephim` của người kể.
+  - Công cụ storyboard: `tools/loi_uoc.py` (ước lượng `src/loi.json` trước khi lồng), `tools/moc2.py`, `node stills.mjs`, `tools/lam_sb.py` + `tools/sb.html`. `lam_bk.py` đẩy thoại + thời lượng thật ngược vào `tap/NN`.
+  - Tập N: chép thư mục này → `projects/phuong-khuyet-ky-moi-tap-NN/`, viết `tapNN.py` mới, sửa `TAP/TEN_TAP` + thẻ kết trong `src/Tap2.tsx` (composition vẫn tên `Tap2`).
+- Lồng tiếng: **chỉ lồng câu mẫu thì phải đặt `CHI_DUNG=1`**, nếu không `long_tieng.py` lồng cả tập (~1–1,5 phút/câu). `loi.json` chỉ ghi khi xong toàn bộ.
+- Vai mới thêm trong `giong.py`: `manhi` (Mỹ Duyên +3,5), `bichha` (Thục Đoan +2,5), `thuylieu` (Mỹ Duyên +4,5).
+
+## 1. Lấy dữ liệu tập từ game (chế độ cũ, Tập 1–3 bản game)
 - Game: artifact "Phượng Khuyết Ký" (repo `phuong-khuyet-ky`), dữ liệu lượt ở collection `luot` (`db_list`).
 - Trường cần dùng: `san` (`buoc` = nhịp diễn ai/dien/thoai/doi, `vai` = vị trí), `songHanh` (cảnh song hành), `tenCanh`, `gio`, `nen`, `bienNien`.
 - Mỗi tập = một khoảng lượt (Tập 1 = lượt 1–27). Hỏi người dùng tập này đến lượt nào.
