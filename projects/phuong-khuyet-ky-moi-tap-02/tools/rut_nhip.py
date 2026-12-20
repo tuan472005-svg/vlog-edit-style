@@ -12,6 +12,10 @@ GIU = {l['ten'] if isinstance(l, dict) else f"{c['id']}_{i}" for c in KB['canh']
 # tốc độ mục tiêu (chữ/giây, tính cả khoảng ngừng trong câu)
 MUC = {'ke': 3.45, 'kephim': 3.35, 'sau': 3.2, 'mia': 3.35, 'lanh': 3.35, 'ngot': 3.25, 'quat': 3.6, 'khoc': 3.1, 'thi': 3.1, 'xuong': 2.9, 'doa': 3.0, 'danh': 3.4}
 MUC_VQP = {'danh': 3.25, 'mia': 3.05, 'doa': 2.75, 'lanh': 3.0}
+# giọng v2 (Tập 2): bốn tầng — cao trào nhanh hẳn, gấp nhanh vừa, trầm chậm theo tâm trạng (không san phẳng mọi câu về một tốc độ)
+MUC.update({'het': 4.5, 'khocgap': 4.0, 'gap': 4.2, 'kegap': 4.0, 'lanhgap': 3.7, 'buon': 2.9, 'thi': 3.0, 'sau': 2.95, 'so': 3.2})
+MUC_VQP.update({'het': 3.9, 'gap': 3.7, 'lanhgap': 3.55, 'mia': 3.0})
+GAP = {'het', 'khocgap', 'gap', 'kegap', 'lanhgap'}
 NGUNG_NHAN, KEO_NHAN = 0.17, 0.88      # ngừng trước cụm nhấn (s); tốc độ đọc cụm nhấn (<1 = chậm lại)
 
 def tempo(x, sr, r):
@@ -28,7 +32,7 @@ def mem(x, sr, ms=6):
     if n: x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
     return x
 
-def nen_lang(a, sr, ws):
+def nen_lang(a, sr, ws, dai=0.5, giu_s=0.2):
     mono = a if a.ndim == 1 else a.mean(1); hop = int(sr * 0.01); n = len(mono) // hop
     rms = np.array([np.sqrt(np.mean(mono[i*hop:(i+1)*hop]**2)) + 1e-9 for i in range(n)])
     lang = 20*np.log10(rms/rms.max()) < -38
@@ -37,10 +41,10 @@ def nen_lang(a, sr, ws):
         if lang[i]:
             j = i
             while j < n and lang[j]: j += 1
-            if i > 0 and j < n and (j - i) * 0.01 > 0.5: doan.append((i*hop, j*hop))
+            if i > 0 and j < n and (j - i) * 0.01 > dai: doan.append((i*hop, j*hop))
             i = j
         else: i += 1
-    giu = int(0.2 * sr); out, cur, bo = [], 0, []
+    giu = int(giu_s * sr); out, cur, bo = [], 0, []
     for s, e in doan:
         out.append(a[cur:s+giu]); cur = e - giu; bo.append((s + giu, (e - giu) - (s + giu)))
     out.append(a[cur:]); y = np.concatenate(out)
@@ -83,11 +87,12 @@ for x in L:
     so = len(x['chu'].split())
     if x['ai'] == 'vqp':
         y, ws = nhan_vqp(a, sr, x['w'], x.get('nhan') or []) if os.environ.get('NHAN_VQP') else (a, x['w'])
-        r = min(1.18, max(0.92, MUC_VQP.get(x['cam'], 3.1) * (len(y)/sr) / so))
+        r = min(1.3 if x['cam'] in GAP else 1.18, max(0.92, MUC_VQP.get(x['cam'], 3.1) * (len(y)/sr) / so))
         if so <= 6: r = min(r, 1.0)        # câu quát ngắn: giữ nguyên tốc độ, tăng tốc làm dính chữ
     else:
-        y, ws = nen_lang(a, sr, x['w'])
-        r = min(1.15 if x['cam'] == 'khoc' else 1.25, max(0.88, MUC.get(x['cam'], 3.3) * (len(y)/sr) / so))
+        y, ws = nen_lang(a, sr, x['w'], *((0.28, 0.1) if x['cam'] in GAP else (0.5, 0.2)))   # câu gấp: ngừng trong câu cũng ngắn lại
+        tran = 1.35 if x['cam'] in GAP else (1.15 if x['cam'] == 'khoc' else 1.25)
+        r = min(tran, max(0.85, MUC.get(x['cam'], 3.3) * (len(y)/sr) / so))
     y = tempo(y, sr, r)
     sf.write(f"{DST}/{x['ten']}.wav", y, sr)
     x['w'] = [[w, round(t/r, 3)] for w, t in ws]

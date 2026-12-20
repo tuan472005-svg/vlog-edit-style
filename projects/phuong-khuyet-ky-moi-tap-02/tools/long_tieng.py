@@ -17,8 +17,11 @@ kb = json.load(open(sys.argv[1])); OUT = sys.argv[2].rstrip('/') + '/'; os.maked
 BO = kb['bo_giong'][os.environ.get('BO', 'bac')]
 CX = kb['cam_xuc']
 tts = Vieneu(); meter = pyln.Meter(SR); asr = WhisperModel(os.environ.get('ASR', 'medium'), device='cpu', compute_type='int8')   # medium nghe giọng Nam đúng hơn hẳn small
-CHUOI = ('highpass=f=95:poles=2,equalizer=f=250:t=q:w=1.0:g=-3,equalizer=f=3500:t=q:w=1.0:g=2.5,'
-         'equalizer=f=9000:t=h:w=0.7:g=1.5,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=160:makeup=2dB')
+# Giọng v2 (Tập 2, góp ý "Tập 1 giọng quá yếu… giọng cần làm rõ hơn"): bớt ồm hơn, sáng chữ hơn, nén chặt hơn cho giọng đứng trước nhạc
+CHUOI = ('highpass=f=105:poles=2,equalizer=f=250:t=q:w=1.0:g=-4,equalizer=f=3200:t=q:w=1.0:g=3.5,'
+         'equalizer=f=9000:t=h:w=0.7:g=2,acompressor=threshold=-24dB:ratio=3:attack=6:release=140:makeup=3dB')
+# cao trào (cảm xúc có 'hot'): gắt + nén mạnh + bão hòa nhẹ cho tiếng có "lực", không phải chỉ to
+HOT = ',equalizer=f=1800:t=q:w=1.0:g=2,acompressor=threshold=-20dB:ratio=4.5:attack=2:release=90:makeup=3dB,asoftclip=type=tanh:threshold=0.8'
 GAT = ',equalizer=f=2500:t=q:w=1.2:g=2.5,acompressor=threshold=-18dB:ratio=3.5:attack=4:release=120:makeup=2dB'
 RUN = ',vibrato=f=6.2:d=0.09,tremolo=f=5.2:d=0.22'
 HOI = ',highpass=f=150:poles=2,equalizer=f=7500:t=h:w=0.7:g=3'
@@ -98,7 +101,7 @@ def tao(ten, g, chu0, cam, k):
     a = tts.infer(chu, voice=g['voice'], temperature=c.get('nhiet', 0.9)); tts.save(a, tho)
     st = g.get('pitch', 0) + c.get('pitch', 0)
     rb = f"rubberband=tempo={c['tempo']:.3f}:pitch={2 ** (st / 12):.4f}:formant=preserved,"
-    af = rb + CHUOI + (GAT if c.get('gat') else '') + (RUN if c.get('run') else '') + (HOI if c.get('hoi') else '')
+    af = rb + CHUOI + (GAT if c.get('gat') else '') + (HOT if c.get('hot') else '') + (RUN if c.get('run') else '') + (HOI if c.get('hoi') else '')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tho, '-af', af, '-ar', str(SR), '-ac', '1', xong], check=True)
     x, _ = sf.read(xong); os.remove(tho)
     m = np.where(np.abs(x) > 0.01 * np.abs(x).max())[0]; x = x[max(0, m[0] - 2880): m[-1] + 2880]

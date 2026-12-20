@@ -74,6 +74,9 @@ SAN = {
    {'ht': P('chu-toa', 'ngoi', 'nghi', cam='sach'), 'phung': P('giua-4', 'cui-dau', 'binh', -1)}),
 }
 
+# tiếng nền theo bối cảnh (CC0 FSD50K: gió 400992, lửa than 164471)
+AMB = {'vt_san': 'amb_gio', 'vt_hach': 'amb_gio', 'hp': 'amb_lua', 'tr_van': 'amb_lua', 'gt_tieubao': 'amb_gio'}
+
 ROLE = {
     'vqp': ('VƯƠNG QUÝ PHI', 'Nhiếp lục cung sự · Vĩnh Thọ cung'), 'van': ('LỤC THƯỜNG TẠI', '⭐ Nữ chính · Lục Tiểu Vân'),
     'ham': ('TÔ THƯỜNG TẠI', 'Tô Mặc Hàm · tỷ muội của nữ chính'), 'lan': ('LAN PHI', 'Chủ vị Diên Hy · che chở nữ chính'),
@@ -93,11 +96,11 @@ def canh(id, ten, nguon, *loi, khuc=None):
 
 # ======================= HOOK (~20 giây) =======================
 canh('S1', 'Hook', 'hook_vt',
-     ['tqp', 'Vương thị! Cắt than chưa đủ, còn *hạ *độc! Ngươi nhìn cho kỹ cây trâm này!', 'quat',
-      {'z': 1.12, 'd': {'tqp': P(tt='nem', bc='dien', cam='bo')}, 'sfx': [('sfx_vo', 'trâm')], 'k': [('☠️ TRÂM BẠC ĐEN', D, 'trâm')]}],
-     ['dan', 'Triệu Quý phi tát thẳng mặt A Trúc.', 'ke',
-      {'d': {'tqp': P('giua-3', 'tat', 'dien', -1), 'atruc': P(tt='bi-tat', bc='khoc')}, 'sfx': [('sfx_tat_manh', 'tát')], 'k': [('✋ TÁT NGƯỜI VĨNH THỌ', H, 'tát')]}],
-     ['vqp', 'Nếu là bổn cung hạ độc… thì trâm bạc *đã *không *thử *ra.', 'lanh',
+     ['tqp', 'Vương thị! Cắt than chưa đủ, còn *hạ *độc! Ngươi nhìn cho kỹ cây trâm này!', 'het',
+      {'z': 1.12, 'd': {'tqp': P(tt='nem', bc='dien', cam='bo')}, 'sfx': [('sfx_tram', 'trâm')], 'k': [('☠️ TRÂM BẠC ĐEN', D, 'trâm')]}],
+     ['dan', 'Triệu Quý phi tát thẳng mặt A Trúc.', 'kegap',
+      {'d': {'tqp': P('giua-3', 'tat', 'dien', -1), 'atruc': P(tt='bi-tat', bc='khoc')}, 'sfx': [('sfx_tat_manh', 'tát')], 'k': [('✋ TÁT NGƯỜI VĨNH THỌ', H, 'tát')], 'nghi': 0.55}],
+     ['vqp', 'Nếu là bổn cung hạ độc… thì trâm bạc *đã *không *thử *ra.', 'lanhgap',
       {'d': {'vqp': P(tt='dung', bc='khinh')}, 'z': 1.1, 'nhin': 'vqp', 'k': [('🧠 ĐỘC THỬ RA ĐƯỢC?', T, 'trâm')]}],
      ['dan', 'Lệnh cắt than mang dấu Vĩnh Thọ. Bát yến độc cũng đổ về Vĩnh Thọ. Nhưng Vương Quý phi… chưa từng ký lệnh nào.', 'kephim',
       {'k': [('❓ AI MƯỢN DẤU VĨNH THỌ?', V, 'chưa')], 'nghi': 0.3}],
@@ -136,16 +139,16 @@ canh('S5', 'Ấn lệch nửa phân', 'vt_mao',
      ['atruc', 'Còn bát yến của Dực Khôn, sổ phần lệ đêm qua không ghi một chữ nào.', 'thi', {'d': {'atruc': P(tt='cui-dau', cam='bo')}}],
      ['vqp', 'Không qua sổ, tức là từ trong Dực Khôn bưng ra. Có kẻ muốn Triệu thị… *tin *là *ta.', 'lanh',
       {'d': {'vqp': P(tt='ngoi', bc='nghi')}, 'z': 1.08, 'nhin': 'vqp', 'k': [('🍲 YẾN KHÔNG CÓ TRONG SỔ', T, 'không')]}],
-     ['tieubao', 'Bẩm nương nương, mấy đêm nay nô tài thấy Tiền quản sự ra vào cửa sau Trữ Tú.', 'thi',
+     ['tieubao', 'Bẩm nương nương, mấy đêm nay nô tài thấy Tiền quản sự ra vào cửa sau Trữ Tú.', 'gap',
       {'d': {'tieubao': P('giua-4', 'cui-lay', 'so', -1)}, 'sfx': [('sfx_buoc', 0)], 'k': [('🚪 CỬA SAU TRỮ TÚ', H, 'cửa')]}],
      ['vqp', 'Trữ Tú… Đi. Bổn cung muốn nghe chính miệng hắn nói.', 'lanh', {'d': {'vqp': P('giua-2', 'dung', 'lanh'), 'atruc': P('giua-1', 'dung', 'binh')}}])
 canh('S6', 'Lệnh miệng', 'nvp',
      ['dan', 'Nội Vụ Phủ. Tiền quản sự quỳ rạp, run như cầy sấy. Ba Đồ, thái giám Dực Khôn, cũng đang đứng đó đòi than.', 'ke',
       {'tag': ['tienquansu', 'badu'], 'sfx': [('sfx_cua', 0)]}],
-     ['vqp', 'Tiền quản sự. Lệnh cắt than Dực Khôn… *ai đưa cho ngươi?', 'lanh', {'d': {'vqp': P(tt='khoanh-tay', bc='lanh')}}],
+     ['vqp', 'Tiền quản sự. Lệnh cắt than Dực Khôn… *ai đưa cho ngươi?', 'lanhgap', {'d': {'vqp': P(tt='khoanh-tay', bc='lanh')}}],
      ['tienquansu', 'Bẩm… bẩm nương nương, là Tiểu Bảo công công truyền lệnh miệng. Nói là ý của nương nương.', 'so',
       {'d': {'tienquansu': P(tt='khau-dau', bc='so')}, 'z': 1.08, 'nhin': 'tienquansu', 'k': [('😱 ĐỔ CHO TIỂU BẢO', D, 'tiểu')]}],
-     ['tieubao', 'Ngươi ngậm máu phun người! Ta chưa từng bước chân tới đây!', 'quat', {'d': {'tieubao': P(tt='chi-tay', bc='gian')}}],
+     ['tieubao', 'Ngươi ngậm máu phun người! Ta chưa từng bước chân tới đây!', 'het', {'d': {'tieubao': P(tt='chi-tay', bc='gian')}}],
      ['badu', 'Nghe rõ cả rồi. Nô tài phải về bẩm chủ tử ngay.', 'mia', {'d': {'badu': P('ngoai-phai', 'dung', 'gian', -1)}, 'sfx': [('sfx_buoc', 0)]}],
      ['vqp', 'Lệnh của Vĩnh Thọ xưa nay đều có ấn. Tiền quản sự, nhớ kỹ câu ngươi vừa nói. Sau này… *đừng *khai *lại.', 'mia',
       {'d': {'vqp': P(tt='chi-tay', bc='hiem')}, 'z': 1.08, 'nhin': 'vqp', 'k': [('🗡️ NHỚ KỸ LỜI KHAI', T, 'nhớ')]}],
@@ -158,20 +161,20 @@ canh('S6', 'Lệnh miệng', 'nvp',
 # ======================= CHƯƠNG 2 · TRÂM BẠC ĐEN =======================
 canh('S7', 'Trâm bạc đen', 'vt_ty',
      ['dan', 'Chương hai. Trâm bạc đen.', 'kephim', {'z': 1.0, 'chuong': (2, 'TRÂM BẠC ĐEN', 'Giờ Tỵ · Vĩnh Thọ cung'), 'nghi': 0.4}],
-     ['dan', 'Vương Quý phi vừa về tới cửa, Triệu Quý phi đã dẫn người xông thẳng vào Vĩnh Thọ.', 'ke',
+     ['dan', 'Vương Quý phi vừa về tới cửa, Triệu Quý phi đã dẫn người xông thẳng vào Vĩnh Thọ.', 'kegap',
       {'d': {'tqp': P('truoc-phai', 'dung', 'dien', -1, cam='tram'), 'manhi': P('phai-2', 'cui-dau', 'so', -1), 'tieubao': P('ngoai-phai', 'dung')}, 'sfx': [('sfx_buoc', 0)], 'tag': ['tqp', 'manhi']}],
-     ['tqp', 'Vương thị! Cắt than chưa đủ, còn *hạ *độc! Ngươi nhìn cho kỹ cây trâm này!', 'quat',
-      {'d': {'tqp': P('giua-4', 'nem', 'dien', -1, cam='bo')}, 'sfx': [('sfx_vo', 'trâm')], 'z': 1.08, 'k': [('☠️ TRÂM BẠC ĐEN', D, 'trâm')]}],
-     ['atruc', 'Triệu Quý phi, đây là Vĩnh Thọ. Xin nương nương giữ lễ!', 'quat', {'d': {'atruc': P('giua-2', 'dua-tay', 'gian', 1)}}],
-     ['dan', 'Triệu Quý phi tát thẳng mặt A Trúc.', 'ke',
-      {'d': {'tqp': P('giua-3', 'tat', 'dien', -1), 'atruc': P(tt='bi-tat', bc='khoc')}, 'sfx': [('sfx_tat_manh', 'tát')], 'k': [('✋ TÁT NGƯỜI VĨNH THỌ', H, 'tát')]}],
-     ['vqp', 'Nếu là bổn cung hạ độc… thì trâm bạc *đã *không *thử *ra.', 'lanh',
+     ['tqp', 'Vương thị! Cắt than chưa đủ, còn *hạ *độc! Ngươi nhìn cho kỹ cây trâm này!', 'het',
+      {'d': {'tqp': P('giua-4', 'nem', 'dien', -1, cam='bo')}, 'sfx': [('sfx_tram', 'trâm')], 'z': 1.08, 'k': [('☠️ TRÂM BẠC ĐEN', D, 'trâm')]}],
+     ['atruc', 'Triệu Quý phi, đây là Vĩnh Thọ. Xin nương nương giữ lễ!', 'gap', {'d': {'atruc': P('giua-2', 'dua-tay', 'gian', 1)}}],
+     ['dan', 'Triệu Quý phi tát thẳng mặt A Trúc.', 'kegap',
+      {'d': {'tqp': P('giua-3', 'tat', 'dien', -1), 'atruc': P(tt='bi-tat', bc='khoc')}, 'sfx': [('sfx_tat_manh', 'tát')], 'k': [('✋ TÁT NGƯỜI VĨNH THỌ', H, 'tát')], 'nghi': 0.55}],
+     ['vqp', 'Nếu là bổn cung hạ độc… thì trâm bạc *đã *không *thử *ra.', 'lanhgap',
       {'d': {'vqp': P(tt='dung', bc='khinh'), 'atruc': P(tt='cui-dau', bc='khoc')}, 'z': 1.1, 'nhin': 'vqp', 'k': [('🧠 ĐỘC THỬ RA ĐƯỢC = KHÔNG PHẢI TA', T, 'trâm')]}],
-     ['tqp', 'Ngươi còn dám chối! Tiền quản sự đã khai người của ngươi truyền lệnh!', 'quat', {'d': {'tqp': P(tt='chi-tay', bc='gian')}}],
-     ['vqp', 'Ngươi đánh người của ta, ta không đánh ngươi. Ta phạt người của ngươi.', 'lanh',
+     ['tqp', 'Ngươi còn dám chối! Tiền quản sự đã khai người của ngươi truyền lệnh!', 'het', {'d': {'tqp': P(tt='chi-tay', bc='gian')}}],
+     ['vqp', 'Ngươi đánh người của ta, ta không đánh ngươi. Ta phạt người của ngươi.', 'lanhgap',
       {'d': {'vqp': P(tt='khoanh-tay', bc='lanh')}, 'k': [('⚖️ ĐÁNH TỚ · PHẠT TỚ', V, 'phạt')]}],
      ['vqp', 'Mẫn Nhi. Ra sân tuyết… *quỳ *hai *canh *giờ.', 'lanh', {'d': {'manhi': P(tt='quy', bc='kinh')}}],
-     ['tqp', 'Ngươi dám động vào người của bổn cung!', 'quat', {'d': {'tqp': P(tt='dam-ban', bc='dien')}}],
+     ['tqp', 'Ngươi dám động vào người của bổn cung!', 'het', {'d': {'tqp': P(tt='dam-ban', bc='dien')}}],
      ['vqp', 'Ấn Nhiếp lục cung sự vẫn ở Vĩnh Thọ. Ngươi thử xem… bổn cung *có *dám *không.', 'mia',
       {'d': {'vqp': P(tt='chi-tay', bc='hiem')}, 'z': 1.08, 'k': [('👑 ẤN VẪN Ở VĨNH THỌ', T, 'ấn')]}],
      ['manhi', 'Nương nương đừng cãi nữa… nô tỳ quỳ là được.', 'khoc', {'d': {'manhi': P(tt='khau-dau', bc='khoc'), 'tqp': P(tt='dung', bc='buon')}, 'sfx': [('sfx_khoc1', 'quỳ')]}],
@@ -227,6 +230,23 @@ canh('S10', 'Bài thơ trên quạt', 'dt',
 # ================= giọng =================
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giong.py')).read())   # BO_GIONG (bộ Nam, như Tập 3) + vai mới
 
+# ================= cảm xúc · giọng v2 =================
+# Góp ý sau Tập 1: "giọng quá yếu, lúc cao trào phải nhanh và gấp gáp hơn, lúc bình thường theo tâm trạng, nhớ là con người".
+# Tập 1 đo được: câu quát chỉ to hơn câu thường 2,5 dB và nhanh ngang người kể (3,6 vs 3,45 chữ/s) -> cao trào bị san phẳng.
+# Bốn tầng: CAO TRÀO (het, khocgap) · GẤP (gap, kegap, lanhgap) · BÌNH (ke, lanh, ngot…) · TRẦM (thi, sau, buon, so).
+CAM_XUC = json.load(open('../phuong-khuyet-ky-tap-3/kichban.json'))['cam_xuc']
+for k, v in CAM_XUC.items(): v['vang'] = round(v['vang'] * 0.7, 3)       # bớt vang: chữ rõ hơn
+CAM_XUC['thi']['lufs'] = -17.5; CAM_XUC['quat']['lufs'] = -13.5
+CAM_XUC.update({
+    'het':     {'mo': 'CAO TRÀO: hét, gấp, to, có lực', 'tempo': 1.25, 'pitch': 2.0, 'gian': 0.8, 'vang': 0.07, 'lufs': -12.5, 'gat': 1, 'hot': 1, 'nhiet': 1.0},
+    'khocgap': {'mo': 'CAO TRÀO: kêu thất thanh, run', 'tempo': 1.15, 'pitch': 1.5, 'gian': 0.85, 'vang': 0.07, 'lufs': -13.5, 'gat': 1, 'run': 1, 'nhiet': 1.0},
+    'gap':     {'mo': 'GẤP: nói nhanh, dồn, căng', 'tempo': 1.2, 'pitch': 1.0, 'gian': 0.9, 'vang': 0.06, 'lufs': -14, 'gat': 1, 'nhiet': 0.95},
+    'kegap':   {'mo': 'GẤP: người kể dồn nhịp ở đoạn căng', 'tempo': 1.12, 'pitch': 0, 'gian': 1.0, 'vang': 0.05, 'lufs': -15, 'gat': 1},
+    'lanhgap': {'mo': 'GẤP (Quý phi): lạnh mà sắc, dứt khoát', 'tempo': 1.08, 'pitch': 0.5, 'gian': 1.15, 'vang': 0.07, 'lufs': -14, 'gat': 1, 'hot': 1},
+    'buon':    {'mo': 'TRẦM: buồn, chậm, nhỏ', 'tempo': 0.9, 'pitch': -0.5, 'gian': 1.5, 'vang': 0.06, 'lufs': -17.5},
+})
+GAP = {'het', 'khocgap', 'gap', 'kegap', 'lanhgap'}   # câu thuộc tầng này nói chen ngay sau câu trước (khoảng nghỉ 0,06 s thay vì 0,24 s)
+
 # ================= xuất =================
 am = lambda s: len(re.sub(r'[*…]', ' ', s).split())
 
@@ -237,7 +257,7 @@ def gop(a, b):
 def main():
     STATE = {k: copy.deepcopy(v[3]) for k, v in SAN.items()}
     kb = {'ten': 'Phượng Khuyết Ký · Tập 2 · Than của ai?', 'canh': [], 'bo_giong': BO_GIONG,
-          'cam_xuc': json.load(open('../phuong-khuyet-ky-tap-3/kichban.json'))['cam_xuc']}
+          'cam_xuc': CAM_XUC}
     NGUON, chuoi, SHOT, STK, TAG, SFX, CUNG, KHUC, VONG, CHUONG = {}, [], [], [], [], [], [], [], [], []
     da_tag = set()
     for c in C:
@@ -253,7 +273,7 @@ def main():
                 else:
                     noi, nen, vat, _ = SAN[san]
                     NGUON[sid] = {'vai': copy.deepcopy(STATE[san]), 'buoc': [], 'nen': nen, 'vat': vat, 'noi': noi}
-                shot = {'id': sid, 'nguon': 'BANDO' if san == 'BANDO' else sid, 'loi': [], 'cung': bool(o.get('cung')), 'khuc': c['khuc'], '_san': san}
+                shot = {'id': sid, 'nguon': 'BANDO' if san == 'BANDO' else sid, 'loi': [], 'cung': bool(o.get('cung')), 'khuc': c['khuc'], '_san': san, 'amb': AMB.get(san)}
                 SHOT.append(shot)
             g = NGUON[shot['id']]
             k = -1
@@ -266,6 +286,7 @@ def main():
             shot['loi'].append({'key': key, 'k': k, 'ai': ai, 'z': o.get('z'), 'nhin': o.get('nhin'), 'gt': c['khuc'] == 'gioithieu'})
             if o.get('nhin'): VONG.append({'key': key, 'id': o['nhin']})
             if o.get('chuong'): CHUONG.append({'key': key, 'so': o['chuong'][0], 'ten': o['chuong'][1], 'phu': o['chuong'][2]})
+            if cx in GAP and li > 0 and chuoi: chuoi[-1]['nghi'] = round((chuoi[-1]['nghi'] or 0) - 0.18, 2)   # chen lời: cãi nhau không chờ nhau
             chuoi.append({'key': key, 'canh': c['id'], 'im': None, 'nghi': o.get('nghi')})
             for s in o.get('k', []): STK.append({'key': key, 'chu': s[0], 'mau': s[1], 'w': s[2] if len(s) > 2 else None})
             ids = ([vai] if vai not in ('dan', '_') else []) + o.get('tag', [])

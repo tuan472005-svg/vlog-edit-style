@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phượng Khuyết Ký · Tập 1 · Storyboard</title>
-<meta name="claude:search" content="Storyboard của Tập 3 phim cung đấu hoạt hình dọc Phượng Khuyết Ký: ảnh từng shot, lời thoại có giờ, sticker, thẻ tên nhân vật, bảng giọng có nghe thử và bảng nhạc theo cảnh. Người xem duyệt kịch bản trước khi dựng bản cuối. Nền đỏ son và vàng như cung điện về đêm.">
+<title>Phượng Khuyết Ký · Tập 2 · Storyboard</title>
+<meta name="claude:search" content="Storyboard của Tập 2 phim cung đấu hoạt hình dọc Phượng Khuyết Ký: ảnh từng shot, lời thoại có giờ, sticker, thẻ tên nhân vật, bảng giọng có nghe thử và bảng nhạc theo cảnh. Người xem duyệt kịch bản trước khi dựng bản cuối. Nền đỏ son và vàng như cung điện về đêm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +66,13 @@ nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;fon
 .fx{font-size:13px;color:var(--blue)}
 .chg{margin:30px 0 6px;background:linear-gradient(90deg,#c0392b,#5b130d);border:3px solid var(--gold);border-radius:16px;padding:14px 18px}
 .chg b{display:block;font:800 28px/1.05 "Baloo 2";color:var(--gold)}.chg span{color:#ffe2a8;font-size:15px}
+.gv2{background:linear-gradient(180deg,rgba(212,162,76,.12),rgba(212,162,76,0));border:1px solid var(--line);border-radius:16px;padding:18px}
+.gv2 video{width:100%;max-width:420px;display:block;margin:10px auto 16px;border-radius:14px;border:3px solid #d4a24c;background:#000}
+.ss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}@media(max-width:600px){.ss{grid-template-columns:1fr}}
+.ss article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.ss h4{margin:0 0 6px;font-size:16px}.ss audio{width:100%}
+.tg{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:2px}
+.tg.cao{background:#d63031;color:#fff}.tg.gap{background:#e17055;color:#fff}.tg.binh{background:#3a4a5a;color:#fff}.tg.tram{background:#0984e3;color:#fff}
+.h3{margin:16px 0 8px;font-size:18px;color:var(--gold)}.fxl{margin:0;padding-left:20px;display:grid;gap:6px}
 .mach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.mach{grid-template-columns:1fr}}
 .mach article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .mach h3{color:var(--gold);margin-bottom:10px;font-size:20px}
@@ -78,16 +85,27 @@ nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;fon
 footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
 @media(max-width:600px){.l{grid-template-columns:44px minmax(0,1fr)}.l button{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.tangs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.tangs{grid-template-columns:1fr}}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}.tcard .th{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tcard dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tcard dt{font-size:12px;color:var(--mute)}.tcard dd{margin:2px 0 0;font-weight:700;font-size:14px}
+.tcard .mau{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Phượng Khuyết Ký · Tập 1: Chậu than</h1>
-  <p class="sub" id="sub">Storyboard · Tập 1 viết lại</p>
+  <h1>Phượng Khuyết Ký · Tập 2: Than của ai?</h1>
+  <p class="sub" id="sub">Storyboard · Tập 2</p>
   <div class="hero" id="hero"></div>
   <div class="so" id="so"></div>
 </div></header>
 <main class="wrap">
+  <section class="gv2"><h2>🎙️ Giọng mới: nghe trước tiên</h2>
+    <p class="sub">Làm theo góp ý sau Tập 1: “giọng quá yếu, lúc cao trào phải nhanh và gấp gáp hơn, SFX rõ hơn, lúc bình thường theo tâm trạng, nhớ là con người”.</p>
+    <div id="xem"></div>
+    <div class="ss" id="ss"></div>
+    <div class="tangs" id="tang"></div>
+    <h3 class="h3">Hiệu ứng âm thanh mới</h3><ul class="fxl" id="fxl"></ul>
+  </section>
   <section><h2>Cấu trúc tập</h2><div class="bar" id="khuc"></div><div class="ticks" id="ticks"></div></section>
   <section><h2>Mạch nhân quả của tập</h2><p class="sub">Đọc theo kiểu “vì bên trái → nên bên phải”. Đây là đúng những gì phim kể, theo thứ tự xem.</p><div class="mach" id="mach"></div></section>
   <section><h2>Cần bạn duyệt trước khi dựng bản cuối</h2><ul class="duyet" id="duyet"></ul></section>
@@ -97,7 +115,7 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
   <section><h2>Kịch bản từng cảnh</h2><p class="sub">Ảnh là khung hình thật dựng từ sân khấu của game. Mỗi câu một ảnh. Giờ là ước tính, sẽ khớp lại theo giọng thật. Dòng nền xanh là câu chốt chương. Chữ hồng là chữ nhấn giọng.</p>
     <nav class="scroll" id="nav"></nav><div id="canh"></div></section>
 </main>
-<footer class="wrap">Phượng Khuyết Ký · phim 90 tập · Tập 1 · bản viết lại cùng đạo diễn.</footer>
+<footer class="wrap">Phượng Khuyết Ký · phim 90 tập · Tập 2 · cùng đạo diễn.</footer>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 {
@@ -109,8 +127,15 @@ const MAU = {gaycan: '#d63031', hungtrang: '#b8860b', cang: '#e17055', trangnghi
 const KMAU = ['#ff4f9a', '#e8c488', '#f2c14e', '#22c7f0', '#8b5cf6', '#3be07a'];
 const nut = (k, am) => `<button class="nghe" data-k="${esc(k)}" ${am ? '' : 'disabled'}>${am ? '▶ Nghe' : 'Chưa lồng'}</button>`;
 
-$('sub').textContent = `Storyboard · Tập 1 viết lại · dài khoảng ${D.tong} theo ước tính · 3 chương · giọng Nam cho mọi vai`;
-const capHero = ['Hook: “Thì sao?”', 'Chương 1: Hách được lật thẻ', 'Chương 2: vệt tro', 'Hai Quý phi cãi ghế', 'Chương 3: giữ miệng', 'Trâm bạc hóa đen'];
+$('sub').textContent = `Storyboard · Tập 2 · dài khoảng ${D.tong} theo ước tính · 3 chương · giọng Nam cho mọi vai · giọng v2 bốn tầng cảm xúc`;
+const capHero = ['Hook: trâm bạc đen', 'Chương 1: ấn lệch nửa phân', 'Nội Vụ Phủ: đổ cho Tiểu Bảo', 'Chương 2: “Ta phạt người của ngươi”', 'Thái hậu: trà Tuyết Sơn', 'Hoàng thượng: bài thơ trên quạt'];
+const TEN_TANG = {cao: 'Cao trào', gap: 'Gấp', binh: 'Bình', tram: 'Trầm'};
+const G2 = D.giong;
+$('xem').innerHTML = G2.xem ? `<video controls playsinline preload="metadata" poster="img/${G2.poster}.jpg" src="${G2.xem}"></video><p class="sub" style="text-align:center">Video xem thử thật (giọng mới + SFX + nhạc): hook và trọn cảnh Vĩnh Thọ. Các câu khác vẫn là ảnh tĩnh.</p>` : '';
+$('ss').innerHTML = G2.ss.map((x) => `<article><h4>${esc(x.ten)}</h4><p class="sub">${esc(x.ghi)}</p><audio controls preload="none" src="${x.src}"></audio></article>`).join('');
+const TEN_K = {}; (function walk(o) { if (o && typeof o === 'object') { if (o.k && o.ai && o.ten && !TEN_K[o.k]) TEN_K[o.k] = o.ten; Object.values(o).forEach(walk); } })(D.canh);
+$('tang').innerHTML = G2.tang.map((x) => `<article class="tcard ${x.id}"><div class="th"><span class="tg ${x.id}">${esc(TEN_TANG[x.id])}</span><span>${esc(x.khi)}</span></div><dl><div><dt>Tốc độ</dt><dd>${esc(x.toc)}</dd></div><div><dt>Độ to</dt><dd>${esc(x.to)}</dd></div><div><dt>Chờ câu trước</dt><dd>${esc(x.cho)}</dd></div></dl><div class="mau">${x.mau.map((k) => nut(k, D.am.includes(k)).replace('▶ Nghe', '▶ ' + esc(TEN_K[k] || k))).join('')}</div></article>`).join('');
+$('fxl').innerHTML = G2.fx.map((x) => `<li>${esc(x)}</li>`).join('');
 $('mach').innerHTML = D.mach.map((m) => `<article><h3>${esc(m.chuong)}</h3><ol>${m.buoc.map(([a, b]) => `<li>${esc(a)}<span class="kq">→ ${esc(b)}</span></li>`).join('')}</ol></article>`).join('');
 $('hero').innerHTML = D.hero.map((s, i) => `<figure><img src="img/${s}.jpg" alt="${capHero[i]}"><figcaption>${capHero[i]}</figcaption></figure>`).join('');
 const so = [[D.so.chuong, 'chương'], [D.so.canh, 'cảnh'], [D.so.cau, 'câu thoại'], [D.so.vai, 'vai có lời'], [D.so.the, 'thẻ tên'], [D.so.st, 'sticker'], [D.so.cung, 'băng thời gian']];
@@ -126,7 +151,7 @@ $('nav').innerHTML = D.canh.map((c) => `<a href="#${c.id}">${c.id} · ${esc(c.te
 $('canh').innerHTML = D.canh.map((c) => `${c.chuong ? `<div class="chg"><b>CHƯƠNG ${c.chuong.so} · ${esc(c.chuong.ten)}</b><span>${esc(c.chuong.phu)}</span></div>` : ''}<article class="canh" id="${c.id}"><header><h3>${c.id} · ${esc(c.ten)}</h3>
   <span class="meta">${c.a}–${c.b} · ${c.dai} giây · ${esc(c.luot)}</span>${c.loi.filter((x) => x.cung).map((x) => `<span class="cl">${esc(x.cung)}</span>`).join('')}</header>
   <div class="loi">${c.loi.map((x) => `<div class="l${x.kq ? ' kq' : ''}"><img loading="lazy" src="img/${x.k}.jpg" alt="Khung hình câu ${x.k}"><span class="t">${x.t}</span><div>
-    ${x.kq ? '<span class="kqtag">chốt chương</span>' : ''}<span class="ai ${x.ai === '_' ? 'im' : esc(x.ai)}">${esc(x.ten)}</span>${x.them ? '<span class="moi them">mới thêm</span>' : ''}<span class="chu">${x.chu ? nhan(x.chu) : '<i style="color:var(--mute)">(không lời — chỉ hình và sticker)</i>'}</span>
+    ${x.kq ? '<span class="kqtag">chốt chương</span>' : ''}<span class="ai ${x.ai === '_' ? 'im' : esc(x.ai)}">${esc(x.ten)}</span>${x.tang && x.tang !== 'binh' ? `<span class="tg ${x.tang}">${TEN_TANG[x.tang]}</span>` : ''}${x.them ? '<span class="moi them">mới thêm</span>' : ''}<span class="chu">${x.chu ? nhan(x.chu) : '<i style="color:var(--mute)">(không lời — chỉ hình và sticker)</i>'}</span>
     ${x.st.length || x.the.length || x.sfx.length ? `<div class="tags">${x.the.map((t) => `<span class="tn">🏷️ ${esc(t)}</span>`).join('')}${x.st.map((t) => `<span class="st">${esc(t)}</span>`).join('')}${x.sfx.map((t) => `<span class="fx">🔊 ${esc(t)}</span>`).join('')}</div>` : ''}
   </div>${x.am ? nut(x.k, true) : '<span></span>'}</div>`).join('')}</div></article>`).join('');
 

@@ -1,4 +1,4 @@
-# Storyboard Tập 3 (ảnh từng câu) → out/sb/ (index.html + img/*.jpg + a/*.mp3). Chạy trong thư mục dự án, sau khi đã có:
+# Storyboard Tập 2 (ảnh từng câu) → out/sb/ (index.html + img/*.jpg + a/*.mp3). Chạy trong thư mục dự án, sau khi đã có:
 #   src/canh.json (kichban_nguon.py), out/moc.json (tools/moc2.py), out/st_<khung>.png (stills.mjs), public/a_tho/*.wav (giọng, nếu có)
 import json, os, re, glob, subprocess, html
 from PIL import Image
@@ -27,7 +27,9 @@ for w in glob.glob(os.environ.get('AM', 'public/a_tho') + '/S*.wav'):
 by = lambda arr: {k: [x for x in arr if x['key'] == k] for k in {x['key'] for x in arr}}
 ST, TAG, SFX = by(C['sticker']), by(C['tag']), by(C['sfx'])
 TEN_SFX = {'sfx_tat_manh': 'tát', 'sfx_dap': 'đập / quất', 'sfx_trong': 'trống', 'sfx_vo': 'vỡ', 'sfx_bac': 'bạc leng keng', 'sfx_chen': 'chén', 'sfx_cua': 'cửa',
-           'sfx_buoc': 'bước chân', 'sfx_but': 'bút lông', 'sfx_hut': 'hít sâu', 'sfx_chieng': 'chiêng', 'sfx_khoc1': 'khóc'}
+           'sfx_buoc': 'bước chân', 'sfx_but': 'bút lông', 'sfx_hut': 'hít sâu', 'sfx_chieng': 'chiêng', 'sfx_khoc1': 'khóc', 'sfx_khoc2': 'khóc', 'sfx_tram': 'trâm bạc rơi'}
+TANG = {'het': 'cao', 'khocgap': 'cao', 'quat': 'cao', 'danh': 'cao', 'gap': 'gap', 'kegap': 'gap', 'lanhgap': 'gap',
+        'thi': 'tram', 'sau': 'tram', 'buon': 'tram', 'so': 'tram', 'khoc': 'tram', 'doa': 'tram'}
 CUNGD = {x['key']: x['chu'] for x in C['cung']}; cung = set(CUNGD)
 CHUONG = {x['key'].split('_')[0]: x for x in C['chuong']}
 KETQUA = lambda chu: chu.startswith('Kết quả')
@@ -43,7 +45,8 @@ for c in kb['canh']:
         k = f"{c['id']}_{i}"
         loi.append({'k': k, 'ai': v, 'ten': ten_vai(v), 'chu': chu, 't': tg(moc[k][0]), 'am': k in co_tieng,
                     'st': [s['chu'] for s in ST.get(k, [])], 'the': [f"{x['ten']} — {x['phu']}" for x in TAG.get(k, [])],
-                    'sfx': [TEN_SFX.get(x['f'], x['f'][4:]) for x in SFX.get(k, [])], 'cung': CUNGD.get(k, ''), 'them': False, 'kq': v == 'dan' and KETQUA(chu)})
+                    'sfx': [TEN_SFX.get(x['f'], x['f'][4:]) for x in SFX.get(k, [])], 'cung': CUNGD.get(k, ''), 'them': False, 'kq': v == 'dan' and KETQUA(chu),
+                    'tang': TANG.get(cam, 'binh')})
     # nhịp im (sticker không lời) của cảnh
     for ch in C['chuoi']:
         if ch['canh'] == c['id'] and ch.get('im'):
@@ -78,14 +81,14 @@ for c in canh:
             g = G.get(x['ai'], {})
             p = g.get('pitch');
             vai[x['ai']] = {'ai': x['ai'], 'ten': x['ten'], 'giong': g.get('voice', '') + (f" ({'+' if p > 0 else ''}{p:g} nửa cung)" if p else ''), 'k': x['k'], 'chu': x['chu'], 'am': x['am'],
-                            'moi': x['ai'] in {'manhi', 'bichha'}}
+                            'moi': x['ai'] in {'atruc', 'tieubao', 'tienquansu', 'badu', 'thaihau', 'khangmama', 'ht', 'phung', 'mainhi'}}
 so_cau = {}
 for c in canh:
     for x in c['loi']:
         if x['ai'] != '_': so_cau[x['ai']] = so_cau.get(x['ai'], 0) + 1
 for v in vai.values(): v['n'] = so_cau[v['ai']]
 
-KHUC = [('Hook', 'S1'), ('Bối cảnh', 'S2'), ('Tên tập + nhân vật', 'S3'), ('Chương 1 · Đêm đầu trong cung', 'S5'), ('Chương 2 · Chiếc ghế đầu', 'S8'), ('Chương 3 · Bát yến có độc', 'S11')]
+KHUC = [('Hook', 'S1'), ('Tập trước', 'S2'), ('Tên tập + nhân vật mới', 'S3'), ('Chương 1 · Lệnh giả', 'S5'), ('Chương 2 · Trâm bạc đen', 'S7'), ('Chương 3 · Ngọn đèn Hàm Phúc', 'S9')]
 def bat_dau(cid): return min(moc[k][0] for k in moc if k.split('_')[0] == cid)
 khuc = []
 for i, (t, cid) in enumerate(KHUC):
@@ -95,7 +98,8 @@ for i, (t, cid) in enumerate(KHUC):
 D = {'tong': tg(tong), 'giay': round(tong), 'canh': canh, 'nhac': nhac, 'vai': list(vai.values()), 'khuc': khuc, 'duyet': DUYET,
      'so': {'canh': len(canh), 'shot': len(M['shot']), 'cau': sum(1 for c in canh for x in c['loi'] if x['ai'] != '_'), 'the': len(C['tag']), 'st': len(C['sticker']),
             'cung': len(C['cung']), 'vai': len(vai), 'am': len(co_tieng), 'chuong': len(C['chuong'])},
-     'hero': ['S1_2', 'S5_3', 'S8_4', 'S9_6', 'S11_10', 'S12_5'], 'mach': json.load(open('storyboard/mach.json'))}
+     'hero': ['S1_0', 'S5_2', 'S6_2', 'S7_7', 'S8_5', 'S10_5'], 'mach': json.load(open('storyboard/mach.json')),
+     'giong': json.load(open('storyboard/giong.json')), 'am': sorted(co_tieng)}
 s = open('tools/sb.html').read().replace('__DATA__', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 open(f'{OUT}/index.html', 'w').write(s)
 print('ok', D['so'], D['tong'])

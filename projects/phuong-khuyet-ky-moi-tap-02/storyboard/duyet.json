@@ -1,32 +1,32 @@
 [
  [
-  "Góp ý của bạn đã đưa vào",
-  "1) Thêm 3 cảnh tân nhân đêm trước thỉnh an: Hách Quý nhân vui (còn được lật thẻ ngay đêm đầu), Hà Đáp ứng nhớ nhà, nữ chính đăm chiêu. 2) Cảnh Khôn Ninh giữ theo lệnh cũ: Vương Quý phi mắng Triệu thị nhờ ngoại tộc mới có ghế, không ai kính trọng; Triệu đáp “do Hoàng thượng đích thân sắc phong”; Vương: “Sắc phong… thì sao?”; Hoàng hậu quát ra uy trước tân nhân; năm tân nhân dập đầu, được ban về cung chủ vị. 3) Vương Quý phi cười nhếch mép khi nghe chuyện Hách. 4) Tiểu Vân đi cùng Tô Mặc Hàm suốt tập; Dao tần lôi kéo tân nhân thì bị Vương Quý phi bắt quỳ. 5) Không chỉ cắt than mà còn hạ độc: trâm bạc thử bát yến hóa đen.",
-  "Mình hiểu câu “Triệu quý phi chửi vương quý phi… Triệu thị đáp” là Vương Quý phi mắng trước (giống lệnh cũ ở Tập 1 bản đầu). Nếu ý bạn ngược lại, nói mình đổi."
+  "Giọng v2: bốn tầng cảm xúc",
+  "Đã lồng thử 26 câu và đo. Tập 1: câu quát 3,6 chữ/giây, chỉ to hơn câu thường 2,3 dB, nên cao trào nghe yếu. Tập 2 chia bốn tầng, số đo thật: CAO TRÀO (hét, tố cáo) 4,5 chữ/giây, −12,7 LUFS, to hơn câu thường 4 dB, giọng gắt có lực; GẤP (đấu khẩu, người kể lúc căng) 3,8 chữ/giây, −14,3 LUFS; BÌNH (kể, nói thường) 3,15 chữ/giây, −16,9 LUFS, giữ theo tâm trạng câu; TRẦM (thì thầm, buồn, khóc nhỏ, đọc thơ) 3,05 chữ/giây, −17 LUFS. Chữ rõ hơn: bớt vang 30%, sáng chữ +3,5 dB ở 3,2 kHz, bớt ồm ở 250 Hz. 5 câu Whisper nghe chưa rõ đã lồng lại (8 lần đọc, chọn bản rõ nhất); còn lệch kiểu giọng Nam (tr→ch, t→c) thì giữ.",
+  "Đề xuất: duyệt. Xem video thử ở đầu trang (hook + trọn cảnh Vĩnh Thọ) và nghe hai đoạn so sánh Tập 1 / Tập 2."
  ],
  [
-  "Vụ hạ độc",
-  "Bát yến sào “phần lệ Nội Vụ Phủ” do Hồng Lăng bưng lên, Mẫn Nhi thử trâm bạc thì hóa đen. Triệu Quý phi tin Vĩnh Thọ vừa cắt than vừa hạ độc. Cuối tập khán giả thấy Bích Hà (người Dao tần) đưa túi bạc cho Hồng Lăng, nên biết kẻ đứng sau là Trữ Tú. Độc chỉ để gây chuyện, không ai chết.",
-  "Đề xuất: giữ. Mình sẽ nối vụ độc vào Tập 2–5: lời khai ép của Hồng Lăng gồm cả than lẫn độc, nên án đổ lên Tiểu Bảo nặng hơn."
+  "Vương Quý phi lúc cao trào",
+  "Quý phi cũng nhanh và gắt hơn khi đấu khẩu, nhưng vẫn chậm hơn người khác một bậc để giữ uy. Câu chốt hạ (“Ngươi thử xem… bổn cung có dám không”, “quỳ hai canh giờ”) cố ý chậm lại: người thật cũng nói chậm ở câu dằn mặt.",
+  "Đề xuất: giữ. Người hét là Triệu Quý phi; Vương Quý phi thắng bằng sự lạnh."
+ ],
+ [
+  "Chen lời và khoảng lặng",
+  "Lúc cãi nhau, câu sau vào ngay sau câu trước (chờ 0,06 giây thay vì 0,24 giây), để nghe như người thật cướp lời. Sau cú tát thì ngược lại: lặng 0,55 giây, nhạc tắt một nhịp, rồi Quý phi mới nói.",
+  "Đề xuất: giữ."
+ ],
+ [
+  "Hiệu ứng âm thanh",
+  "Trâm bạc rơi xuống nền đá (tiếng kim loại nảy, thay cho tiếng vỡ). Cú tát to hơn và thêm lớp va đập. Gió tuyết thật chạy nền khi Mẫn Nhi quỳ và ở thiên điện Hách Quý nhân. Lửa than lách tách ở Hàm Phúc. Bước chân, cửa, khóc to hơn rõ (0,6 lên 0,85). Chưa có tiếng ho của Tô Mặc Hàm: kho âm thanh miễn phí bản quyền không có bản đủ sạch.",
+  "Đề xuất: duyệt. Muốn có tiếng ho thì cho mình dùng bản thu CC BY (phải ghi nguồn trong mô tả video)."
  ],
  [
   "Độ dài",
-  "81 câu, ước tính khoảng 7 phút 20 giây: mở đầu khoảng 2 phút (hook 20 giây, bối cảnh, tên phim, giới thiệu 9 nhân vật), truyện khoảng 5 phút 20 giây (3 chương, 8 cảnh). Dài hơn 7 phút một chút vì thêm 3 cảnh tân nhân. Hách Quý nhân, Hà Đáp ứng, Quách Thường tại không có trong phần giới thiệu mà được giới thiệu ngay trong truyện.",
-  "Đề xuất: giữ khoảng 7 phút 20 giây. Muốn đúng 7:00 thì bỏ câu giới thiệu Thái hậu và Hoàng thượng (hai người chưa xuất hiện trong tập này)."
- ],
- [
-  "Hook",
-  "Mở bằng ba câu cãi nhau ở Khôn Ninh (“Nhờ ngoại tộc mới có ghế” → “Do Hoàng thượng đích thân sắc phong!” → “Sắc phong… thì sao?”), cắt sang trâm bạc hóa đen, rồi người kể chốt: chỉ một Thường tại mới vào cung thấy kẻ dời than.",
-  "Đề xuất: giữ."
- ],
- [
-  "Giọng vai mới",
-  "Hai vai lần đầu có lời: Mẫn Nhi (Mỹ Duyên +3,5) và Bích Hà (Thục Đoan +2,5). Các vai khác giữ giọng Nam như bản cũ. Máy đang lồng đủ 81 câu; câu nào đã có tiếng thì có nút nghe ngay trong storyboard.",
-  "Đề xuất: giữ."
+  "79 câu. Sau khi đo giọng thật, cao trào ngắn đi 29%, câu gấp 22%, nên bản thật dự kiến khoảng 6 phút 15 giây (mở đầu ~1 phút 20, truyện ~4 phút 55, 3 chương, 6 cảnh). Ngắn hơn Tập 1 (7:05) vì chỉ giới thiệu nhân vật mới và vì cãi nhau giờ nói nhanh như người thật.",
+  "Đề xuất: giữ ~6:15, không độn thời gian: nhịp nhanh chính là thứ làm cao trào sống. Nếu muốn gần 7 phút: thêm cảnh ngắn Lan phi dặn Tiểu Vân trước khi sang Hàm Phúc (+~30 giây, có ích cho mạch Lan phi)."
  ],
  [
   "Nhạc và thẻ kết",
-  "14 đoạn nhạc đổi theo cảnh: đoạn yên ả (Hách vui, hai tỷ muội đi đường) dùng nhạc bản đầu bạn thích; cãi nhau căng dần; Hoàng hậu ra uy dùng trang nghiêm; trâm bạc hóa đen dùng gay cấn. Thẻ kết: “TẬP 2 · THAN CỦA AI? 🔥 / AI ĐÃ HẠ ĐỘC? ☠️ COMMENT DỰ ĐOÁN 👇”.",
+  "16 đoạn nhạc đổi theo cảnh: căng dần tới cú tát, sau tát gay cấn, Mẫn Nhi quỳ tuyết dịu buồn, Từ Ninh trang nghiêm, Hàm Phúc dùng nhạc bản đầu bạn thích, bài thơ trên quạt dịu nhẹ, kết lửng. Thẻ kết: “TẬP 3 · HỒNG LĂNG 💰 / AI LÀ NỘI GIÁN? 🕵️ COMMENT DỰ ĐOÁN 👇”.",
   "Đề xuất: duyệt cả bảng nhạc lẫn thẻ kết."
  ]
 ]

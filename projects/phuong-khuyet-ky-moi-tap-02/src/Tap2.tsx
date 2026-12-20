@@ -6,7 +6,7 @@ import {loadFont as loadBaloo} from '@remotion/google-fonts/Baloo2';
 import {loadFont as loadMont} from '@remotion/google-fonts/Montserrat';
 import {loadFont as loadBVP} from '@remotion/google-fonts/BeVietnamPro';
 import {FPS, LOI, MOC, T, TONG_GIAY, DANG_NOI, fr} from './thoigian';
-import {STICKERS, SFX, CHOP, LAC, MAU, Sticker, THE, The, CUNG, TUA_DE, TRUOC, MO_TRUYEN, HOOK_END, KET, NV, GIOI_THIEU, CHUONG} from './daodien';
+import {STICKERS, SFX, CHOP, LAC, MAU, Sticker, THE, The, CUNG, TUA_DE, TRUOC, MO_TRUYEN, HOOK_END, KET, NV, GIOI_THIEU, CHUONG, SHOTS} from './daodien';
 import {veSanKhau, shotLuc} from './SanKhau';
 
 const {fontFamily: BALOO} = loadBaloo('normal', {weights: ['700', '800'], subsets: ['latin', 'vietnamese']});
@@ -261,6 +261,13 @@ export const Tap2: React.FC = () => {
       ))}
       <Audio src={staticFile('s/nhac.wav')} volume={amNhac} />
       {SFX.map((s, i) => <Sfx key={i} {...s} />)}
+      {/* tiếng nền theo bối cảnh (gió tuyết, lửa than): vào/ra mềm 0,4 s, nhỏ dưới lời */}
+      {SHOTS.filter((s) => s.amb).map((s) => (
+        <Sequence key={'amb' + s.id} from={fr(s.a)} durationInFrames={Math.max(1, fr(s.b - s.a))} layout="none">
+          <Audio src={staticFile(`s/${s.amb}.wav`)} loop volume={(f) => { const d = (s.b - s.a); const x = f / FPS;
+            return interpolate(x, [0, 0.4, d - 0.4, d], [0, 1, 1, 0], clamp) * (0.55 - 0.25 * nhuong(s.a + x)); }} />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };
