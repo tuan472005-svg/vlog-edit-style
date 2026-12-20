@@ -1,0 +1,777 @@
+{
+ "ten": "Phượng Khuyết Ký · Tập 1 · Chậu than",
+ "canh": [
+  {
+   "id": "S1",
+   "ten": "Hook",
+   "loi": [
+    [
+     "vqp",
+     "Triệu thị, chẳng qua nhờ ngoại tộc lập công… ngươi mới được *ngồi *ghế này!",
+     "mia"
+    ],
+    [
+     "tqp",
+     "Dù sao ta cũng là Quý phi do Hoàng thượng *đích *thân sắc phong!",
+     "quat"
+    ],
+    [
+     "vqp",
+     "Sắc phong… *thì *sao?",
+     "lanh"
+    ],
+    [
+     "manhi",
+     "Nương nương đừng ăn! Trâm bạc *đen *rồi!",
+     "khoc"
+    ],
+    [
+     "dan",
+     "Một chậu than bị dời, một bát yến có độc. Và người duy nhất thấy kẻ dời than… là một Thường tại vừa vào cung.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "ten": "Bối cảnh",
+   "loi": [
+    [
+     "dan",
+     "Triều Đại Khải, Cảnh Hòa năm thứ năm, đầu mùa đông. Năm tân nhân vừa nhập cung.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "ten": "Tên tập",
+   "loi": [
+    [
+     "dan",
+     "Phượng Khuyết Ký. Tập một: Chậu than.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "ten": "Nhân vật",
+   "loi": [
+    [
+     "dan",
+     "Nữ chính Lục Tiểu Vân, Thường tại ở Diên Hy cung. Ít nói, nhưng nhìn thấy điều người khác bỏ qua.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Tô Mặc Hàm, Thường tại ở Hàm Phúc cung, tỷ muội thân nhất của Tiểu Vân. Người yếu, gặp khói là ho.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Lan phi, chủ vị Diên Hy. Cười nhiều, nói ít, che chở Tiểu Vân như em gái.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Hoàng hậu ở Khôn Ninh cung, người cầm cân lục cung. Bên cạnh luôn có cô cô Thẩm Lệ.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Vương Quý phi ở Vĩnh Thọ, nắm quyền Nhiếp lục cung sự. Cha là Quốc sư, anh trai là Đại tướng quân trấn biên.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Triệu Quý phi ở Dực Khôn, cùng bậc Quý phi, xuất thân ngoại tộc, mẹ của Tam a ca. Nghĩ gì nói nấy.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Dao tần ở Trữ Tú, cũng là ngoại tộc, mẹ của Nhị a ca. Giọng ngọt nhất hậu cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Thái hậu ở Từ Ninh cung, người giữ cán cân cả hậu cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Và Hoàng thượng Tiêu Thừa Diễn, người lật thẻ, cũng là người định đoạt số phận tất cả.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Chín mươi tập. Một ngôi phượng. Bắt đầu từ… một chậu than.",
+     "kephim"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "ten": "Hách Quý nhân · người vui",
+   "loi": [
+    [
+     "dan",
+     "Chương một. Đêm đầu trong cung.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Đêm trước buổi thỉnh an, năm tân nhân, năm tâm trạng. Ở thiên điện Vĩnh Thọ, Hách Quý nhân ướm áo mới, cười mãi không thôi.",
+     "ke"
+    ],
+    [
+     "sat",
+     "Thúy Liễu, ngươi xem. Ở sát vách Quý phi, gần mặt trời thế này, sợ gì không được sủng?",
+     "ngot"
+    ],
+    [
+     "tieulotu",
+     "Hách tiểu chủ, Hoàng thượng lật thẻ người! Xin tiểu chủ mau chuẩn bị.",
+     "xuong"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "ten": "Hà Đáp ứng · người nhớ nhà",
+   "loi": [
+    [
+     "dan",
+     "Cùng đêm ấy, ở Trữ Tú cung, Hà Đáp ứng ôm gói áo mẹ khâu, khóc không thành tiếng.",
+     "ke"
+    ],
+    [
+     "thuy",
+     "Mẹ ơi, con nhớ nhà. Trong này lạnh quá, chẳng ai nói với con một câu.",
+     "khoc"
+    ],
+    [
+     "dan",
+     "Ngoài cửa, Dao tần nghe thấy hết. Nàng chỉ mỉm cười, rồi quay đi.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S7",
+   "ten": "Diên Hy · người đăm chiêu",
+   "loi": [
+    [
+     "dan",
+     "Còn ở Diên Hy, nữ chính Lục Tiểu Vân ngồi bên cửa sổ, nhìn tuyết rơi suốt đêm.",
+     "ke"
+    ],
+    [
+     "van",
+     "Cha dặn, vào cung đừng tin ai, đừng tranh gì. Nhưng không tranh… thì lấy gì mà sống?",
+     "thi"
+    ],
+    [
+     "dan",
+     "Tô Mặc Hàm khoác áo sang, tay ôm lò sưởi nhỏ, vừa đi vừa ho.",
+     "ke"
+    ],
+    [
+     "ham",
+     "Tỷ lại thức trắng rồi. Tỷ cầm một tay, muội cầm một tay. Hai người một lò, không ai lạnh.",
+     "ngot"
+    ],
+    [
+     "van",
+     "Mai thỉnh an, muội đi sát bên tỷ. Có chuyện gì, đừng ngẩng đầu.",
+     "lanh"
+    ],
+    [
+     "dan",
+     "Giờ Mão, Lan phi bước vào. Nàng rút cây trâm ngọc trai trên tóc Tiểu Vân.",
+     "ke"
+    ],
+    [
+     "lan",
+     "Hoa đừng nở trước tuyết. Nở sớm thì gió lạnh bẻ đầu tiên.",
+     "lanh"
+    ],
+    [
+     "van",
+     "Tần thiếp ghi nhớ. Tạ ơn nương nương.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S8",
+   "ten": "Vệt tro",
+   "loi": [
+    [
+     "dan",
+     "Chương hai. Chiếc ghế đầu.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Hai tỷ muội đến Khôn Ninh sớm nhất. Thẩm Lệ, cô cô tâm phúc của Hoàng hậu, đang tự tay kéo chậu than sát chiếc ghế đầu.",
+     "ke"
+    ],
+    [
+     "giangphuc",
+     "Cô cô, việc nặng để nô tài làm cho.",
+     "lanh"
+    ],
+    [
+     "thamle",
+     "Không cần. Ngươi ra cửa đón các vị nương nương.",
+     "lanh"
+    ],
+    [
+     "dan",
+     "Thẩm Lệ quay lại. Trên tay áo nàng ta… một vệt tro.",
+     "sau"
+    ],
+    [
+     "thamle",
+     "Lục Thường tại đến sớm thật. Mắt cũng tinh thật.",
+     "doa"
+    ],
+    [
+     "van",
+     "Tần thiếp mới vào cung, chỉ sợ đến muộn.",
+     "so"
+    ],
+    [
+     "ham",
+     "Tỷ vừa thấy gì vậy?",
+     "thi"
+    ],
+    [
+     "van",
+     "Không thấy gì cả. Muội cũng chưa thấy gì, nhớ chưa?",
+     "thi"
+    ]
+   ]
+  },
+  {
+   "id": "S9",
+   "ten": "Thì sao?",
+   "loi": [
+    [
+     "dan",
+     "Các phi tần lần lượt tới. Triệu Quý phi ngồi ngay vào chiếc ghế có chậu than. Ghế ấy xưa nay là chỗ của Vương Quý phi.",
+     "ke"
+    ],
+    [
+     "giangphuc",
+     "Vương Quý phi nương nương giá đáo!",
+     "xuong"
+    ],
+    [
+     "tqp",
+     "Dực Khôn bị cắt nửa than, theo lệnh Nhiếp lục cung sự. Ghế này ấm, bổn cung ngồi đây thì đã sao!",
+     "quat"
+    ],
+    [
+     "vqp",
+     "Triệu thị, ngươi thật… *không *biết *điều.",
+     "lanh"
+    ],
+    [
+     "vqp",
+     "Chẳng qua nhờ ngoại tộc lập công, ngươi mới được ngồi ghế Quý phi. Ngó xem trong cung này… có *mấy *ai kính trọng ngươi?",
+     "mia"
+    ],
+    [
+     "tqp",
+     "Dù sao ta cũng là Quý phi do Hoàng thượng *đích *thân sắc phong!",
+     "quat"
+    ],
+    [
+     "vqp",
+     "Sắc phong… *thì *sao?",
+     "lanh"
+    ],
+    [
+     "hh",
+     "*Đủ *rồi! Các tân nhân đều đang nhìn. Hai vị Quý phi định làm gương cho các muội ấy… như thế này sao?",
+     "quat"
+    ],
+    [
+     "hh",
+     "Triệu Quý phi người lạnh, cứ ngồi. Người đâu, thêm ghế cho Vương Quý phi.",
+     "lanh"
+    ],
+    [
+     "dan",
+     "Năm tân nhân quỳ xuống dập đầu. Hoàng hậu ban từng người về cung của chủ vị.",
+     "ke"
+    ],
+    [
+     "hh",
+     "Hách Quý nhân về Vĩnh Thọ, Hà Đáp ứng về Trữ Tú, Quách Thường tại về Chung Túy, Tô Thường tại về Hàm Phúc, Lục Thường tại về Diên Hy. Từ nay theo chủ vị mà học quy củ.",
+     "lanh"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "ten": "Vòng ngọc",
+   "loi": [
+    [
+     "hh",
+     "Phải rồi, đêm qua Hoàng thượng lật thẻ Hách Quý nhân. Vương Quý phi ở cùng cung, chắc đã biết rồi?",
+     "ngot"
+    ],
+    [
+     "dan",
+     "Cả sảnh nín thở. Người ở chung cung với Quý phi lại được sủng trước. Ai cũng chờ nàng nổi giận.",
+     "ke"
+    ],
+    [
+     "sat",
+     "Tần thiếp… tần thiếp không dám tranh với nương nương.",
+     "so"
+    ],
+    [
+     "dan",
+     "Vương Quý phi chỉ cười nhếch mép.",
+     "ke"
+    ],
+    [
+     "vqp",
+     "Ngươi hầu Hoàng thượng tốt, là phúc của Vĩnh Thọ. A Trúc, lấy đôi vòng ngọc… *ban cho Hách Quý nhân.",
+     "lanh"
+    ],
+    [
+     "dan",
+     "Kết quả: Vương Quý phi mất chiếc ghế đầu nhưng không mất mặt. Còn Hoàng hậu, chẳng cần nói nặng, vẫn đứng trên tất cả.",
+     "ke"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "ten": "Dao tần quỳ tuyết",
+   "loi": [
+    [
+     "dan",
+     "Chương ba. Bát yến có độc.",
+     "kephim"
+    ],
+    [
+     "dan",
+     "Tan thỉnh an, Tiểu Vân và Tô Mặc Hàm đi sát bên nhau. Giữa đường, Dao tần gọi các tân nhân lại.",
+     "ke"
+    ],
+    [
+     "dao",
+     "Các muội mới vào, chưa biết đường đi nước bước. Muốn yên thân, cứ đến Trữ Tú hỏi bổn cung.",
+     "ngot"
+    ],
+    [
+     "dao",
+     "Còn Vĩnh Thọ ấy à… ngay cả cái ghế cũng không giữ nổi.",
+     "mia"
+    ],
+    [
+     "dan",
+     "Kiệu Vương Quý phi vừa dừng ngay sau lưng.",
+     "ke"
+    ],
+    [
+     "vqp",
+     "Dao tần dạy dỗ tân nhân… từ khi nào *thay *được Hoàng hậu? *Quỳ *xuống.",
+     "lanh"
+    ],
+    [
+     "dao",
+     "Tần thiếp lỡ lời. Xin nương nương bớt giận.",
+     "so"
+    ],
+    [
+     "vqp",
+     "Quỳ đến khi tuyết ngập gối… rồi hẵng *đứng *dậy.",
+     "lanh"
+    ],
+    [
+     "vqp",
+     "Lục Thường tại. Ban nãy ở Khôn Ninh… ngươi nhìn gì *mãi vậy?",
+     "lanh"
+    ],
+    [
+     "van",
+     "Bẩm nương nương, tần thiếp chỉ nhìn tuyết. Năm nay tuyết rơi sớm.",
+     "lanh"
+    ],
+    [
+     "vqp",
+     "Biết giữ miệng… thì *sống *lâu. Bổn cung nhớ ngươi rồi.",
+     "mia"
+    ],
+    [
+     "ham",
+     "Tỷ ơi, Quý phi nhớ mặt tỷ rồi. Là phúc… hay là họa?",
+     "so"
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "ten": "Bát yến",
+   "loi": [
+    [
+     "dan",
+     "Canh hai, Dực Khôn cung lạnh như hầm băng. Tam a ca ho suốt từ chập tối.",
+     "sau"
+    ],
+    [
+     "tqp",
+     "Mẫn Nhi! Than đâu? Ngươi đi Nội Vụ Phủ cả buổi mà về tay không?",
+     "quat"
+    ],
+    [
+     "manhi",
+     "Nô tỳ đáng chết. Tiền quản sự nói, lệnh trên chỉ cấp chừng ấy.",
+     "khoc"
+    ],
+    [
+     "dao",
+     "Tỷ tỷ, sáng nay muội cũng bị Vĩnh Thọ bắt quỳ trong tuyết. Hôm nay cắt than, mai còn cắt gì nữa?",
+     "ngot"
+    ],
+    [
+     "dan",
+     "Hồng Lăng bưng lên một bát yến sào, nói là phần lệ Nội Vụ Phủ vừa đưa sang. Mẫn Nhi rút trâm bạc thử trước như mọi khi.",
+     "ke"
+    ],
+    [
+     "manhi",
+     "Nương nương đừng ăn! Trâm bạc *đen *rồi!",
+     "khoc"
+    ],
+    [
+     "tqp",
+     "Cắt than chưa đủ, giờ còn muốn lấy mạng ta! Sáng mai, bổn cung tự mình đến Vĩnh Thọ hỏi tội!",
+     "quat"
+    ],
+    [
+     "dan",
+     "Cùng lúc ấy, sau tấm rèm, Hồng Lăng nhận một túi bạc nặng… từ tay Bích Hà, cung nữ của Dao tần.",
+     "thi"
+    ],
+    [
+     "bichha",
+     "Việc đêm nay làm gọn lắm. Chủ tử ta sẽ không quên ngươi.",
+     "thi"
+    ],
+    [
+     "honglang",
+     "Nô tỳ chỉ xin… nhớ lời hứa chuộc em gái nô tỳ.",
+     "so"
+    ],
+    [
+     "dan",
+     "Triệu Quý phi tin chắc Vĩnh Thọ vừa cắt than vừa hạ độc. Còn người đứng sau túi bạc… vẫn đang rót trà cho nàng.",
+     "kephim"
+    ]
+   ]
+  }
+ ],
+ "bo_giong": {
+  "nam": {
+   "dan": {
+    "ten": "Người kể",
+    "voice": "Thái Sơn"
+   },
+   "vqp": {
+    "ten": "Vương Quý phi",
+    "voice": "Thùy Dung",
+    "tempo": 0.84,
+    "nhiet": 0.85,
+    "gian": 0.5
+   },
+   "tqp": {
+    "ten": "Triệu Quý phi",
+    "voice": "Kim Thanh"
+   },
+   "hh": {
+    "ten": "Hoàng hậu",
+    "voice": "Thục Đoan",
+    "pitch": -1
+   },
+   "lan": {
+    "ten": "Lan phi",
+    "voice": "Mỹ Duyên",
+    "pitch": -1.5
+   },
+   "dao": {
+    "ten": "Dao tần",
+    "voice": "Kim Thanh",
+    "pitch": 2
+   },
+   "van": {
+    "ten": "Lục Thường tại",
+    "voice": "Mỹ Duyên"
+   },
+   "thamle": {
+    "ten": "Thẩm Lệ",
+    "voice": "Thục Đoan",
+    "pitch": 1.5
+   },
+   "phung": {
+    "ten": "Phùng công công",
+    "voice": "Đức Trí",
+    "pitch": 4
+   },
+   "giangphuc": {
+    "ten": "Giang Phúc",
+    "voice": "Thái Sơn",
+    "pitch": 3
+   },
+   "ht": {
+    "ten": "Hoàng thượng",
+    "voice": "Adam",
+    "pitch": -1
+   },
+   "badu": {
+    "ten": "Ba Đồ",
+    "voice": "Minh Triết",
+    "pitch": 3
+   },
+   "tienquansu": {
+    "ten": "Tiền quản sự",
+    "voice": "Adam",
+    "pitch": 2
+   },
+   "tieubao": {
+    "ten": "Tiểu Bảo",
+    "voice": "Đức Trí",
+    "pitch": 6
+   },
+   "thaihau": {
+    "ten": "Thái hậu",
+    "voice": "Thục Đoan",
+    "pitch": -3,
+    "tempo": 0.95
+   },
+   "khangmama": {
+    "ten": "Khang ma ma",
+    "voice": "Thùy Dung",
+    "pitch": -2.5
+   },
+   "atruc": {
+    "ten": "A Trúc",
+    "voice": "Mỹ Duyên",
+    "pitch": 2
+   },
+   "luu": {
+    "ten": "Lưu tần",
+    "voice": "Mỹ Duyên",
+    "pitch": 1
+   },
+   "nguyet": {
+    "ten": "Quách Thường tại",
+    "voice": "Kim Thanh",
+    "pitch": 3.5
+   },
+   "ma": {
+    "ten": "Mã Quý nhân",
+    "voice": "Thục Đoan",
+    "pitch": 3
+   },
+   "sat": {
+    "ten": "Hách Quý nhân",
+    "voice": "Kim Thanh",
+    "pitch": -1.5
+   },
+   "vuongphunhan": {
+    "ten": "Vương phu nhân",
+    "voice": "Thùy Dung",
+    "pitch": -1.5
+   },
+   "tieulotu": {
+    "ten": "Tiểu Lộ Tử",
+    "voice": "Minh Triết",
+    "pitch": 6
+   },
+   "chuthaiy": {
+    "ten": "Chu thái y",
+    "voice": "Minh Triết",
+    "pitch": -1
+   },
+   "dothaiy": {
+    "ten": "Đỗ thái y",
+    "voice": "Đức Trí"
+   },
+   "quocsu": {
+    "ten": "Vương Quốc sư",
+    "voice": "Thái Sơn",
+    "pitch": -3
+   },
+   "vuongtuong": {
+    "ten": "Vương Đại tướng quân",
+    "voice": "Minh Triết",
+    "pitch": -2
+   },
+   "dongngac": {
+    "ten": "Đổng Ngạc Thượng thư",
+    "voice": "Adam",
+    "pitch": -3
+   },
+   "honglang": {
+    "ten": "Hồng Lăng",
+    "voice": "Thùy Dung",
+    "pitch": 2.5
+   },
+   "thuy": {
+    "ten": "Hà Đáp ứng",
+    "voice": "Thục Đoan",
+    "pitch": 5
+   },
+   "ham": {
+    "ten": "Tô Thường tại",
+    "voice": "Thùy Dung",
+    "pitch": 1.5,
+    "tempo": 0.95
+   },
+   "xuandao": {
+    "ten": "Xuân Đào",
+    "voice": "Thục Đoan",
+    "pitch": 6
+   },
+   "quangia": {
+    "ten": "Vương quản gia",
+    "voice": "Đức Trí",
+    "pitch": -2
+   },
+   "thive": {
+    "ten": "Nạp Lan thị vệ",
+    "voice": "Minh Triết"
+   },
+   "manhi": {
+    "ten": "Mẫn Nhi",
+    "voice": "Mỹ Duyên",
+    "pitch": 3.5
+   },
+   "bichha": {
+    "ten": "Bích Hà",
+    "voice": "Thục Đoan",
+    "pitch": 2.5
+   },
+   "thuylieu": {
+    "ten": "Thúy Liễu",
+    "voice": "Mỹ Duyên",
+    "pitch": 4.5
+   }
+  }
+ },
+ "cam_xuc": {
+  "ke": {
+   "mo": "người kể phim: chậm, ngắt rõ",
+   "tempo": 0.93,
+   "gian": 1.55,
+   "vang": 0.07,
+   "lufs": -17
+  },
+  "lanh": {
+   "mo": "lạnh, chậm rãi",
+   "tempo": 0.95,
+   "gian": 1.4,
+   "vang": 0.1,
+   "lufs": -17
+  },
+  "mia": {
+   "mo": "mỉa, kéo dài",
+   "tempo": 0.92,
+   "gian": 1.6,
+   "vang": 0.1,
+   "lufs": -16
+  },
+  "quat": {
+   "mo": "quát: lên giọng, gắt",
+   "tempo": 1.02,
+   "pitch": 1.5,
+   "gian": 1.05,
+   "vang": 0.12,
+   "lufs": -14.5,
+   "gat": 1,
+   "nhiet": 1.0
+  },
+  "khoc": {
+   "mo": "nghẹn khóc: run giọng",
+   "tempo": 0.92,
+   "gian": 1.5,
+   "vang": 0.1,
+   "lufs": -16.5,
+   "run": 1
+  },
+  "thi": {
+   "mo": "thì thầm: nhỏ, hơi",
+   "tempo": 0.92,
+   "gian": 1.4,
+   "vang": 0.05,
+   "lufs": -18.5,
+   "hoi": 1
+  },
+  "xuong": {
+   "mo": "thái giám xướng: ngân dài, vang",
+   "tempo": 0.88,
+   "gian": 1.3,
+   "vang": 0.16,
+   "lufs": -16
+  },
+  "kephim": {
+   "mo": "giới thiệu phim: trầm, chậm, ngắt dài",
+   "tempo": 0.89,
+   "pitch": -1,
+   "gian": 1.8,
+   "vang": 0.12,
+   "lufs": -16.5
+  },
+  "sau": {
+   "mo": "sâu lắng: chậm, trầm, khoảng lặng dài",
+   "tempo": 0.87,
+   "pitch": -1,
+   "gian": 1.9,
+   "vang": 0.12,
+   "lufs": -17
+  },
+  "danh": {
+   "mo": "đanh đá: nhanh, cao, gắt, to",
+   "tempo": 1.05,
+   "pitch": 1.5,
+   "gian": 1.05,
+   "vang": 0.08,
+   "lufs": -14.5,
+   "gat": 1,
+   "nhiet": 1.0
+  },
+  "doa": {
+   "mo": "thì thầm đe dọa: chậm, trầm, sát tai",
+   "tempo": 0.88,
+   "pitch": -1.5,
+   "gian": 1.7,
+   "vang": 0.05,
+   "lufs": -17,
+   "hoi": 1
+  },
+  "ngot": {
+   "mo": "ngọt giả lả: mềm, kéo dài",
+   "tempo": 0.92,
+   "pitch": 1,
+   "gian": 1.5,
+   "vang": 0.08,
+   "lufs": -17
+  },
+  "so": {
+   "mo": "sợ hãi: run nhẹ, nhỏ",
+   "tempo": 0.95,
+   "gian": 1.4,
+   "vang": 0.08,
+   "lufs": -17,
+   "run": 1
+  }
+ }
+}

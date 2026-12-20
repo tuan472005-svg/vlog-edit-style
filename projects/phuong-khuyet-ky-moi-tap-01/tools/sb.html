@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phượng Khuyết Ký · Tập 1 · Storyboard</title>
+<meta name="claude:search" content="Storyboard của Tập 3 phim cung đấu hoạt hình dọc Phượng Khuyết Ký: ảnh từng shot, lời thoại có giờ, sticker, thẻ tên nhân vật, bảng giọng có nghe thử và bảng nhạc theo cảnh. Người xem duyệt kịch bản trước khi dựng bản cuối. Nền đỏ son và vàng như cung điện về đêm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#160909;--band:#3d0f0a;--card:#241110;--line:#4a2420;--ink:#f6ece0;--mute:#c9b3a3;--gold:#f2c14e;--red:#c0392b;--pink:#ff4f9a;--blue:#22c7f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px);color:var(--gold)}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--gold);margin-bottom:14px}
+h3{font-size:22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(180deg,#5b130d,#2a0a07);border-bottom:4px solid #d4a24c;padding:28px 0 26px}
+.sub{color:var(--mute);margin:8px 0 18px;font-size:17px}
+.hero{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hero img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:3px solid #d4a24c;display:block}
+.hero figure{margin:0}.hero figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:760px){.hero{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.so{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.so div{font-size:14px;color:var(--mute)}.so b{display:block;font:800 30px/1 "Baloo 2",sans-serif;color:var(--ink)}
+section{padding:34px 0 8px}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#141414;white-space:nowrap;overflow:hidden;padding:0 4px}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}.ticks i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.duyet{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.duyet li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:14px 16px}
+.duyet b{font-family:"Baloo 2";font-size:20px;color:var(--gold);margin-right:8px}
+.duyet .de{display:block;margin-top:6px;color:#141414;background:var(--gold);border-radius:8px;padding:6px 10px;font-weight:700}
+.vai{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vai article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.vai .g{color:var(--mute);font-size:14px}.vai q{font-size:14px;color:var(--ink)}
+.moi.them{background:#1f7a45;margin:0 6px}
+.moi{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+button.nghe{font:700 14px "Be Vietnam Pro";background:var(--gold);color:#141414;border:0;border-radius:99px;padding:0 14px;min-height:36px;cursor:pointer;align-self:flex-start}
+button.nghe:disabled{background:#4a3a30;color:#9a8878;cursor:default}
+button.nghe:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.nhac .bar div{color:#fff;font-weight:800;font-size:12px}
+.nhac table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.nhac td,.nhac th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.nhac th{color:var(--mute);font-weight:600;font-size:13px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+nav.scroll{display:flex;gap:6px;padding:10px 0;overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+@media(max-width:900px){nav.scroll{position:static}}
+.canh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.canh header{all:unset;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+.canh .meta{color:var(--mute);font-size:14px}
+.cl{display:inline-block;background:var(--blue);color:#141414;font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots img{flex:none;width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:2px solid #d4a24c;scroll-snap-align:start}
+.loi{margin-top:12px;display:grid;gap:8px}
+.l{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line)}
+.l .t{font-size:13px;color:var(--mute);padding-top:3px;font-variant-numeric:tabular-nums}
+.ai{display:inline-block;font-weight:800;font-size:13px;border-radius:99px;padding:1px 10px;margin-right:6px;background:#efe3d3;color:#141414}
+.ai.dan{background:#fff}.ai.vqp{background:#1f3f8f;color:#fff}.ai.ht{background:#e8b923}.ai.im{background:#3a2a26;color:var(--mute)}
+.chu{font-size:16px}.chu mark{background:none;color:var(--pink);font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.st{font:800 14px "Baloo 2";background:var(--gold);color:#141414;border:2px solid #141414;border-radius:10px;padding:2px 9px 0;box-shadow:3px 3px 0 #000}
+.tn{font-size:13px;font-weight:700;color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:2px 8px}
+.fx{font-size:13px;color:var(--blue)}
+.chg{margin:30px 0 6px;background:linear-gradient(90deg,#c0392b,#5b130d);border:3px solid var(--gold);border-radius:16px;padding:14px 18px}
+.chg b{display:block;font:800 28px/1.05 "Baloo 2";color:var(--gold)}.chg span{color:#ffe2a8;font-size:15px}
+.mach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.mach{grid-template-columns:1fr}}
+.mach article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mach h3{color:var(--gold);margin-bottom:10px;font-size:20px}
+.mach ol{margin:0;padding-left:20px;display:grid;gap:10px}.mach li{font-size:15px}.mach .kq{display:block;color:#9fe6b8;font-weight:700}
+.l{grid-template-columns:84px 46px minmax(0,1fr) auto !important}
+.l img{width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:2px solid #d4a24c}
+.l.kq{background:rgba(31,122,69,.18);border-radius:10px}
+.kqtag{display:inline-block;background:#1f7a45;color:#fff;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;margin-right:6px}
+@media(max-width:600px){.l{grid-template-columns:64px minmax(0,1fr) !important}.l img{width:64px;grid-row:span 3}.l .t{grid-column:2}}
+footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
+@media(max-width:600px){.l{grid-template-columns:44px minmax(0,1fr)}.l button{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Phượng Khuyết Ký · Tập 1: Chậu than</h1>
+  <p class="sub" id="sub">Storyboard · Tập 1 viết lại</p>
+  <div class="hero" id="hero"></div>
+  <div class="so" id="so"></div>
+</div></header>
+<main class="wrap">
+  <section><h2>Cấu trúc tập</h2><div class="bar" id="khuc"></div><div class="ticks" id="ticks"></div></section>
+  <section><h2>Mạch nhân quả của tập</h2><p class="sub">Đọc theo kiểu “vì bên trái → nên bên phải”. Đây là đúng những gì phim kể, theo thứ tự xem.</p><div class="mach" id="mach"></div></section>
+  <section><h2>Cần bạn duyệt trước khi dựng bản cuối</h2><ul class="duyet" id="duyet"></ul></section>
+  <section><h2>Nhân vật và giọng</h2><p class="sub">Mỗi vai kèm câu đầu tiên của vai trong tập. Vai cũ giữ nguyên giọng Tập 2; bốn vai mới (nhãn hồng) có nút ▶ Nghe thử. Toàn bộ thoại sẽ lồng sau khi bạn duyệt.</p><div class="vai" id="vai"></div></section>
+  <section class="nhac"><h2>Nhạc theo cảnh</h2><div class="bar" id="nbar"></div>
+    <div class="scroll"><table><thead><tr><th>Bắt đầu</th><th>Kiểu nhạc</th><th>Cảnh</th></tr></thead><tbody id="nhac"></tbody></table></div></section>
+  <section><h2>Kịch bản từng cảnh</h2><p class="sub">Ảnh là khung hình thật dựng từ sân khấu của game. Mỗi câu một ảnh. Giờ là ước tính, sẽ khớp lại theo giọng thật. Dòng nền xanh là câu chốt chương. Chữ hồng là chữ nhấn giọng.</p>
+    <nav class="scroll" id="nav"></nav><div id="canh"></div></section>
+</main>
+<footer class="wrap">Phượng Khuyết Ký · phim 90 tập · Tập 1 · bản viết lại cùng đạo diễn.</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nhan = (s) => esc(s).replace(/\*(\S+)/g, '<mark>$1</mark>');
+const MAU = {gaycan: '#d63031', hungtrang: '#b8860b', cang: '#e17055', trangnghiem: '#6c5ce7', bian: '#0984e3', utoi: '#2d3436', diunhe: '#00a884', treo: '#8e44ad', cu: '#a0785a'};
+const KMAU = ['#ff4f9a', '#e8c488', '#f2c14e', '#22c7f0', '#8b5cf6'];
+const nut = (k, am) => `<button class="nghe" data-k="${esc(k)}" ${am ? '' : 'disabled'}>${am ? '▶ Nghe' : 'Chưa lồng'}</button>`;
+
+$('sub').textContent = `Storyboard · Tập 1 viết lại · dài khoảng ${D.tong} theo ước tính (giọng thật ~7 phút) · 3 chương · giọng Nam cho mọi vai`;
+const capHero = ['Hook: ngọn đèn', 'Chương 1: kinh rơi', 'Chương 2: băng vỡ', 'Tô ho ra máu', 'Chương 3: Quốc sư', 'Sổ trắng của Phùng'];
+$('mach').innerHTML = D.mach.map((m) => `<article><h3>${esc(m.chuong)}</h3><ol>${m.buoc.map(([a, b]) => `<li>${esc(a)}<span class="kq">→ ${esc(b)}</span></li>`).join('')}</ol></article>`).join('');
+$('hero').innerHTML = D.hero.map((s, i) => `<figure><img src="img/${s}.jpg" alt="${capHero[i]}"><figcaption>${capHero[i]}</figcaption></figure>`).join('');
+const so = [[D.so.chuong, 'chương'], [D.so.canh, 'cảnh'], [D.so.cau, 'câu thoại'], [D.so.vai, 'vai có lời'], [D.so.the, 'thẻ tên'], [D.so.st, 'sticker'], [D.so.cung, 'băng thời gian']];
+$('so').innerHTML = so.map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('');
+$('khuc').innerHTML = D.khuc.map((k, i) => `<div style="width:${k.w}%;background:${KMAU[i]}" title="${esc(k.ten)}">${k.w > 6 ? esc(k.ten) : ''}</div>`).join('');
+$('ticks').innerHTML = D.khuc.map((k, i) => `<span><i style="background:${KMAU[i]}"></i>${esc(k.ten)} · từ ${k.a}</span>`).join('');
+$('duyet').innerHTML = D.duyet.map(([t, m, d], i) => `<li><b>${i + 1}. ${esc(t)}</b>${esc(m)}<span class="de">${esc(d)}</span></li>`).join('');
+$('vai').innerHTML = D.vai.map((v) => `<article><h3>${esc(v.ten)}${v.moi ? '<span class="moi">vai mới</span>' : ''}</h3>
+  <div class="g">${v.ai === 'dan' ? 'Người kể · ' : ''}${esc(v.giong)} · ${v.n} câu</div><q>${nhan(v.chu)}</q>${nut(v.k, v.am)}</article>`).join('');
+$('nbar').innerHTML = D.nhac.map((n) => `<div style="width:${n.w}%;background:${MAU[n.kieu]}" title="${esc(n.ten)}"></div>`).join('');
+$('nhac').innerHTML = D.nhac.map((n) => `<tr><td>${n.a}</td><td><span class="dot" style="background:${MAU[n.kieu]}"></span>${esc(n.ten)}</td><td>${esc(n.ghi)}</td></tr>`).join('');
+$('nav').innerHTML = D.canh.map((c) => `<a href="#${c.id}">${c.id} · ${esc(c.ten)}</a>`).join('');
+$('canh').innerHTML = D.canh.map((c) => `${c.chuong ? `<div class="chg"><b>CHƯƠNG ${c.chuong.so} · ${esc(c.chuong.ten)}</b><span>${esc(c.chuong.phu)}</span></div>` : ''}<article class="canh" id="${c.id}"><header><h3>${c.id} · ${esc(c.ten)}</h3>
+  <span class="meta">${c.a}–${c.b} · ${c.dai} giây · ${esc(c.luot)}</span>${c.loi.filter((x) => x.cung).map((x) => `<span class="cl">${esc(x.cung)}</span>`).join('')}</header>
+  <div class="loi">${c.loi.map((x) => `<div class="l${x.kq ? ' kq' : ''}"><img loading="lazy" src="img/${x.k}.jpg" alt="Khung hình câu ${x.k}"><span class="t">${x.t}</span><div>
+    ${x.kq ? '<span class="kqtag">chốt chương</span>' : ''}<span class="ai ${x.ai === '_' ? 'im' : esc(x.ai)}">${esc(x.ten)}</span>${x.them ? '<span class="moi them">mới thêm</span>' : ''}<span class="chu">${x.chu ? nhan(x.chu) : '<i style="color:var(--mute)">(không lời — chỉ hình và sticker)</i>'}</span>
+    ${x.st.length || x.the.length || x.sfx.length ? `<div class="tags">${x.the.map((t) => `<span class="tn">🏷️ ${esc(t)}</span>`).join('')}${x.st.map((t) => `<span class="st">${esc(t)}</span>`).join('')}${x.sfx.map((t) => `<span class="fx">🔊 ${esc(t)}</span>`).join('')}</div>` : ''}
+  </div>${x.am ? nut(x.k, true) : '<span></span>'}</div>`).join('')}</div></article>`).join('');
+
+const au = new Audio();
+let dang = null;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.nghe'); if (!b || b.disabled) return;
+  if (dang === b && !au.paused) { au.pause(); b.textContent = '▶ Nghe'; return; }
+  if (dang) dang.textContent = '▶ Nghe';
+  dang = b; au.src = `a/${b.dataset.k}.mp3`; b.textContent = '⏸ Dừng';
+  au.play().catch(() => { b.textContent = '▶ Nghe'; });
+});
+au.addEventListener('ended', () => { if (dang) dang.textContent = '▶ Nghe'; });
+addEventListener('claude:export', (e) => e.detail.setRows('#canh', D.canh.flatMap((c) => c.loi.map((x) => ({'Cảnh': `${c.id} · ${c.ten}`, 'Giờ': x.t, 'Vai': x.ten, 'Lời': x.chu.replace(/\*/g, ''), 'Sticker': x.st.join(' | '), 'Thẻ tên': x.the.join(' | '), 'SFX': x.sfx.join(', '), 'Chốt chương': x.kq ? 'có' : ''})))));
+}
+</script>
+</body>
+</html>
