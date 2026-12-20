@@ -17,7 +17,8 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
 - **Bí mật của GM** trong game không bao giờ lộ trong video; chỉ được gợi mơ hồ ("có kẻ mượn danh nàng", "bạn hay thù?").
   - Ví dụ Tập 1: Thái hậu + Hoàng thượng gây vô sinh bằng trà Tuyết Sơn; Dao tần mua chuộc Tiền quản sự cắt than; Hoàng hậu gài bẫy chậu than.
 - Không nhân bản giọng diễn viên lồng tiếng có thật.
-- Độ dài: **4–6 phút đều được**, Tập 1 ~5:00. YouTube Shorts tối đa 3 phút → trên YouTube đăng video thường.
+- Độ dài: Tập 1 ~5:00. **Từ Tập 2 người dùng muốn dài hơn: ~9–10 phút** (chọn ngày 20/12/2026), cắt ít, mỗi lượt đủ keytext, vai phụ nào cũng có ít nhất một câu tự nói để khán giả hiểu tính cách. YouTube Shorts tối đa 3 phút → trên YouTube đăng video thường.
+- Người dùng có thể tự đặt nội dung hook (Tập 2: "Quý phi dám thăng vị, giáng cả chủ vị — hoang đường — Lục Tiểu Vân lâm nguy") và bảo "xuất final luôn" → coi là duyệt; điểm chưa trả lời làm theo đề xuất trong storyboard và nói rõ khi giao.
 - Nói "đã tạo/cập nhật artifact", không nói "published".
 
 ## 1. Lấy dữ liệu tập từ game
@@ -37,7 +38,8 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
 
 ## 2. Kịch bản (`kichban.json`)
 - Cấu trúc đã duyệt:
-  1. **Hook** 5–8 s: tua nhanh khoảnh khắc mạnh nhất, kèm câu hỏi treo.
+  1. **Hook** 5–12 s: tua nhanh khoảnh khắc mạnh nhất, kèm câu hỏi treo. Mẫu Tập 2: lời Quý phi (rút từ lời người chơi) → người kể bình ("Hoang đường!") → người kể báo nữ chính lâm nguy, máy quay + vòng sáng vào đúng người được nhắc (`nhin`).
+  1b. **Tập trước** (từ Tập 2): 4 câu người kể, hình hồi tưởng ngả nâu (sepia), rồi thẻ tên tập (vd. "MƯỢN DANH 🖋️"). Không giới thiệu lại cả dàn nhân vật; mỗi người có thẻ tên + vòng sáng ở lần đầu xuất hiện.
   2. **Intro phim**: bản đồ Tử Cấm Thành → "Triều Đại Khải · Cảnh Hòa năm thứ 5" → thẻ tên phim "PHƯỢNG KHUYẾT KÝ · 90 TẬP · TẬP N" → zoom từng nhân vật (thẻ tên + trống), nữ chính có sticker "⭐ NỮ CHÍNH".
      - Tập 1: giới thiệu cả 14 người.
      - Tập sau: đề xuất intro ngắn (tên phim + "Tập trước…" + chỉ giới thiệu nhân vật mới hoặc nhân vật chính của tập), **hỏi người dùng trước**.
@@ -143,6 +145,12 @@ Phong cách chữ/âm thanh chung (sticker Baloo 2, karaoke Montserrat, chống 
   - `node stills.mjs <khung…>` → ghép contact sheet, soát sticker đè mặt, thẻ chồng nhau, người chụm.
   - `W(...)` tìm chữ theo tiền tố có dấu, sai chữ là rơi về đầu câu → thẻ hiện sớm.
 - Render: `npx remotion render … --concurrency=4` (máy 4 nhân, đặt cao hơn sẽ lỗi), khoảng 30 phút cho 5 phút video.
+- **Từ Tập 2 dựng bằng đạo diễn tự động** (`projects/phuong-khuyet-ky-tap-2/`): chỉ viết `kichban_nguon.py` (câu `[vai, lời, cảm, {n, b, k, tag, sfx, nghi, cung, z, nhin}]`), chạy nó ra `kichban.json` + `src/canh.json`; `src/daodien.ts` tự sinh shot, máy quay theo người nói, thẻ tên 2 ô, sticker né thẻ/băng, SFX.
+  - `nhin: 'van'` ở câu người kể: máy quay nhìn vào nhân vật đó + vòng sáng.
+  - `DOI_VT` trong `kichban_nguon.py`: dịch một nhân vật sang ô khác khi bị người đứng trước che hết (Tập 2: nữ chính quỳ `giua-3` ngay sau Quý phi `truoc-giua` ở lượt 35–36 → dời `giua-4`).
+  - Thêm/bớt câu làm lệch khoá `S{n}_{j}` → `python3 tools/doi_khoa.py <kichban_cũ> <kichban_mới> <giọng_cũ> <giọng_mới>` chép giọng đã lồng sang khoá mới, in danh sách câu cần lồng; nhớ sửa mốc `T:Sx_y` trong `nhac.json`.
+  - Lồng riêng vài câu: `CHI_DUNG=1 … long_tieng.py kichban.json <thư_mục> S1_0,S4_2` (chỉ lồng đúng danh sách, giữ câu cũ).
+  - Ước tính độ dài trước khi lồng: `tools/loi_uoc.py` (Quý phi 2,9 chữ/giây, vai khác 3,25) + `tools/moc2.py` → `out/moc.json`; storyboard: `tools/lam_sb2.py`.
 
 ## 6. Âm thanh & master
 - SFX:
