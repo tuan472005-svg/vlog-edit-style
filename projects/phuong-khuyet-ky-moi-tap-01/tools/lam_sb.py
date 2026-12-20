@@ -78,7 +78,7 @@ for c in canh:
             g = G.get(x['ai'], {})
             p = g.get('pitch');
             vai[x['ai']] = {'ai': x['ai'], 'ten': x['ten'], 'giong': g.get('voice', '') + (f" ({'+' if p > 0 else ''}{p:g} nửa cung)" if p else ''), 'k': x['k'], 'chu': x['chu'], 'am': x['am'],
-                            'moi': x['ai'] in {'manhi', 'bichha', 'thuylieu'}}
+                            'moi': x['ai'] in {'manhi', 'bichha'}}
 so_cau = {}
 for c in canh:
     for x in c['loi']:

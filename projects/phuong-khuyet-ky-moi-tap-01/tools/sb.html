@@ -91,7 +91,7 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
   <section><h2>Cấu trúc tập</h2><div class="bar" id="khuc"></div><div class="ticks" id="ticks"></div></section>
   <section><h2>Mạch nhân quả của tập</h2><p class="sub">Đọc theo kiểu “vì bên trái → nên bên phải”. Đây là đúng những gì phim kể, theo thứ tự xem.</p><div class="mach" id="mach"></div></section>
   <section><h2>Cần bạn duyệt trước khi dựng bản cuối</h2><ul class="duyet" id="duyet"></ul></section>
-  <section><h2>Nhân vật và giọng</h2><p class="sub">Mỗi vai kèm câu đầu tiên của vai trong tập. Vai cũ giữ nguyên giọng Tập 2; bốn vai mới (nhãn hồng) có nút ▶ Nghe thử. Toàn bộ thoại sẽ lồng sau khi bạn duyệt.</p><div class="vai" id="vai"></div></section>
+  <section><h2>Nhân vật và giọng</h2><p class="sub">Mỗi vai kèm câu đầu tiên của vai trong tập. Vai cũ giữ giọng Nam như bản trước; hai vai mới có nhãn hồng. Máy đang lồng cả 81 câu, câu nào xong thì có nút ▶ Nghe.</p><div class="vai" id="vai"></div></section>
   <section class="nhac"><h2>Nhạc theo cảnh</h2><div class="bar" id="nbar"></div>
     <div class="scroll"><table><thead><tr><th>Bắt đầu</th><th>Kiểu nhạc</th><th>Cảnh</th></tr></thead><tbody id="nhac"></tbody></table></div></section>
   <section><h2>Kịch bản từng cảnh</h2><p class="sub">Ảnh là khung hình thật dựng từ sân khấu của game. Mỗi câu một ảnh. Giờ là ước tính, sẽ khớp lại theo giọng thật. Dòng nền xanh là câu chốt chương. Chữ hồng là chữ nhấn giọng.</p>
@@ -106,11 +106,11 @@ const $ = (i) => document.getElementById(i);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const nhan = (s) => esc(s).replace(/\*(\S+)/g, '<mark>$1</mark>');
 const MAU = {gaycan: '#d63031', hungtrang: '#b8860b', cang: '#e17055', trangnghiem: '#6c5ce7', bian: '#0984e3', utoi: '#2d3436', diunhe: '#00a884', treo: '#8e44ad', cu: '#a0785a'};
-const KMAU = ['#ff4f9a', '#e8c488', '#f2c14e', '#22c7f0', '#8b5cf6'];
+const KMAU = ['#ff4f9a', '#e8c488', '#f2c14e', '#22c7f0', '#8b5cf6', '#3be07a'];
 const nut = (k, am) => `<button class="nghe" data-k="${esc(k)}" ${am ? '' : 'disabled'}>${am ? '▶ Nghe' : 'Chưa lồng'}</button>`;
 
-$('sub').textContent = `Storyboard · Tập 1 viết lại · dài khoảng ${D.tong} theo ước tính (giọng thật ~7 phút) · 3 chương · giọng Nam cho mọi vai`;
-const capHero = ['Hook: ngọn đèn', 'Chương 1: kinh rơi', 'Chương 2: băng vỡ', 'Tô ho ra máu', 'Chương 3: Quốc sư', 'Sổ trắng của Phùng'];
+$('sub').textContent = `Storyboard · Tập 1 viết lại · dài khoảng ${D.tong} theo ước tính · 3 chương · giọng Nam cho mọi vai`;
+const capHero = ['Hook: “Thì sao?”', 'Chương 1: Hách được lật thẻ', 'Chương 2: vệt tro', 'Hai Quý phi cãi ghế', 'Chương 3: giữ miệng', 'Trâm bạc hóa đen'];
 $('mach').innerHTML = D.mach.map((m) => `<article><h3>${esc(m.chuong)}</h3><ol>${m.buoc.map(([a, b]) => `<li>${esc(a)}<span class="kq">→ ${esc(b)}</span></li>`).join('')}</ol></article>`).join('');
 $('hero').innerHTML = D.hero.map((s, i) => `<figure><img src="img/${s}.jpg" alt="${capHero[i]}"><figcaption>${capHero[i]}</figcaption></figure>`).join('');
 const so = [[D.so.chuong, 'chương'], [D.so.canh, 'cảnh'], [D.so.cau, 'câu thoại'], [D.so.vai, 'vai có lời'], [D.so.the, 'thẻ tên'], [D.so.st, 'sticker'], [D.so.cung, 'băng thời gian']];
