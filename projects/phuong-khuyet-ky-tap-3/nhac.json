@@ -1,0 +1,20 @@
+[
+ {"tu": "0", "kieu": "gaycan", "ghi": "Hook: ngọn đèn Hàm Phúc, nắm tuyết, Thái hậu triệu một mình"},
+ {"tu": "T:S2_0:-0.3", "kieu": "bian", "a": 0.7, "b": 0.9, "ghi": "Tập trước (hồi tưởng)"},
+ {"tu": "T:S3_0:-0.2", "kieu": "hungtrang", "ghi": "Tên tập + nhân vật tập này"},
+ {"tu": "T:S5_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Chương 1: ném tuyết trong vườn — chưa có chuyện"},
+ {"tu": "T:S5_3:-0.3", "kieu": "cang", "a": 0.3, "b": 0.9, "ghi": "Kinh rơi, Triệu Quý phi bắt quỳ, tát Mẫn Nhi, Tô tới — căng dần"},
+ {"tu": "T:S6_7:-0.3", "kieu": "trangnghiem", "ghi": "Khẩu dụ của Hoàng thượng + kết quả"},
+ {"tu": "T:S7_0:-0.3", "kieu": "utoi", "a": 0.4, "b": 0.8, "ghi": "Trước đó ít phút: khói hương ở Hàm Phúc"},
+ {"tu": "T:S8_0:-0.3", "kieu": "bian", "a": 0.5, "b": 0.8, "ghi": "Chương 2: hồ sen, áo choàng, lá thư"},
+ {"tu": "T:S8_4:-0.3", "kieu": "gaycan", "ghi": "Băng vỡ, Xuân Đào rơi xuống hồ"},
+ {"tu": "T:S9_1:-0.3", "kieu": "trangnghiem", "ghi": "Hoàng thượng giá đáo, xử Quách Thường tại"},
+ {"tu": "T:S10_0:-0.3", "kieu": "diunhe", "ghi": "Tô Thường tại ho ra máu, ngọn đèn Hàm Phúc"},
+ {"tu": "T:S11_0:-0.3", "kieu": "utoi", "a": 0.4, "b": 0.7, "ghi": "Từ Ninh: Hoàng hậu trình lời khai"},
+ {"tu": "T:S12_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Chương 3: Quốc sư quỳ trong tuyết"},
+ {"tu": "T:S12_3:-0.3", "kieu": "cang", "a": 0.3, "b": 0.7, "ghi": "Phùng khám hộp áo bông, đòi ghi lời"},
+ {"tu": "T:S13_0:-0.3", "kieu": "trangnghiem", "ghi": "Thái hậu tới, mở sổ của Phùng"},
+ {"tu": "T:S13_7:-0.3", "kieu": "cang", "a": 0.5, "b": 0.9, "ghi": "Quý phi thỉnh an — Thái hậu gạt đi"},
+ {"tu": "T:S14_0:-0.3", "kieu": "bian", "a": 0.5, "b": 0.7, "ghi": "Dưỡng Tâm: đối chữ tấm thẻ giả"},
+ {"tu": "T:S15_0:-0.3", "kieu": "treo", "ghi": "Kết lửng: giờ Dậu, ngọn đèn"}
+]
