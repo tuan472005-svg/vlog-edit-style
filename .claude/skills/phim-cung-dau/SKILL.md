@@ -77,6 +77,43 @@ Người dùng ra lệnh: "làm lại từ đầu… tôi với bạn là đạo
 - Tránh từ máy đọc sai giọng Nam: "Câm mồm!" bị đọc thành "Cám ơn" → dùng "Ngươi câm miệng cho ta!". Câu cảm thán quá ngắn (≤2 chữ) dễ hỏng → kéo dài thành 4–5 chữ.
 
 ## 3. Giọng (đã duyệt: **giọng Nam cho mọi vai**)
+
+### 3a. Giọng v2 bốn tầng: mặc định từ Tập 2 (duyệt 20/12/2026)
+Góp ý sau Tập 1: "giọng quá yếu, lúc cao trào phải nhanh và gấp gáp hơn, SFX rõ hơn, giọng rõ hơn, lúc bình thường theo tâm trạng, nhớ là con người".
+- **Nguyên nhân đo được ở Tập 1:**
+  - câu quát 3,6 chữ/giây, chỉ to hơn câu thường 2,3 dB;
+  - mọi câu đều chờ 0,24 s mới đáp.
+- **Bốn tầng** (`cam` → tầng; bảng tầng nằm trong `tools/lam_sb.py` và `tools/do_tang.py`):
+
+  | Tầng | cam | Số đo Tập 2 |
+  |---|---|---|
+  | CAO | `het`, `khocgap`, `quat`, `danh` | 4,5 chữ/giây, −12,7 LUFS |
+  | GẤP | `gap`, `kegap`, `lanhgap` | 3,8 chữ/giây, −14,3 LUFS |
+  | BÌNH | các cam còn lại | 3,15 chữ/giây, −16,9 LUFS |
+  | TRẦM | `thi`, `sau`, `buon`, `so`, `khoc`, `doa` | 3,05 chữ/giây, −17 LUFS |
+
+- **Preset (trong `tapNN.py`):**
+  - `het`: tempo 1,25, pitch +2, lufs −12,5, `gat` + `hot`.
+  - `gap`: tempo 1,2. `kegap`: tempo 1,12. `lanhgap` (Quý phi): tempo 1,08, `hot`.
+  - Mọi cam: `vang` ×0,7.
+  - `hot` thêm EQ 1,8 kHz, nén 4,5:1 và `asoftclip` (trong `long_tieng.py`), cho giọng gắt có lực.
+- **Nhịp (`rut_nhip.py`):**
+  - Mục tiêu tốc độ: het 4,5, gap 4,2, kegap 4,0, lanhgap 3,7; Quý phi: het 3,9, lanhgap 3,55.
+  - Câu GẤP: trần ×1,35 (Quý phi ×1,3), nén lặng trong câu còn 0,28 s.
+- **Chen lời:** câu GẤP nối câu trước của cùng cảnh với `nghi −0,18`, tức chờ 0,06 s. Sau cú tát thì `nghi 0,55`.
+- **Vương Quý phi:** chậm hơn Triệu Quý phi một bậc. Người hét là kẻ yếu thế, Quý phi thắng bằng sự lạnh (người dùng đã duyệt).
+- **Chữ rõ:** CHUOI dùng EQ +3,5 dB ở 3,2 kHz, −4 dB ở 250 Hz.
+- **Lồng lại khi Whisper nghe dưới 0,7:** dùng `SO_BAN=8 NGUONG=0.02`. Hook là cảnh tua trước thì **dùng lại đúng bản lồng của câu trong truyện** (hai câu cùng chữ).
+- **Storyboard luôn có mục "Giọng mới: nghe trước tiên":**
+  - Video xem thử `tools/xem2.sh public/a_mau_f`: hook + một cảnh cao trào đã lồng, câu chưa lồng thì im.
+  - Hai đoạn so sánh tập trước / tập này.
+  - Thẻ bốn tầng kèm số đo (`python3 tools/do_tang.py <dir>`).
+- **SFX v2:**
+  - `sfx_tat_manh` 1,0 + `sfx_impact` 0,55.
+  - `sfx_tram`: trâm bạc rơi.
+  - Tiếng nền theo shot (`amb` trong shot: `amb_gio` gió tuyết, `amb_lua` lửa than, CC0 FSD50K), mức 0,55 − 0,25 × nhường lời.
+  - Pop sticker 0,42.
+  - Không dùng tiếng ho: kho CC0 không có bản sạch; người dùng chọn bỏ.
 - Bộ `bo_giong.nam` (VieNeu-TTS preset), cao độ tính bằng semitone:
 
   | Vai | Giọng | Cao độ |
