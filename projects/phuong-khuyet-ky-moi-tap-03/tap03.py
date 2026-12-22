@@ -169,7 +169,7 @@ canh('S7', 'Tiểu Vân', 'hp_dem',
        'sfx': [('sfx_tat_manh', 'tát'), ('sfx_tat', 'vang')], 'nghi': 0.3}])
 canh('S8', 'Lan phi', 'dh_dem',
      ['dan', 'Diên Hy cung. Tố Cầm quỳ sụp trước mặt Lan phi.', 'ke', {'tag': ['lan', 'thanhdai']}],
-     ['tocam', 'Nương nương cứu với! Triệu Quý phi bắt chủ tử nhà nô tỳ quỳ ngoài tuyết!', 'khocgap', {'d': {'tocam': P(tt='khau-dau', bc='khoc')}}],
+     ['tocam', 'Nương nương cứu mạng! Triệu Quý phi bắt chủ tử nhà nô tỳ quỳ ngoài tuyết!', 'khocgap', {'d': {'tocam': P(tt='khau-dau', bc='khoc')}}],
      ['lan', 'Thanh Đại, cầm lệnh bài sang Dưỡng Tâm điện. Nói với Phùng công công, Diên Hy có chuyện, xin Hoàng thượng tới.', 'lanh',
       {'d': {'lan': P('chu-toa', 'dung', 'lanh'), 'thanhdai': P(tt='cui-dau', bc='so', cam='lenh-bai')}, 'k': [('🏃 ĐI MỜI HOÀNG THƯỢNG', X, 'lệnh')]}],
      ['lan', 'Lấy áo choàng. Bổn cung sang Hàm Phúc.', 'lanh', {'d': {'thanhdai': P('ngoai-phai', 'chay', 'so', -1, cam='lenh-bai')}, 'z': 1.08, 'nhin': 'lan'}],

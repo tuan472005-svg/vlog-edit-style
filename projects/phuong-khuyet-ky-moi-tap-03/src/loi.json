@@ -1,1 +1,8618 @@
-[{"ten": "S1_0", "canh": "S1", "ai": "tqp", "cam": "het", "chu": "Không nói thì là ăn cắp. Người đâu! Đánh chết cho ta!", "nhan": [8, 9], "dai": 3.792, "w": [["Không", 0.046], ["nói", 0.323], ["thì", 0.599], ["là", 0.876], ["ăn", 1.152], ["cắp.", 1.429], ["Người", 1.814], ["đâu!", 2.091], ["Đánh", 2.477], ["chết", 2.754], ["cho", 3.03], ["ta!", 3.307]], "uoc": true}, {"ten": "S1_1", "canh": "S1", "ai": "ham", "cam": "khocgap", "chu": "Nương nương tha mạng! Tần thiếp không ăn cắp!", "nhan": [], "dai": 2.869, "w": [["Nương", 0.046], ["nương", 0.324], ["tha", 0.602], ["mạng!", 0.88], ["Tần", 1.269], ["thiếp", 1.547], ["không", 1.825], ["ăn", 2.103], ["cắp!", 2.381]], "uoc": true}, {"ten": "S1_2", "canh": "S1", "ai": "dan", "cam": "kegap", "chu": "Canh ba, giữa trời tuyết. Chỉ vì nửa giỏ than… Hàm Phúc cung sắp có người mất mạng.", "nhan": [], "dai": 5.788, "w": [["Canh", 0.046], ["ba,", 0.335], ["giữa", 0.734], ["trời", 1.024], ["tuyết.", 1.312], ["Chỉ", 1.712], ["vì", 2.0], ["nửa", 2.29], ["giỏ", 2.578], ["than…", 2.867], ["Hàm", 3.266], ["Phúc", 3.556], ["cung", 3.845], ["sắp", 4.133], ["có", 4.422], ["người", 4.711], ["mất", 5.0], ["mạng.", 5.289]], "uoc": true}, {"ten": "S2_0", "canh": "S2", "ai": "dan", "cam": "kephim", "chu": "Tập trước. Vương Quý phi gạt tên hai tân nhân Lục, Tô vì không đáng. Ở Ngự Hoa Viên, Triệu Quý phi ban nhất tam mây, Lưu tần bị nhắm tới.", "nhan": [], "dai": 9.638, "w": [["Tập", 0.046], ["trước.", 0.331], ["Vương", 0.727], ["Quý", 1.012], ["phi", 1.296], ["gạt", 1.581], ["tên", 1.865], ["hai", 2.151], ["tân", 2.435], ["nhân", 2.72], ["Lục,", 3.004], ["Tô", 3.4], ["vì", 3.685], ["không", 3.969], ["đáng.", 4.254], ["Ở", 4.65], ["Ngự", 4.935], ["Hoa", 5.219], ["Viên,", 5.504], ["Triệu", 5.901], ["Quý", 6.185], ["phi", 6.47], ["ban", 6.754], ["nhất", 7.039], ["tam", 7.323], ["mây,", 7.608], ["Lưu", 8.004], ["tần", 8.288], ["bị", 8.573], ["nhắm", 8.857], ["tới.", 9.142]], "uoc": true}, {"ten": "S2_1", "canh": "S2", "ai": "dan", "cam": "kephim", "chu": "Lục Tiểu Vân mang hết phần than của mình sang Hàm Phúc. Trên đường về, nàng gặp một người lạ… và gọi người ấy là Cửu vương gia.", "nhan": [], "dai": 8.865, "w": [["Lục", 0.047], ["Tiểu", 0.342], ["Vân", 0.638], ["mang", 0.933], ["hết", 1.228], ["phần", 1.523], ["than", 1.818], ["của", 2.113], ["mình", 2.408], ["sang", 2.703], ["Hàm", 2.999], ["Phúc.", 3.294], ["Trên", 3.702], ["đường", 3.997], ["về,", 4.293], ["nàng", 4.702], ["gặp", 4.996], ["một", 5.291], ["người", 5.587], ["lạ…", 5.882], ["và", 6.291], ["gọi", 6.586], ["người", 6.881], ["ấy", 7.176], ["là", 7.471], ["Cửu", 7.767], ["vương", 8.062], ["gia.", 8.356]], "uoc": true}, {"ten": "S3_0", "canh": "S3", "ai": "dan", "cam": "kephim", "chu": "Phượng Khuyết Ký. Tập ba: Đêm tại Tử Cấm Thành.", "nhan": [], "dai": 3.177, "w": [["Phượng", 0.046], ["Khuyết", 0.327], ["Ký.", 0.608], ["Tập", 1.0], ["ba:", 1.281], ["Đêm", 1.561], ["tại", 1.842], ["Tử", 2.123], ["Cấm", 2.404], ["Thành.", 2.685]], "uoc": true}, {"ten": "S4_0", "canh": "S4", "ai": "dan", "cam": "kephim", "chu": "Trong tập này. Dao tần, Thác Bạt thị, mẹ của Nhị a ca, cùng phe ngoại tộc với Triệu Quý phi.", "nhan": [], "dai": 6.562, "w": [["Trong", 0.046], ["tập", 0.325], ["này.", 0.605], ["Dao", 0.994], ["tần,", 1.273], ["Thác", 1.663], ["Bạt", 1.942], ["thị,", 2.221], ["mẹ", 2.61], ["của", 2.89], ["Nhị", 3.169], ["a", 3.448], ["ca,", 3.728], ["cùng", 4.117], ["phe", 4.396], ["ngoại", 4.676], ["tộc", 4.955], ["với", 5.234], ["Triệu", 5.514], ["Quý", 5.793], ["phi.", 6.072]], "uoc": true}, {"ten": "S4_1", "canh": "S4", "ai": "dan", "cam": "kephim", "chu": "Và Quách Thường tại, tân nhân giọng hát hay, ở chung Chung Túy cung với Lưu tần.", "nhan": [], "dai": 5.331, "w": [["Và", 0.047], ["Quách", 0.332], ["Thường", 0.618], ["tại,", 0.902], ["tân", 1.3], ["nhân", 1.585], ["giọng", 1.87], ["hát", 2.155], ["hay,", 2.44], ["ở", 2.838], ["chung", 3.123], ["Chung", 3.407], ["Túy", 3.693], ["cung", 3.978], ["với", 4.264], ["Lưu", 4.548], ["tần.", 4.833]], "uoc": true}, {"ten": "S5_0", "canh": "S5", "ai": "dan", "cam": "kephim", "chu": "Chương một. Giỏ than.", "nhan": [], "dai": 1.331, "w": [["Chương", 0.042], ["một.", 0.289], ["Giỏ", 0.636], ["than.", 0.884]], "uoc": true}, {"ten": "S5_1", "canh": "S5", "ai": "dan", "cam": "ke", "chu": "Canh hai, Dực Khôn cung. Dao tần đội tuyết tới, Bích Hà cầm đèn theo sau.", "nhan": [], "dai": 5.023, "w": [["Canh", 0.046], ["hai,", 0.323], ["Dực", 0.71], ["Khôn", 0.988], ["cung.", 1.265], ["Dao", 1.652], ["tần", 1.929], ["đội", 2.207], ["tuyết", 2.485], ["tới,", 2.762], ["Bích", 3.149], ["Hà", 3.426], ["cầm", 3.704], ["đèn", 3.981], ["theo", 4.259], ["sau.", 4.537]], "uoc": true}, {"ten": "S5_2", "canh": "S5", "ai": "tqp", "cam": "mia", "chu": "Khuya thế này còn qua đây, chắc không phải để uống trà với bổn cung.", "nhan": [], "dai": 4.715, "w": [["Khuya", 0.048], ["thế", 0.337], ["này", 0.626], ["còn", 0.915], ["qua", 1.204], ["đây,", 1.494], ["chắc", 1.897], ["không", 2.187], ["phải", 2.476], ["để", 2.765], ["uống", 3.055], ["trà", 3.344], ["với", 3.633], ["bổn", 3.923], ["cung.", 4.212]], "uoc": true}, {"ten": "S5_3", "canh": "S5", "ai": "dao", "cam": "ngot", "chu": "Tỷ tỷ, Bích Hà vừa nghe cung nữ Hàm Phúc khoe. Tối nay Tô Thường tại bỗng dưng có cả chậu than tốt.", "nhan": [], "dai": 7.177, "w": [["Tỷ", 0.048], ["tỷ,", 0.339], ["Bích", 0.743], ["Hà", 1.034], ["vừa", 1.325], ["nghe", 1.616], ["cung", 1.906], ["nữ", 2.197], ["Hàm", 2.487], ["Phúc", 2.779], ["khoe.", 3.069], ["Tối", 3.474], ["nay", 3.765], ["Tô", 4.056], ["Thường", 4.346], ["tại", 4.637], ["bỗng", 4.927], ["dưng", 5.219], ["có", 5.509], ["cả", 5.8], ["chậu", 6.09], ["than", 6.381], ["tốt.", 6.672]], "uoc": true}, {"ten": "S5_4", "canh": "S5", "ai": "tqp", "cam": "lanh", "chu": "Than tốt? Nội Vụ Phủ nói than tốt đã chia hết về các cung lớn. Một Thường tại lấy đâu ra?", "nhan": [], "dai": 6.562, "w": [["Than", 0.047], ["tốt?", 0.336], ["Nội", 0.74], ["Vụ", 1.029], ["Phủ", 1.318], ["nói", 1.607], ["than", 1.896], ["tốt", 2.185], ["đã", 2.474], ["chia", 2.764], ["hết", 3.053], ["về", 3.342], ["các", 3.632], ["cung", 3.921], ["lớn.", 4.209], ["Một", 4.613], ["Thường", 4.902], ["tại", 5.191], ["lấy", 5.481], ["đâu", 5.77], ["ra?", 6.058]], "uoc": true}, {"ten": "S5_5", "canh": "S5", "ai": "dao", "cam": "mia", "chu": "Muội cũng thấy lạ. Sáng nay tỷ tỷ vừa lập uy ở Ngự Hoa Viên… tối đã có người dám ăn cắp ngay dưới mắt tỷ.", "nhan": [], "dai": 8.25, "w": [["Muội", 0.048], ["cũng", 0.347], ["thấy", 0.645], ["lạ.", 0.943], ["Sáng", 1.356], ["nay", 1.655], ["tỷ", 1.953], ["tỷ", 2.252], ["vừa", 2.549], ["lập", 2.848], ["uy", 3.146], ["ở", 3.445], ["Ngự", 3.743], ["Hoa", 4.041], ["Viên…", 4.34], ["tối", 4.753], ["đã", 5.052], ["có", 5.35], ["người", 5.648], ["dám", 5.946], ["ăn", 6.245], ["cắp", 6.543], ["ngay", 6.842], ["dưới", 7.14], ["mắt", 7.438], ["tỷ.", 7.736]], "uoc": true}, {"ten": "S5_6", "canh": "S5", "ai": "tqp", "cam": "quat", "chu": "Ba Đồ! Gọi người, theo bổn cung sang Hàm Phúc!", "nhan": [], "dai": 3.177, "w": [["Ba", 0.045], ["Đồ!", 0.316], ["Gọi", 0.694], ["người,", 0.965], ["theo", 1.344], ["bổn", 1.614], ["cung", 1.885], ["sang", 2.157], ["Hàm", 2.428], ["Phúc!", 2.698]], "uoc": true}, {"ten": "S5_7", "canh": "S5", "ai": "dan", "cam": "kephim", "chu": "Dao tần cúi đầu tiễn. Khóe môi nàng… khẽ cong lên.", "nhan": [], "dai": 3.635, "w": [["Dao", 0.045], ["tần", 0.333], ["cúi", 0.621], ["đầu", 0.908], ["tiễn.", 1.195], ["Khóe", 1.592], ["môi", 1.88], ["nàng…", 2.166], ["khẽ", 2.563], ["cong", 2.851], ["lên.", 3.138]], "uoc": true}, {"ten": "S6_0", "canh": "S6", "ai": "dan", "cam": "kegap", "chu": "Canh ba, Hàm Phúc cung. Tô Mặc Hàm vừa chợp mắt thì cửa bị đạp tung.", "nhan": [], "dai": 5.023, "w": [["Canh", 0.047], ["ba,", 0.331], ["Hàm", 0.726], ["Phúc", 1.01], ["cung.", 1.293], ["Tô", 1.689], ["Mặc", 1.973], ["Hàm", 2.257], ["vừa", 2.541], ["chợp", 2.824], ["mắt", 3.109], ["thì", 3.392], ["cửa", 3.676], ["bị", 3.959], ["đạp", 4.244], ["tung.", 4.528]], "uoc": true}, {"ten": "S6_1", "canh": "S6", "ai": "badu", "cam": "quat", "chu": "Triệu Quý phi giá đáo! Tất cả ra quỳ!", "nhan": [], "dai": 2.869, "w": [["Triệu", 0.046], ["Quý", 0.324], ["phi", 0.602], ["giá", 0.88], ["đáo!", 1.159], ["Tất", 1.547], ["cả", 1.825], ["ra", 2.103], ["quỳ!", 2.381]], "uoc": true}, {"ten": "S6_2", "canh": "S6", "ai": "ham", "cam": "so", "chu": "Tần thiếp thỉnh an Quý phi nương nương. Đêm khuya thế này…", "nhan": [], "dai": 3.942, "w": [["Tần", 0.047], ["thiếp", 0.344], ["thỉnh", 0.642], ["an", 0.939], ["Quý", 1.237], ["phi", 1.534], ["nương", 1.832], ["nương.", 2.129], ["Đêm", 2.539], ["khuya", 2.837], ["thế", 3.134], ["này…", 3.432]], "uoc": true}, {"ten": "S6_3", "canh": "S6", "ai": "tqp", "cam": "lanh", "chu": "Có người báo Hàm Phúc ăn cắp than. Lục soát cho ta!", "nhan": [], "dai": 3.792, "w": [["Có", 0.047], ["người", 0.332], ["báo", 0.617], ["Hàm", 0.902], ["Phúc", 1.187], ["ăn", 1.472], ["cắp", 1.757], ["than.", 2.042], ["Lục", 2.439], ["soát", 2.725], ["cho", 3.009], ["ta!", 3.295]], "uoc": true}, {"ten": "S6_4", "canh": "S6", "ai": "dan", "cam": "kegap", "chu": "Rương bị lật, chăn đệm bị quăng ra tuyết. Tô Mặc Hàm gào khóc giữa đêm.", "nhan": [], "dai": 5.023, "w": [["Rương", 0.047], ["bị", 0.331], ["lật,", 0.614], ["chăn", 1.01], ["đệm", 1.293], ["bị", 1.578], ["quăng", 1.861], ["ra", 2.145], ["tuyết.", 2.429], ["Tô", 2.824], ["Mặc", 3.109], ["Hàm", 3.392], ["gào", 3.676], ["khóc", 3.959], ["giữa", 4.244], ["đêm.", 4.528]], "uoc": true}, {"ten": "S6_5", "canh": "S6", "ai": "ham", "cam": "khocgap", "chu": "Nương nương, đó là đồ hồi môn của tần thiếp! Xin đừng đập!", "nhan": [], "dai": 4.1, "w": [["Nương", 0.046], ["nương,", 0.325], ["đó", 0.714], ["là", 0.993], ["đồ", 1.271], ["hồi", 1.55], ["môn", 1.828], ["của", 2.107], ["tần", 2.386], ["thiếp!", 2.665], ["Xin", 3.053], ["đừng", 3.332], ["đập!", 3.611]], "uoc": true}, {"ten": "S6_6", "canh": "S6", "ai": "badu", "cam": "gap", "chu": "Bẩm nương nương, tìm được rồi! Nửa giỏ than bạc, giấu dưới gầm giường!", "nhan": [], "dai": 4.408, "w": [["Bẩm", 0.045], ["nương", 0.319], ["nương,", 0.592], ["tìm", 0.974], ["được", 1.247], ["rồi!", 1.521], ["Nửa", 1.903], ["giỏ", 2.176], ["than", 2.45], ["bạc,", 2.724], ["giấu", 3.105], ["dưới", 3.379], ["gầm", 3.652], ["giường!", 3.926]], "uoc": true}, {"ten": "S6_7", "canh": "S6", "ai": "tqp", "cam": "mia", "chu": "Than bạc. Đến bổn cung cũng chỉ được chia vừa đủ. Một Thường tại như ngươi… lấy ở đâu ra?", "nhan": [], "dai": 6.404, "w": [["Than", 0.046], ["bạc.", 0.337], ["Đến", 0.739], ["bổn", 1.03], ["cung", 1.32], ["cũng", 1.61], ["chỉ", 1.901], ["được", 2.192], ["chia", 2.483], ["vừa", 2.773], ["đủ.", 3.064], ["Một", 3.466], ["Thường", 3.756], ["tại", 4.047], ["như", 4.338], ["ngươi…", 4.628], ["lấy", 5.03], ["ở", 5.321], ["đâu", 5.611], ["ra?", 5.902]], "uoc": true}, {"ten": "S6_8", "canh": "S6", "ai": "ham", "cam": "khoc", "chu": "Là… là có người cho tần thiếp…", "nhan": [], "dai": 2.554, "w": [["Là…", 0.046], ["là", 0.467], ["có", 0.781], ["người", 1.093], ["cho", 1.406], ["tần", 1.719], ["thiếp…", 2.031]], "uoc": true}, {"ten": "S6_9", "canh": "S6", "ai": "tqp", "cam": "quat", "chu": "Ai cho? Nói!", "nhan": [], "dai": 1.023, "w": [["Ai", 0.04], ["cho?", 0.271], ["Nói!", 0.597]], "uoc": true}, {"ten": "S6_10", "canh": "S6", "ai": "ham", "cam": "khoc", "chu": "Tần thiếp… không thể nói.", "nhan": [], "dai": 1.788, "w": [["Tần", 0.044], ["thiếp…", 0.331], ["không", 0.722], ["thể", 1.01], ["nói.", 1.297]], "uoc": true}, {"ten": "S6_11", "canh": "S6", "ai": "tqp", "cam": "het", "chu": "Không nói thì là ăn cắp. Người đâu! Đánh chết cho ta!", "nhan": [8, 9], "dai": 3.792, "w": [["Không", 0.046], ["nói", 0.323], ["thì", 0.599], ["là", 0.876], ["ăn", 1.152], ["cắp.", 1.429], ["Người", 1.814], ["đâu!", 2.091], ["Đánh", 2.477], ["chết", 2.754], ["cho", 3.03], ["ta!", 3.307]], "uoc": true}, {"ten": "S7_0", "canh": "S7", "ai": "dan", "cam": "kephim", "chu": "Chương hai. Quỳ trên tuyết.", "nhan": [], "dai": 1.638, "w": [["Chương", 0.043], ["hai.", 0.301], ["Quỳ", 0.662], ["trên", 0.92], ["tuyết.", 1.177]], "uoc": true}, {"ten": "S7_1", "canh": "S7", "ai": "dan", "cam": "kegap", "chu": "Tiếng khóc vọng sang tận Diên Hy. Lục Tiểu Vân khoác vội áo, chạy sang.", "nhan": [], "dai": 4.715, "w": [["Tiếng", 0.046], ["khóc", 0.328], ["vọng", 0.611], ["sang", 0.893], ["tận", 1.175], ["Diên", 1.458], ["Hy.", 1.74], ["Lục", 2.135], ["Tiểu", 2.417], ["Vân", 2.699], ["khoác", 2.981], ["vội", 3.263], ["áo,", 3.545], ["chạy", 3.94], ["sang.", 4.222]], "uoc": true}, {"ten": "S7_2", "canh": "S7", "ai": "van", "cam": "gap", "chu": "Dừng tay! Than đó là của ta! Là ta mang sang cho tỷ ấy!", "nhan": [], "dai": 4.408, "w": [["Dừng", 0.046], ["tay!", 0.327], ["Than", 0.718], ["đó", 0.999], ["là", 1.279], ["của", 1.561], ["ta!", 1.841], ["Là", 2.232], ["ta", 2.513], ["mang", 2.794], ["sang", 3.074], ["cho", 3.355], ["tỷ", 3.635], ["ấy!", 3.917]], "uoc": true}, {"ten": "S7_3", "canh": "S7", "ai": "tqp", "cam": "mia", "chu": "Của ngươi? Ngươi là ai mà dám xông vào đây quát với bổn cung?", "nhan": [], "dai": 4.408, "w": [["Của", 0.047], ["ngươi?", 0.335], ["Ngươi", 0.737], ["là", 1.025], ["ai", 1.313], ["mà", 1.602], ["dám", 1.89], ["xông", 2.178], ["vào", 2.466], ["đây", 2.754], ["quát", 3.042], ["với", 3.329], ["bổn", 3.617], ["cung?", 3.906]], "uoc": true}, {"ten": "S7_4", "canh": "S7", "ai": "dan", "cam": "ke", "chu": "Tố Cầm kéo áo chủ. Lúc ấy Tiểu Vân mới nhớ ra… nàng chưa hành lễ.", "nhan": [], "dai": 5.173, "w": [["Tố", 0.047], ["Cầm", 0.34], ["kéo", 0.633], ["áo", 0.926], ["chủ.", 1.219], ["Lúc", 1.625], ["ấy", 1.918], ["Tiểu", 2.211], ["Vân", 2.504], ["mới", 2.797], ["nhớ", 3.09], ["ra…", 3.383], ["nàng", 3.788], ["chưa", 4.081], ["hành", 4.375], ["lễ.", 4.668]], "uoc": true}, {"ten": "S7_5", "canh": "S7", "ai": "van", "cam": "so", "chu": "Tần thiếp là Lục Thường tại… thỉnh an Quý phi nương nương.", "nhan": [], "dai": 3.942, "w": [["Tần", 0.047], ["thiếp", 0.344], ["là", 0.642], ["Lục", 0.939], ["Thường", 1.237], ["tại…", 1.534], ["thỉnh", 1.945], ["an", 2.242], ["Quý", 2.539], ["phi", 2.837], ["nương", 3.134], ["nương.", 3.432]], "uoc": true}, {"ten": "S7_6", "canh": "S7", "ai": "tqp", "cam": "lanh", "chu": "Muộn rồi. Thấy Quý phi không quỳ, còn dám lớn tiếng. Diên Hy dạy quy củ như vậy sao?", "nhan": [], "dai": 5.946, "w": [["Muộn", 0.046], ["rồi.", 0.328], ["Thấy", 0.721], ["Quý", 1.003], ["phi", 1.285], ["không", 1.566], ["quỳ,", 1.848], ["còn", 2.241], ["dám", 2.523], ["lớn", 2.806], ["tiếng.", 3.088], ["Diên", 3.48], ["Hy", 3.762], ["dạy", 4.044], ["quy", 4.326], ["củ", 4.608], ["như", 4.89], ["vậy", 5.171], ["sao?", 5.453]], "uoc": true}, {"ten": "S7_7", "canh": "S7", "ai": "tqp", "cam": "het", "chu": "Vả miệng hai mươi cái! Xong thì cả hai quỳ ngoài tuyết cho ta!", "nhan": [], "dai": 4.408, "w": [["Vả", 0.047], ["miệng", 0.335], ["hai", 0.623], ["mươi", 0.911], ["cái!", 1.199], ["Xong", 1.602], ["thì", 1.89], ["cả", 2.178], ["hai", 2.466], ["quỳ", 2.754], ["ngoài", 3.042], ["tuyết", 3.329], ["cho", 3.617], ["ta!", 3.906]], "uoc": true}, {"ten": "S7_8", "canh": "S7", "ai": "dan", "cam": "kegap", "chu": "Tiếng tát vang lên giữa đêm tuyết. Tố Cầm vụt chạy ra cửa.", "nhan": [], "dai": 4.1, "w": [["Tiếng", 0.047], ["tát", 0.334], ["vang", 0.621], ["lên", 0.908], ["giữa", 1.193], ["đêm", 1.48], ["tuyết.", 1.767], ["Tố", 2.167], ["Cầm", 2.454], ["vụt", 2.741], ["chạy", 3.026], ["ra", 3.313], ["cửa.", 3.6]], "uoc": true}, {"ten": "S8_0", "canh": "S8", "ai": "dan", "cam": "ke", "chu": "Diên Hy cung. Tố Cầm quỳ sụp trước mặt Lan phi.", "nhan": [], "dai": 3.485, "w": [["Diên", 0.047], ["Hy", 0.33], ["cung.", 0.613], ["Tố", 1.008], ["Cầm", 1.291], ["quỳ", 1.574], ["sụp", 1.857], ["trước", 2.14], ["mặt", 2.423], ["Lan", 2.706], ["phi.", 2.989]], "uoc": true}, {"ten": "S8_1", "canh": "S8", "ai": "tocam", "cam": "khocgap", "chu": "Nương nương cứu với! Triệu Quý phi bắt chủ tử nhà nô tỳ quỳ ngoài tuyết!", "nhan": [], "dai": 5.023, "w": [["Nương", 0.048], ["nương", 0.338], ["cứu", 0.628], ["với!", 0.919], ["Triệu", 1.323], ["Quý", 1.614], ["phi", 1.904], ["bắt", 2.195], ["chủ", 2.486], ["tử", 2.776], ["nhà", 3.067], ["nô", 3.356], ["tỳ", 3.647], ["quỳ", 3.937], ["ngoài", 4.228], ["tuyết!", 4.519]], "uoc": true}, {"ten": "S8_2", "canh": "S8", "ai": "lan", "cam": "lanh", "chu": "Thanh Đại, cầm lệnh bài sang Dưỡng Tâm điện. Nói với Phùng công công, Diên Hy có chuyện, xin Hoàng thượng tới.", "nhan": [], "dai": 6.869, "w": [["Thanh", 0.046], ["Đại,", 0.326], ["cầm", 0.717], ["lệnh", 0.998], ["bài", 1.279], ["sang", 1.559], ["Dưỡng", 1.84], ["Tâm", 2.12], ["điện.", 2.4], ["Nói", 2.792], ["với", 3.072], ["Phùng", 3.353], ["công", 3.633], ["công,", 3.913], ["Diên", 4.304], ["Hy", 4.585], ["có", 4.866], ["chuyện,", 5.146], ["xin", 5.537], ["Hoàng", 5.817], ["thượng", 6.098], ["tới.", 6.379]], "uoc": true}, {"ten": "S8_3", "canh": "S8", "ai": "lan", "cam": "lanh", "chu": "Lấy áo choàng. Bổn cung sang Hàm Phúc.", "nhan": [], "dai": 2.562, "w": [["Lấy", 0.046], ["áo", 0.32], ["choàng.", 0.595], ["Bổn", 0.979], ["cung", 1.254], ["sang", 1.528], ["Hàm", 1.803], ["Phúc.", 2.077]], "uoc": true}, {"ten": "S8_4", "canh": "S8", "ai": "dan", "cam": "kegap", "chu": "Lan phi đội tuyết tới. Giữa sân, hai người quỳ trên tuyết, môi đã tím tái. Rồi Tô Mặc Hàm ngã gục xuống.", "nhan": [], "dai": 7.177, "w": [["Lan", 0.046], ["phi", 0.328], ["đội", 0.609], ["tuyết", 0.891], ["tới.", 1.173], ["Giữa", 1.565], ["sân,", 1.846], ["hai", 2.239], ["người", 2.52], ["quỳ", 2.802], ["trên", 3.084], ["tuyết,", 3.366], ["môi", 3.757], ["đã", 4.04], ["tím", 4.321], ["tái.", 4.603], ["Rồi", 4.995], ["Tô", 5.277], ["Mặc", 5.558], ["Hàm", 5.84], ["ngã", 6.121], ["gục", 6.403], ["xuống.", 6.684]], "uoc": true}, {"ten": "S8_5", "canh": "S8", "ai": "van", "cam": "khocgap", "chu": "Tỷ tỷ! Tỷ tỉnh lại đi!", "nhan": [], "dai": 1.946, "w": [["Tỷ", 0.044], ["tỷ!", 0.309], ["Tỷ", 0.681], ["tỉnh", 0.945], ["lại", 1.21], ["đi!", 1.475]], "uoc": true}, {"ten": "S8_6", "canh": "S8", "ai": "lan", "cam": "lanh", "chu": "Triệu Quý phi, hai đứa trẻ này là người của Diên Hy. Có lỗi, để bổn cung dạy.", "nhan": [], "dai": 5.638, "w": [["Triệu", 0.046], ["Quý", 0.327], ["phi,", 0.607], ["hai", 0.998], ["đứa", 1.279], ["trẻ", 1.56], ["này", 1.84], ["là", 2.12], ["người", 2.401], ["của", 2.682], ["Diên", 2.962], ["Hy.", 3.243], ["Có", 3.634], ["lỗi,", 3.915], ["để", 4.306], ["bổn", 4.587], ["cung", 4.867], ["dạy.", 5.148]], "uoc": true}, {"ten": "S8_7", "canh": "S8", "ai": "tqp", "cam": "mia", "chu": "Lan phi đến đúng lúc lắm. Người của ngươi vô lễ, là ngươi dạy không nghiêm. Quỳ xuống, quỳ cùng chúng nó!", "nhan": [], "dai": 6.869, "w": [["Lan", 0.046], ["phi", 0.326], ["đến", 0.607], ["đúng", 0.887], ["lúc", 1.168], ["lắm.", 1.449], ["Người", 1.84], ["của", 2.12], ["ngươi", 2.4], ["vô", 2.681], ["lễ,", 2.962], ["là", 3.353], ["ngươi", 3.633], ["dạy", 3.913], ["không", 4.194], ["nghiêm.", 4.474], ["Quỳ", 4.866], ["xuống,", 5.146], ["quỳ", 5.537], ["cùng", 5.817], ["chúng", 6.098], ["nó!", 6.379]], "uoc": true}, {"ten": "S8_8", "canh": "S8", "ai": "dan", "cam": "kephim", "chu": "Lan phi nhìn Triệu Quý phi rất lâu. Rồi nàng vén áo… quỳ xuống tuyết.", "nhan": [], "dai": 4.865, "w": [["Lan", 0.046], ["phi", 0.338], ["nhìn", 0.631], ["Triệu", 0.923], ["Quý", 1.215], ["phi", 1.508], ["rất", 1.8], ["lâu.", 2.093], ["Rồi", 2.496], ["nàng", 2.788], ["vén", 3.081], ["áo…", 3.373], ["quỳ", 3.777], ["xuống", 4.07], ["tuyết.", 4.362]], "uoc": true}, {"ten": "S9_0", "canh": "S9", "ai": "dan", "cam": "kegap", "chu": "Đúng lúc ấy, đèn lồng Khôn Ninh tới cổng.", "nhan": [], "dai": 2.869, "w": [["Đúng", 0.046], ["lúc", 0.324], ["ấy,", 0.602], ["đèn", 0.99], ["lồng", 1.269], ["Khôn", 1.547], ["Ninh", 1.825], ["tới", 2.103], ["cổng.", 2.381]], "uoc": true}, {"ten": "S9_1", "canh": "S9", "ai": "thamle", "cam": "xuong", "chu": "Hoàng hậu nương nương giá đáo!", "nhan": [], "dai": 1.946, "w": [["Hoàng", 0.047], ["hậu", 0.328], ["nương", 0.609], ["nương", 0.89], ["giá", 1.171], ["đáo!", 1.453]], "uoc": true}, {"ten": "S9_2", "canh": "S9", "ai": "hh", "cam": "lanh", "chu": "Dừng tay hết cho bổn cung! Nửa đêm đánh người, bắt một chủ vị quỳ trên tuyết. Triệu Quý phi muốn cả cung này cùng biết sao?", "nhan": [], "dai": 8.408, "w": [["Dừng", 0.047], ["tay", 0.337], ["hết", 0.626], ["cho", 0.915], ["bổn", 1.203], ["cung!", 1.493], ["Nửa", 1.895], ["đêm", 2.185], ["đánh", 2.474], ["người,", 2.763], ["bắt", 3.165], ["một", 3.454], ["chủ", 3.744], ["vị", 4.033], ["quỳ", 4.322], ["trên", 4.612], ["tuyết.", 4.9], ["Triệu", 5.303], ["Quý", 5.592], ["phi", 5.881], ["muốn", 6.17], ["cả", 6.46], ["cung", 6.748], ["này", 7.037], ["cùng", 7.327], ["biết", 7.616], ["sao?", 7.905]], "uoc": true}, {"ten": "S9_3", "canh": "S9", "ai": "tqp", "cam": "mia", "chu": "Hoàng hậu tới đúng lúc. Hàm Phúc ăn cắp than, thần thiếp chỉ giữ quy củ thay nương nương thôi.", "nhan": [], "dai": 6.254, "w": [["Hoàng", 0.047], ["hậu", 0.335], ["tới", 0.624], ["đúng", 0.913], ["lúc.", 1.201], ["Hàm", 1.602], ["Phúc", 1.89], ["ăn", 2.179], ["cắp", 2.468], ["than,", 2.756], ["thần", 3.157], ["thiếp", 3.445], ["chỉ", 3.734], ["giữ", 4.022], ["quy", 4.311], ["củ", 4.599], ["thay", 4.887], ["nương", 5.175], ["nương", 5.463], ["thôi.", 5.752]], "uoc": true}, {"ten": "S9_4", "canh": "S9", "ai": "hh", "cam": "lanh", "chu": "Đưa Tô Thường tại vào trong, truyền thái y. Lan phi, đứng lên.", "nhan": [], "dai": 4.1, "w": [["Đưa", 0.045], ["Tô", 0.316], ["Thường", 0.588], ["tại", 0.859], ["vào", 1.129], ["trong,", 1.401], ["truyền", 1.779], ["thái", 2.051], ["y.", 2.322], ["Lan", 2.701], ["phi,", 2.971], ["đứng", 3.35], ["lên.", 3.621]], "uoc": true}, {"ten": "S9_5", "canh": "S9", "ai": "lan", "cam": "lanh", "chu": "Bẩm Hoàng hậu. Than ấy là phần lệ của Diên Hy. Tháng nào Nội Vụ Phủ cũng phát đủ, Diên Hy không thiếu. Lục Thường tại đem phần của mình cho tỷ muội… sao gọi là ăn cắp?", "nhan": [], "dai": 11.942, "w": [["Bẩm", 0.047], ["Hoàng", 0.339], ["hậu.", 0.633], ["Than", 1.038], ["ấy", 1.33], ["là", 1.623], ["phần", 1.916], ["lệ", 2.208], ["của", 2.501], ["Diên", 2.793], ["Hy.", 3.085], ["Tháng", 3.492], ["nào", 3.784], ["Nội", 4.076], ["Vụ", 4.369], ["Phủ", 4.662], ["cũng", 4.954], ["phát", 5.247], ["đủ,", 5.539], ["Diên", 5.945], ["Hy", 6.237], ["không", 6.53], ["thiếu.", 6.822], ["Lục", 7.228], ["Thường", 7.521], ["tại", 7.813], ["đem", 8.105], ["phần", 8.398], ["của", 8.691], ["mình", 8.983], ["cho", 9.276], ["tỷ", 9.568], ["muội…", 9.86], ["sao", 10.267], ["gọi", 10.559], ["là", 10.851], ["ăn", 11.144], ["cắp?", 11.437]], "uoc": true}, {"ten": "S9_6", "canh": "S9", "ai": "tqp", "cam": "lanh", "chu": "Lan phi… ngươi nhớ kỹ đêm nay đấy.", "nhan": [], "dai": 2.712, "w": [["Lan", 0.046], ["phi…", 0.339], ["ngươi", 0.742], ["nhớ", 1.036], ["kỹ", 1.329], ["đêm", 1.622], ["nay", 1.915], ["đấy.", 2.208]], "uoc": true}, {"ten": "S9_7", "canh": "S9", "ai": "dan", "cam": "ke", "chu": "Triệu Quý phi quay sang, lườm Lan phi một cái. Cả sân không ai dám thở mạnh.", "nhan": [], "dai": 5.331, "w": [["Triệu", 0.047], ["Quý", 0.332], ["phi", 0.618], ["quay", 0.902], ["sang,", 1.187], ["lườm", 1.585], ["Lan", 1.87], ["phi", 2.155], ["một", 2.44], ["cái.", 2.725], ["Cả", 3.123], ["sân", 3.407], ["không", 3.693], ["ai", 3.978], ["dám", 4.264], ["thở", 4.548], ["mạnh.", 4.833]], "uoc": true}, {"ten": "S10_0", "canh": "S10", "ai": "dan", "cam": "kegap", "chu": "Rồi tiếng xướng vang lên từ đầu ngõ.", "nhan": [], "dai": 2.562, "w": [["Rồi", 0.048], ["tiếng", 0.335], ["xướng", 0.623], ["vang", 0.91], ["lên", 1.198], ["từ", 1.485], ["đầu", 1.773], ["ngõ.", 2.06]], "uoc": true}, {"ten": "S10_1", "canh": "S10", "ai": "phung", "cam": "xuong", "chu": "Hoàng thượng giá đáo!", "nhan": [], "dai": 1.331, "w": [["Hoàng", 0.046], ["thượng", 0.314], ["giá", 0.583], ["đáo!", 0.853]], "uoc": true}, {"ten": "S10_2", "canh": "S10", "ai": "dan", "cam": "ke", "chu": "Cả sân quỳ rạp. Lục Tiểu Vân ngẩng lên… và sững người.", "nhan": [], "dai": 3.942, "w": [["Cả", 0.046], ["sân", 0.335], ["quỳ", 0.624], ["rạp.", 0.913], ["Lục", 1.311], ["Tiểu", 1.6], ["Vân", 1.889], ["ngẩng", 2.178], ["lên…", 2.467], ["và", 2.866], ["sững", 3.154], ["người.", 3.443]], "uoc": true}, {"ten": "S10_3", "canh": "S10", "ai": "van", "cam": "thi", "chu": "Là… người tối nay ở Đông trường nhai… Cửu vương gia?", "nhan": [], "dai": 3.785, "w": [["Là…", 0.046], ["người", 0.455], ["tối", 0.757], ["nay", 1.058], ["ở", 1.359], ["Đông", 1.66], ["trường", 1.961], ["nhai…", 2.262], ["Cửu", 2.672], ["vương", 2.973], ["gia?", 3.274]], "uoc": true}, {"ten": "S10_4", "canh": "S10", "ai": "ht", "cam": "lanh", "chu": "Quý phi, đêm đã khuya. Về Dực Khôn nghỉ đi. Than của Hàm Phúc… trả lại cho Hàm Phúc.", "nhan": [], "dai": 6.096, "w": [["Quý", 0.045], ["phi,", 0.33], ["đêm", 0.724], ["đã", 1.008], ["khuya.", 1.293], ["Về", 1.686], ["Dực", 1.971], ["Khôn", 2.255], ["nghỉ", 2.54], ["đi.", 2.824], ["Than", 3.218], ["của", 3.503], ["Hàm", 3.786], ["Phúc…", 4.071], ["trả", 4.464], ["lại", 4.749], ["cho", 5.033], ["Hàm", 5.318], ["Phúc.", 5.602]], "uoc": true}, {"ten": "S10_5", "canh": "S10", "ai": "tqp", "cam": "lanh", "chu": "Thần thiếp… tuân chỉ.", "nhan": [], "dai": 1.481, "w": [["Thần", 0.043], ["thiếp…", 0.326], ["tuân", 0.711], ["chỉ.", 0.995]], "uoc": true}, {"ten": "S10_6", "canh": "S10", "ai": "ht", "cam": "ngot", "chu": "Phùng, lấy hai chiếc áo lông cáo, ban cho Tô Thường tại và Lục Thường tại.", "nhan": [], "dai": 5.023, "w": [["Phùng,", 0.047], ["lấy", 0.443], ["hai", 0.726], ["chiếc", 1.01], ["áo", 1.293], ["lông", 1.578], ["cáo,", 1.861], ["ban", 2.257], ["cho", 2.541], ["Tô", 2.824], ["Thường", 3.109], ["tại", 3.392], ["và", 3.676], ["Lục", 3.959], ["Thường", 4.244], ["tại.", 4.528]], "uoc": true}, {"ten": "S10_7", "canh": "S10", "ai": "van", "cam": "khoc", "chu": "Tần thiếp có mắt không tròng, tối nay đã gọi Hoàng thượng là Vương gia. Xin Hoàng thượng trị tội.", "nhan": [], "dai": 6.254, "w": [["Tần", 0.047], ["thiếp", 0.335], ["có", 0.624], ["mắt", 0.913], ["không", 1.201], ["tròng,", 1.489], ["tối", 1.89], ["nay", 2.179], ["đã", 2.468], ["gọi", 2.756], ["Hoàng", 3.044], ["thượng", 3.332], ["là", 3.62], ["Vương", 3.908], ["gia.", 4.197], ["Xin", 4.599], ["Hoàng", 4.887], ["thượng", 5.175], ["trị", 5.463], ["tội.", 5.752]], "uoc": true}, {"ten": "S10_8", "canh": "S10", "ai": "ht", "cam": "ngot", "chu": "Mắt đỏ hết cả rồi kìa. Gọi sai một tiếng, trẫm không trách.", "nhan": [], "dai": 4.1, "w": [["Mắt", 0.046], ["đỏ", 0.325], ["hết", 0.604], ["cả", 0.883], ["rồi", 1.161], ["kìa.", 1.439], ["Gọi", 1.828], ["sai", 2.107], ["một", 2.386], ["tiếng,", 2.665], ["trẫm", 3.053], ["không", 3.332], ["trách.", 3.611]], "uoc": true}, {"ten": "S10_9", "canh": "S10", "ai": "ht", "cam": "lanh", "chu": "Hoàng hậu. Chuyện đêm nay, giao cho Hoàng hậu xử.", "nhan": [], "dai": 3.177, "w": [["Hoàng", 0.045], ["hậu.", 0.316], ["Chuyện", 0.694], ["đêm", 0.965], ["nay,", 1.236], ["giao", 1.614], ["cho", 1.885], ["Hoàng", 2.157], ["hậu", 2.428], ["xử.", 2.698]], "uoc": true}, {"ten": "S10_10", "canh": "S10", "ai": "hh", "cam": "lanh", "chu": "Thần thiếp lĩnh chỉ.", "nhan": [], "dai": 1.331, "w": [["Thần", 0.046], ["thiếp", 0.314], ["lĩnh", 0.583], ["chỉ.", 0.853]], "uoc": true}, {"ten": "S10_11", "canh": "S10", "ai": "dan", "cam": "kephim", "chu": "Hoàng thượng nhìn đôi mắt đỏ hoe của nàng rất lâu… rồi mới rời đi.", "nhan": [], "dai": 4.865, "w": [["Hoàng", 0.048], ["thượng", 0.347], ["nhìn", 0.646], ["đôi", 0.945], ["mắt", 1.244], ["đỏ", 1.544], ["hoe", 1.843], ["của", 2.143], ["nàng", 2.442], ["rất", 2.741], ["lâu…", 3.041], ["rồi", 3.454], ["mới", 3.753], ["rời", 4.053], ["đi.", 4.352]], "uoc": true}, {"ten": "S11_0", "canh": "S11", "ai": "dan", "cam": "kephim", "chu": "Chương ba. Sáng hôm sau.", "nhan": [], "dai": 1.638, "w": [["Chương", 0.043], ["ba.", 0.301], ["Sáng", 0.662], ["hôm", 0.92], ["sau.", 1.177]], "uoc": true}, {"ten": "S11_1", "canh": "S11", "ai": "dan", "cam": "ke", "chu": "Giờ Thìn, Khôn Ninh cung. Các phi tần tới thỉnh an. Tô Thường tại và Lục Thường tại được miễn, vì đêm qua nhiễm lạnh.", "nhan": [], "dai": 7.792, "w": [["Giờ", 0.046], ["Thìn,", 0.33], ["Khôn", 0.724], ["Ninh", 1.008], ["cung.", 1.292], ["Các", 1.686], ["phi", 1.97], ["tần", 2.254], ["tới", 2.538], ["thỉnh", 2.821], ["an.", 3.105], ["Tô", 3.5], ["Thường", 3.783], ["tại", 4.067], ["và", 4.351], ["Lục", 4.634], ["Thường", 4.917], ["tại", 5.201], ["được", 5.484], ["miễn,", 5.768], ["vì", 6.163], ["đêm", 6.447], ["qua", 6.73], ["nhiễm", 7.014], ["lạnh.", 7.298]], "uoc": true}, {"ten": "S11_2", "canh": "S11", "ai": "ma", "cam": "mia", "chu": "Được miễn thỉnh an cơ đấy. Quỳ tuyết có một đêm mà được Hoàng thượng ban áo, phúc phần lớn thật.", "nhan": [], "dai": 6.562, "w": [["Được", 0.047], ["miễn", 0.336], ["thỉnh", 0.626], ["an", 0.915], ["cơ", 1.204], ["đấy.", 1.494], ["Quỳ", 1.896], ["tuyết", 2.185], ["có", 2.474], ["một", 2.764], ["đêm", 3.053], ["mà", 3.342], ["được", 3.632], ["Hoàng", 3.921], ["thượng", 4.209], ["ban", 4.499], ["áo,", 4.788], ["phúc", 5.191], ["phần", 5.481], ["lớn", 5.77], ["thật.", 6.058]], "uoc": true}, {"ten": "S11_3", "canh": "S11", "ai": "dan", "cam": "ke", "chu": "Ghế đầu vẫn trống. Một lúc lâu sau, Vương Quý phi mới tới.", "nhan": [], "dai": 4.1, "w": [["Ghế", 0.046], ["đầu", 0.325], ["vẫn", 0.604], ["trống.", 0.883], ["Một", 1.271], ["lúc", 1.55], ["lâu", 1.828], ["sau,", 2.107], ["Vương", 2.496], ["Quý", 2.775], ["phi", 3.053], ["mới", 3.332], ["tới.", 3.611]], "uoc": true}, {"ten": "S11_4", "canh": "S11", "ai": "vqp", "cam": "mia", "chu": "Thần thiếp thỉnh an Hoàng hậu. Tuyết dày quá, kiệu đi chậm.", "nhan": [], "dai": 4.238, "w": [["Thần", 0.046], ["thiếp", 0.36], ["thỉnh", 0.672], ["an", 0.986], ["Hoàng", 1.3], ["hậu.", 1.613], ["Tuyết", 2.037], ["dày", 2.351], ["quá,", 2.663], ["kiệu", 3.087], ["đi", 3.401], ["chậm.", 3.714]], "uoc": true}, {"ten": "S11_5", "canh": "S11", "ai": "dan", "cam": "ke", "chu": "Nàng chỉ khẽ nhún người, chưa đợi cho phép đã tự ngồi xuống.", "nhan": [], "dai": 4.1, "w": [["Nàng", 0.047], ["chỉ", 0.334], ["khẽ", 0.621], ["nhún", 0.908], ["người,", 1.193], ["chưa", 1.593], ["đợi", 1.88], ["cho", 2.167], ["phép", 2.454], ["đã", 2.741], ["tự", 3.026], ["ngồi", 3.313], ["xuống.", 3.6]], "uoc": true}, {"ten": "S11_6", "canh": "S11", "ai": "vqp", "cam": "mia", "chu": "Nghe nói đêm qua Hàm Phúc náo nhiệt lắm. Nửa giỏ than mà kéo được cả Hoàng hậu lẫn Hoàng thượng tới. Than ấy… đúng là quý thật.", "nhan": [26], "dai": 9.905, "w": [["Nghe", 0.048], ["nói", 0.379], ["đêm", 0.712], ["qua", 1.044], ["Hàm", 1.377], ["Phúc", 1.708], ["náo", 2.04], ["nhiệt", 2.373], ["lắm.", 2.705], ["Nửa", 3.152], ["giỏ", 3.483], ["than", 3.815], ["mà", 4.148], ["kéo", 4.48], ["được", 4.812], ["cả", 5.144], ["Hoàng", 5.476], ["hậu", 5.809], ["lẫn", 6.14], ["Hoàng", 6.473], ["thượng", 6.805], ["tới.", 7.137], ["Than", 7.584], ["ấy…", 7.916], ["đúng", 8.363], ["là", 8.694], ["quý", 9.026], ["thật.", 9.359]], "uoc": true}, {"ten": "S11_7", "canh": "S11", "ai": "tqp", "cam": "lanh", "chu": "Vương Quý phi ngủ ngon như thế, sao biết được chuyện đêm qua?", "nhan": [], "dai": 4.1, "w": [["Vương", 0.047], ["Quý", 0.334], ["phi", 0.621], ["ngủ", 0.908], ["ngon", 1.193], ["như", 1.48], ["thế,", 1.767], ["sao", 2.167], ["biết", 2.454], ["được", 2.741], ["chuyện", 3.026], ["đêm", 3.313], ["qua?", 3.6]], "uoc": true}, {"ten": "S11_8", "canh": "S11", "ai": "vqp", "cam": "ngot", "chu": "Trong cung này, có chuyện gì mà bổn cung không biết.", "nhan": [], "dai": 3.893, "w": [["Trong", 0.047], ["cung", 0.367], ["này,", 0.688], ["có", 1.12], ["chuyện", 1.44], ["gì", 1.76], ["mà", 2.08], ["bổn", 2.4], ["cung", 2.72], ["không", 3.041], ["biết.", 3.36]], "uoc": true}, {"ten": "S11_9", "canh": "S11", "ai": "hh", "cam": "quat", "chu": "Các ngươi im hết cho bổn cung!", "nhan": [], "dai": 2.254, "w": [["Các", 0.047], ["ngươi", 0.332], ["im", 0.617], ["hết", 0.902], ["cho", 1.186], ["bổn", 1.471], ["cung!", 1.755]], "uoc": true}, {"ten": "S11_10", "canh": "S11", "ai": "hh", "cam": "lanh", "chu": "Đêm qua một người ngất trên tuyết, một chủ vị phải quỳ. Từ nay còn ai gây chuyện, đừng trách bổn cung không nể mặt. Trong cung… phải sống hòa thuận.", "nhan": [29, 30], "dai": 9.788, "w": [["Đêm", 0.047], ["qua", 0.336], ["một", 0.626], ["người", 0.915], ["ngất", 1.204], ["trên", 1.494], ["tuyết,", 1.783], ["một", 2.184], ["chủ", 2.473], ["vị", 2.763], ["phải", 3.052], ["quỳ.", 3.342], ["Từ", 3.743], ["nay", 4.032], ["còn", 4.322], ["ai", 4.611], ["gây", 4.901], ["chuyện,", 5.19], ["đừng", 5.591], ["trách", 5.88], ["bổn", 6.17], ["cung", 6.459], ["không", 6.748], ["nể", 7.038], ["mặt.", 7.327], ["Trong", 7.729], ["cung…", 8.018], ["phải", 8.419], ["sống", 8.709], ["hòa", 8.998], ["thuận.", 9.288]], "uoc": true}, {"ten": "S11_11", "canh": "S11", "ai": "dan", "cam": "kephim", "chu": "Cả điện im phăng phắc. Lần đầu tiên, Hoàng hậu nổi giận trước mặt hai vị Quý phi.", "nhan": [], "dai": 5.638, "w": [["Cả", 0.047], ["điện", 0.333], ["im", 0.62], ["phăng", 0.906], ["phắc.", 1.192], ["Lần", 1.592], ["đầu", 1.877], ["tiên,", 2.163], ["Hoàng", 2.562], ["hậu", 2.849], ["nổi", 3.135], ["giận", 3.422], ["trước", 3.708], ["mặt", 3.994], ["hai", 4.281], ["vị", 4.567], ["Quý", 4.854], ["phi.", 5.14]], "uoc": true}, {"ten": "S12_0", "canh": "S12", "ai": "dan", "cam": "ke", "chu": "Giờ Tỵ, Chung Túy cung. Lưu tần vừa về đã thấy Quách Thường tại đứng chắn trước cửa.", "nhan": [], "dai": 5.638, "w": [["Giờ", 0.047], ["Tỵ,", 0.333], ["Chung", 0.732], ["Túy", 1.019], ["cung.", 1.305], ["Lưu", 1.704], ["tần", 1.99], ["vừa", 2.276], ["về", 2.562], ["đã", 2.849], ["thấy", 3.135], ["Quách", 3.422], ["Thường", 3.708], ["tại", 3.994], ["đứng", 4.281], ["chắn", 4.567], ["trước", 4.854], ["cửa.", 5.14]], "uoc": true}, {"ten": "S12_1", "canh": "S12", "ai": "nguyet", "cam": "mia", "chu": "Lưu tần nương nương về rồi à. Hôm qua ở Ngự Hoa Viên, nương nương cười vui lắm mà.", "nhan": [], "dai": 5.946, "w": [["Lưu", 0.047], ["tần", 0.334], ["nương", 0.622], ["nương", 0.909], ["về", 1.196], ["rồi", 1.484], ["à.", 1.771], ["Hôm", 2.171], ["qua", 2.459], ["ở", 2.747], ["Ngự", 3.034], ["Hoa", 3.321], ["Viên,", 3.609], ["nương", 4.009], ["nương", 4.296], ["cười", 4.584], ["vui", 4.871], ["lắm", 5.158], ["mà.", 5.446]], "uoc": true}, {"ten": "S12_2", "canh": "S12", "ai": "luu", "cam": "so", "chu": "Quách muội muội, có chuyện gì thì vào trong rồi nói.", "nhan": [], "dai": 3.485, "w": [["Quách", 0.047], ["muội", 0.33], ["muội,", 0.613], ["có", 1.008], ["chuyện", 1.291], ["gì", 1.574], ["thì", 1.857], ["vào", 2.14], ["trong", 2.423], ["rồi", 2.706], ["nói.", 2.989]], "uoc": true}, {"ten": "S12_3", "canh": "S12", "ai": "nguyet", "cam": "mia", "chu": "Vào trong làm gì. Cả cung đều biết Triệu Quý phi để mắt tới nương nương rồi. Chủ vị như thế, muội còn phải kính sao?", "nhan": [], "dai": 8.1, "w": [["Vào", 0.047], ["trong", 0.336], ["làm", 0.625], ["gì.", 0.912], ["Cả", 1.314], ["cung", 1.603], ["đều", 1.892], ["biết", 2.179], ["Triệu", 2.468], ["Quý", 2.757], ["phi", 3.045], ["để", 3.333], ["mắt", 3.622], ["tới", 3.91], ["nương", 4.199], ["nương", 4.488], ["rồi.", 4.775], ["Chủ", 5.177], ["vị", 5.466], ["như", 5.755], ["thế,", 6.042], ["muội", 6.444], ["còn", 6.733], ["phải", 7.022], ["kính", 7.309], ["sao?", 7.598]], "uoc": true}, {"ten": "S12_4", "canh": "S12", "ai": "xuandao", "cam": "gap", "chu": "Quách Thường tại! Người nói năng với chủ vị như vậy là phạm thượng!", "nhan": [], "dai": 4.408, "w": [["Quách", 0.047], ["Thường", 0.335], ["tại!", 0.623], ["Người", 1.025], ["nói", 1.313], ["năng", 1.602], ["với", 1.89], ["chủ", 2.178], ["vị", 2.466], ["như", 2.754], ["vậy", 3.042], ["là", 3.329], ["phạm", 3.617], ["thượng!", 3.906]], "uoc": true}, {"ten": "S12_5", "canh": "S12", "ai": "nguyet", "cam": "quat", "chu": "Một con nô tỳ mà cũng dám dạy ta?", "nhan": [], "dai": 2.869, "w": [["Một", 0.048], ["con", 0.337], ["nô", 0.627], ["tỳ", 0.916], ["mà", 1.207], ["cũng", 1.496], ["dám", 1.786], ["dạy", 2.075], ["ta?", 2.365]], "uoc": true}, {"ten": "S12_6", "canh": "S12", "ai": "dan", "cam": "kegap", "chu": "Cái tát giáng xuống mặt Xuân Đào. Lưu tần đứng đó… không nói được câu nào.", "nhan": [], "dai": 5.173, "w": [["Cái", 0.047], ["tát", 0.34], ["giáng", 0.633], ["xuống", 0.926], ["mặt", 1.219], ["Xuân", 1.513], ["Đào.", 1.806], ["Lưu", 2.211], ["tần", 2.504], ["đứng", 2.797], ["đó…", 3.09], ["không", 3.495], ["nói", 3.788], ["được", 4.081], ["câu", 4.375], ["nào.", 4.668]], "uoc": true}, {"ten": "S12_7", "canh": "S12", "ai": "nguyet", "cam": "mia", "chu": "Nương nương nên dạy lại người của mình. Kẻo lần sau… không đến lượt muội ra tay đâu.", "nhan": [], "dai": 5.788, "w": [["Nương", 0.047], ["nương", 0.341], ["nên", 0.636], ["dạy", 0.931], ["lại", 1.225], ["người", 1.52], ["của", 1.814], ["mình.", 2.109], ["Kẻo", 2.517], ["lần", 2.811], ["sau…", 3.105], ["không", 3.514], ["đến", 3.808], ["lượt", 4.102], ["muội", 4.397], ["ra", 4.692], ["tay", 4.986], ["đâu.", 5.281]], "uoc": true}, {"ten": "S12_8", "canh": "S12", "ai": "dan", "cam": "sau", "chu": "Cửa khép lại. Lưu tần ngồi bên mép giường, ôm lấy Xuân Đào… rồi bật khóc.", "nhan": [], "dai": 5.173, "w": [["Cửa", 0.046], ["khép", 0.333], ["lại.", 0.619], ["Lưu", 1.016], ["tần", 1.303], ["ngồi", 1.59], ["bên", 1.876], ["mép", 2.163], ["giường,", 2.45], ["ôm", 2.846], ["lấy", 3.133], ["Xuân", 3.419], ["Đào…", 3.706], ["rồi", 4.103], ["bật", 4.39], ["khóc.", 4.677]], "uoc": true}, {"ten": "S12_9", "canh": "S12", "ai": "luu", "cam": "khoc", "chu": "Là ta vô dụng… đến người của mình cũng không giữ nổi.", "nhan": [], "dai": 3.942, "w": [["Là", 0.047], ["ta", 0.344], ["vô", 0.642], ["dụng…", 0.939], ["đến", 1.35], ["người", 1.647], ["của", 1.945], ["mình", 2.242], ["cũng", 2.539], ["không", 2.837], ["giữ", 3.134], ["nổi.", 3.432]], "uoc": true}, {"ten": "S12_10", "canh": "S12", "ai": "dan", "cam": "kephim", "chu": "Người hiền nhất Chung Túy cung… đã bị dồn tới đường cùng.", "nhan": [], "dai": 3.942, "w": [["Người", 0.047], ["hiền", 0.344], ["nhất", 0.642], ["Chung", 0.939], ["Túy", 1.237], ["cung…", 1.534], ["đã", 1.945], ["bị", 2.242], ["dồn", 2.539], ["tới", 2.837], ["đường", 3.134], ["cùng.", 3.432]], "uoc": true}]
+[
+ {
+  "ten": "S1_0",
+  "canh": "S1",
+  "ai": "tqp",
+  "cam": "het",
+  "chu": "Không nói thì là ăn cắp. Người đâu! Đánh chết cho ta!",
+  "nhan": [
+   8,
+   9
+  ],
+  "dai": 2.729,
+  "diem": 1.0,
+  "dien": 3.36,
+  "cac_diem": [
+   [
+    1.0,
+    3.36
+   ],
+   [
+    1.0,
+    3.11
+   ],
+   [
+    1.0,
+    3.34
+   ],
+   [
+    0.95,
+    3.37
+   ],
+   [
+    1.0,
+    3.36
+   ]
+  ],
+  "asr": "Không nói thì là ăn cắp, người đâu, đánh chết cho ta",
+  "w": [
+   [
+    "Không",
+    0.0
+   ],
+   [
+    "nói",
+    0.193
+   ],
+   [
+    "thì",
+    0.4
+   ],
+   [
+    "là",
+    0.563
+   ],
+   [
+    "ăn",
+    0.681
+   ],
+   [
+    "cắp.",
+    0.83
+   ],
+   [
+    "Người",
+    1.23
+   ],
+   [
+    "đâu!",
+    1.348
+   ],
+   [
+    "Đánh",
+    1.852
+   ],
+   [
+    "chết",
+    1.941
+   ],
+   [
+    "cho",
+    2.104
+   ],
+   [
+    "ta!",
+    2.281
+   ]
+  ],
+  "toc": 1.35
+ },
+ {
+  "ten": "S1_1",
+  "canh": "S1",
+  "ai": "ham",
+  "cam": "khocgap",
+  "chu": "Nương nương tha mạng! Tần thiếp không ăn cắp!",
+  "nhan": [],
+  "dai": 2.233,
+  "diem": 0.965,
+  "dien": 3.07,
+  "cac_diem": [
+   [
+    0.85,
+    3.69
+   ],
+   [
+    0.96,
+    3.07
+   ],
+   [
+    0.75,
+    3.63
+   ],
+   [
+    0.89,
+    3.41
+   ],
+   [
+    0.69,
+    4.02
+   ],
+   [
+    0.92,
+    3.78
+   ],
+   [
+    0.77,
+    3.2
+   ],
+   [
+    0.88,
+    2.77
+   ]
+  ],
+  "asr": "Nương nương thả mạng, tần thiếp công an cấp",
+  "w": [
+   [
+    "Nương",
+    0.0
+   ],
+   [
+    "nương",
+    0.329
+   ],
+   [
+    "tha",
+    0.446
+   ],
+   [
+    "mạng!",
+    0.681
+   ],
+   [
+    "Tần",
+    1.08
+   ],
+   [
+    "thiếp",
+    1.151
+   ],
+   [
+    "không",
+    1.385
+   ],
+   [
+    "ăn",
+    1.479
+   ],
+   [
+    "cắp!",
+    1.62
+   ]
+  ],
+  "toc": 0.852
+ },
+ {
+  "ten": "S1_2",
+  "canh": "S1",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Canh ba, giữa trời tuyết. Chỉ vì nửa giỏ than… Hàm Phúc cung sắp có người mất mạng.",
+  "nhan": [],
+  "dai": 4.508,
+  "diem": 0.957,
+  "dien": 3.96,
+  "cac_diem": [
+   [
+    0.95,
+    3.5
+   ],
+   [
+    0.96,
+    3.96
+   ],
+   [
+    0.94,
+    4.13
+   ],
+   [
+    0.95,
+    3.15
+   ],
+   [
+    0.97,
+    3.42
+   ]
+  ],
+  "asr": "Anh ba, giữa trời tuyết, Chỉ vì nửa giỏ thang, ham phút cùng sắp có người mất mạng",
+  "w": [
+   [
+    "Canh",
+    0.0
+   ],
+   [
+    "ba,",
+    0.094
+   ],
+   [
+    "giữa",
+    0.718
+   ],
+   [
+    "trời",
+    0.907
+   ],
+   [
+    "tuyết.",
+    1.096
+   ],
+   [
+    "Chỉ",
+    1.719
+   ],
+   [
+    "vì",
+    1.795
+   ],
+   [
+    "nửa",
+    2.003
+   ],
+   [
+    "giỏ",
+    2.248
+   ],
+   [
+    "than…",
+    2.362
+   ],
+   [
+    "Hàm",
+    2.853
+   ],
+   [
+    "Phúc",
+    2.966
+   ],
+   [
+    "cung",
+    3.117
+   ],
+   [
+    "sắp",
+    3.363
+   ],
+   [
+    "có",
+    3.495
+   ],
+   [
+    "người",
+    3.627
+   ],
+   [
+    "mất",
+    3.778
+   ],
+   [
+    "mạng.",
+    4.043
+   ]
+  ],
+  "toc": 1.059
+ },
+ {
+  "ten": "S2_0",
+  "canh": "S2",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Tập trước. Vương Quý phi gạt tên hai tân nhân Lục, Tô vì không đáng. Ở Ngự Hoa Viên, Triệu Quý phi ban nhất tam mây, Lưu tần bị nhắm tới.",
+  "nhan": [],
+  "dai": 9.256,
+  "diem": 0.985,
+  "dien": 4.24,
+  "cac_diem": [
+   [
+    0.98,
+    4.24
+   ],
+   [
+    0.99,
+    3.53
+   ],
+   [
+    0.96,
+    4.0
+   ],
+   [
+    0.95,
+    4.36
+   ],
+   [
+    0.98,
+    3.61
+   ]
+  ],
+  "asr": "Tập trước, Vương Quý phi gạt tên hai tên nhân lục. Tồ vì không đáng. Ở ngự ho viên, Triệu Quý phi bàn nhất tà may, lưu tần bị nhấm tới.",
+  "w": [
+   [
+    "Tập",
+    0.0
+   ],
+   [
+    "trước.",
+    0.265
+   ],
+   [
+    "Vương",
+    1.164
+   ],
+   [
+    "Quý",
+    1.34
+   ],
+   [
+    "phi",
+    1.481
+   ],
+   [
+    "gạt",
+    1.693
+   ],
+   [
+    "tên",
+    1.975
+   ],
+   [
+    "hai",
+    2.187
+   ],
+   [
+    "tân",
+    2.381
+   ],
+   [
+    "nhân",
+    2.522
+   ],
+   [
+    "Lục,",
+    2.698
+   ],
+   [
+    "Tô",
+    3.386
+   ],
+   [
+    "vì",
+    3.651
+   ],
+   [
+    "không",
+    3.827
+   ],
+   [
+    "đáng.",
+    4.091
+   ],
+   [
+    "Ở",
+    4.867
+   ],
+   [
+    "Ngự",
+    4.956
+   ],
+   [
+    "Hoa",
+    5.15
+   ],
+   [
+    "Viên,",
+    5.396
+   ],
+   [
+    "Triệu",
+    6.137
+   ],
+   [
+    "Quý",
+    6.314
+   ],
+   [
+    "phi",
+    6.525
+   ],
+   [
+    "ban",
+    6.684
+   ],
+   [
+    "nhất",
+    6.896
+   ],
+   [
+    "tam",
+    7.054
+   ],
+   [
+    "mây,",
+    7.284
+   ],
+   [
+    "Lưu",
+    7.971
+   ],
+   [
+    "tần",
+    8.165
+   ],
+   [
+    "bị",
+    8.289
+   ],
+   [
+    "nhắm",
+    8.447
+   ],
+   [
+    "tới.",
+    8.747
+   ]
+  ],
+  "toc": 1.134
+ },
+ {
+  "ten": "S2_1",
+  "canh": "S2",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Lục Tiểu Vân mang hết phần than của mình sang Hàm Phúc. Trên đường về, nàng gặp một người lạ… và gọi người ấy là Cửu vương gia.",
+  "nhan": [],
+  "dai": 8.366,
+  "diem": 0.98,
+  "dien": 3.89,
+  "cac_diem": [
+   [
+    0.98,
+    3.89
+   ],
+   [
+    0.99,
+    3.79
+   ],
+   [
+    0.93,
+    3.33
+   ],
+   [
+    0.98,
+    3.4
+   ],
+   [
+    0.96,
+    3.34
+   ]
+  ],
+  "asr": "Úc Tiểu Vân mang hết phần than của mình sang Hàm Phúc, trên đường về, nằm gặp một người rạ, và gọi người ấy là Cửu Vương Gia.",
+  "w": [
+   [
+    "Lục",
+    0.0
+   ],
+   [
+    "Tiểu",
+    0.254
+   ],
+   [
+    "Vân",
+    0.45
+   ],
+   [
+    "mang",
+    0.685
+   ],
+   [
+    "hết",
+    0.9
+   ],
+   [
+    "phần",
+    1.096
+   ],
+   [
+    "than",
+    1.252
+   ],
+   [
+    "của",
+    1.546
+   ],
+   [
+    "mình",
+    1.741
+   ],
+   [
+    "sang",
+    1.937
+   ],
+   [
+    "Hàm",
+    2.152
+   ],
+   [
+    "Phúc.",
+    2.446
+   ],
+   [
+    "Trên",
+    3.365
+   ],
+   [
+    "đường",
+    3.463
+   ],
+   [
+    "về,",
+    3.659
+   ],
+   [
+    "nàng",
+    4.422
+   ],
+   [
+    "gặp",
+    4.559
+   ],
+   [
+    "một",
+    4.774
+   ],
+   [
+    "người",
+    4.95
+   ],
+   [
+    "lạ…",
+    5.146
+   ],
+   [
+    "và",
+    6.359
+   ],
+   [
+    "gọi",
+    6.515
+   ],
+   [
+    "người",
+    6.691
+   ],
+   [
+    "ấy",
+    6.887
+   ],
+   [
+    "là",
+    7.122
+   ],
+   [
+    "Cửu",
+    7.298
+   ],
+   [
+    "vương",
+    7.591
+   ],
+   [
+    "gia.",
+    7.768
+   ]
+  ],
+  "toc": 1.022
+ },
+ {
+  "ten": "S3_0",
+  "canh": "S3",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Phượng Khuyết Ký. Tập ba: Đêm tại Tử Cấm Thành.",
+  "nhan": [],
+  "dai": 3.078,
+  "diem": 0.918,
+  "dien": 4.1,
+  "cac_diem": [
+   [
+    0.85,
+    4.53
+   ],
+   [
+    0.88,
+    4.3
+   ],
+   [
+    0.71,
+    4.33
+   ],
+   [
+    0.93,
+    3.34
+   ],
+   [
+    0.92,
+    4.1
+   ]
+  ],
+  "asr": "Tuộm khuyết ký. Tập 3. Đem tài tự cấm thành",
+  "w": [
+   [
+    "Phượng",
+    0.0
+   ],
+   [
+    "Khuyết",
+    0.24
+   ],
+   [
+    "Ký.",
+    0.464
+   ],
+   [
+    "Tập",
+    1.256
+   ],
+   [
+    "ba:",
+    1.304
+   ],
+   [
+    "Đêm",
+    1.912
+   ],
+   [
+    "tại",
+    2.104
+   ],
+   [
+    "Tử",
+    2.216
+   ],
+   [
+    "Cấm",
+    2.424
+   ],
+   [
+    "Thành.",
+    2.664
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S4_0",
+  "canh": "S4",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Trong tập này. Dao tần, Thác Bạt thị, mẹ của Nhị a ca, cùng phe ngoại tộc với Triệu Quý phi.",
+  "nhan": [],
+  "dai": 6.278,
+  "diem": 0.96,
+  "dien": 3.47,
+  "cac_diem": [
+   [
+    0.96,
+    3.47
+   ],
+   [
+    0.96,
+    3.47
+   ],
+   [
+    0.94,
+    3.38
+   ],
+   [
+    0.97,
+    3.43
+   ],
+   [
+    0.98,
+    3.43
+   ]
+  ],
+  "asr": "đồng tập này. Giao tần, thác bạc thị, mẹ của nhị A ca cùng phê ngoại tộc với Triệu Quý phi.",
+  "w": [
+   [
+    "Trong",
+    0.0
+   ],
+   [
+    "tập",
+    0.187
+   ],
+   [
+    "này.",
+    0.357
+   ],
+   [
+    "Dao",
+    1.173
+   ],
+   [
+    "tần,",
+    1.292
+   ],
+   [
+    "Thác",
+    2.023
+   ],
+   [
+    "Bạt",
+    2.159
+   ],
+   [
+    "thị,",
+    2.449
+   ],
+   [
+    "mẹ",
+    3.044
+   ],
+   [
+    "của",
+    3.248
+   ],
+   [
+    "Nhị",
+    3.401
+   ],
+   [
+    "a",
+    3.605
+   ],
+   [
+    "ca,",
+    3.877
+   ],
+   [
+    "cùng",
+    4.2
+   ],
+   [
+    "phe",
+    4.557
+   ],
+   [
+    "ngoại",
+    4.778
+   ],
+   [
+    "tộc",
+    4.999
+   ],
+   [
+    "với",
+    5.186
+   ],
+   [
+    "Triệu",
+    5.373
+   ],
+   [
+    "Quý",
+    5.594
+   ],
+   [
+    "phi.",
+    5.781
+   ]
+  ],
+  "toc": 1.176
+ },
+ {
+  "ten": "S4_1",
+  "canh": "S4",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Và Quách Thường tại, tân nhân giọng hát hay, ở chung Chung Túy cung với Lưu tần.",
+  "nhan": [],
+  "dai": 5.077,
+  "diem": 0.935,
+  "dien": 3.89,
+  "cac_diem": [
+   [
+    0.87,
+    3.43
+   ],
+   [
+    0.94,
+    3.89
+   ],
+   [
+    0.89,
+    3.23
+   ],
+   [
+    0.86,
+    3.33
+   ],
+   [
+    0.9,
+    3.85
+   ]
+  ],
+  "asr": "và quách thượng tại, tân nhân giọng hát hay, ở trong trung tủy cùng với lưu tần.",
+  "w": [
+   [
+    "Và",
+    0.0
+   ],
+   [
+    "Quách",
+    0.336
+   ],
+   [
+    "Thường",
+    0.566
+   ],
+   [
+    "tại,",
+    0.761
+   ],
+   [
+    "tân",
+    1.646
+   ],
+   [
+    "nhân",
+    1.734
+   ],
+   [
+    "giọng",
+    1.929
+   ],
+   [
+    "hát",
+    2.194
+   ],
+   [
+    "hay,",
+    2.371
+   ],
+   [
+    "ở",
+    3.186
+   ],
+   [
+    "chung",
+    3.345
+   ],
+   [
+    "Chung",
+    3.593
+   ],
+   [
+    "Túy",
+    3.734
+   ],
+   [
+    "cung",
+    4.017
+   ],
+   [
+    "với",
+    4.212
+   ],
+   [
+    "Lưu",
+    4.407
+   ],
+   [
+    "tần.",
+    4.637
+   ]
+  ],
+  "toc": 1.13
+ },
+ {
+  "ten": "S5_0",
+  "canh": "S5",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Chương một. Giỏ than.",
+  "nhan": [],
+  "dai": 1.6,
+  "diem": 0.8,
+  "dien": 2.87,
+  "cac_diem": [
+   [
+    0.69,
+    2.94
+   ],
+   [
+    0.78,
+    2.27
+   ],
+   [
+    0.72,
+    1.25
+   ],
+   [
+    0.73,
+    3.01
+   ],
+   [
+    0.71,
+    2.95
+   ],
+   [
+    0.67,
+    1.66
+   ],
+   [
+    0.69,
+    2.5
+   ],
+   [
+    0.8,
+    2.87
+   ]
+  ],
+  "asr": "Ươn một, giỏ thang",
+  "w": [
+   [
+    "Chương",
+    0.0
+   ],
+   [
+    "một.",
+    0.256
+   ],
+   [
+    "Giỏ",
+    0.896
+   ],
+   [
+    "than.",
+    1.04
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S5_1",
+  "canh": "S5",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Canh hai, Dực Khôn cung. Dao tần đội tuyết tới, Bích Hà cầm đèn theo sau.",
+  "nhan": [],
+  "dai": 4.647,
+  "diem": 0.957,
+  "dien": 4.28,
+  "cac_diem": [
+   [
+    0.41,
+    4.54
+   ],
+   [
+    0.86,
+    3.63
+   ],
+   [
+    0.92,
+    3.81
+   ],
+   [
+    0.96,
+    4.28
+   ],
+   [
+    0.86,
+    3.57
+   ]
+  ],
+  "asr": "Tình hai, vực khung cung, Dao tận đội tuyết tới, Bích Hà cầm đèn theo sau.",
+  "w": [
+   [
+    "Canh",
+    0.0
+   ],
+   [
+    "hai,",
+    0.156
+   ],
+   [
+    "Dực",
+    0.711
+   ],
+   [
+    "Khôn",
+    0.85
+   ],
+   [
+    "cung.",
+    1.075
+   ],
+   [
+    "Dao",
+    2.116
+   ],
+   [
+    "tần",
+    2.255
+   ],
+   [
+    "đội",
+    2.429
+   ],
+   [
+    "tuyết",
+    2.706
+   ],
+   [
+    "tới,",
+    2.845
+   ],
+   [
+    "Bích",
+    3.244
+   ],
+   [
+    "Hà",
+    3.348
+   ],
+   [
+    "cầm",
+    3.487
+   ],
+   [
+    "đèn",
+    3.712
+   ],
+   [
+    "theo",
+    3.92
+   ],
+   [
+    "sau.",
+    4.094
+   ]
+  ],
+  "toc": 1.153
+ },
+ {
+  "ten": "S5_2",
+  "canh": "S5",
+  "ai": "tqp",
+  "cam": "mia",
+  "chu": "Khuya thế này còn qua đây, chắc không phải để uống trà với bổn cung.",
+  "nhan": [],
+  "dai": 4.479,
+  "diem": 1.0,
+  "dien": 3.34,
+  "cac_diem": [
+   [
+    0.97,
+    3.43
+   ],
+   [
+    0.97,
+    3.07
+   ],
+   [
+    0.98,
+    3.09
+   ],
+   [
+    1.0,
+    2.91
+   ],
+   [
+    1.0,
+    3.34
+   ]
+  ],
+  "asr": "Khuya thế này còn qua đây, chắc không phải để uống trà với bổn cung",
+  "w": [
+   [
+    "Khuya",
+    0.0
+   ],
+   [
+    "thế",
+    0.296
+   ],
+   [
+    "này",
+    0.559
+   ],
+   [
+    "còn",
+    0.838
+   ],
+   [
+    "qua",
+    1.085
+   ],
+   [
+    "đây,",
+    1.364
+   ],
+   [
+    "chắc",
+    2.087
+   ],
+   [
+    "không",
+    2.219
+   ],
+   [
+    "phải",
+    2.531
+   ],
+   [
+    "để",
+    2.745
+   ],
+   [
+    "uống",
+    2.926
+   ],
+   [
+    "trà",
+    3.271
+   ],
+   [
+    "với",
+    3.484
+   ],
+   [
+    "bổn",
+    3.747
+   ],
+   [
+    "cung.",
+    4.06
+   ]
+  ],
+  "toc": 1.217
+ },
+ {
+  "ten": "S5_3",
+  "canh": "S5",
+  "ai": "dao",
+  "cam": "ngot",
+  "chu": "Tỷ tỷ, Bích Hà vừa nghe cung nữ Hàm Phúc khoe. Tối nay Tô Thường tại bỗng dưng có cả chậu than tốt.",
+  "nhan": [],
+  "dai": 7.164,
+  "diem": 0.99,
+  "dien": 3.62,
+  "cac_diem": [
+   [
+    0.98,
+    3.17
+   ],
+   [
+    0.98,
+    3.57
+   ],
+   [
+    0.93,
+    3.43
+   ],
+   [
+    0.94,
+    3.1
+   ],
+   [
+    0.99,
+    3.62
+   ]
+  ],
+  "asr": "Tỷ tỷ, Bích hà vừa nghe cung nữ hàm phúc khoe Tối nay tôi thường tại bỗng dưng có cả chậu thang tốt",
+  "w": [
+   [
+    "Tỷ",
+    0.0
+   ],
+   [
+    "tỷ,",
+    0.352
+   ],
+   [
+    "Bích",
+    1.184
+   ],
+   [
+    "Hà",
+    1.36
+   ],
+   [
+    "vừa",
+    1.632
+   ],
+   [
+    "nghe",
+    1.856
+   ],
+   [
+    "cung",
+    2.064
+   ],
+   [
+    "nữ",
+    2.288
+   ],
+   [
+    "Hàm",
+    2.56
+   ],
+   [
+    "Phúc",
+    2.88
+   ],
+   [
+    "khoe.",
+    3.024
+   ],
+   [
+    "Tối",
+    4.008
+   ],
+   [
+    "nay",
+    4.256
+   ],
+   [
+    "Tô",
+    4.544
+   ],
+   [
+    "Thường",
+    4.704
+   ],
+   [
+    "tại",
+    4.992
+   ],
+   [
+    "bỗng",
+    5.216
+   ],
+   [
+    "dưng",
+    5.488
+   ],
+   [
+    "có",
+    5.68
+   ],
+   [
+    "cả",
+    5.872
+   ],
+   [
+    "chậu",
+    6.112
+   ],
+   [
+    "than",
+    6.464
+   ],
+   [
+    "tốt.",
+    6.72
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S5_4",
+  "canh": "S5",
+  "ai": "tqp",
+  "cam": "lanh",
+  "chu": "Than tốt? Nội Vụ Phủ nói than tốt đã chia hết về các cung lớn. Một Thường tại lấy đâu ra?",
+  "nhan": [],
+  "dai": 6.28,
+  "diem": 0.989,
+  "dien": 4.56,
+  "cac_diem": [
+   [
+    0.99,
+    4.25
+   ],
+   [
+    0.99,
+    3.71
+   ],
+   [
+    0.99,
+    4.56
+   ],
+   [
+    0.99,
+    4.42
+   ],
+   [
+    0.99,
+    4.4
+   ]
+  ],
+  "asr": "Thang tốt, nội vụ phủ nói thang tốt đã chia hết về các cung lớn. Một thường tải lấy đâu ra?",
+  "w": [
+   [
+    "Than",
+    0.0
+   ],
+   [
+    "tốt?",
+    0.363
+   ],
+   [
+    "Nội",
+    1.172
+   ],
+   [
+    "Vụ",
+    1.304
+   ],
+   [
+    "Phủ",
+    1.502
+   ],
+   [
+    "nói",
+    1.7
+   ],
+   [
+    "than",
+    1.865
+   ],
+   [
+    "tốt",
+    2.195
+   ],
+   [
+    "đã",
+    2.443
+   ],
+   [
+    "chia",
+    2.624
+   ],
+   [
+    "hết",
+    2.855
+   ],
+   [
+    "về",
+    3.103
+   ],
+   [
+    "các",
+    3.301
+   ],
+   [
+    "cung",
+    3.466
+   ],
+   [
+    "lớn.",
+    3.714
+   ],
+   [
+    "Một",
+    4.671
+   ],
+   [
+    "Thường",
+    4.869
+   ],
+   [
+    "tại",
+    5.149
+   ],
+   [
+    "lấy",
+    5.347
+   ],
+   [
+    "đâu",
+    5.562
+   ],
+   [
+    "ra?",
+    5.744
+   ]
+  ],
+  "toc": 1.212
+ },
+ {
+  "ten": "S5_5",
+  "canh": "S5",
+  "ai": "dao",
+  "cam": "mia",
+  "chu": "Muội cũng thấy lạ. Sáng nay tỷ tỷ vừa lập uy ở Ngự Hoa Viên… tối đã có người dám ăn cắp ngay dưới mắt tỷ.",
+  "nhan": [],
+  "dai": 7.776,
+  "diem": 0.995,
+  "dien": 3.47,
+  "cac_diem": [
+   [
+    1.0,
+    3.44
+   ],
+   [
+    1.0,
+    3.39
+   ],
+   [
+    0.98,
+    2.87
+   ],
+   [
+    1.0,
+    3.42
+   ],
+   [
+    1.0,
+    3.47
+   ]
+  ],
+  "asr": "Muội cũng thấy lạ, sáng nay tỷ tỷ vừa lập uy ở ngựa hoa phiên, tối đã có người dám ăn cấp ngay dưới mắt tỷ.",
+  "w": [
+   [
+    "Muội",
+    0.0
+   ],
+   [
+    "cũng",
+    0.417
+   ],
+   [
+    "thấy",
+    0.633
+   ],
+   [
+    "lạ.",
+    0.866
+   ],
+   [
+    "Sáng",
+    1.683
+   ],
+   [
+    "nay",
+    1.866
+   ],
+   [
+    "tỷ",
+    2.099
+   ],
+   [
+    "tỷ",
+    2.416
+   ],
+   [
+    "vừa",
+    2.699
+   ],
+   [
+    "lập",
+    2.899
+   ],
+   [
+    "uy",
+    3.116
+   ],
+   [
+    "ở",
+    3.316
+   ],
+   [
+    "Ngự",
+    3.549
+   ],
+   [
+    "Hoa",
+    3.932
+   ],
+   [
+    "Viên…",
+    4.149
+   ],
+   [
+    "tối",
+    4.865
+   ],
+   [
+    "đã",
+    5.048
+   ],
+   [
+    "có",
+    5.248
+   ],
+   [
+    "người",
+    5.431
+   ],
+   [
+    "dám",
+    5.681
+   ],
+   [
+    "ăn",
+    5.981
+   ],
+   [
+    "cắp",
+    6.215
+   ],
+   [
+    "ngay",
+    6.431
+   ],
+   [
+    "dưới",
+    6.731
+   ],
+   [
+    "mắt",
+    6.981
+   ],
+   [
+    "tỷ.",
+    7.231
+   ]
+  ],
+  "toc": 1.2
+ },
+ {
+  "ten": "S5_6",
+  "canh": "S5",
+  "ai": "tqp",
+  "cam": "quat",
+  "chu": "Ba Đồ! Gọi người, theo bổn cung sang Hàm Phúc!",
+  "nhan": [],
+  "dai": 3.067,
+  "diem": 0.977,
+  "dien": 4.73,
+  "cac_diem": [
+   [
+    0.98,
+    4.73
+   ],
+   [
+    1.0,
+    3.81
+   ],
+   [
+    1.0,
+    3.54
+   ],
+   [
+    1.0,
+    4.18
+   ],
+   [
+    1.0,
+    3.76
+   ]
+  ],
+  "asr": "Mà đồ, gọi người theo bổn cung sang hàng phút",
+  "w": [
+   [
+    "Ba",
+    0.0
+   ],
+   [
+    "Đồ!",
+    0.304
+   ],
+   [
+    "Gọi",
+    0.976
+   ],
+   [
+    "người,",
+    1.104
+   ],
+   [
+    "theo",
+    1.408
+   ],
+   [
+    "bổn",
+    1.68
+   ],
+   [
+    "cung",
+    1.968
+   ],
+   [
+    "sang",
+    2.16
+   ],
+   [
+    "Hàm",
+    2.384
+   ],
+   [
+    "Phúc!",
+    2.624
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S5_7",
+  "canh": "S5",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Dao tần cúi đầu tiễn. Khóe môi nàng… khẽ cong lên.",
+  "nhan": [],
+  "dai": 3.754,
+  "diem": 0.979,
+  "dien": 4.49,
+  "cac_diem": [
+   [
+    0.91,
+    3.34
+   ],
+   [
+    0.98,
+    4.49
+   ],
+   [
+    0.91,
+    3.59
+   ],
+   [
+    0.96,
+    3.54
+   ],
+   [
+    0.95,
+    3.77
+   ]
+  ],
+  "asr": "Dao tần cuối đầu tiễn, Khé môi nàng, Khé công lên.",
+  "w": [
+   [
+    "Dao",
+    0.0
+   ],
+   [
+    "tần",
+    0.32
+   ],
+   [
+    "cúi",
+    0.432
+   ],
+   [
+    "đầu",
+    0.624
+   ],
+   [
+    "tiễn.",
+    0.768
+   ],
+   [
+    "Khóe",
+    1.608
+   ],
+   [
+    "môi",
+    1.72
+   ],
+   [
+    "nàng…",
+    1.96
+   ],
+   [
+    "khẽ",
+    2.888
+   ],
+   [
+    "cong",
+    3.064
+   ],
+   [
+    "lên.",
+    3.24
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S6_0",
+  "canh": "S6",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Canh ba, Hàm Phúc cung. Tô Mặc Hàm vừa chợp mắt thì cửa bị đạp tung.",
+  "nhan": [],
+  "dai": 3.991,
+  "diem": 0.946,
+  "dien": 3.29,
+  "cac_diem": [
+   [
+    0.92,
+    3.09
+   ],
+   [
+    0.9,
+    3.05
+   ],
+   [
+    0.91,
+    3.31
+   ],
+   [
+    0.88,
+    3.25
+   ],
+   [
+    0.95,
+    3.29
+   ]
+  ],
+  "asr": "Anh ba hạm phút cung, tô mặt hạm vừa chạp mắt thì cửa bị đạp tung",
+  "w": [
+   [
+    "Canh",
+    0.0
+   ],
+   [
+    "ba,",
+    0.242
+   ],
+   [
+    "Hàm",
+    0.444
+   ],
+   [
+    "Phúc",
+    0.746
+   ],
+   [
+    "cung.",
+    0.867
+   ],
+   [
+    "Tô",
+    1.593
+   ],
+   [
+    "Mặc",
+    1.654
+   ],
+   [
+    "Hàm",
+    1.856
+   ],
+   [
+    "vừa",
+    2.098
+   ],
+   [
+    "chợp",
+    2.279
+   ],
+   [
+    "mắt",
+    2.521
+   ],
+   [
+    "thì",
+    2.703
+   ],
+   [
+    "cửa",
+    2.864
+   ],
+   [
+    "bị",
+    3.086
+   ],
+   [
+    "đạp",
+    3.227
+   ],
+   [
+    "tung.",
+    3.469
+   ]
+  ],
+  "toc": 0.992
+ },
+ {
+  "ten": "S6_1",
+  "canh": "S6",
+  "ai": "badu",
+  "cam": "quat",
+  "chu": "Triệu Quý phi giá đáo! Tất cả ra quỳ!",
+  "nhan": [],
+  "dai": 2.407,
+  "diem": 0.901,
+  "dien": 3.36,
+  "cac_diem": [
+   [
+    0.9,
+    3.36
+   ],
+   [
+    0.89,
+    2.67
+   ],
+   [
+    0.87,
+    2.88
+   ],
+   [
+    0.86,
+    2.62
+   ],
+   [
+    0.72,
+    3.16
+   ]
+  ],
+  "asr": "Triệu quý phi, Dao đấu, tất cả ra quầy",
+  "w": [
+   [
+    "Triệu",
+    0.0
+   ],
+   [
+    "Quý",
+    0.353
+   ],
+   [
+    "phi",
+    0.518
+   ],
+   [
+    "giá",
+    0.847
+   ],
+   [
+    "đáo!",
+    0.918
+   ],
+   [
+    "Tất",
+    1.294
+   ],
+   [
+    "cả",
+    1.365
+   ],
+   [
+    "ra",
+    1.506
+   ],
+   [
+    "quỳ!",
+    1.694
+   ]
+  ],
+  "toc": 0.85
+ },
+ {
+  "ten": "S6_2",
+  "canh": "S6",
+  "ai": "ham",
+  "cam": "so",
+  "chu": "Tần thiếp thỉnh an Quý phi nương nương. Đêm khuya thế này…",
+  "nhan": [],
+  "dai": 3.692,
+  "diem": 0.954,
+  "dien": 3.34,
+  "cac_diem": [
+   [
+    0.95,
+    3.34
+   ],
+   [
+    0.93,
+    3.11
+   ],
+   [
+    0.93,
+    3.11
+   ],
+   [
+    0.94,
+    3.09
+   ],
+   [
+    0.91,
+    2.85
+   ]
+  ],
+  "asr": "Tần thít tỉnh an quý phi nương nương, đêm khuya thế này",
+  "w": [
+   [
+    "Tần",
+    0.0
+   ],
+   [
+    "thiếp",
+    0.329
+   ],
+   [
+    "thỉnh",
+    0.612
+   ],
+   [
+    "an",
+    0.894
+   ],
+   [
+    "Quý",
+    1.059
+   ],
+   [
+    "phi",
+    1.294
+   ],
+   [
+    "nương",
+    1.529
+   ],
+   [
+    "nương.",
+    1.765
+   ],
+   [
+    "Đêm",
+    2.471
+   ],
+   [
+    "khuya",
+    2.659
+   ],
+   [
+    "thế",
+    2.824
+   ],
+   [
+    "này…",
+    3.059
+   ]
+  ],
+  "toc": 0.85
+ },
+ {
+  "ten": "S6_3",
+  "canh": "S6",
+  "ai": "tqp",
+  "cam": "lanh",
+  "chu": "Có người báo Hàm Phúc ăn cắp than. Lục soát cho ta!",
+  "nhan": [],
+  "dai": 3.74,
+  "diem": 0.98,
+  "dien": 3.26,
+  "cac_diem": [
+   [
+    0.96,
+    3.2
+   ],
+   [
+    0.97,
+    2.96
+   ],
+   [
+    0.99,
+    3.12
+   ],
+   [
+    0.98,
+    3.26
+   ],
+   [
+    0.92,
+    3.07
+   ]
+  ],
+  "asr": "Có người báo hàm Phúc ăn cắp thang, luộc soát cho ta",
+  "w": [
+   [
+    "Có",
+    0.0
+   ],
+   [
+    "người",
+    0.256
+   ],
+   [
+    "báo",
+    0.544
+   ],
+   [
+    "Hàm",
+    0.816
+   ],
+   [
+    "Phúc",
+    1.136
+   ],
+   [
+    "ăn",
+    1.312
+   ],
+   [
+    "cắp",
+    1.552
+   ],
+   [
+    "than.",
+    1.856
+   ],
+   [
+    "Lục",
+    2.608
+   ],
+   [
+    "soát",
+    2.8
+   ],
+   [
+    "cho",
+    3.008
+   ],
+   [
+    "ta!",
+    3.248
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S6_4",
+  "canh": "S6",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Rương bị lật, chăn đệm bị quăng ra tuyết. Tô Mặc Hàm gào khóc giữa đêm.",
+  "nhan": [],
+  "dai": 4.01,
+  "diem": 0.978,
+  "dien": 4.07,
+  "cac_diem": [
+   [
+    0.94,
+    3.67
+   ],
+   [
+    0.93,
+    3.51
+   ],
+   [
+    0.98,
+    4.07
+   ],
+   [
+    0.93,
+    3.47
+   ],
+   [
+    0.93,
+    2.3
+   ]
+  ],
+  "asr": "Trường bị lật, chăn đệm bị quăng ra tuyết, tô mặt hàm gào khóc giữa đêm",
+  "w": [
+   [
+    "Rương",
+    0.0
+   ],
+   [
+    "bị",
+    0.155
+   ],
+   [
+    "lật,",
+    0.387
+   ],
+   [
+    "chăn",
+    0.929
+   ],
+   [
+    "đệm",
+    1.025
+   ],
+   [
+    "bị",
+    1.277
+   ],
+   [
+    "quăng",
+    1.49
+   ],
+   [
+    "ra",
+    1.664
+   ],
+   [
+    "tuyết.",
+    1.818
+   ],
+   [
+    "Tô",
+    2.476
+   ],
+   [
+    "Mặc",
+    2.573
+   ],
+   [
+    "Hàm",
+    2.766
+   ],
+   [
+    "gào",
+    3.037
+   ],
+   [
+    "khóc",
+    3.173
+   ],
+   [
+    "giữa",
+    3.347
+   ],
+   [
+    "đêm.",
+    3.54
+   ]
+  ],
+  "toc": 1.034
+ },
+ {
+  "ten": "S6_5",
+  "canh": "S6",
+  "ai": "ham",
+  "cam": "khocgap",
+  "chu": "Nương nương, đó là đồ hồi môn của tần thiếp! Xin đừng đập!",
+  "nhan": [],
+  "dai": 3.236,
+  "diem": 0.964,
+  "dien": 3.48,
+  "cac_diem": [
+   [
+    0.84,
+    3.44
+   ],
+   [
+    0.89,
+    3.09
+   ],
+   [
+    0.96,
+    3.48
+   ],
+   [
+    0.98,
+    3.17
+   ],
+   [
+    0.95,
+    3.06
+   ]
+  ],
+  "asr": "Nương nương đã là đồ hồi môn của tần thiếp, xin đừng đặng.",
+  "w": [
+   [
+    "Nương",
+    0.0
+   ],
+   [
+    "nương,",
+    0.36
+   ],
+   [
+    "đó",
+    0.586
+   ],
+   [
+    "là",
+    0.789
+   ],
+   [
+    "đồ",
+    0.924
+   ],
+   [
+    "hồi",
+    1.059
+   ],
+   [
+    "môn",
+    1.239
+   ],
+   [
+    "của",
+    1.509
+   ],
+   [
+    "tần",
+    1.735
+   ],
+   [
+    "thiếp!",
+    1.87
+   ],
+   [
+    "Xin",
+    2.478
+   ],
+   [
+    "đừng",
+    2.523
+   ],
+   [
+    "đập!",
+    2.681
+   ]
+  ],
+  "toc": 0.888
+ },
+ {
+  "ten": "S6_6",
+  "canh": "S6",
+  "ai": "badu",
+  "cam": "gap",
+  "chu": "Bẩm nương nương, tìm được rồi! Nửa giỏ than bạc, giấu dưới gầm giường!",
+  "nhan": [],
+  "dai": 3.322,
+  "diem": 0.885,
+  "dien": 2.59,
+  "cac_diem": [
+   [
+    0.85,
+    1.84
+   ],
+   [
+    0.84,
+    2.27
+   ],
+   [
+    0.87,
+    2.19
+   ],
+   [
+    0.89,
+    2.59
+   ],
+   [
+    0.8,
+    1.63
+   ],
+   [
+    0.8,
+    2.59
+   ],
+   [
+    0.86,
+    2.06
+   ],
+   [
+    0.85,
+    2.48
+   ]
+  ],
+  "asr": "Bổng nương nương tìm được rồi, ngựa chỏ thang bạc giấu dưới cầm dương",
+  "w": [
+   [
+    "Bẩm",
+    0.0
+   ],
+   [
+    "nương",
+    0.303
+   ],
+   [
+    "nương,",
+    0.454
+   ],
+   [
+    "tìm",
+    0.605
+   ],
+   [
+    "được",
+    0.821
+   ],
+   [
+    "rồi!",
+    0.951
+   ],
+   [
+    "Nửa",
+    1.577
+   ],
+   [
+    "giỏ",
+    1.729
+   ],
+   [
+    "than",
+    1.902
+   ],
+   [
+    "bạc,",
+    2.096
+   ],
+   [
+    "giấu",
+    2.334
+   ],
+   [
+    "dưới",
+    2.485
+   ],
+   [
+    "gầm",
+    2.636
+   ],
+   [
+    "giường!",
+    2.852
+   ]
+  ],
+  "toc": 0.926
+ },
+ {
+  "ten": "S6_7",
+  "canh": "S6",
+  "ai": "tqp",
+  "cam": "mia",
+  "chu": "Than bạc. Đến bổn cung cũng chỉ được chia vừa đủ. Một Thường tại như ngươi… lấy ở đâu ra?",
+  "nhan": [],
+  "dai": 6.484,
+  "diem": 0.971,
+  "dien": 3.42,
+  "cac_diem": [
+   [
+    0.99,
+    2.76
+   ],
+   [
+    0.95,
+    2.53
+   ],
+   [
+    0.97,
+    3.03
+   ],
+   [
+    0.97,
+    3.42
+   ],
+   [
+    0.97,
+    2.52
+   ]
+  ],
+  "asr": "Thang bạc, đến bổn cung cũng chỉ được chia vừa đủ, Một thường tại nương ngươi, lấy ở đâu ra?",
+  "w": [
+   [
+    "Than",
+    0.0
+   ],
+   [
+    "bạc.",
+    0.352
+   ],
+   [
+    "Đến",
+    1.024
+   ],
+   [
+    "bổn",
+    1.152
+   ],
+   [
+    "cung",
+    1.472
+   ],
+   [
+    "cũng",
+    1.616
+   ],
+   [
+    "chỉ",
+    1.872
+   ],
+   [
+    "được",
+    2.08
+   ],
+   [
+    "chia",
+    2.336
+   ],
+   [
+    "vừa",
+    2.544
+   ],
+   [
+    "đủ.",
+    2.848
+   ],
+   [
+    "Một",
+    3.744
+   ],
+   [
+    "Thường",
+    3.92
+   ],
+   [
+    "tại",
+    4.192
+   ],
+   [
+    "như",
+    4.384
+   ],
+   [
+    "ngươi…",
+    4.656
+   ],
+   [
+    "lấy",
+    5.392
+   ],
+   [
+    "ở",
+    5.552
+   ],
+   [
+    "đâu",
+    5.776
+   ],
+   [
+    "ra?",
+    5.92
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S6_8",
+  "canh": "S6",
+  "ai": "ham",
+  "cam": "khoc",
+  "chu": "Là… là có người cho tần thiếp…",
+  "nhan": [],
+  "dai": 2.263,
+  "diem": 1.0,
+  "dien": 3.01,
+  "cac_diem": [
+   [
+    1.0,
+    3.01
+   ],
+   [
+    0.86,
+    3.29
+   ],
+   [
+    0.95,
+    4.16
+   ],
+   [
+    0.82,
+    3.53
+   ],
+   [
+    0.96,
+    4.45
+   ]
+  ],
+  "asr": "là, là có người cho tần thiếp.",
+  "w": [
+   [
+    "Là…",
+    0.0
+   ],
+   [
+    "là",
+    0.878
+   ],
+   [
+    "có",
+    1.079
+   ],
+   [
+    "người",
+    1.225
+   ],
+   [
+    "cho",
+    1.445
+   ],
+   [
+    "tần",
+    1.591
+   ],
+   [
+    "thiếp…",
+    1.792
+   ]
+  ],
+  "toc": 1.094
+ },
+ {
+  "ten": "S6_9",
+  "canh": "S6",
+  "ai": "tqp",
+  "cam": "quat",
+  "chu": "Ai cho? Nói!",
+  "nhan": [],
+  "dai": 1.364,
+  "diem": 1.0,
+  "dien": 4.48,
+  "cac_diem": [
+   [
+    0.6,
+    2.97
+   ],
+   [
+    1.0,
+    2.8
+   ],
+   [
+    1.0,
+    4.03
+   ],
+   [
+    0.9,
+    3.23
+   ],
+   [
+    1.0,
+    4.48
+   ]
+  ],
+  "asr": "Ai chờ, nói",
+  "w": [
+   [
+    "Ai",
+    0.0
+   ],
+   [
+    "cho?",
+    0.288
+   ],
+   [
+    "Nói!",
+    0.816
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S6_10",
+  "canh": "S6",
+  "ai": "ham",
+  "cam": "khoc",
+  "chu": "Tần thiếp… không thể nói.",
+  "nhan": [],
+  "dai": 1.81,
+  "diem": 1.0,
+  "dien": 4.81,
+  "cac_diem": [
+   [
+    0.91,
+    3.67
+   ],
+   [
+    0.32,
+    4.53
+   ],
+   [
+    0.27,
+    3.89
+   ],
+   [
+    1.0,
+    4.81
+   ],
+   [
+    0.91,
+    4.72
+   ]
+  ],
+  "asr": "Tần hiếp, không thể nói",
+  "w": [
+   [
+    "Tần",
+    0.0
+   ],
+   [
+    "thiếp…",
+    0.243
+   ],
+   [
+    "không",
+    0.922
+   ],
+   [
+    "thể",
+    1.043
+   ],
+   [
+    "nói.",
+    1.2
+   ]
+  ],
+  "toc": 1.15
+ },
+ {
+  "ten": "S6_11",
+  "canh": "S6",
+  "ai": "tqp",
+  "cam": "het",
+  "chu": "Không nói thì là ăn cắp. Người đâu! Đánh chết cho ta!",
+  "nhan": [
+   8,
+   9
+  ],
+  "dai": 2.729,
+  "diem": 1.0,
+  "dien": 3.36,
+  "cac_diem": [
+   [
+    1.0,
+    3.36
+   ],
+   [
+    1.0,
+    3.11
+   ],
+   [
+    1.0,
+    3.34
+   ],
+   [
+    0.95,
+    3.37
+   ],
+   [
+    1.0,
+    3.36
+   ]
+  ],
+  "asr": "Không nói thì là ăn cắp, người đâu, đánh chết cho ta",
+  "w": [
+   [
+    "Không",
+    0.0
+   ],
+   [
+    "nói",
+    0.193
+   ],
+   [
+    "thì",
+    0.4
+   ],
+   [
+    "là",
+    0.563
+   ],
+   [
+    "ăn",
+    0.681
+   ],
+   [
+    "cắp.",
+    0.83
+   ],
+   [
+    "Người",
+    1.23
+   ],
+   [
+    "đâu!",
+    1.348
+   ],
+   [
+    "Đánh",
+    1.852
+   ],
+   [
+    "chết",
+    1.941
+   ],
+   [
+    "cho",
+    2.104
+   ],
+   [
+    "ta!",
+    2.281
+   ]
+  ],
+  "toc": 1.35
+ },
+ {
+  "ten": "S7_0",
+  "canh": "S7",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Chương hai. Quỳ trên tuyết.",
+  "nhan": [],
+  "dai": 1.745,
+  "diem": 0.936,
+  "dien": 4.48,
+  "cac_diem": [
+   [
+    0.35,
+    5.73
+   ],
+   [
+    0.94,
+    4.48
+   ],
+   [
+    0.75,
+    1.72
+   ],
+   [
+    0.79,
+    1.51
+   ],
+   [
+    0.79,
+    3.86
+   ]
+  ],
+  "asr": "Ươn hài, quỳ trên tuyết",
+  "w": [
+   [
+    "Chương",
+    0.0
+   ],
+   [
+    "hai.",
+    0.256
+   ],
+   [
+    "Quỳ",
+    1.008
+   ],
+   [
+    "trên",
+    1.152
+   ],
+   [
+    "tuyết.",
+    1.312
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S7_1",
+  "canh": "S7",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Tiếng khóc vọng sang tận Diên Hy. Lục Tiểu Vân khoác vội áo, chạy sang.",
+  "nhan": [],
+  "dai": 3.76,
+  "diem": 0.934,
+  "dien": 3.96,
+  "cac_diem": [
+   [
+    0.88,
+    4.16
+   ],
+   [
+    0.92,
+    3.65
+   ],
+   [
+    0.87,
+    3.73
+   ],
+   [
+    0.91,
+    3.67
+   ],
+   [
+    0.93,
+    3.96
+   ]
+  ],
+  "asr": "Tiễn khóc vọng sang tận diên hi, luật tiểu vân khoác vội áo chạy sang",
+  "w": [
+   [
+    "Tiếng",
+    0.0
+   ],
+   [
+    "khóc",
+    0.244
+   ],
+   [
+    "vọng",
+    0.435
+   ],
+   [
+    "sang",
+    0.696
+   ],
+   [
+    "tận",
+    0.835
+   ],
+   [
+    "Diên",
+    0.992
+   ],
+   [
+    "Hy.",
+    1.2
+   ],
+   [
+    "Lục",
+    1.948
+   ],
+   [
+    "Tiểu",
+    2.07
+   ],
+   [
+    "Vân",
+    2.262
+   ],
+   [
+    "khoác",
+    2.418
+   ],
+   [
+    "vội",
+    2.575
+   ],
+   [
+    "áo,",
+    2.731
+   ],
+   [
+    "chạy",
+    3.044
+   ],
+   [
+    "sang.",
+    3.323
+   ]
+  ],
+  "toc": 1.15
+ },
+ {
+  "ten": "S7_2",
+  "canh": "S7",
+  "ai": "van",
+  "cam": "gap",
+  "chu": "Dừng tay! Than đó là của ta! Là ta mang sang cho tỷ ấy!",
+  "nhan": [],
+  "dai": 3.345,
+  "diem": 0.99,
+  "dien": 5.28,
+  "cac_diem": [
+   [
+    0.99,
+    5.28
+   ],
+   [
+    0.99,
+    3.76
+   ],
+   [
+    0.99,
+    3.3
+   ],
+   [
+    0.97,
+    4.35
+   ],
+   [
+    0.99,
+    2.66
+   ]
+  ],
+  "asr": "Dừng tay, thằng đó là của ta, là ta mang sang cho tỷ ấy",
+  "w": [
+   [
+    "Dừng",
+    0.0
+   ],
+   [
+    "tay!",
+    0.26
+   ],
+   [
+    "Than",
+    0.877
+   ],
+   [
+    "đó",
+    0.942
+   ],
+   [
+    "là",
+    1.137
+   ],
+   [
+    "của",
+    1.299
+   ],
+   [
+    "ta!",
+    1.445
+   ],
+   [
+    "Là",
+    2.046
+   ],
+   [
+    "ta",
+    2.095
+   ],
+   [
+    "mang",
+    2.241
+   ],
+   [
+    "sang",
+    2.42
+   ],
+   [
+    "cho",
+    2.566
+   ],
+   [
+    "tỷ",
+    2.696
+   ],
+   [
+    "ấy!",
+    2.874
+   ]
+  ],
+  "toc": 1.232
+ },
+ {
+  "ten": "S7_3",
+  "canh": "S7",
+  "ai": "tqp",
+  "cam": "mia",
+  "chu": "Của ngươi? Ngươi là ai mà dám xông vào đây quát với bổn cung?",
+  "nhan": [],
+  "dai": 4.202,
+  "diem": 0.983,
+  "dien": 2.67,
+  "cac_diem": [
+   [
+    0.88,
+    3.87
+   ],
+   [
+    0.97,
+    2.54
+   ],
+   [
+    0.98,
+    2.67
+   ],
+   [
+    0.96,
+    2.08
+   ],
+   [
+    0.97,
+    2.65
+   ]
+  ],
+  "asr": "Của ngươi, ngươi là ai mà dám rong vào đây quát với bổn cung?",
+  "w": [
+   [
+    "Của",
+    0.0
+   ],
+   [
+    "ngươi?",
+    0.272
+   ],
+   [
+    "Ngươi",
+    1.12
+   ],
+   [
+    "là",
+    1.328
+   ],
+   [
+    "ai",
+    1.488
+   ],
+   [
+    "mà",
+    1.744
+   ],
+   [
+    "dám",
+    1.936
+   ],
+   [
+    "xông",
+    2.32
+   ],
+   [
+    "vào",
+    2.512
+   ],
+   [
+    "đây",
+    2.688
+   ],
+   [
+    "quát",
+    2.944
+   ],
+   [
+    "với",
+    3.216
+   ],
+   [
+    "bổn",
+    3.424
+   ],
+   [
+    "cung?",
+    3.808
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S7_4",
+  "canh": "S7",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Tố Cầm kéo áo chủ. Lúc ấy Tiểu Vân mới nhớ ra… nàng chưa hành lễ.",
+  "nhan": [],
+  "dai": 4.649,
+  "diem": 0.976,
+  "dien": 4.18,
+  "cac_diem": [
+   [
+    0.98,
+    3.77
+   ],
+   [
+    0.98,
+    4.18
+   ],
+   [
+    0.99,
+    3.57
+   ],
+   [
+    1.0,
+    3.4
+   ],
+   [
+    0.96,
+    4.05
+   ]
+  ],
+  "asr": "Tố cần kéo áo chủ, lúc ấy Tiểu Vân mới nhớ ra, nàng chưa hành lẻ",
+  "w": [
+   [
+    "Tố",
+    0.0
+   ],
+   [
+    "Cầm",
+    0.256
+   ],
+   [
+    "kéo",
+    0.495
+   ],
+   [
+    "áo",
+    0.735
+   ],
+   [
+    "chủ.",
+    0.974
+   ],
+   [
+    "Lúc",
+    1.657
+   ],
+   [
+    "ấy",
+    1.76
+   ],
+   [
+    "Tiểu",
+    1.982
+   ],
+   [
+    "Vân",
+    2.221
+   ],
+   [
+    "mới",
+    2.409
+   ],
+   [
+    "nhớ",
+    2.58
+   ],
+   [
+    "ra…",
+    2.853
+   ],
+   [
+    "nàng",
+    3.674
+   ],
+   [
+    "chưa",
+    3.81
+   ],
+   [
+    "hành",
+    3.981
+   ],
+   [
+    "lễ.",
+    4.22
+   ]
+  ],
+  "toc": 1.171
+ },
+ {
+  "ten": "S7_5",
+  "canh": "S7",
+  "ai": "van",
+  "cam": "so",
+  "chu": "Tần thiếp là Lục Thường tại… thỉnh an Quý phi nương nương.",
+  "nhan": [],
+  "dai": 3.751,
+  "diem": 1.0,
+  "dien": 4.01,
+  "cac_diem": [
+   [
+    1.0,
+    3.94
+   ],
+   [
+    1.0,
+    3.34
+   ],
+   [
+    1.0,
+    3.37
+   ],
+   [
+    0.98,
+    3.53
+   ],
+   [
+    1.0,
+    4.01
+   ]
+  ],
+  "asr": "Tần thiếp là lục thường tại, Thỉnh an quý phi nương nương",
+  "w": [
+   [
+    "Tần",
+    0.0
+   ],
+   [
+    "thiếp",
+    0.371
+   ],
+   [
+    "là",
+    0.707
+   ],
+   [
+    "Lục",
+    0.849
+   ],
+   [
+    "Thường",
+    1.078
+   ],
+   [
+    "tại…",
+    1.361
+   ],
+   [
+    "thỉnh",
+    2.192
+   ],
+   [
+    "an",
+    2.404
+   ],
+   [
+    "Quý",
+    2.599
+   ],
+   [
+    "phi",
+    2.811
+   ],
+   [
+    "nương",
+    2.988
+   ],
+   [
+    "nương.",
+    3.288
+   ]
+  ],
+  "toc": 1.131
+ },
+ {
+  "ten": "S7_6",
+  "canh": "S7",
+  "ai": "tqp",
+  "cam": "lanh",
+  "chu": "Muộn rồi. Thấy Quý phi không quỳ, còn dám lớn tiếng. Diên Hy dạy quy củ như vậy sao?",
+  "nhan": [],
+  "dai": 5.835,
+  "diem": 0.988,
+  "dien": 3.68,
+  "cac_diem": [
+   [
+    0.99,
+    3.68
+   ],
+   [
+    0.99,
+    2.92
+   ],
+   [
+    0.99,
+    3.46
+   ],
+   [
+    0.97,
+    2.89
+   ],
+   [
+    0.99,
+    3.15
+   ]
+  ],
+  "asr": "Muộn rồi, thấy Quý phi không quỳ, còn dám lớn tiếng, diền hì dạy quý cũ như vậy sao?",
+  "w": [
+   [
+    "Muộn",
+    0.0
+   ],
+   [
+    "rồi.",
+    0.4
+   ],
+   [
+    "Thấy",
+    0.976
+   ],
+   [
+    "Quý",
+    1.072
+   ],
+   [
+    "phi",
+    1.248
+   ],
+   [
+    "không",
+    1.424
+   ],
+   [
+    "quỳ,",
+    1.76
+   ],
+   [
+    "còn",
+    2.4
+   ],
+   [
+    "dám",
+    2.48
+   ],
+   [
+    "lớn",
+    2.8
+   ],
+   [
+    "tiếng.",
+    3.04
+   ],
+   [
+    "Diên",
+    3.808
+   ],
+   [
+    "Hy",
+    3.984
+   ],
+   [
+    "dạy",
+    4.192
+   ],
+   [
+    "quy",
+    4.464
+   ],
+   [
+    "củ",
+    4.656
+   ],
+   [
+    "như",
+    4.896
+   ],
+   [
+    "vậy",
+    5.12
+   ],
+   [
+    "sao?",
+    5.312
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S7_7",
+  "canh": "S7",
+  "ai": "tqp",
+  "cam": "het",
+  "chu": "Vả miệng hai mươi cái! Xong thì cả hai quỳ ngoài tuyết cho ta!",
+  "nhan": [],
+  "dai": 3.123,
+  "diem": 1.0,
+  "dien": 3.57,
+  "cac_diem": [
+   [
+    1.0,
+    3.17
+   ],
+   [
+    1.0,
+    3.57
+   ],
+   [
+    1.0,
+    3.43
+   ],
+   [
+    0.86,
+    3.39
+   ],
+   [
+    0.97,
+    3.32
+   ]
+  ],
+  "asr": "Vã miệng hai mươi cái, xong thì cả hai quỳ ngoài tuyết cho ta",
+  "w": [
+   [
+    "Vả",
+    0.0
+   ],
+   [
+    "miệng",
+    0.215
+   ],
+   [
+    "hai",
+    0.462
+   ],
+   [
+    "mươi",
+    0.611
+   ],
+   [
+    "cái!",
+    0.776
+   ],
+   [
+    "Xong",
+    1.304
+   ],
+   [
+    "thì",
+    1.436
+   ],
+   [
+    "cả",
+    1.601
+   ],
+   [
+    "hai",
+    1.749
+   ],
+   [
+    "quỳ",
+    1.931
+   ],
+   [
+    "ngoài",
+    2.096
+   ],
+   [
+    "tuyết",
+    2.294
+   ],
+   [
+    "cho",
+    2.41
+   ],
+   [
+    "ta!",
+    2.591
+   ]
+  ],
+  "toc": 1.212
+ },
+ {
+  "ten": "S7_8",
+  "canh": "S7",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Tiếng tát vang lên giữa đêm tuyết. Tố Cầm vụt chạy ra cửa.",
+  "nhan": [],
+  "dai": 3.257,
+  "diem": 0.982,
+  "dien": 4.05,
+  "cac_diem": [
+   [
+    0.96,
+    3.56
+   ],
+   [
+    0.94,
+    3.34
+   ],
+   [
+    0.98,
+    4.05
+   ],
+   [
+    0.94,
+    3.97
+   ],
+   [
+    0.97,
+    3.26
+   ]
+  ],
+  "asr": "Tiếng tác vàng lên giữa đêm tuyết, tố cầm vụt chạy ra cửa",
+  "w": [
+   [
+    "Tiếng",
+    0.0
+   ],
+   [
+    "tát",
+    0.307
+   ],
+   [
+    "vang",
+    0.48
+   ],
+   [
+    "lên",
+    0.691
+   ],
+   [
+    "giữa",
+    0.825
+   ],
+   [
+    "đêm",
+    0.998
+   ],
+   [
+    "tuyết.",
+    1.133
+   ],
+   [
+    "Tố",
+    1.824
+   ],
+   [
+    "Cầm",
+    1.862
+   ],
+   [
+    "vụt",
+    2.092
+   ],
+   [
+    "chạy",
+    2.342
+   ],
+   [
+    "ra",
+    2.534
+   ],
+   [
+    "cửa.",
+    2.688
+   ]
+  ],
+  "toc": 1.042
+ },
+ {
+  "ten": "S8_0",
+  "canh": "S8",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Diên Hy cung. Tố Cầm quỳ sụp trước mặt Lan phi.",
+  "nhan": [],
+  "dai": 3.199,
+  "diem": 0.903,
+  "dien": 3.44,
+  "cac_diem": [
+   [
+    0.92,
+    3.43
+   ],
+   [
+    0.87,
+    3.14
+   ],
+   [
+    0.9,
+    2.97
+   ],
+   [
+    0.86,
+    4.05
+   ],
+   [
+    0.9,
+    3.44
+   ]
+  ],
+  "asr": "thiên hiệt cùng, tố cằm quỳ xuất trước mặt lan phi.",
+  "w": [
+   [
+    "Diên",
+    0.0
+   ],
+   [
+    "Hy",
+    0.227
+   ],
+   [
+    "cung.",
+    0.455
+   ],
+   [
+    "Tố",
+    1.175
+   ],
+   [
+    "Cầm",
+    1.345
+   ],
+   [
+    "quỳ",
+    1.667
+   ],
+   [
+    "sụp",
+    1.932
+   ],
+   [
+    "trước",
+    2.084
+   ],
+   [
+    "mặt",
+    2.254
+   ],
+   [
+    "Lan",
+    2.444
+   ],
+   [
+    "phi.",
+    2.633
+   ]
+  ],
+  "toc": 1.056
+ },
+ {
+  "ten": "S8_1",
+  "canh": "S8",
+  "ai": "tocam",
+  "cam": "khocgap",
+  "chu": "Nương nương cứu mạng! Triệu Quý phi bắt chủ tử nhà nô tỳ quỳ ngoài tuyết!",
+  "nhan": [],
+  "dai": 3.496,
+  "diem": 0.925,
+  "dien": 3.69,
+  "cac_diem": [
+   [
+    0.83,
+    4.27
+   ],
+   [
+    0.93,
+    3.69
+   ],
+   [
+    0.9,
+    3.4
+   ],
+   [
+    0.81,
+    3.68
+   ],
+   [
+    0.61,
+    3.92
+   ],
+   [
+    0.7,
+    4.18
+   ],
+   [
+    0.6,
+    3.58
+   ],
+   [
+    0.63,
+    4.22
+   ]
+  ],
+  "asr": "Nương nương cứu mạng, Triệu Quý phi bắt triệu tử nhà nơi kì quỳ ngoài tuyết",
+  "w": [
+   [
+    "Nương",
+    0.0
+   ],
+   [
+    "nương",
+    0.282
+   ],
+   [
+    "cứu",
+    0.4
+   ],
+   [
+    "mạng!",
+    0.659
+   ],
+   [
+    "Triệu",
+    1.153
+   ],
+   [
+    "Quý",
+    1.224
+   ],
+   [
+    "phi",
+    1.365
+   ],
+   [
+    "bắt",
+    1.553
+   ],
+   [
+    "chủ",
+    1.718
+   ],
+   [
+    "tử",
+    1.882
+   ],
+   [
+    "nhà",
+    2.024
+   ],
+   [
+    "nô",
+    2.212
+   ],
+   [
+    "tỳ",
+    2.376
+   ],
+   [
+    "quỳ",
+    2.541
+   ],
+   [
+    "ngoài",
+    2.729
+   ],
+   [
+    "tuyết!",
+    2.894
+   ]
+  ],
+  "toc": 0.85
+ },
+ {
+  "ten": "S8_2",
+  "canh": "S8",
+  "ai": "lan",
+  "cam": "lanh",
+  "chu": "Thanh Đại, cầm lệnh bài sang Dưỡng Tâm điện. Nói với Phùng công công, Diên Hy có chuyện, xin Hoàng thượng tới.",
+  "nhan": [],
+  "dai": 7.178,
+  "diem": 0.99,
+  "dien": 4.62,
+  "cac_diem": [
+   [
+    0.99,
+    4.62
+   ],
+   [
+    0.99,
+    4.26
+   ],
+   [
+    0.99,
+    4.22
+   ],
+   [
+    0.98,
+    3.86
+   ],
+   [
+    0.96,
+    3.93
+   ]
+  ],
+  "asr": "Thanh Đại, cầm lệnh bài sang dưỡng Tâm Điện. Nói với Phùng Công Công, Diên Hi có chuyện, xin Hoàng thượng tới.",
+  "w": [
+   [
+    "Thanh",
+    0.0
+   ],
+   [
+    "Đại,",
+    0.384
+   ],
+   [
+    "cầm",
+    1.04
+   ],
+   [
+    "lệnh",
+    1.168
+   ],
+   [
+    "bài",
+    1.392
+   ],
+   [
+    "sang",
+    1.616
+   ],
+   [
+    "Dưỡng",
+    1.792
+   ],
+   [
+    "Tâm",
+    2.032
+   ],
+   [
+    "điện.",
+    2.208
+   ],
+   [
+    "Nói",
+    3.264
+   ],
+   [
+    "với",
+    3.488
+   ],
+   [
+    "Phùng",
+    3.6
+   ],
+   [
+    "công",
+    3.84
+   ],
+   [
+    "công,",
+    4.08
+   ],
+   [
+    "Diên",
+    4.688
+   ],
+   [
+    "Hy",
+    4.816
+   ],
+   [
+    "có",
+    5.008
+   ],
+   [
+    "chuyện,",
+    5.216
+   ],
+   [
+    "xin",
+    5.952
+   ],
+   [
+    "Hoàng",
+    6.128
+   ],
+   [
+    "thượng",
+    6.384
+   ],
+   [
+    "tới.",
+    6.576
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S8_3",
+  "canh": "S8",
+  "ai": "lan",
+  "cam": "lanh",
+  "chu": "Lấy áo choàng. Bổn cung sang Hàm Phúc.",
+  "nhan": [],
+  "dai": 2.549,
+  "diem": 1.0,
+  "dien": 4.15,
+  "cac_diem": [
+   [
+    1.0,
+    3.57
+   ],
+   [
+    0.97,
+    3.32
+   ],
+   [
+    0.96,
+    3.03
+   ],
+   [
+    0.96,
+    4.57
+   ],
+   [
+    1.0,
+    4.15
+   ]
+  ],
+  "asr": "Lấy áo choàng, bổn cung sang hàm phúc",
+  "w": [
+   [
+    "Lấy",
+    0.0
+   ],
+   [
+    "áo",
+    0.288
+   ],
+   [
+    "choàng.",
+    0.56
+   ],
+   [
+    "Bổn",
+    1.328
+   ],
+   [
+    "cung",
+    1.536
+   ],
+   [
+    "sang",
+    1.68
+   ],
+   [
+    "Hàm",
+    1.904
+   ],
+   [
+    "Phúc.",
+    2.24
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S8_4",
+  "canh": "S8",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Lan phi đội tuyết tới. Giữa sân, hai người quỳ trên tuyết, môi đã tím tái. Rồi Tô Mặc Hàm ngã gục xuống.",
+  "nhan": [],
+  "dai": 5.763,
+  "diem": 0.975,
+  "dien": 4.81,
+  "cac_diem": [
+   [
+    0.95,
+    4.28
+   ],
+   [
+    0.96,
+    4.62
+   ],
+   [
+    0.96,
+    4.46
+   ],
+   [
+    0.97,
+    4.81
+   ],
+   [
+    0.97,
+    4.69
+   ]
+  ],
+  "asr": "Lan phi đồi tuyết tới, giữa sân, hai người quỳ trên tuyết, môi đã tiến tái, rồi tố mặt hàm ngã gục xuống.",
+  "w": [
+   [
+    "Lan",
+    0.0
+   ],
+   [
+    "phi",
+    0.281
+   ],
+   [
+    "đội",
+    0.43
+   ],
+   [
+    "tuyết",
+    0.636
+   ],
+   [
+    "tới.",
+    0.804
+   ],
+   [
+    "Giữa",
+    1.393
+   ],
+   [
+    "sân,",
+    1.543
+   ],
+   [
+    "hai",
+    2.085
+   ],
+   [
+    "người",
+    2.141
+   ],
+   [
+    "quỳ",
+    2.328
+   ],
+   [
+    "trên",
+    2.571
+   ],
+   [
+    "tuyết,",
+    2.684
+   ],
+   [
+    "môi",
+    3.151
+   ],
+   [
+    "đã",
+    3.245
+   ],
+   [
+    "tím",
+    3.413
+   ],
+   [
+    "tái.",
+    3.637
+   ],
+   [
+    "Rồi",
+    4.254
+   ],
+   [
+    "Tô",
+    4.423
+   ],
+   [
+    "Mặc",
+    4.535
+   ],
+   [
+    "Hàm",
+    4.684
+   ],
+   [
+    "ngã",
+    4.928
+   ],
+   [
+    "gục",
+    5.077
+   ],
+   [
+    "xuống.",
+    5.227
+   ]
+  ],
+  "toc": 1.069
+ },
+ {
+  "ten": "S8_5",
+  "canh": "S8",
+  "ai": "van",
+  "cam": "khocgap",
+  "chu": "Tỷ tỷ! Tỷ tỉnh lại đi!",
+  "nhan": [],
+  "dai": 1.649,
+  "diem": 1.0,
+  "dien": 3.65,
+  "cac_diem": [
+   [
+    1.0,
+    3.13
+   ],
+   [
+    0.9,
+    3.33
+   ],
+   [
+    0.85,
+    3.45
+   ],
+   [
+    1.0,
+    3.16
+   ],
+   [
+    1.0,
+    3.65
+   ]
+  ],
+  "asr": "Tỷ tỷ, tỷ tỉnh lại đi",
+  "w": [
+   [
+    "Tỷ",
+    0.0
+   ],
+   [
+    "tỷ!",
+    0.207
+   ],
+   [
+    "Tỷ",
+    0.8
+   ],
+   [
+    "tỉnh",
+    0.919
+   ],
+   [
+    "lại",
+    1.081
+   ],
+   [
+    "đi!",
+    1.215
+   ]
+  ],
+  "toc": 1.35
+ },
+ {
+  "ten": "S8_6",
+  "canh": "S8",
+  "ai": "lan",
+  "cam": "lanh",
+  "chu": "Triệu Quý phi, hai đứa trẻ này là người của Diên Hy. Có lỗi, để bổn cung dạy.",
+  "nhan": [],
+  "dai": 5.384,
+  "diem": 0.986,
+  "dien": 4.62,
+  "cac_diem": [
+   [
+    0.99,
+    3.18
+   ],
+   [
+    0.96,
+    3.26
+   ],
+   [
+    0.99,
+    4.4
+   ],
+   [
+    0.99,
+    4.62
+   ],
+   [
+    0.99,
+    3.32
+   ]
+  ],
+  "asr": "Triệu Quý phi, hai đứa trẻ này là người của Duyên Hi, có lỗi, để bổn cung dậy",
+  "w": [
+   [
+    "Triệu",
+    0.0
+   ],
+   [
+    "Quý",
+    0.301
+   ],
+   [
+    "phi,",
+    0.468
+   ],
+   [
+    "hai",
+    1.054
+   ],
+   [
+    "đứa",
+    1.171
+   ],
+   [
+    "trẻ",
+    1.338
+   ],
+   [
+    "này",
+    1.489
+   ],
+   [
+    "là",
+    1.723
+   ],
+   [
+    "người",
+    1.907
+   ],
+   [
+    "của",
+    2.141
+   ],
+   [
+    "Diên",
+    2.409
+   ],
+   [
+    "Hy.",
+    2.71
+   ],
+   [
+    "Có",
+    3.395
+   ],
+   [
+    "lỗi,",
+    3.563
+   ],
+   [
+    "để",
+    4.265
+   ],
+   [
+    "bổn",
+    4.416
+   ],
+   [
+    "cung",
+    4.683
+   ],
+   [
+    "dạy.",
+    4.884
+   ]
+  ],
+  "toc": 1.196
+ },
+ {
+  "ten": "S8_7",
+  "canh": "S8",
+  "ai": "tqp",
+  "cam": "mia",
+  "chu": "Lan phi đến đúng lúc lắm. Người của ngươi vô lễ, là ngươi dạy không nghiêm. Quỳ xuống, quỳ cùng chúng nó!",
+  "nhan": [],
+  "dai": 7.273,
+  "diem": 0.995,
+  "dien": 4.03,
+  "cac_diem": [
+   [
+    1.0,
+    3.28
+   ],
+   [
+    1.0,
+    3.25
+   ],
+   [
+    1.0,
+    3.07
+   ],
+   [
+    1.0,
+    4.03
+   ],
+   [
+    1.0,
+    3.86
+   ]
+  ],
+  "asr": "Lan phi đến đúng lúc lắm, người của người vô lễ, là người dạy không nghiêm, quỳ xuống, quỳ cùng chúng nó.",
+  "w": [
+   [
+    "Lan",
+    0.0
+   ],
+   [
+    "phi",
+    0.272
+   ],
+   [
+    "đến",
+    0.528
+   ],
+   [
+    "đúng",
+    0.72
+   ],
+   [
+    "lúc",
+    0.976
+   ],
+   [
+    "lắm.",
+    1.184
+   ],
+   [
+    "Người",
+    2.032
+   ],
+   [
+    "của",
+    2.144
+   ],
+   [
+    "ngươi",
+    2.368
+   ],
+   [
+    "vô",
+    2.544
+   ],
+   [
+    "lễ,",
+    2.864
+   ],
+   [
+    "là",
+    3.68
+   ],
+   [
+    "ngươi",
+    3.792
+   ],
+   [
+    "dạy",
+    3.984
+   ],
+   [
+    "không",
+    4.256
+   ],
+   [
+    "nghiêm.",
+    4.464
+   ],
+   [
+    "Quỳ",
+    5.232
+   ],
+   [
+    "xuống,",
+    5.36
+   ],
+   [
+    "quỳ",
+    6.016
+   ],
+   [
+    "cùng",
+    6.256
+   ],
+   [
+    "chúng",
+    6.464
+   ],
+   [
+    "nó!",
+    6.704
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S8_8",
+  "canh": "S8",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Lan phi nhìn Triệu Quý phi rất lâu. Rồi nàng vén áo… quỳ xuống tuyết.",
+  "nhan": [],
+  "dai": 4.491,
+  "diem": 0.97,
+  "dien": 5.17,
+  "cac_diem": [
+   [
+    0.96,
+    4.3
+   ],
+   [
+    0.98,
+    4.88
+   ],
+   [
+    0.97,
+    5.17
+   ],
+   [
+    0.97,
+    4.27
+   ],
+   [
+    0.94,
+    3.43
+   ]
+  ],
+  "asr": "Anh phi nhìn Triệu quý phi rất lâu, rồi nàng vén áo, huy xuống tuyết",
+  "w": [
+   [
+    "Lan",
+    0.0
+   ],
+   [
+    "phi",
+    0.172
+   ],
+   [
+    "nhìn",
+    0.257
+   ],
+   [
+    "Triệu",
+    0.532
+   ],
+   [
+    "Quý",
+    0.807
+   ],
+   [
+    "phi",
+    0.978
+   ],
+   [
+    "rất",
+    1.133
+   ],
+   [
+    "lâu.",
+    1.339
+   ],
+   [
+    "Rồi",
+    2.266
+   ],
+   [
+    "nàng",
+    2.386
+   ],
+   [
+    "vén",
+    2.558
+   ],
+   [
+    "áo…",
+    2.764
+   ],
+   [
+    "quỳ",
+    3.588
+   ],
+   [
+    "xuống",
+    3.794
+   ],
+   [
+    "tuyết.",
+    4.051
+   ]
+  ],
+  "toc": 1.165
+ },
+ {
+  "ten": "S9_0",
+  "canh": "S9",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Đúng lúc ấy, đèn lồng Khôn Ninh tới cổng.",
+  "nhan": [],
+  "dai": 2.261,
+  "diem": 0.923,
+  "dien": 4.37,
+  "cac_diem": [
+   [
+    0.86,
+    4.05
+   ],
+   [
+    0.92,
+    3.7
+   ],
+   [
+    0.94,
+    4.16
+   ],
+   [
+    0.94,
+    4.24
+   ],
+   [
+    0.92,
+    4.37
+   ]
+  ],
+  "asr": "Đúng lúc ấy, đàn lòng không nên tới cổng",
+  "w": [
+   [
+    "Đúng",
+    0.0
+   ],
+   [
+    "lúc",
+    0.261
+   ],
+   [
+    "ấy,",
+    0.391
+   ],
+   [
+    "đèn",
+    1.006
+   ],
+   [
+    "lồng",
+    1.118
+   ],
+   [
+    "Khôn",
+    1.267
+   ],
+   [
+    "Ninh",
+    1.491
+   ],
+   [
+    "tới",
+    1.621
+   ],
+   [
+    "cổng.",
+    1.789
+   ]
+  ],
+  "toc": 1.073
+ },
+ {
+  "ten": "S9_1",
+  "canh": "S9",
+  "ai": "thamle",
+  "cam": "xuong",
+  "chu": "Hoàng hậu nương nương giá đáo!",
+  "nhan": [],
+  "dai": 2.059,
+  "diem": 1.0,
+  "dien": 4.59,
+  "cac_diem": [
+   [
+    1.0,
+    4.0
+   ],
+   [
+    0.93,
+    2.97
+   ],
+   [
+    0.88,
+    4.75
+   ],
+   [
+    1.0,
+    4.59
+   ],
+   [
+    0.92,
+    3.32
+   ]
+  ],
+  "asr": "Hoàng hậu, nương nương, chá đáo",
+  "w": [
+   [
+    "Hoàng",
+    0.0
+   ],
+   [
+    "hậu",
+    0.322
+   ],
+   [
+    "nương",
+    0.686
+   ],
+   [
+    "nương",
+    0.836
+   ],
+   [
+    "giá",
+    1.158
+   ],
+   [
+    "đáo!",
+    1.351
+   ]
+  ],
+  "toc": 0.932
+ },
+ {
+  "ten": "S9_2",
+  "canh": "S9",
+  "ai": "hh",
+  "cam": "lanh",
+  "chu": "Dừng tay hết cho bổn cung! Nửa đêm đánh người, bắt một chủ vị quỳ trên tuyết. Triệu Quý phi muốn cả cung này cùng biết sao?",
+  "nhan": [],
+  "dai": 8.043,
+  "diem": 0.996,
+  "dien": 4.17,
+  "cac_diem": [
+   [
+    0.97,
+    3.73
+   ],
+   [
+    0.95,
+    3.41
+   ],
+   [
+    1.0,
+    4.17
+   ],
+   [
+    1.0,
+    4.06
+   ],
+   [
+    1.0,
+    4.05
+   ]
+  ],
+  "asr": "Dừng tay hát cho bổn cung, ngựa đem đánh người, bắt một chủ vị quỳ trên tuyết Triệu Quý phi muốn cả cung này cùng biết sao?",
+  "w": [
+   [
+    "Dừng",
+    0.0
+   ],
+   [
+    "tay",
+    0.301
+   ],
+   [
+    "hết",
+    0.481
+   ],
+   [
+    "cho",
+    0.721
+   ],
+   [
+    "bổn",
+    0.922
+   ],
+   [
+    "cung!",
+    1.343
+   ],
+   [
+    "Nửa",
+    2.185
+   ],
+   [
+    "đêm",
+    2.385
+   ],
+   [
+    "đánh",
+    2.485
+   ],
+   [
+    "người,",
+    2.766
+   ],
+   [
+    "bắt",
+    3.427
+   ],
+   [
+    "một",
+    3.527
+   ],
+   [
+    "chủ",
+    3.708
+   ],
+   [
+    "vị",
+    3.928
+   ],
+   [
+    "quỳ",
+    4.108
+   ],
+   [
+    "trên",
+    4.369
+   ],
+   [
+    "tuyết.",
+    4.549
+   ],
+   [
+    "Triệu",
+    5.171
+   ],
+   [
+    "Quý",
+    5.632
+   ],
+   [
+    "phi",
+    5.792
+   ],
+   [
+    "muốn",
+    6.093
+   ],
+   [
+    "cả",
+    6.413
+   ],
+   [
+    "cung",
+    6.654
+   ],
+   [
+    "này",
+    6.874
+   ],
+   [
+    "cùng",
+    7.075
+   ],
+   [
+    "biết",
+    7.235
+   ],
+   [
+    "sao?",
+    7.475
+   ]
+  ],
+  "toc": 0.998
+ },
+ {
+  "ten": "S9_3",
+  "canh": "S9",
+  "ai": "tqp",
+  "cam": "mia",
+  "chu": "Hoàng hậu tới đúng lúc. Hàm Phúc ăn cắp than, thần thiếp chỉ giữ quy củ thay nương nương thôi.",
+  "nhan": [],
+  "dai": 6.453,
+  "diem": 0.995,
+  "dien": 4.48,
+  "cac_diem": [
+   [
+    0.99,
+    4.0
+   ],
+   [
+    0.99,
+    4.48
+   ],
+   [
+    0.99,
+    4.14
+   ],
+   [
+    0.99,
+    4.07
+   ],
+   [
+    0.99,
+    4.15
+   ]
+  ],
+  "asr": "Hoàng hậu tới đúng lúc, Hàm phúc ăn cắp thang, Thần thiếp, Chỉ giữ quý củ thay nương nương thôi",
+  "w": [
+   [
+    "Hoàng",
+    0.0
+   ],
+   [
+    "hậu",
+    0.352
+   ],
+   [
+    "tới",
+    0.608
+   ],
+   [
+    "đúng",
+    0.768
+   ],
+   [
+    "lúc.",
+    1.008
+   ],
+   [
+    "Hàm",
+    1.752
+   ],
+   [
+    "Phúc",
+    1.944
+   ],
+   [
+    "ăn",
+    2.104
+   ],
+   [
+    "cắp",
+    2.296
+   ],
+   [
+    "than,",
+    2.664
+   ],
+   [
+    "thần",
+    3.384
+   ],
+   [
+    "thiếp",
+    3.496
+   ],
+   [
+    "chỉ",
+    4.2
+   ],
+   [
+    "giữ",
+    4.36
+   ],
+   [
+    "quy",
+    4.632
+   ],
+   [
+    "củ",
+    4.888
+   ],
+   [
+    "thay",
+    5.176
+   ],
+   [
+    "nương",
+    5.416
+   ],
+   [
+    "nương",
+    5.672
+   ],
+   [
+    "thôi.",
+    5.896
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S9_4",
+  "canh": "S9",
+  "ai": "hh",
+  "cam": "lanh",
+  "chu": "Đưa Tô Thường tại vào trong, truyền thái y. Lan phi, đứng lên.",
+  "nhan": [],
+  "dai": 3.891,
+  "diem": 1.0,
+  "dien": 3.24,
+  "cac_diem": [
+   [
+    0.99,
+    2.32
+   ],
+   [
+    0.97,
+    2.8
+   ],
+   [
+    1.0,
+    3.24
+   ],
+   [
+    0.98,
+    2.9
+   ],
+   [
+    0.98,
+    2.59
+   ]
+  ],
+  "asr": "Đưa tổ thường tại vào trong, truyền thái y Lan Phi, đứng lên",
+  "w": [
+   [
+    "Đưa",
+    0.0
+   ],
+   [
+    "Tô",
+    0.219
+   ],
+   [
+    "Thường",
+    0.353
+   ],
+   [
+    "tại",
+    0.605
+   ],
+   [
+    "vào",
+    0.723
+   ],
+   [
+    "trong,",
+    0.958
+   ],
+   [
+    "truyền",
+    1.496
+   ],
+   [
+    "thái",
+    1.665
+   ],
+   [
+    "y.",
+    1.833
+   ],
+   [
+    "Lan",
+    2.472
+   ],
+   [
+    "phi,",
+    2.707
+   ],
+   [
+    "đứng",
+    3.262
+   ],
+   [
+    "lên.",
+    3.397
+   ]
+  ],
+  "toc": 1.189
+ },
+ {
+  "ten": "S9_5",
+  "canh": "S9",
+  "ai": "lan",
+  "cam": "lanh",
+  "chu": "Bẩm Hoàng hậu. Than ấy là phần lệ của Diên Hy. Tháng nào Nội Vụ Phủ cũng phát đủ, Diên Hy không thiếu. Lục Thường tại đem phần của mình cho tỷ muội… sao gọi là ăn cắp?",
+  "nhan": [],
+  "dai": 11.353,
+  "diem": 0.984,
+  "dien": 4.28,
+  "cac_diem": [
+   [
+    0.98,
+    4.01
+   ],
+   [
+    0.98,
+    4.28
+   ],
+   [
+    0.97,
+    3.87
+   ],
+   [
+    0.98,
+    4.05
+   ],
+   [
+    0.98,
+    3.75
+   ]
+  ],
+  "asr": "Bẩm Hoàng hậu Thang ấy là phần lệ của diên hi Tháng nào nội vụ phủ cũng phát đủ, diên hi không thiếu Lục thường tại đem phần của mình cho tỷ mụi Sao gọi là ăn cắp",
+  "w": [
+   [
+    "Bẩm",
+    0.0
+   ],
+   [
+    "Hoàng",
+    0.32
+   ],
+   [
+    "hậu.",
+    0.607
+   ],
+   [
+    "Than",
+    1.636
+   ],
+   [
+    "ấy",
+    1.906
+   ],
+   [
+    "là",
+    2.192
+   ],
+   [
+    "phần",
+    2.411
+   ],
+   [
+    "lệ",
+    2.648
+   ],
+   [
+    "của",
+    2.85
+   ],
+   [
+    "Diên",
+    3.069
+   ],
+   [
+    "Hy.",
+    3.255
+   ],
+   [
+    "Tháng",
+    3.457
+   ],
+   [
+    "nào",
+    3.963
+   ],
+   [
+    "Nội",
+    4.216
+   ],
+   [
+    "Vụ",
+    4.435
+   ],
+   [
+    "Phủ",
+    4.705
+   ],
+   [
+    "cũng",
+    4.941
+   ],
+   [
+    "phát",
+    5.16
+   ],
+   [
+    "đủ,",
+    5.363
+   ],
+   [
+    "Diên",
+    6.037
+   ],
+   [
+    "Hy",
+    6.189
+   ],
+   [
+    "không",
+    6.341
+   ],
+   [
+    "thiếu.",
+    6.577
+   ],
+   [
+    "Lục",
+    7.201
+   ],
+   [
+    "Thường",
+    7.504
+   ],
+   [
+    "tại",
+    7.774
+   ],
+   [
+    "đem",
+    7.943
+   ],
+   [
+    "phần",
+    8.145
+   ],
+   [
+    "của",
+    8.364
+   ],
+   [
+    "mình",
+    8.55
+   ],
+   [
+    "cho",
+    8.769
+   ],
+   [
+    "tỷ",
+    8.954
+   ],
+   [
+    "muội…",
+    9.224
+   ],
+   [
+    "sao",
+    10.051
+   ],
+   [
+    "gọi",
+    10.354
+   ],
+   [
+    "là",
+    10.506
+   ],
+   [
+    "ăn",
+    10.725
+   ],
+   [
+    "cắp?",
+    10.961
+   ]
+  ],
+  "toc": 1.186
+ },
+ {
+  "ten": "S9_6",
+  "canh": "S9",
+  "ai": "tqp",
+  "cam": "lanh",
+  "chu": "Lan phi… ngươi nhớ kỹ đêm nay đấy.",
+  "nhan": [],
+  "dai": 2.548,
+  "diem": 0.985,
+  "dien": 3.76,
+  "cac_diem": [
+   [
+    0.98,
+    3.12
+   ],
+   [
+    0.98,
+    3.76
+   ],
+   [
+    0.98,
+    2.38
+   ],
+   [
+    0.95,
+    3.42
+   ],
+   [
+    0.95,
+    3.83
+   ]
+  ],
+  "asr": "Làng phi, người nhớ kỷ đêm nay đấy",
+  "w": [
+   [
+    "Lan",
+    0.0
+   ],
+   [
+    "phi…",
+    0.336
+   ],
+   [
+    "ngươi",
+    1.088
+   ],
+   [
+    "nhớ",
+    1.216
+   ],
+   [
+    "kỹ",
+    1.488
+   ],
+   [
+    "đêm",
+    1.68
+   ],
+   [
+    "nay",
+    1.872
+   ],
+   [
+    "đấy.",
+    2.112
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S9_7",
+  "canh": "S9",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Triệu Quý phi quay sang, lườm Lan phi một cái. Cả sân không ai dám thở mạnh.",
+  "nhan": [],
+  "dai": 4.936,
+  "diem": 0.972,
+  "dien": 3.74,
+  "cac_diem": [
+   [
+    0.97,
+    3.74
+   ],
+   [
+    0.96,
+    3.74
+   ],
+   [
+    0.97,
+    3.14
+   ],
+   [
+    0.93,
+    3.2
+   ],
+   [
+    0.99,
+    3.63
+   ]
+  ],
+  "asr": "Điệu quý phi quay sang, lùm lăn phi một cái, Cá sân không ai dám thở mạnh",
+  "w": [
+   [
+    "Triệu",
+    0.0
+   ],
+   [
+    "Quý",
+    0.282
+   ],
+   [
+    "phi",
+    0.432
+   ],
+   [
+    "quay",
+    0.638
+   ],
+   [
+    "sang,",
+    0.939
+   ],
+   [
+    "lườm",
+    1.709
+   ],
+   [
+    "Lan",
+    1.915
+   ],
+   [
+    "phi",
+    2.084
+   ],
+   [
+    "một",
+    2.253
+   ],
+   [
+    "cái.",
+    2.516
+   ],
+   [
+    "Cả",
+    3.248
+   ],
+   [
+    "sân",
+    3.38
+   ],
+   [
+    "không",
+    3.643
+   ],
+   [
+    "ai",
+    3.849
+   ],
+   [
+    "dám",
+    4.037
+   ],
+   [
+    "thở",
+    4.225
+   ],
+   [
+    "mạnh.",
+    4.431
+   ]
+  ],
+  "toc": 1.065
+ },
+ {
+  "ten": "S10_0",
+  "canh": "S10",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Rồi tiếng xướng vang lên từ đầu ngõ.",
+  "nhan": [],
+  "dai": 2.013,
+  "diem": 0.971,
+  "dien": 3.95,
+  "cac_diem": [
+   [
+    0.89,
+    4.07
+   ],
+   [
+    0.97,
+    2.61
+   ],
+   [
+    0.97,
+    3.73
+   ],
+   [
+    0.91,
+    3.84
+   ],
+   [
+    0.97,
+    3.95
+   ]
+  ],
+  "asr": "Rồi tiếng sướng vang lên từ đầu ngõ",
+  "w": [
+   [
+    "Rồi",
+    0.0
+   ],
+   [
+    "tiếng",
+    0.367
+   ],
+   [
+    "xướng",
+    0.623
+   ],
+   [
+    "vang",
+    0.843
+   ],
+   [
+    "lên",
+    0.99
+   ],
+   [
+    "từ",
+    1.155
+   ],
+   [
+    "đầu",
+    1.302
+   ],
+   [
+    "ngõ.",
+    1.43
+   ]
+  ],
+  "toc": 1.091
+ },
+ {
+  "ten": "S10_1",
+  "canh": "S10",
+  "ai": "phung",
+  "cam": "xuong",
+  "chu": "Hoàng thượng giá đáo!",
+  "nhan": [],
+  "dai": 1.432,
+  "diem": 1.0,
+  "dien": 4.21,
+  "cac_diem": [
+   [
+    0.92,
+    3.97
+   ],
+   [
+    1.0,
+    3.28
+   ],
+   [
+    0.72,
+    2.89
+   ],
+   [
+    1.0,
+    4.21
+   ],
+   [
+    1.0,
+    2.72
+   ]
+  ],
+  "asr": "Hoàng cượng giá đáo",
+  "w": [
+   [
+    "Hoàng",
+    0.0
+   ],
+   [
+    "thượng",
+    0.384
+   ],
+   [
+    "giá",
+    0.592
+   ],
+   [
+    "đáo!",
+    0.88
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S10_2",
+  "canh": "S10",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Cả sân quỳ rạp. Lục Tiểu Vân ngẩng lên… và sững người.",
+  "nhan": [],
+  "dai": 3.602,
+  "diem": 0.98,
+  "dien": 3.49,
+  "cac_diem": [
+   [
+    0.95,
+    3.31
+   ],
+   [
+    0.93,
+    3.0
+   ],
+   [
+    0.98,
+    3.49
+   ],
+   [
+    0.92,
+    3.31
+   ],
+   [
+    0.87,
+    3.63
+   ]
+  ],
+  "asr": "Cả sân quỳ rạp, Lục tiểu vâng ngẫn len và sứng người",
+  "w": [
+   [
+    "Cả",
+    0.0
+   ],
+   [
+    "sân",
+    0.256
+   ],
+   [
+    "quỳ",
+    0.448
+   ],
+   [
+    "rạp.",
+    0.64
+   ],
+   [
+    "Lục",
+    1.28
+   ],
+   [
+    "Tiểu",
+    1.376
+   ],
+   [
+    "Vân",
+    1.68
+   ],
+   [
+    "ngẩng",
+    1.904
+   ],
+   [
+    "lên…",
+    2.048
+   ],
+   [
+    "và",
+    2.352
+   ],
+   [
+    "sững",
+    2.896
+   ],
+   [
+    "người.",
+    3.136
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S10_3",
+  "canh": "S10",
+  "ai": "van",
+  "cam": "thi",
+  "chu": "Là… người tối nay ở Đông trường nhai… Cửu vương gia?",
+  "nhan": [],
+  "dai": 3.791,
+  "diem": 1.0,
+  "dien": 4.19,
+  "cac_diem": [
+   [
+    0.97,
+    3.16
+   ],
+   [
+    1.0,
+    2.66
+   ],
+   [
+    1.0,
+    4.19
+   ],
+   [
+    1.0,
+    2.98
+   ],
+   [
+    1.0,
+    2.97
+   ]
+  ],
+  "asr": "Là người tối nay ở đông trường nhai, cựu vương gia",
+  "w": [
+   [
+    "Là…",
+    0.0
+   ],
+   [
+    "người",
+    0.512
+   ],
+   [
+    "tối",
+    1.12
+   ],
+   [
+    "nay",
+    1.36
+   ],
+   [
+    "ở",
+    1.52
+   ],
+   [
+    "Đông",
+    1.728
+   ],
+   [
+    "trường",
+    1.92
+   ],
+   [
+    "nhai…",
+    2.112
+   ],
+   [
+    "Cửu",
+    2.992
+   ],
+   [
+    "vương",
+    3.184
+   ],
+   [
+    "gia?",
+    3.36
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S10_4",
+  "canh": "S10",
+  "ai": "ht",
+  "cam": "lanh",
+  "chu": "Quý phi, đêm đã khuya. Về Dực Khôn nghỉ đi. Than của Hàm Phúc… trả lại cho Hàm Phúc.",
+  "nhan": [],
+  "dai": 5.659,
+  "diem": 0.956,
+  "dien": 3.38,
+  "cac_diem": [
+   [
+    0.96,
+    2.92
+   ],
+   [
+    0.97,
+    2.95
+   ],
+   [
+    0.96,
+    3.38
+   ],
+   [
+    0.98,
+    3.17
+   ],
+   [
+    0.95,
+    3.45
+   ]
+  ],
+  "asr": "Quý phi, đêm đã khuya, về dịch khu nghỉ đi, thanh của hàm phúc, trả lại cho hàm phúc",
+  "w": [
+   [
+    "Quý",
+    0.0
+   ],
+   [
+    "phi,",
+    0.317
+   ],
+   [
+    "đêm",
+    0.866
+   ],
+   [
+    "đã",
+    1.056
+   ],
+   [
+    "khuya.",
+    1.352
+   ],
+   [
+    "Về",
+    2.155
+   ],
+   [
+    "Dực",
+    2.281
+   ],
+   [
+    "Khôn",
+    2.514
+   ],
+   [
+    "nghỉ",
+    2.619
+   ],
+   [
+    "đi.",
+    2.894
+   ],
+   [
+    "Than",
+    3.401
+   ],
+   [
+    "của",
+    3.655
+   ],
+   [
+    "Hàm",
+    3.718
+   ],
+   [
+    "Phúc…",
+    3.993
+   ],
+   [
+    "trả",
+    4.584
+   ],
+   [
+    "lại",
+    4.732
+   ],
+   [
+    "cho",
+    4.859
+   ],
+   [
+    "Hàm",
+    5.007
+   ],
+   [
+    "Phúc.",
+    5.26
+   ]
+  ],
+  "toc": 0.947
+ },
+ {
+  "ten": "S10_5",
+  "canh": "S10",
+  "ai": "tqp",
+  "cam": "lanh",
+  "chu": "Thần thiếp… tuân chỉ.",
+  "nhan": [],
+  "dai": 1.749,
+  "diem": 0.973,
+  "dien": 4.16,
+  "cac_diem": [
+   [
+    1.0,
+    3.72
+   ],
+   [
+    1.0,
+    3.63
+   ],
+   [
+    0.87,
+    3.03
+   ],
+   [
+    0.97,
+    4.16
+   ],
+   [
+    1.0,
+    3.66
+   ]
+  ],
+  "asr": "Thần thiếp, tương chỉ",
+  "w": [
+   [
+    "Thần",
+    0.0
+   ],
+   [
+    "thiếp…",
+    0.32
+   ],
+   [
+    "tuân",
+    1.04
+   ],
+   [
+    "chỉ.",
+    1.248
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S10_6",
+  "canh": "S10",
+  "ai": "ht",
+  "cam": "ngot",
+  "chu": "Phùng, lấy hai chiếc áo lông cáo, ban cho Tô Thường tại và Lục Thường tại.",
+  "nhan": [],
+  "dai": 4.903,
+  "diem": 1.0,
+  "dien": 5.52,
+  "cac_diem": [
+   [
+    1.0,
+    5.52
+   ],
+   [
+    1.0,
+    3.72
+   ],
+   [
+    1.0,
+    4.1
+   ],
+   [
+    1.0,
+    4.87
+   ],
+   [
+    0.97,
+    2.8
+   ]
+  ],
+  "asr": "Phùng, lấy hai chiếc áo lông cáo, ban cho tô thường tại và lục thường tại",
+  "w": [
+   [
+    "Phùng,",
+    0.0
+   ],
+   [
+    "lấy",
+    0.737
+   ],
+   [
+    "hai",
+    0.871
+   ],
+   [
+    "chiếc",
+    1.117
+   ],
+   [
+    "áo",
+    1.318
+   ],
+   [
+    "lông",
+    1.497
+   ],
+   [
+    "cáo,",
+    1.698
+   ],
+   [
+    "ban",
+    2.39
+   ],
+   [
+    "cho",
+    2.547
+   ],
+   [
+    "Tô",
+    2.725
+   ],
+   [
+    "Thường",
+    2.882
+   ],
+   [
+    "tại",
+    3.195
+   ],
+   [
+    "và",
+    3.485
+   ],
+   [
+    "Lục",
+    3.842
+   ],
+   [
+    "Thường",
+    3.999
+   ],
+   [
+    "tại.",
+    4.312
+   ]
+  ],
+  "toc": 0.895
+ },
+ {
+  "ten": "S10_7",
+  "canh": "S10",
+  "ai": "van",
+  "cam": "khoc",
+  "chu": "Tần thiếp có mắt không tròng, tối nay đã gọi Hoàng thượng là Vương gia. Xin Hoàng thượng trị tội.",
+  "nhan": [],
+  "dai": 6.459,
+  "diem": 1.0,
+  "dien": 4.08,
+  "cac_diem": [
+   [
+    1.0,
+    3.9
+   ],
+   [
+    1.0,
+    4.08
+   ],
+   [
+    0.99,
+    3.77
+   ],
+   [
+    0.99,
+    3.93
+   ],
+   [
+    0.98,
+    3.89
+   ]
+  ],
+  "asr": "Tần thiếp có mắt không trồng, tối nay đã gọi Hoàng thượng là vương gia, xin Hoàng thượng trị tội",
+  "w": [
+   [
+    "Tần",
+    0.0
+   ],
+   [
+    "thiếp",
+    0.619
+   ],
+   [
+    "có",
+    0.92
+   ],
+   [
+    "mắt",
+    1.061
+   ],
+   [
+    "không",
+    1.256
+   ],
+   [
+    "tròng,",
+    1.539
+   ],
+   [
+    "tối",
+    2.282
+   ],
+   [
+    "nay",
+    2.423
+   ],
+   [
+    "đã",
+    2.688
+   ],
+   [
+    "gọi",
+    2.883
+   ],
+   [
+    "Hoàng",
+    3.131
+   ],
+   [
+    "thượng",
+    3.449
+   ],
+   [
+    "là",
+    3.679
+   ],
+   [
+    "Vương",
+    3.873
+   ],
+   [
+    "gia.",
+    4.121
+   ],
+   [
+    "Xin",
+    4.917
+   ],
+   [
+    "Hoàng",
+    5.076
+   ],
+   [
+    "thượng",
+    5.412
+   ],
+   [
+    "trị",
+    5.625
+   ],
+   [
+    "tội.",
+    5.89
+   ]
+  ],
+  "toc": 1.131
+ },
+ {
+  "ten": "S10_8",
+  "canh": "S10",
+  "ai": "ht",
+  "cam": "ngot",
+  "chu": "Mắt đỏ hết cả rồi kìa. Gọi sai một tiếng, trẫm không trách.",
+  "nhan": [],
+  "dai": 3.987,
+  "diem": 0.964,
+  "dien": 4.83,
+  "cac_diem": [
+   [
+    0.95,
+    4.58
+   ],
+   [
+    0.95,
+    4.41
+   ],
+   [
+    0.96,
+    4.83
+   ],
+   [
+    0.92,
+    4.17
+   ],
+   [
+    0.96,
+    4.26
+   ]
+  ],
+  "asr": "Mắt đỏ hết cả rồi kìa, gọi sai một tiếng, chậm không trách",
+  "w": [
+   [
+    "Mắt",
+    0.0
+   ],
+   [
+    "đỏ",
+    0.333
+   ],
+   [
+    "hết",
+    0.582
+   ],
+   [
+    "cả",
+    0.811
+   ],
+   [
+    "rồi",
+    1.06
+   ],
+   [
+    "kìa.",
+    1.247
+   ],
+   [
+    "Gọi",
+    2.037
+   ],
+   [
+    "sai",
+    2.141
+   ],
+   [
+    "một",
+    2.39
+   ],
+   [
+    "tiếng,",
+    2.681
+   ],
+   [
+    "trẫm",
+    3.201
+   ],
+   [
+    "không",
+    3.367
+   ],
+   [
+    "trách.",
+    3.575
+   ]
+  ],
+  "toc": 0.962
+ },
+ {
+  "ten": "S10_9",
+  "canh": "S10",
+  "ai": "ht",
+  "cam": "lanh",
+  "chu": "Hoàng hậu. Chuyện đêm nay, giao cho Hoàng hậu xử.",
+  "nhan": [],
+  "dai": 2.978,
+  "diem": 1.0,
+  "dien": 3.9,
+  "cac_diem": [
+   [
+    1.0,
+    3.9
+   ],
+   [
+    0.97,
+    3.75
+   ],
+   [
+    0.95,
+    1.55
+   ],
+   [
+    0.97,
+    2.43
+   ],
+   [
+    1.0,
+    1.23
+   ]
+  ],
+  "asr": "Hoàng hậu, chuyện đêm nay, giao cho Hoàng hậu xử",
+  "w": [
+   [
+    "Hoàng",
+    0.0
+   ],
+   [
+    "hậu.",
+    0.293
+   ],
+   [
+    "Chuyện",
+    0.858
+   ],
+   [
+    "đêm",
+    1.004
+   ],
+   [
+    "nay,",
+    1.172
+   ],
+   [
+    "giao",
+    1.674
+   ],
+   [
+    "cho",
+    1.799
+   ],
+   [
+    "Hoàng",
+    1.925
+   ],
+   [
+    "hậu",
+    2.113
+   ],
+   [
+    "xử.",
+    2.364
+   ]
+  ],
+  "toc": 0.956
+ },
+ {
+  "ten": "S10_10",
+  "canh": "S10",
+  "ai": "hh",
+  "cam": "lanh",
+  "chu": "Thần thiếp lĩnh chỉ.",
+  "nhan": [],
+  "dai": 1.34,
+  "diem": 1.0,
+  "dien": 4.42,
+  "cac_diem": [
+   [
+    0.81,
+    3.89
+   ],
+   [
+    0.94,
+    4.32
+   ],
+   [
+    1.0,
+    4.42
+   ],
+   [
+    0.92,
+    3.92
+   ],
+   [
+    0.89,
+    4.04
+   ]
+  ],
+  "asr": "Thần thiếp lĩnh chỉ",
+  "w": [
+   [
+    "Thần",
+    0.0
+   ],
+   [
+    "thiếp",
+    0.336
+   ],
+   [
+    "lĩnh",
+    0.592
+   ],
+   [
+    "chỉ.",
+    0.832
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S10_11",
+  "canh": "S10",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Hoàng thượng nhìn đôi mắt đỏ hoe của nàng rất lâu… rồi mới rời đi.",
+  "nhan": [],
+  "dai": 4.478,
+  "diem": 0.968,
+  "dien": 3.03,
+  "cac_diem": [
+   [
+    0.99,
+    2.88
+   ],
+   [
+    0.97,
+    3.03
+   ],
+   [
+    0.92,
+    2.55
+   ],
+   [
+    0.99,
+    2.93
+   ],
+   [
+    0.94,
+    3.18
+   ]
+  ],
+  "asr": "Phan thượng nhìn đôi mắt đỏ hoe của nàng rất lâu, rồi mới rời đi",
+  "w": [
+   [
+    "Hoàng",
+    0.0
+   ],
+   [
+    "thượng",
+    0.212
+   ],
+   [
+    "nhìn",
+    0.46
+   ],
+   [
+    "đôi",
+    0.69
+   ],
+   [
+    "mắt",
+    0.832
+   ],
+   [
+    "đỏ",
+    1.044
+   ],
+   [
+    "hoe",
+    1.257
+   ],
+   [
+    "của",
+    1.593
+   ],
+   [
+    "nàng",
+    1.788
+   ],
+   [
+    "rất",
+    1.947
+   ],
+   [
+    "lâu…",
+    2.195
+   ],
+   [
+    "rồi",
+    3.434
+   ],
+   [
+    "mới",
+    3.611
+   ],
+   [
+    "rời",
+    3.788
+   ],
+   [
+    "đi.",
+    4.0
+   ]
+  ],
+  "toc": 1.13
+ },
+ {
+  "ten": "S11_0",
+  "canh": "S11",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Chương ba. Sáng hôm sau.",
+  "nhan": [],
+  "dai": 1.679,
+  "diem": 0.93,
+  "dien": 2.66,
+  "cac_diem": [
+   [
+    0.93,
+    2.54
+   ],
+   [
+    0.93,
+    2.66
+   ],
+   [
+    0.84,
+    2.57
+   ],
+   [
+    0.93,
+    2.13
+   ],
+   [
+    0.76,
+    2.93
+   ]
+  ],
+  "asr": "Chương 3, sáng hôm sau",
+  "w": [
+   [
+    "Chương",
+    0.0
+   ],
+   [
+    "ba.",
+    0.128
+   ],
+   [
+    "Sáng",
+    0.784
+   ],
+   [
+    "hôm",
+    0.896
+   ],
+   [
+    "sau.",
+    1.072
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S11_1",
+  "canh": "S11",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Giờ Thìn, Khôn Ninh cung. Các phi tần tới thỉnh an. Tô Thường tại và Lục Thường tại được miễn, vì đêm qua nhiễm lạnh.",
+  "nhan": [],
+  "dai": 7.239,
+  "diem": 0.946,
+  "dien": 3.64,
+  "cac_diem": [
+   [
+    0.97,
+    3.61
+   ],
+   [
+    0.94,
+    3.41
+   ],
+   [
+    0.96,
+    3.49
+   ],
+   [
+    0.96,
+    3.57
+   ],
+   [
+    0.95,
+    3.64
+   ]
+  ],
+  "asr": "Đờ Thình, Khôn Minh Cung, ếc phi tần tới Thịnh An, tố thường tại và lục thường tại Được Miễn vì đêm qua nhiễm nặng.",
+  "w": [
+   [
+    "Giờ",
+    0.0
+   ],
+   [
+    "Thìn,",
+    0.285
+   ],
+   [
+    "Khôn",
+    0.932
+   ],
+   [
+    "Ninh",
+    1.046
+   ],
+   [
+    "cung.",
+    1.199
+   ],
+   [
+    "Các",
+    2.074
+   ],
+   [
+    "phi",
+    2.15
+   ],
+   [
+    "tần",
+    2.34
+   ],
+   [
+    "tới",
+    2.588
+   ],
+   [
+    "thỉnh",
+    2.759
+   ],
+   [
+    "an.",
+    3.025
+   ],
+   [
+    "Tô",
+    3.71
+   ],
+   [
+    "Thường",
+    3.786
+   ],
+   [
+    "tại",
+    4.034
+   ],
+   [
+    "và",
+    4.281
+   ],
+   [
+    "Lục",
+    4.433
+   ],
+   [
+    "Thường",
+    4.623
+   ],
+   [
+    "tại",
+    4.89
+   ],
+   [
+    "được",
+    5.08
+   ],
+   [
+    "miễn,",
+    5.289
+   ],
+   [
+    "vì",
+    5.784
+   ],
+   [
+    "đêm",
+    5.993
+   ],
+   [
+    "qua",
+    6.279
+   ],
+   [
+    "nhiễm",
+    6.488
+   ],
+   [
+    "lạnh.",
+    6.831
+   ]
+  ],
+  "toc": 1.051
+ },
+ {
+  "ten": "S11_2",
+  "canh": "S11",
+  "ai": "ma",
+  "cam": "mia",
+  "chu": "Được miễn thỉnh an cơ đấy. Quỳ tuyết có một đêm mà được Hoàng thượng ban áo, phúc phần lớn thật.",
+  "nhan": [],
+  "dai": 6.255,
+  "diem": 0.995,
+  "dien": 3.88,
+  "cac_diem": [
+   [
+    0.92,
+    3.83
+   ],
+   [
+    0.99,
+    3.58
+   ],
+   [
+    0.99,
+    3.88
+   ],
+   [
+    0.89,
+    4.21
+   ],
+   [
+    0.9,
+    4.52
+   ]
+  ],
+  "asr": "Được miễn thỉnh an cơ đấy, Quỳ tuyết có một đêm mà được Hoàng hưởng ban áo, phúc phần lớn thật",
+  "w": [
+   [
+    "Được",
+    0.0
+   ],
+   [
+    "miễn",
+    0.333
+   ],
+   [
+    "thỉnh",
+    0.604
+   ],
+   [
+    "an",
+    0.855
+   ],
+   [
+    "cơ",
+    1.105
+   ],
+   [
+    "đấy.",
+    1.334
+   ],
+   [
+    "Quỳ",
+    2.23
+   ],
+   [
+    "tuyết",
+    2.397
+   ],
+   [
+    "có",
+    2.626
+   ],
+   [
+    "một",
+    2.793
+   ],
+   [
+    "đêm",
+    3.064
+   ],
+   [
+    "mà",
+    3.272
+   ],
+   [
+    "được",
+    3.439
+   ],
+   [
+    "Hoàng",
+    3.689
+   ],
+   [
+    "thượng",
+    3.981
+   ],
+   [
+    "ban",
+    4.169
+   ],
+   [
+    "áo,",
+    4.398
+   ],
+   [
+    "phúc",
+    5.148
+   ],
+   [
+    "phần",
+    5.315
+   ],
+   [
+    "lớn",
+    5.523
+   ],
+   [
+    "thật.",
+    5.878
+   ]
+  ],
+  "toc": 0.96
+ },
+ {
+  "ten": "S11_3",
+  "canh": "S11",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Ghế đầu vẫn trống. Một lúc lâu sau, Vương Quý phi mới tới.",
+  "nhan": [],
+  "dai": 3.775,
+  "diem": 0.972,
+  "dien": 3.74,
+  "cac_diem": [
+   [
+    0.94,
+    4.17
+   ],
+   [
+    0.93,
+    4.02
+   ],
+   [
+    0.95,
+    3.38
+   ],
+   [
+    0.94,
+    3.49
+   ],
+   [
+    0.97,
+    3.74
+   ]
+  ],
+  "asr": "Đế đầu vẫn trống, một lúc lâu sau, vương quý phi mới tới",
+  "w": [
+   [
+    "Ghế",
+    0.0
+   ],
+   [
+    "đầu",
+    0.236
+   ],
+   [
+    "vẫn",
+    0.49
+   ],
+   [
+    "trống.",
+    0.707
+   ],
+   [
+    "Một",
+    1.596
+   ],
+   [
+    "lúc",
+    1.669
+   ],
+   [
+    "lâu",
+    1.796
+   ],
+   [
+    "sau,",
+    1.995
+   ],
+   [
+    "Vương",
+    2.558
+   ],
+   [
+    "Quý",
+    2.721
+   ],
+   [
+    "phi",
+    2.884
+   ],
+   [
+    "mới",
+    3.047
+   ],
+   [
+    "tới.",
+    3.265
+   ]
+  ],
+  "toc": 1.103
+ },
+ {
+  "ten": "S11_4",
+  "canh": "S11",
+  "ai": "vqp",
+  "cam": "mia",
+  "chu": "Thần thiếp thỉnh an Hoàng hậu. Tuyết dày quá, kiệu đi chậm.",
+  "nhan": [],
+  "dai": 4.007,
+  "diem": 0.891,
+  "dien": 4.06,
+  "cac_diem": [
+   [
+    0.89,
+    4.06
+   ],
+   [
+    0.88,
+    3.98
+   ],
+   [
+    0.7,
+    5.74
+   ],
+   [
+    0.84,
+    4.63
+   ],
+   [
+    0.83,
+    4.34
+   ]
+  ],
+  "asr": "Thần thiếp, thịnh, an hoàng hậu Tiếp dậy quá, kiểu đi chậm",
+  "w": [
+   [
+    "Thần",
+    0.0
+   ],
+   [
+    "thiếp",
+    0.26
+   ],
+   [
+    "thỉnh",
+    0.576
+   ],
+   [
+    "an",
+    0.855
+   ],
+   [
+    "Hoàng",
+    0.911
+   ],
+   [
+    "hậu.",
+    1.189
+   ],
+   [
+    "Tuyết",
+    2.1
+   ],
+   [
+    "dày",
+    2.434
+   ],
+   [
+    "quá,",
+    2.602
+   ],
+   [
+    "kiệu",
+    3.196
+   ],
+   [
+    "đi",
+    3.252
+   ],
+   [
+    "chậm.",
+    3.382
+   ]
+  ],
+  "toc": 1.076
+ },
+ {
+  "ten": "S11_5",
+  "canh": "S11",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Nàng chỉ khẽ nhún người, chưa đợi cho phép đã tự ngồi xuống.",
+  "nhan": [],
+  "dai": 3.762,
+  "diem": 0.983,
+  "dien": 4.58,
+  "cac_diem": [
+   [
+    0.99,
+    4.43
+   ],
+   [
+    0.97,
+    4.3
+   ],
+   [
+    0.97,
+    4.34
+   ],
+   [
+    0.98,
+    4.58
+   ],
+   [
+    0.91,
+    4.48
+   ]
+  ],
+  "asr": "Nàng chỉ khẻ nhúng người, chứ đợi cho phép đã tự ngồi xuống",
+  "w": [
+   [
+    "Nàng",
+    0.0
+   ],
+   [
+    "chỉ",
+    0.381
+   ],
+   [
+    "khẽ",
+    0.601
+   ],
+   [
+    "nhún",
+    0.801
+   ],
+   [
+    "người,",
+    1.022
+   ],
+   [
+    "chưa",
+    1.763
+   ],
+   [
+    "đợi",
+    1.823
+   ],
+   [
+    "cho",
+    2.164
+   ],
+   [
+    "phép",
+    2.304
+   ],
+   [
+    "đã",
+    2.504
+   ],
+   [
+    "tự",
+    2.705
+   ],
+   [
+    "ngồi",
+    2.945
+   ],
+   [
+    "xuống.",
+    3.226
+   ]
+  ],
+  "toc": 0.998
+ },
+ {
+  "ten": "S11_6",
+  "canh": "S11",
+  "ai": "vqp",
+  "cam": "mia",
+  "chu": "Nghe nói đêm qua Hàm Phúc náo nhiệt lắm. Nửa giỏ than mà kéo được cả Hoàng hậu lẫn Hoàng thượng tới. Than ấy… đúng là quý thật.",
+  "nhan": [
+   26
+  ],
+  "dai": 9.318,
+  "diem": 0.933,
+  "dien": 4.09,
+  "cac_diem": [
+   [
+    0.86,
+    3.24
+   ],
+   [
+    0.92,
+    3.7
+   ],
+   [
+    0.92,
+    3.38
+   ],
+   [
+    0.9,
+    3.93
+   ],
+   [
+    0.93,
+    4.09
+   ]
+  ],
+  "asr": "Nghĩa nói đem qua hàm phúc náo diệt lắm, ngửi cha than mà kéo được cả Hoàng hậu lẫn hoàng thường tới Than ấy, đúng là quý thật",
+  "w": [
+   [
+    "Nghe",
+    0.0
+   ],
+   [
+    "nói",
+    0.288
+   ],
+   [
+    "đêm",
+    0.495
+   ],
+   [
+    "qua",
+    0.783
+   ],
+   [
+    "Hàm",
+    0.968
+   ],
+   [
+    "Phúc",
+    1.277
+   ],
+   [
+    "náo",
+    1.401
+   ],
+   [
+    "nhiệt",
+    1.69
+   ],
+   [
+    "lắm.",
+    1.999
+   ],
+   [
+    "Nửa",
+    2.679
+   ],
+   [
+    "giỏ",
+    2.967
+   ],
+   [
+    "than",
+    3.029
+   ],
+   [
+    "mà",
+    3.297
+   ],
+   [
+    "kéo",
+    3.523
+   ],
+   [
+    "được",
+    3.75
+   ],
+   [
+    "cả",
+    3.935
+   ],
+   [
+    "Hoàng",
+    4.141
+   ],
+   [
+    "hậu",
+    4.451
+   ],
+   [
+    "lẫn",
+    4.739
+   ],
+   [
+    "Hoàng",
+    5.007
+   ],
+   [
+    "thượng",
+    5.275
+   ],
+   [
+    "tới.",
+    5.522
+   ],
+   [
+    "Than",
+    5.934
+   ],
+   [
+    "ấy…",
+    6.635
+   ],
+   [
+    "đúng",
+    8.262
+   ],
+   [
+    "là",
+    8.448
+   ],
+   [
+    "quý",
+    8.633
+   ],
+   [
+    "thật.",
+    8.839
+   ]
+  ],
+  "toc": 0.971
+ },
+ {
+  "ten": "S11_7",
+  "canh": "S11",
+  "ai": "tqp",
+  "cam": "lanh",
+  "chu": "Vương Quý phi ngủ ngon như thế, sao biết được chuyện đêm qua?",
+  "nhan": [],
+  "dai": 3.887,
+  "diem": 0.975,
+  "dien": 3.54,
+  "cac_diem": [
+   [
+    1.0,
+    3.54
+   ],
+   [
+    0.97,
+    3.54
+   ],
+   [
+    0.97,
+    3.17
+   ],
+   [
+    1.0,
+    3.3
+   ],
+   [
+    1.0,
+    2.73
+   ]
+  ],
+  "asr": "Phường quý phi ngủ ngon như thế, sao biết được chuyện đem qua?",
+  "w": [
+   [
+    "Vương",
+    0.0
+   ],
+   [
+    "Quý",
+    0.324
+   ],
+   [
+    "phi",
+    0.551
+   ],
+   [
+    "ngủ",
+    0.81
+   ],
+   [
+    "ngon",
+    1.086
+   ],
+   [
+    "như",
+    1.345
+   ],
+   [
+    "thế,",
+    1.604
+   ],
+   [
+    "sao",
+    2.301
+   ],
+   [
+    "biết",
+    2.398
+   ],
+   [
+    "được",
+    2.641
+   ],
+   [
+    "chuyện",
+    2.835
+   ],
+   [
+    "đêm",
+    3.143
+   ],
+   [
+    "qua?",
+    3.37
+   ]
+  ],
+  "toc": 1.234
+ },
+ {
+  "ten": "S11_8",
+  "canh": "S11",
+  "ai": "vqp",
+  "cam": "ngot",
+  "chu": "Trong cung này, có chuyện gì mà bổn cung không biết.",
+  "nhan": [],
+  "dai": 3.422,
+  "diem": 1.0,
+  "dien": 4.22,
+  "cac_diem": [
+   [
+    1.0,
+    4.22
+   ],
+   [
+    0.96,
+    4.34
+   ],
+   [
+    0.96,
+    4.48
+   ],
+   [
+    0.97,
+    4.22
+   ],
+   [
+    0.97,
+    4.07
+   ]
+  ],
+  "asr": "Trong cung này, có chuyện gì mà bổn cung không biết?",
+  "w": [
+   [
+    "Trong",
+    0.0
+   ],
+   [
+    "cung",
+    0.283
+   ],
+   [
+    "này,",
+    0.5
+   ],
+   [
+    "có",
+    1.283
+   ],
+   [
+    "chuyện",
+    1.391
+   ],
+   [
+    "gì",
+    1.565
+   ],
+   [
+    "mà",
+    1.848
+   ],
+   [
+    "bổn",
+    2.13
+   ],
+   [
+    "cung",
+    2.435
+   ],
+   [
+    "không",
+    2.609
+   ],
+   [
+    "biết.",
+    2.87
+   ]
+  ],
+  "toc": 0.92
+ },
+ {
+  "ten": "S11_9",
+  "canh": "S11",
+  "ai": "hh",
+  "cam": "quat",
+  "chu": "Các ngươi im hết cho bổn cung!",
+  "nhan": [],
+  "dai": 1.955,
+  "diem": 1.0,
+  "dien": 3.45,
+  "cac_diem": [
+   [
+    1.0,
+    3.45
+   ],
+   [
+    1.0,
+    2.76
+   ],
+   [
+    1.0,
+    3.1
+   ],
+   [
+    1.0,
+    3.08
+   ],
+   [
+    0.87,
+    3.11
+   ]
+  ],
+  "asr": "Các người im hết cho bổn cung",
+  "w": [
+   [
+    "Các",
+    0.0
+   ],
+   [
+    "ngươi",
+    0.23
+   ],
+   [
+    "im",
+    0.403
+   ],
+   [
+    "hết",
+    0.614
+   ],
+   [
+    "cho",
+    0.825
+   ],
+   [
+    "bổn",
+    1.113
+   ],
+   [
+    "cung!",
+    1.478
+   ]
+  ],
+  "toc": 1.042
+ },
+ {
+  "ten": "S11_10",
+  "canh": "S11",
+  "ai": "hh",
+  "cam": "lanh",
+  "chu": "Đêm qua một người ngất trên tuyết, một chủ vị phải quỳ. Từ nay còn ai gây chuyện, đừng trách bổn cung không nể mặt. Trong cung… phải sống hòa thuận.",
+  "nhan": [
+   29,
+   30
+  ],
+  "dai": 9.261,
+  "diem": 0.989,
+  "dien": 3.9,
+  "cac_diem": [
+   [
+    0.99,
+    3.52
+   ],
+   [
+    0.98,
+    3.74
+   ],
+   [
+    0.99,
+    3.57
+   ],
+   [
+    0.99,
+    3.76
+   ],
+   [
+    0.99,
+    3.9
+   ]
+  ],
+  "asr": "Đêm qua một người ngất trên tuyết, Một chủ vị phải quỳ Từ nay còn ai gây chuyện, Đơn trách bổn, cung không nẻ mặt Trong cung, phải sóng hòa thuận",
+  "w": [
+   [
+    "Đêm",
+    0.0
+   ],
+   [
+    "qua",
+    0.332
+   ],
+   [
+    "một",
+    0.535
+   ],
+   [
+    "người",
+    0.738
+   ],
+   [
+    "ngất",
+    0.959
+   ],
+   [
+    "trên",
+    1.144
+   ],
+   [
+    "tuyết,",
+    1.384
+   ],
+   [
+    "một",
+    2.011
+   ],
+   [
+    "chủ",
+    2.103
+   ],
+   [
+    "vị",
+    2.306
+   ],
+   [
+    "phải",
+    2.472
+   ],
+   [
+    "quỳ.",
+    2.675
+   ],
+   [
+    "Từ",
+    3.228
+   ],
+   [
+    "nay",
+    3.542
+   ],
+   [
+    "còn",
+    3.874
+   ],
+   [
+    "ai",
+    4.114
+   ],
+   [
+    "gây",
+    4.298
+   ],
+   [
+    "chuyện,",
+    4.52
+   ],
+   [
+    "đừng",
+    5.129
+   ],
+   [
+    "trách",
+    5.239
+   ],
+   [
+    "bổn",
+    5.479
+   ],
+   [
+    "cung",
+    6.014
+   ],
+   [
+    "không",
+    6.051
+   ],
+   [
+    "nể",
+    6.365
+   ],
+   [
+    "mặt.",
+    6.605
+   ],
+   [
+    "Trong",
+    6.854
+   ],
+   [
+    "cung…",
+    7.389
+   ],
+   [
+    "phải",
+    8.09
+   ],
+   [
+    "sống",
+    8.2
+   ],
+   [
+    "hòa",
+    8.477
+   ],
+   [
+    "thuận.",
+    8.698
+   ]
+  ],
+  "toc": 1.084
+ },
+ {
+  "ten": "S11_11",
+  "canh": "S11",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Cả điện im phăng phắc. Lần đầu tiên, Hoàng hậu nổi giận trước mặt hai vị Quý phi.",
+  "nhan": [],
+  "dai": 5.385,
+  "diem": 0.968,
+  "dien": 3.89,
+  "cac_diem": [
+   [
+    0.97,
+    3.89
+   ],
+   [
+    0.83,
+    2.91
+   ],
+   [
+    0.83,
+    3.49
+   ],
+   [
+    0.81,
+    3.44
+   ],
+   [
+    0.84,
+    4.06
+   ]
+  ],
+  "asr": "Cả điện im phân pháp. Lần đầu tiên, Hoàng hậu nổi giận trước mặt hai về Quý phi.",
+  "w": [
+   [
+    "Cả",
+    0.0
+   ],
+   [
+    "điện",
+    0.242
+   ],
+   [
+    "im",
+    0.536
+   ],
+   [
+    "phăng",
+    0.709
+   ],
+   [
+    "phắc.",
+    0.9
+   ],
+   [
+    "Lần",
+    1.695
+   ],
+   [
+    "đầu",
+    1.903
+   ],
+   [
+    "tiên,",
+    2.214
+   ],
+   [
+    "Hoàng",
+    2.941
+   ],
+   [
+    "hậu",
+    3.079
+   ],
+   [
+    "nổi",
+    3.356
+   ],
+   [
+    "giận",
+    3.581
+   ],
+   [
+    "trước",
+    3.858
+   ],
+   [
+    "mặt",
+    4.065
+   ],
+   [
+    "hai",
+    4.308
+   ],
+   [
+    "vị",
+    4.515
+   ],
+   [
+    "Quý",
+    4.636
+   ],
+   [
+    "phi.",
+    4.792
+   ]
+  ],
+  "toc": 1.156
+ },
+ {
+  "ten": "S12_0",
+  "canh": "S12",
+  "ai": "dan",
+  "cam": "ke",
+  "chu": "Giờ Tỵ, Chung Túy cung. Lưu tần vừa về đã thấy Quách Thường tại đứng chắn trước cửa.",
+  "nhan": [],
+  "dai": 5.229,
+  "diem": 0.914,
+  "dien": 4.65,
+  "cac_diem": [
+   [
+    0.88,
+    4.11
+   ],
+   [
+    0.89,
+    4.0
+   ],
+   [
+    0.81,
+    4.34
+   ],
+   [
+    0.86,
+    4.25
+   ],
+   [
+    0.91,
+    4.65
+   ]
+  ],
+  "asr": "Do tị, trung tuy cung, lưu tần vừa về đã thấy quách thường tài đứng trắng trước cửa.",
+  "w": [
+   [
+    "Giờ",
+    0.0
+   ],
+   [
+    "Tỵ,",
+    0.233
+   ],
+   [
+    "Chung",
+    0.86
+   ],
+   [
+    "Túy",
+    0.949
+   ],
+   [
+    "cung.",
+    1.11
+   ],
+   [
+    "Lưu",
+    2.22
+   ],
+   [
+    "tần",
+    2.435
+   ],
+   [
+    "vừa",
+    2.632
+   ],
+   [
+    "về",
+    2.901
+   ],
+   [
+    "đã",
+    3.134
+   ],
+   [
+    "thấy",
+    3.277
+   ],
+   [
+    "Quách",
+    3.402
+   ],
+   [
+    "Thường",
+    3.635
+   ],
+   [
+    "tại",
+    3.904
+   ],
+   [
+    "đứng",
+    4.083
+   ],
+   [
+    "chắn",
+    4.298
+   ],
+   [
+    "trước",
+    4.477
+   ],
+   [
+    "cửa.",
+    4.674
+   ]
+  ],
+  "toc": 1.117
+ },
+ {
+  "ten": "S12_1",
+  "canh": "S12",
+  "ai": "nguyet",
+  "cam": "mia",
+  "chu": "Lưu tần nương nương về rồi à. Hôm qua ở Ngự Hoa Viên, nương nương cười vui lắm mà.",
+  "nhan": [],
+  "dai": 5.738,
+  "diem": 0.969,
+  "dien": 3.21,
+  "cac_diem": [
+   [
+    0.99,
+    2.83
+   ],
+   [
+    0.99,
+    2.65
+   ],
+   [
+    0.97,
+    3.21
+   ],
+   [
+    0.97,
+    2.77
+   ],
+   [
+    0.99,
+    2.76
+   ]
+  ],
+  "asr": "Lưu tần nương nương về trời à, Hôm qua ở ngữ hoa phiên, nương nương cười vui lắm à",
+  "w": [
+   [
+    "Lưu",
+    0.0
+   ],
+   [
+    "tần",
+    0.384
+   ],
+   [
+    "nương",
+    0.528
+   ],
+   [
+    "nương",
+    0.784
+   ],
+   [
+    "về",
+    0.96
+   ],
+   [
+    "rồi",
+    1.232
+   ],
+   [
+    "à.",
+    1.536
+   ],
+   [
+    "Hôm",
+    2.272
+   ],
+   [
+    "qua",
+    2.464
+   ],
+   [
+    "ở",
+    2.704
+   ],
+   [
+    "Ngự",
+    2.88
+   ],
+   [
+    "Hoa",
+    3.104
+   ],
+   [
+    "Viên,",
+    3.456
+   ],
+   [
+    "nương",
+    4.064
+   ],
+   [
+    "nương",
+    4.24
+   ],
+   [
+    "cười",
+    4.464
+   ],
+   [
+    "vui",
+    4.736
+   ],
+   [
+    "lắm",
+    4.96
+   ],
+   [
+    "mà.",
+    5.2
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S12_2",
+  "canh": "S12",
+  "ai": "luu",
+  "cam": "so",
+  "chu": "Quách muội muội, có chuyện gì thì vào trong rồi nói.",
+  "nhan": [],
+  "dai": 3.454,
+  "diem": 0.98,
+  "dien": 4.82,
+  "cac_diem": [
+   [
+    0.98,
+    4.82
+   ],
+   [
+    0.95,
+    4.46
+   ],
+   [
+    0.98,
+    4.32
+   ],
+   [
+    0.95,
+    3.97
+   ],
+   [
+    0.98,
+    4.06
+   ]
+  ],
+  "asr": "Quách mũi mụi, có chuyện gì thì vào trong rồi nói",
+  "w": [
+   [
+    "Quách",
+    0.0
+   ],
+   [
+    "muội",
+    0.298
+   ],
+   [
+    "muội,",
+    0.616
+   ],
+   [
+    "có",
+    1.362
+   ],
+   [
+    "chuyện",
+    1.474
+   ],
+   [
+    "gì",
+    1.772
+   ],
+   [
+    "thì",
+    1.977
+   ],
+   [
+    "vào",
+    2.201
+   ],
+   [
+    "trong",
+    2.387
+   ],
+   [
+    "rồi",
+    2.63
+   ],
+   [
+    "nói.",
+    2.854
+   ]
+  ],
+  "toc": 1.072
+ },
+ {
+  "ten": "S12_3",
+  "canh": "S12",
+  "ai": "nguyet",
+  "cam": "mia",
+  "chu": "Vào trong làm gì. Cả cung đều biết Triệu Quý phi để mắt tới nương nương rồi. Chủ vị như thế, muội còn phải kính sao?",
+  "nhan": [],
+  "dai": 7.808,
+  "diem": 1.0,
+  "dien": 3.69,
+  "cac_diem": [
+   [
+    1.0,
+    3.58
+   ],
+   [
+    1.0,
+    3.69
+   ],
+   [
+    1.0,
+    3.63
+   ],
+   [
+    0.98,
+    3.59
+   ],
+   [
+    1.0,
+    3.26
+   ]
+  ],
+  "asr": "Vào trong làm gì, cả cung đều biết triệu quý phi để mắt tới nương nương rồi, chủ vị như thế, muội còn phải tính sao?",
+  "w": [
+   [
+    "Vào",
+    0.0
+   ],
+   [
+    "trong",
+    0.384
+   ],
+   [
+    "làm",
+    0.608
+   ],
+   [
+    "gì.",
+    0.832
+   ],
+   [
+    "Cả",
+    1.52
+   ],
+   [
+    "cung",
+    1.68
+   ],
+   [
+    "đều",
+    1.904
+   ],
+   [
+    "biết",
+    2.112
+   ],
+   [
+    "Triệu",
+    2.288
+   ],
+   [
+    "Quý",
+    2.56
+   ],
+   [
+    "phi",
+    2.784
+   ],
+   [
+    "để",
+    3.056
+   ],
+   [
+    "mắt",
+    3.296
+   ],
+   [
+    "tới",
+    3.536
+   ],
+   [
+    "nương",
+    3.696
+   ],
+   [
+    "nương",
+    4.032
+   ],
+   [
+    "rồi.",
+    4.272
+   ],
+   [
+    "Chủ",
+    5.008
+   ],
+   [
+    "vị",
+    5.184
+   ],
+   [
+    "như",
+    5.392
+   ],
+   [
+    "thế,",
+    5.712
+   ],
+   [
+    "muội",
+    6.384
+   ],
+   [
+    "còn",
+    6.528
+   ],
+   [
+    "phải",
+    6.784
+   ],
+   [
+    "kính",
+    6.992
+   ],
+   [
+    "sao?",
+    7.264
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S12_4",
+  "canh": "S12",
+  "ai": "xuandao",
+  "cam": "gap",
+  "chu": "Quách Thường tại! Người nói năng với chủ vị như vậy là phạm thượng!",
+  "nhan": [],
+  "dai": 3.327,
+  "diem": 0.938,
+  "dien": 3.67,
+  "cac_diem": [
+   [
+    0.94,
+    3.67
+   ],
+   [
+    0.38,
+    3.07
+   ],
+   [
+    0.89,
+    3.14
+   ],
+   [
+    0.88,
+    3.43
+   ],
+   [
+    0.85,
+    2.84
+   ]
+  ],
+  "asr": "Quách thường tài, người nói năng bí chỗ vậy như vậy là phạm thường",
+  "w": [
+   [
+    "Quách",
+    0.0
+   ],
+   [
+    "Thường",
+    0.247
+   ],
+   [
+    "tại!",
+    0.473
+   ],
+   [
+    "Người",
+    1.224
+   ],
+   [
+    "nói",
+    1.306
+   ],
+   [
+    "năng",
+    1.491
+   ],
+   [
+    "với",
+    1.676
+   ],
+   [
+    "chủ",
+    1.8
+   ],
+   [
+    "vị",
+    1.964
+   ],
+   [
+    "như",
+    2.108
+   ],
+   [
+    "vậy",
+    2.273
+   ],
+   [
+    "là",
+    2.396
+   ],
+   [
+    "phạm",
+    2.519
+   ],
+   [
+    "thượng!",
+    2.828
+   ]
+  ],
+  "toc": 0.972
+ },
+ {
+  "ten": "S12_5",
+  "canh": "S12",
+  "ai": "nguyet",
+  "cam": "quat",
+  "chu": "Một con nô tỳ mà cũng dám dạy ta?",
+  "nhan": [],
+  "dai": 2.509,
+  "diem": 0.969,
+  "dien": 3.19,
+  "cac_diem": [
+   [
+    0.91,
+    2.8
+   ],
+   [
+    0.91,
+    3.65
+   ],
+   [
+    0.97,
+    3.19
+   ],
+   [
+    0.97,
+    2.4
+   ],
+   [
+    0.97,
+    3.02
+   ]
+  ],
+  "asr": "Một con nô tì mà cũng dám dạy ta",
+  "w": [
+   [
+    "Một",
+    0.0
+   ],
+   [
+    "con",
+    0.32
+   ],
+   [
+    "nô",
+    0.551
+   ],
+   [
+    "tỳ",
+    0.764
+   ],
+   [
+    "mà",
+    0.995
+   ],
+   [
+    "cũng",
+    1.191
+   ],
+   [
+    "dám",
+    1.422
+   ],
+   [
+    "dạy",
+    1.706
+   ],
+   [
+    "ta?",
+    1.866
+   ]
+  ],
+  "toc": 1.125
+ },
+ {
+  "ten": "S12_6",
+  "canh": "S12",
+  "ai": "dan",
+  "cam": "kegap",
+  "chu": "Cái tát giáng xuống mặt Xuân Đào. Lưu tần đứng đó… không nói được câu nào.",
+  "nhan": [],
+  "dai": 4.004,
+  "diem": 0.943,
+  "dien": 4.32,
+  "cac_diem": [
+   [
+    0.87,
+    4.59
+   ],
+   [
+    0.94,
+    2.8
+   ],
+   [
+    0.96,
+    3.82
+   ],
+   [
+    0.94,
+    4.32
+   ],
+   [
+    0.92,
+    3.9
+   ]
+  ],
+  "asr": "Tài tác dán xuống mặt Xuân Đào, lưu tần đứng đó, không nói được câu nào.",
+  "w": [
+   [
+    "Cái",
+    0.0
+   ],
+   [
+    "tát",
+    0.176
+   ],
+   [
+    "giáng",
+    0.41
+   ],
+   [
+    "xuống",
+    0.605
+   ],
+   [
+    "mặt",
+    0.761
+   ],
+   [
+    "Xuân",
+    0.975
+   ],
+   [
+    "Đào.",
+    1.17
+   ],
+   [
+    "Lưu",
+    1.794
+   ],
+   [
+    "tần",
+    1.95
+   ],
+   [
+    "đứng",
+    2.126
+   ],
+   [
+    "đó…",
+    2.282
+   ],
+   [
+    "không",
+    2.906
+   ],
+   [
+    "nói",
+    3.042
+   ],
+   [
+    "được",
+    3.237
+   ],
+   [
+    "câu",
+    3.374
+   ],
+   [
+    "nào.",
+    3.53
+   ]
+  ],
+  "toc": 1.026
+ },
+ {
+  "ten": "S12_7",
+  "canh": "S12",
+  "ai": "nguyet",
+  "cam": "mia",
+  "chu": "Nương nương nên dạy lại người của mình. Kẻo lần sau… không đến lượt muội ra tay đâu.",
+  "nhan": [],
+  "dai": 5.669,
+  "diem": 0.994,
+  "dien": 3.39,
+  "cac_diem": [
+   [
+    0.99,
+    3.39
+   ],
+   [
+    0.97,
+    2.91
+   ],
+   [
+    0.99,
+    2.88
+   ],
+   [
+    0.99,
+    2.75
+   ],
+   [
+    0.99,
+    3.09
+   ]
+  ],
+  "asr": "Nương nương nên dạy lại người của mình, kẻo lần sau, không đánh lượt mũi ra tay đâu",
+  "w": [
+   [
+    "Nương",
+    0.0
+   ],
+   [
+    "nương",
+    0.384
+   ],
+   [
+    "nên",
+    0.8
+   ],
+   [
+    "dạy",
+    1.072
+   ],
+   [
+    "lại",
+    1.328
+   ],
+   [
+    "người",
+    1.488
+   ],
+   [
+    "của",
+    1.696
+   ],
+   [
+    "mình.",
+    1.952
+   ],
+   [
+    "Kẻo",
+    2.664
+   ],
+   [
+    "lần",
+    2.872
+   ],
+   [
+    "sau…",
+    3.048
+   ],
+   [
+    "không",
+    3.872
+   ],
+   [
+    "đến",
+    4.032
+   ],
+   [
+    "lượt",
+    4.272
+   ],
+   [
+    "muội",
+    4.56
+   ],
+   [
+    "ra",
+    4.832
+   ],
+   [
+    "tay",
+    4.976
+   ],
+   [
+    "đâu.",
+    5.12
+   ]
+  ],
+  "toc": 1.25
+ },
+ {
+  "ten": "S12_8",
+  "canh": "S12",
+  "ai": "dan",
+  "cam": "sau",
+  "chu": "Cửa khép lại. Lưu tần ngồi bên mép giường, ôm lấy Xuân Đào… rồi bật khóc.",
+  "nhan": [],
+  "dai": 5.433,
+  "diem": 0.95,
+  "dien": 4.36,
+  "cac_diem": [
+   [
+    0.95,
+    4.36
+   ],
+   [
+    0.98,
+    3.96
+   ],
+   [
+    0.94,
+    3.74
+   ],
+   [
+    0.97,
+    4.22
+   ],
+   [
+    0.97,
+    4.3
+   ]
+  ],
+  "asr": "Lửa khép lại, lưu trần ngồi bên mép giường, ôm lấy xuân đào, rồi bật khóc",
+  "w": [
+   [
+    "Cửa",
+    0.0
+   ],
+   [
+    "khép",
+    0.272
+   ],
+   [
+    "lại.",
+    0.442
+   ],
+   [
+    "Lưu",
+    1.378
+   ],
+   [
+    "tần",
+    1.548
+   ],
+   [
+    "ngồi",
+    1.701
+   ],
+   [
+    "bên",
+    1.905
+   ],
+   [
+    "mép",
+    2.075
+   ],
+   [
+    "giường,",
+    2.398
+   ],
+   [
+    "ôm",
+    2.994
+   ],
+   [
+    "lấy",
+    3.13
+   ],
+   [
+    "Xuân",
+    3.317
+   ],
+   [
+    "Đào…",
+    3.572
+   ],
+   [
+    "rồi",
+    4.575
+   ],
+   [
+    "bật",
+    4.813
+   ],
+   [
+    "khóc.",
+    5.035
+   ]
+  ],
+  "toc": 1.176
+ },
+ {
+  "ten": "S12_9",
+  "canh": "S12",
+  "ai": "luu",
+  "cam": "khoc",
+  "chu": "Là ta vô dụng… đến người của mình cũng không giữ nổi.",
+  "nhan": [],
+  "dai": 3.964,
+  "diem": 1.0,
+  "dien": 4.05,
+  "cac_diem": [
+   [
+    0.98,
+    3.42
+   ],
+   [
+    1.0,
+    2.85
+   ],
+   [
+    1.0,
+    3.15
+   ],
+   [
+    1.0,
+    3.4
+   ],
+   [
+    1.0,
+    4.05
+   ]
+  ],
+  "asr": "Là ta vô dụng, Đến người của mình cũng không giữ nổi",
+  "w": [
+   [
+    "Là",
+    0.0
+   ],
+   [
+    "ta",
+    0.226
+   ],
+   [
+    "vô",
+    0.452
+   ],
+   [
+    "dụng…",
+    0.765
+   ],
+   [
+    "đến",
+    1.757
+   ],
+   [
+    "người",
+    1.913
+   ],
+   [
+    "của",
+    2.174
+   ],
+   [
+    "mình",
+    2.383
+   ],
+   [
+    "cũng",
+    2.643
+   ],
+   [
+    "không",
+    2.904
+   ],
+   [
+    "giữ",
+    3.183
+   ],
+   [
+    "nổi.",
+    3.461
+   ]
+  ],
+  "toc": 1.15
+ },
+ {
+  "ten": "S12_10",
+  "canh": "S12",
+  "ai": "dan",
+  "cam": "kephim",
+  "chu": "Người hiền nhất Chung Túy cung… đã bị dồn tới đường cùng.",
+  "nhan": [],
+  "dai": 3.59,
+  "diem": 0.901,
+  "dien": 3.84,
+  "cac_diem": [
+   [
+    0.87,
+    2.72
+   ],
+   [
+    0.9,
+    3.84
+   ],
+   [
+    0.89,
+    3.56
+   ],
+   [
+    0.92,
+    3.24
+   ],
+   [
+    0.9,
+    2.84
+   ]
+  ],
+  "asr": "Đơn hiện nhất Trung Thủy Cung, đã bị dồn tới đường Cung.",
+  "w": [
+   [
+    "Người",
+    0.0
+   ],
+   [
+    "hiền",
+    0.144
+   ],
+   [
+    "nhất",
+    0.325
+   ],
+   [
+    "Chung",
+    0.541
+   ],
+   [
+    "Túy",
+    0.74
+   ],
+   [
+    "cung…",
+    1.01
+   ],
+   [
+    "đã",
+    2.056
+   ],
+   [
+    "bị",
+    2.219
+   ],
+   [
+    "dồn",
+    2.489
+   ],
+   [
+    "tới",
+    2.688
+   ],
+   [
+    "đường",
+    2.85
+   ],
+   [
+    "cùng.",
+    3.012
+   ]
+  ],
+  "toc": 1.109
+ }
+]
