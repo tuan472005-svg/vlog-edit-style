@@ -1,4 +1,4 @@
-# Tập 2 "Than của ai?" (Phòng biên kịch, cụm 1). Claude viết toàn bộ thoại, người dùng góp ý trong trang.
+# Tập 2 "Nhất tam mây" (trước là "Than của ai?") (Phòng biên kịch, cụm 1). Claude viết toàn bộ thoại, người dùng góp ý trong trang.
 # Mỗi cảnh tự khai sân khấu (SAN) và cách diễn từng câu ('d' = đổi vị trí/tư thế/biểu cảm lúc câu bắt đầu).
 # Chạy: python3 tap02.py -> kichban.json (lồng tiếng) + src/canh.json (Remotion)
 # Mỗi câu: [vai, lời, cảm xúc, {tuỳ chọn}]
@@ -108,7 +108,7 @@ canh('S2', 'Tập trước', 'tr_kn',
       {'n': 'tr_van', 'z': 1.1, 'nhin': 'van', 'k': [('🤐 NÀNG CHỌN IM LẶNG', T, 'im')]}],
      khuc='truoc')
 canh('S3', 'Tên tập', 'BANDO',
-     ['dan', 'Phượng Khuyết Ký. Tập hai: Than của ai?', 'kephim', {'nghi': 1.7}],
+     ['dan', 'Phượng Khuyết Ký. Tập hai: Nhất tam mây.', 'kephim', {'nghi': 1.7}],
      khuc='tuade')
 # ======================= GIỚI THIỆU NHÂN VẬT MỚI =======================
 GT = 1.22
@@ -268,7 +268,7 @@ def gop(a, b):
 
 def main():
     STATE = {k: copy.deepcopy(v[3]) for k, v in SAN.items()}
-    kb = {'ten': 'Phượng Khuyết Ký · Tập 2 · Than của ai?', 'canh': [], 'bo_giong': BO_GIONG,
+    kb = {'ten': 'Phượng Khuyết Ký · Tập 2 · Nhất tam mây', 'canh': [], 'bo_giong': BO_GIONG,
           'cam_xuc': CAM_XUC}
     NGUON, chuoi, SHOT, STK, TAG, SFX, CUNG, KHUC, VONG, CHUONG = {}, [], [], [], [], [], [], [], [], []
     da_tag = set()

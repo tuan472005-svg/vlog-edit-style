@@ -15,7 +15,7 @@ const {fontFamily: BVP} = loadBVP('normal', {weights: ['700', '800'], subsets: [
 const DC = (window as any).DC;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const SAN_TOP = 300, SAN_H = 1242;   // sân khấu 400×460 phóng 2,7 lần, nằm giữa khung dọc
-const TAP = 2, TEN_TAP = 'THAN CỦA AI?';
+const TAP = 2, TEN_TAP = 'NHẤT TAM MÂY';
 
 // ---------- Sticker ----------
 const StickerView: React.FC<{s: Sticker}> = ({s}) => {
@@ -170,7 +170,7 @@ const TenPhim: React.FC = () => {
         {the('90 TẬP', MAU.hong, '#fff', -3)}{the(`TẬP ${TAP}`, MAU.vang, MAU.den, 3)}
       </div>
       <div style={{marginTop: 26, fontFamily: BALOO, fontWeight: 800, fontSize: 104, color: '#fff', background: MAU.do, padding: '18px 46px 6px', borderRadius: 28, border: '7px solid #141414',
-        boxShadow: '10px 12px 0 #141414', transform: `rotate(-2deg) scale(${k2})`, opacity: ra}}>{TEN_TAP} 🖋️</div>
+        boxShadow: '10px 12px 0 #141414', transform: `rotate(-2deg) scale(${k2})`, opacity: ra}}>{TEN_TAP} 🪵</div>
     </AbsoluteFill>
   );
 };
@@ -199,9 +199,9 @@ const TheKet: React.FC = () => {
   return (
     <AbsoluteFill style={{background: `rgba(15,5,3,${0.6 * Math.min(1, (t - KET) * 3)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 40}}>
       <div style={{fontFamily: BALOO, fontWeight: 800, fontSize: 84, color: MAU.den, background: MAU.vang, padding: '20px 50px 6px', borderRadius: 30, border: '8px solid #141414',
-        boxShadow: '12px 14px 0 #141414', transform: `rotate(-3deg) scale(${k})`}}>TẬP {TAP + 1} · HỒNG LĂNG 💰</div>
+        boxShadow: '12px 14px 0 #141414', transform: `rotate(-3deg) scale(${k})`}}>TẬP {TAP + 1} · LƯU TẦN CÓ TRẢ ĐŨA? 🔥</div>
       <div style={{fontFamily: BALOO, fontWeight: 800, fontSize: 64, lineHeight: 1.12, textAlign: 'center', color: '#fff', background: MAU.hong, padding: '18px 40px 8px', borderRadius: 26,
-        border: '6px solid #141414', boxShadow: '8px 10px 0 #141414', transform: `rotate(2deg) scale(${k2})`}}>AI LÀ NỘI GIÁN? 🕵️<br />COMMENT DỰ ĐOÁN 👇</div>
+        border: '6px solid #141414', boxShadow: '8px 10px 0 #141414', transform: `rotate(2deg) scale(${k2})`}}>AI LÀ NGƯỜI TIẾP THEO? 👀<br />COMMENT DỰ ĐOÁN 👇</div>
     </AbsoluteFill>
   );
 };
