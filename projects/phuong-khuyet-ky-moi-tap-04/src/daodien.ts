@@ -165,7 +165,7 @@ export const SFX: Sfx[] = [
   ...CHUONG.flatMap((c) => [{t: c.a + 0.1, f: 'sfx_chieng', v: 0.55}, {t: c.a + 0.12, f: 'sfx_impact', v: 0.45}]),
   {t: KET + 0.3, f: 'sfx_trong', v: 0.6}, {t: KET + 1.0, f: 'sfx_sparkle', v: 0.45},
 ];
-const MANH = D.sfx.filter((s: any) => s.f === 'sfx_tat_manh' || s.f === 'sfx_vo' || s.f === 'sfx_tram' || s.f === 'sfx_roi').map((s: any) => (typeof s.w === 'number' ? T(s.key, s.w) : W(s.key, s.w, -0.12)) + 0.1);
+const MANH = D.sfx.filter((s: any) => s.f === 'sfx_tat_manh' || s.f === 'sfx_vo' || s.f === 'sfx_tram' || s.f === 'sfx_roi' || (s.f === 'sfx_dap' && s.key === 'S7_6'))   /* S7_6: cú hích vai làm Tô Mặc Hàm ngã */.map((s: any) => (typeof s.w === 'number' ? T(s.key, s.w) : W(s.key, s.w, -0.12)) + 0.1);
 export const LAC: number[] = MANH;     // rung máy
 export const CHOP: number[] = MANH;    // chớp trắng
 export const KHOC = (): [number, number][] => [];
