@@ -1,0 +1,18 @@
+[
+ {"tu": "0", "kieu": "gaycan", "ghi": "Hook: 'Đánh chết cho ta!', Tô Mặc Hàm xin tha giữa đêm tuyết"},
+ {"tu": "T:S2_0:-0.3", "kieu": "bian", "a": 0.35, "b": 0.5, "ghi": "Tập trước (sepia): không đáng để nhìn, nhất tam mây, nhận nhầm Cửu vương gia"},
+ {"tu": "T:S3_0:-0.3", "kieu": "hungtrang", "ghi": "Tên tập + giới thiệu Dao tần, Quách Thường tại"},
+ {"tu": "T:S5_0:-0.3", "kieu": "utoi", "a": 0.3, "b": 0.6, "ghi": "Chương 1: Dao tần báo tin than tốt, thêm dầu vào lửa"},
+ {"tu": "T:S5_6:-0.2", "kieu": "cang", "a": 0.5, "b": 0.8, "ghi": "Triệu Quý phi kéo người sang Hàm Phúc"},
+ {"tu": "T:S6_0:-0.2", "kieu": "gaycan", "ghi": "Đạp cửa, lục soát, tìm ra than bạc, 'đánh chết cho ta'"},
+ {"tu": "T:S7_0:-0.3", "kieu": "cang", "a": 0.6, "b": 1.0, "ghi": "Chương 2: Tiểu Vân xông vào nhận than, quên hành lễ, bị phạt"},
+ {"tu": "T:S8_0:-0.3", "kieu": "bian", "a": 0.4, "b": 0.55, "ghi": "Diên Hy: Tố Cầm cầu cứu, Lan phi sai đi mời Hoàng thượng"},
+ {"tu": "T:S8_4:-0.3", "kieu": "utoi", "a": 0.5, "b": 0.85, "ghi": "Sân tuyết: Tô ngất, Lan phi bị bắt quỳ"},
+ {"tu": "T:S9_0:-0.2", "kieu": "trangnghiem", "ghi": "Hoàng hậu giá đáo, phân xử, Lan phi giải thích phần than"},
+ {"tu": "T:S10_0:-0.2", "kieu": "trangnghiem", "ghi": "Hoàng thượng giá đáo, cho Triệu Quý phi về"},
+ {"tu": "T:S10_6:-0.3", "kieu": "diunhe", "ghi": "Ban áo lông cáo, nhận ra Cửu vương gia, 'trẫm không trách'"},
+ {"tu": "T:S11_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Chương 3: thỉnh an Khôn Ninh, Mã Quý nhân mỉa mai, Vương Quý phi đến muộn"},
+ {"tu": "T:S11_9:-0.2", "kieu": "cang", "a": 0.55, "b": 0.8, "ghi": "Hoàng hậu nổi giận: 'phải sống hòa thuận'"},
+ {"tu": "T:S12_0:-0.3", "kieu": "utoi", "a": 0.35, "b": 0.6, "ghi": "Chung Túy: Quách Thường tại phạm thượng, tát Xuân Đào"},
+ {"tu": "T:S12_8:-0.3", "kieu": "treo", "ghi": "Kết lửng: Lưu tần ôm Xuân Đào ngồi khóc"}
+]
