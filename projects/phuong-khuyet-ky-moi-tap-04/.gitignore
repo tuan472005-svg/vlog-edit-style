@@ -1,0 +1,20 @@
+out/
+public/a/
+node_modules/
+__pycache__/
+# nhạc nền dựng lại được (tools/am_thanh.py, tools/nhac_cung.py) — mỗi tệp ~57 MB
+public/s/nhac*.wav
+# giọng nháp / mẫu / khoá cũ (bản dùng để dựng: public/a_tho2 thô + public/a_final đã cân nhịp)
+public/a_tho/
+public/a_mau/
+public/a_mau2/
+public/a_moi/
+node_modules
+public/a_final/
+public/a_mau_f/
+public/a_mau_cu/
+public/a_lai/
+public/a_tai/
+public/a_final2/
+public/a_final3/
+public/a_final4/
