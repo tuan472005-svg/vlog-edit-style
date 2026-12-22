@@ -1,32 +1,23 @@
 [
- [
-  "Giọng v2: bốn tầng cảm xúc",
-  "Đã lồng thử 26 câu và đo. Tập 1: câu quát 3,6 chữ/giây, chỉ to hơn câu thường 2,3 dB, nên cao trào nghe yếu. Tập 2 chia bốn tầng, số đo thật: CAO TRÀO (hét, tố cáo) 4,5 chữ/giây, −12,7 LUFS, to hơn câu thường 4 dB, giọng gắt có lực; GẤP (đấu khẩu, người kể lúc căng) 3,8 chữ/giây, −14,3 LUFS; BÌNH (kể, nói thường) 3,15 chữ/giây, −16,9 LUFS, giữ theo tâm trạng câu; TRẦM (thì thầm, buồn, khóc nhỏ, đọc thơ) 3,05 chữ/giây, −17 LUFS. Chữ rõ hơn: bớt vang 30%, sáng chữ +3,5 dB ở 3,2 kHz, bớt ồm ở 250 Hz. 5 câu Whisper nghe chưa rõ đã lồng lại (8 lần đọc, chọn bản rõ nhất); còn lệch kiểu giọng Nam (tr→ch, t→c) thì giữ.",
-  "Đề xuất: duyệt. Xem video thử ở đầu trang (hook + trọn cảnh Vĩnh Thọ) và nghe hai đoạn so sánh Tập 1 / Tập 2."
- ],
- [
-  "Vương Quý phi lúc cao trào",
-  "Quý phi cũng nhanh và gắt hơn khi đấu khẩu, nhưng vẫn chậm hơn người khác một bậc để giữ uy. Câu chốt hạ (“Ngươi thử xem… bổn cung có dám không”, “quỳ hai canh giờ”) cố ý chậm lại: người thật cũng nói chậm ở câu dằn mặt.",
-  "Đề xuất: giữ. Người hét là Triệu Quý phi; Vương Quý phi thắng bằng sự lạnh."
- ],
- [
-  "Chen lời và khoảng lặng",
-  "Lúc cãi nhau, câu sau vào ngay sau câu trước (chờ 0,06 giây thay vì 0,24 giây), để nghe như người thật cướp lời. Sau cú tát thì ngược lại: lặng 0,55 giây, nhạc tắt một nhịp, rồi Quý phi mới nói.",
-  "Đề xuất: giữ."
- ],
- [
-  "Hiệu ứng âm thanh",
-  "Trâm bạc rơi xuống nền đá (tiếng kim loại nảy, thay cho tiếng vỡ). Cú tát to hơn và thêm lớp va đập. Gió tuyết thật chạy nền khi Mẫn Nhi quỳ và ở thiên điện Hách Quý nhân. Lửa than lách tách ở Hàm Phúc. Bước chân, cửa, khóc to hơn rõ (0,6 lên 0,85). Chưa có tiếng ho của Tô Mặc Hàm: kho âm thanh miễn phí bản quyền không có bản đủ sạch.",
-  "Đề xuất: duyệt. Muốn có tiếng ho thì cho mình dùng bản thu CC BY (phải ghi nguồn trong mô tả video)."
- ],
- [
-  "Độ dài",
-  "79 câu. Sau khi đo giọng thật, cao trào ngắn đi 29%, câu gấp 22%, nên bản thật dự kiến khoảng 6 phút 15 giây (mở đầu ~1 phút 20, truyện ~4 phút 55, 3 chương, 6 cảnh). Ngắn hơn Tập 1 (7:05) vì chỉ giới thiệu nhân vật mới và vì cãi nhau giờ nói nhanh như người thật.",
-  "Đề xuất: giữ ~6:15, không độn thời gian: nhịp nhanh chính là thứ làm cao trào sống. Nếu muốn gần 7 phút: thêm cảnh ngắn Lan phi dặn Tiểu Vân trước khi sang Hàm Phúc (+~30 giây, có ích cho mạch Lan phi)."
- ],
- [
-  "Nhạc và thẻ kết",
-  "16 đoạn nhạc đổi theo cảnh: căng dần tới cú tát, sau tát gay cấn, Mẫn Nhi quỳ tuyết dịu buồn, Từ Ninh trang nghiêm, Hàm Phúc dùng nhạc bản đầu bạn thích, bài thơ trên quạt dịu nhẹ, kết lửng. Thẻ kết: “TẬP 3 · HỒNG LĂNG 💰 / AI LÀ NỘI GIÁN? 🕵️ COMMENT DỰ ĐOÁN 👇”.",
-  "Đề xuất: duyệt cả bảng nhạc lẫn thẻ kết."
- ]
+ ["Thoại bản 2",
+  "86 câu, viết lại theo 7 góp ý (xem mục “Đã sửa theo 7 góp ý” ở đầu trang). Thoại viết như người nói thường, bỏ kiểu câu triết lý. Vương Quý phi chỉ có 2 câu, đúng chất “Quý phi quyền khuynh”: nghe nịnh, rồi gạt tân nhân đi.",
+  "Đề xuất: duyệt. Câu nào chưa ưng, ghi ngay trong Phòng biên kịch; mình sửa đúng câu đó, không viết lại cả tập."],
+ ["Tên tập",
+  "Tên đang là “Than của ai?”, nhưng bản 2 gần như không còn tuyến than (chỉ còn Hàm Phúc). Cảnh mạnh nhất bây giờ là roi mây.",
+  "Đề xuất: đổi tên thành “Nhất tam mây”, khớp với hook và Chương 2."],
+ ["Thẻ kết và các tập sau",
+  "Thẻ kết đang là “TẬP 3 · HỒNG LĂNG 💰 / AI LÀ NỘI GIÁN?”, nối theo tuyến bát yến độc. Bản 2 bỏ tuyến tố độc ở Tập 2, nên dàn ý Tập 3–5 trong Phòng biên kịch cũng phải chỉnh theo.",
+  "Đề xuất: thẻ kết mới “TẬP 3 · LƯU TẦN CÓ TRẢ ĐŨA? / AI LÀ NGƯỜI TIẾP THEO? 👇”; duyệt Tập 2 xong mình sửa dàn ý Tập 3–5 để bạn duyệt."],
+ ["Trà Tuyết Sơn",
+  "Bản cũ có câu Thái hậu dặn gửi trà Tuyết Sơn sang Vĩnh Thọ (gợi bí mật lớn của truyện). Bản 2 đã bỏ theo góp ý Từ Ninh.",
+  "Đề xuất: dời câu trà sang một tập sau, đặt vào cảnh Thái hậu ít người."],
+ ["Roi mây",
+  "Ba Đồ (thái giám Dực Khôn) cầm roi. Hình chỉ thấy vung roi và Mã Quý nhân gào khóc; máu chỉ có trong lời kể, không vẽ ra, để video không bị nền tảng hạn chế. Tiếng roi mây là SFX mới, rung máy và chớp trắng mỗi roi.",
+  "Đề xuất: giữ như vậy."],
+ ["Giọng v2 và độ dài",
+  "Giọng chưa lồng cho thoại mới. Cách lồng giữ bốn tầng giọng v2 (nghe thử trong mục Giọng v2, trên cảnh của bản cũ). Ước tính khoảng 6:50 (đã tính phần cao trào nói nhanh hơn), dài hơn bản cũ 6:15 vì thêm cảnh gặp Hoàng thượng.",
+  "Đề xuất: duyệt giọng v2, rồi mới lồng đủ 86 câu."],
+ ["Nhạc",
+  "17 đoạn đổi theo cảnh: hook gay cấn; rạng sáng Vĩnh Thọ dùng nhạc bản đầu, rồi u tối khi A Trúc nịnh; Diên Hy dịu; Ngự Hoa Viên nhạc bản đầu, căng dần từ lúc Triệu đứng sau lưng, gay cấn khi roi mây, dịu buồn khi máu trên tuyết; Từ Ninh trang nghiêm; Hàm Phúc nhạc bản đầu; đường tuyết bí ẩn nhẹ; Dưỡng Tâm trang nghiêm rồi dịu; kết lửng.",
+  "Đề xuất: duyệt."]
 ]

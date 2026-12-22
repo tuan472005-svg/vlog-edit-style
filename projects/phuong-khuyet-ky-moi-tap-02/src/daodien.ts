@@ -157,7 +157,7 @@ export const SFX: Sfx[] = [
   {t: TUA_DE.a + 0.6, f: 'sfx_impact', v: 0.8}, {t: TUA_DE.a + 0.65, f: 'sfx_chieng', v: 0.6},
   ...D.sfx.map((s: any) => ({t: typeof s.w === 'number' ? T(s.key, s.w) : W(s.key, s.w, -0.12), f: s.f,
     // giọng v2: SFX trong truyện rõ hơn hẳn (Tập 1 ~0,6 -> 0,8–1,0); tát thêm lớp impact cho có lực
-    v: s.f === 'sfx_tat_manh' ? 1.0 : s.f === 'sfx_vo' || s.f === 'sfx_tram' ? 0.95 : s.f === 'sfx_trong' ? 0.75 : 0.85})),
+    v: s.f === 'sfx_tat_manh' ? 1.0 : s.f === 'sfx_vo' || s.f === 'sfx_tram' || s.f === 'sfx_roi' ? 0.95 : s.f === 'sfx_trong' ? 0.75 : 0.85})),
   ...D.sfx.filter((s: any) => s.f === 'sfx_tat_manh').map((s: any) => ({t: W(s.key, s.w, -0.12) + 0.01, f: 'sfx_impact', v: 0.55})),
   ...SHOTS.slice(1).filter((s) => !s.loai).map((s) => ({t: s.a - 0.05, f: s.cung ? 'sfx_whoosh' : 'sfx_swoosh', v: s.cung ? 0.42 : 0.3})),
   ...STICKERS.map((s) => ({t: s.a, f: 'sfx_pop', v: 0.42})),
@@ -165,7 +165,7 @@ export const SFX: Sfx[] = [
   ...CHUONG.flatMap((c) => [{t: c.a + 0.1, f: 'sfx_chieng', v: 0.55}, {t: c.a + 0.12, f: 'sfx_impact', v: 0.45}]),
   {t: KET + 0.3, f: 'sfx_trong', v: 0.6}, {t: KET + 1.0, f: 'sfx_sparkle', v: 0.45},
 ];
-const MANH = D.sfx.filter((s: any) => s.f === 'sfx_tat_manh' || s.f === 'sfx_vo' || s.f === 'sfx_tram').map((s: any) => (typeof s.w === 'number' ? T(s.key, s.w) : W(s.key, s.w, -0.12)) + 0.1);
+const MANH = D.sfx.filter((s: any) => s.f === 'sfx_tat_manh' || s.f === 'sfx_vo' || s.f === 'sfx_tram' || s.f === 'sfx_roi').map((s: any) => (typeof s.w === 'number' ? T(s.key, s.w) : W(s.key, s.w, -0.12)) + 0.1);
 export const LAC: number[] = MANH;     // rung máy
 export const CHOP: number[] = MANH;    // chớp trắng
 export const KHOC = (): [number, number][] => [];

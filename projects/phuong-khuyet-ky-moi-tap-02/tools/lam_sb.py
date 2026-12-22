@@ -18,7 +18,7 @@ for k in moc:
 co_tieng = set()
 for w in glob.glob(os.environ.get('AM', 'public/a_tho') + '/S*.wav'):
     k = os.path.basename(w)[:-4]
-    if not re.fullmatch(r'S\d+_\d+', k): continue
+    if not re.fullmatch(r'S\d+B?_\d+', k): continue
     out = f'{OUT}/a/{k}.mp3'
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(w):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '64k', out], check=True)
@@ -27,7 +27,7 @@ for w in glob.glob(os.environ.get('AM', 'public/a_tho') + '/S*.wav'):
 by = lambda arr: {k: [x for x in arr if x['key'] == k] for k in {x['key'] for x in arr}}
 ST, TAG, SFX = by(C['sticker']), by(C['tag']), by(C['sfx'])
 TEN_SFX = {'sfx_tat_manh': 'tát', 'sfx_dap': 'đập / quất', 'sfx_trong': 'trống', 'sfx_vo': 'vỡ', 'sfx_bac': 'bạc leng keng', 'sfx_chen': 'chén', 'sfx_cua': 'cửa',
-           'sfx_buoc': 'bước chân', 'sfx_but': 'bút lông', 'sfx_hut': 'hít sâu', 'sfx_chieng': 'chiêng', 'sfx_khoc1': 'khóc', 'sfx_khoc2': 'khóc', 'sfx_tram': 'trâm bạc rơi'}
+           'sfx_buoc': 'bước chân', 'sfx_but': 'bút lông', 'sfx_hut': 'hít sâu', 'sfx_chieng': 'chiêng', 'sfx_khoc1': 'khóc', 'sfx_khoc2': 'khóc', 'sfx_tram': 'trâm bạc rơi', 'sfx_roi': 'roi mây'}
 TANG = {'het': 'cao', 'khocgap': 'cao', 'quat': 'cao', 'danh': 'cao', 'gap': 'gap', 'kegap': 'gap', 'lanhgap': 'gap',
         'thi': 'tram', 'sau': 'tram', 'buon': 'tram', 'so': 'tram', 'khoc': 'tram', 'doa': 'tram'}
 CUNGD = {x['key']: x['chu'] for x in C['cung']}; cung = set(CUNGD)
@@ -81,14 +81,14 @@ for c in canh:
             g = G.get(x['ai'], {})
             p = g.get('pitch');
             vai[x['ai']] = {'ai': x['ai'], 'ten': x['ten'], 'giong': g.get('voice', '') + (f" ({'+' if p > 0 else ''}{p:g} nửa cung)" if p else ''), 'k': x['k'], 'chu': x['chu'], 'am': x['am'],
-                            'moi': x['ai'] in {'atruc', 'tieubao', 'tienquansu', 'badu', 'thaihau', 'khangmama', 'ht', 'phung', 'mainhi'}}
+                            'moi': x['ai'] in {'atruc', 'phung', 'luu', 'ma', 'xuandao', 'badu', 'thaihau', 'ht', 'mainhi', 'lan'}}
 so_cau = {}
 for c in canh:
     for x in c['loi']:
         if x['ai'] != '_': so_cau[x['ai']] = so_cau.get(x['ai'], 0) + 1
 for v in vai.values(): v['n'] = so_cau[v['ai']]
 
-KHUC = [('Hook', 'S1'), ('Tập trước', 'S2'), ('Tên tập + nhân vật mới', 'S3'), ('Chương 1 · Lệnh giả', 'S5'), ('Chương 2 · Trâm bạc đen', 'S7'), ('Chương 3 · Ngọn đèn Hàm Phúc', 'S9')]
+KHUC = [('Hook', 'S1'), ('Tập trước', 'S2'), ('Tên tập + nhân vật mới', 'S3'), ('Chương 1 · Đêm thị tẩm', 'S5'), ('Chương 2 · Nhất tam mây', 'S7'), ('Chương 3 · Ngọn đèn Hàm Phúc', 'S9')]
 def bat_dau(cid): return min(moc[k][0] for k in moc if k.split('_')[0] == cid)
 khuc = []
 for i, (t, cid) in enumerate(KHUC):
@@ -98,7 +98,7 @@ for i, (t, cid) in enumerate(KHUC):
 D = {'tong': tg(tong), 'giay': round(tong), 'canh': canh, 'nhac': nhac, 'vai': list(vai.values()), 'khuc': khuc, 'duyet': DUYET,
      'so': {'canh': len(canh), 'shot': len(M['shot']), 'cau': sum(1 for c in canh for x in c['loi'] if x['ai'] != '_'), 'the': len(C['tag']), 'st': len(C['sticker']),
             'cung': len(C['cung']), 'vai': len(vai), 'am': len(co_tieng), 'chuong': len(C['chuong'])},
-     'hero': ['S1_0', 'S5_2', 'S6_2', 'S7_7', 'S8_5', 'S10_5'], 'mach': json.load(open('storyboard/mach.json')),
+     'hero': ['S1_1', 'S5_9', 'S7_13', 'S8_5', 'S9B_4', 'S10_9'], 'mach': json.load(open('storyboard/mach.json')), 'gopy': json.load(open('storyboard/gopy.json')),
      'giong': json.load(open('storyboard/giong.json')), 'am': sorted(co_tieng)}
 s = open('tools/sb.html').read().replace('__DATA__', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
 open(f'{OUT}/index.html', 'w').write(s)

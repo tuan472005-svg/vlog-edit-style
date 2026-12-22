@@ -89,6 +89,9 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}.tcard .th{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tcard dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tcard dt{font-size:12px;color:var(--mute)}.tcard dd{margin:2px 0 0;font-weight:700;font-size:14px}
 .tcard .mau{display:flex;flex-wrap:wrap;gap:6px}
+.gy{background:linear-gradient(180deg,rgba(255,79,154,.10),rgba(255,79,154,0));border:1px solid var(--line);border-radius:16px;padding:18px}
+.gyl{display:grid;gap:10px}.gyl article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.gyl p{margin:6px 0 0}
+.gyc{font-weight:800;color:var(--gold)}.gyb{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
@@ -99,8 +102,9 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
   <div class="so" id="so"></div>
 </div></header>
 <main class="wrap">
-  <section class="gv2"><h2>🎙️ Giọng mới: nghe trước tiên</h2>
-    <p class="sub">Làm theo góp ý sau Tập 1: “giọng quá yếu, lúc cao trào phải nhanh và gấp gáp hơn, SFX rõ hơn, lúc bình thường theo tâm trạng, nhớ là con người”.</p>
+  <section class="gy"><h2>✍️ Bản 2: đã sửa theo 7 góp ý của bạn</h2><p class="sub">Mỗi dòng: góp ý bạn ghi trong Phòng biên kịch → mình đã sửa thành gì. Chỗ nào chưa đúng ý, ghi lại ngay trong Phòng biên kịch.</p><div class="gyl" id="gy"></div></section>
+  <section class="gv2"><h2>🎙️ Giọng v2: nghe thử câu chốt của thoại mới</h2>
+    <p class="sub">Giữ cách lồng bốn tầng giọng (làm theo góp ý sau Tập 1: cao trào nhanh, gấp, to; lúc thường theo tâm trạng). Các câu dưới đây là thoại bản 2, lồng thử. Số tốc độ, độ to đo trên bản lồng trước và sẽ đo lại khi lồng đủ.</p>
     <div id="xem"></div>
     <div class="ss" id="ss"></div>
     <div class="tangs" id="tang"></div>
@@ -109,7 +113,7 @@ footer{color:var(--mute);font-size:14px;padding:30px 0 50px}
   <section><h2>Cấu trúc tập</h2><div class="bar" id="khuc"></div><div class="ticks" id="ticks"></div></section>
   <section><h2>Mạch nhân quả của tập</h2><p class="sub">Đọc theo kiểu “vì bên trái → nên bên phải”. Đây là đúng những gì phim kể, theo thứ tự xem.</p><div class="mach" id="mach"></div></section>
   <section><h2>Cần bạn duyệt trước khi dựng bản cuối</h2><ul class="duyet" id="duyet"></ul></section>
-  <section><h2>Nhân vật và giọng</h2><p class="sub">Mỗi vai kèm câu đầu tiên của vai trong tập. Vai cũ giữ giọng Nam như bản trước; hai vai mới có nhãn hồng. Máy đang lồng cả 81 câu, câu nào xong thì có nút ▶ Nghe.</p><div class="vai" id="vai"></div></section>
+  <section><h2>Nhân vật và giọng</h2><p class="sub">Mỗi vai kèm câu đầu tiên của vai trong tập. Vai mới có nhãn hồng. Chưa lồng thoại mới: chỉ những câu giữ nguyên từ bản cũ mới có nút ▶ Nghe. Lồng sau khi bạn duyệt.</p><div class="vai" id="vai"></div></section>
   <section class="nhac"><h2>Nhạc theo cảnh</h2><div class="bar" id="nbar"></div>
     <div class="scroll"><table><thead><tr><th>Bắt đầu</th><th>Kiểu nhạc</th><th>Cảnh</th></tr></thead><tbody id="nhac"></tbody></table></div></section>
   <section><h2>Kịch bản từng cảnh</h2><p class="sub">Ảnh là khung hình thật dựng từ sân khấu của game. Mỗi câu một ảnh. Giờ là ước tính, sẽ khớp lại theo giọng thật. Dòng nền xanh là câu chốt chương. Chữ hồng là chữ nhấn giọng.</p>
@@ -128,7 +132,8 @@ const KMAU = ['#ff4f9a', '#e8c488', '#f2c14e', '#22c7f0', '#8b5cf6', '#3be07a'];
 const nut = (k, am) => `<button class="nghe" data-k="${esc(k)}" ${am ? '' : 'disabled'}>${am ? '▶ Nghe' : 'Chưa lồng'}</button>`;
 
 $('sub').textContent = `Storyboard · Tập 2 · dài khoảng ${D.tong} theo ước tính · 3 chương · giọng Nam cho mọi vai · giọng v2 bốn tầng cảm xúc`;
-const capHero = ['Hook: trâm bạc đen', 'Chương 1: ấn lệch nửa phân', 'Nội Vụ Phủ: đổ cho Tiểu Bảo', 'Chương 2: “Ta phạt người của ngươi”', 'Thái hậu: trà Tuyết Sơn', 'Hoàng thượng: bài thơ trên quạt'];
+const capHero = ['Hook: ba roi mây', 'Chương 1: “Không đáng để ta nhìn”', 'Chương 2: “Ban nhất tam mây!”', 'Thái hậu: “Con vẫn là quốc mẫu”', 'Nhận nhầm Cửu vương gia', 'Hoa chưa nở, trẫm đợi'];
+$('gy').innerHTML = D.gopy.map((x) => `<article><div class="gyc">${esc(x[0])}</div><p class="gyb"><b>Bạn:</b> ${esc(x[1])}</p><p><b>Đã sửa:</b> ${esc(x[2])}</p></article>`).join('');
 const TEN_TANG = {cao: 'Cao trào', gap: 'Gấp', binh: 'Bình', tram: 'Trầm'};
 const G2 = D.giong;
 $('xem').innerHTML = G2.xem ? `<video controls playsinline preload="metadata" poster="img/${G2.poster}.jpg" src="${G2.xem}"></video><p class="sub" style="text-align:center">Video xem thử thật (giọng mới + SFX + nhạc): hook và trọn cảnh Vĩnh Thọ. Các câu khác vẫn là ảnh tĩnh.</p>` : '';

@@ -7,22 +7,22 @@
    "loi": [
     [
      "tqp",
-     "Vương thị! Cắt than chưa đủ, còn *hạ *độc! Ngươi nhìn cho kỹ cây trâm này!",
+     "Người đâu! Ban… *nhất *tam *mây!",
      "het"
     ],
     [
      "dan",
-     "Triệu Quý phi tát thẳng mặt A Trúc.",
+     "Roi mây quất xuống. Một roi. Hai roi. Ba roi.",
      "kegap"
     ],
     [
-     "vqp",
-     "Nếu là bổn cung hạ độc… thì trâm bạc *đã *không *thử *ra.",
-     "lanhgap"
+     "ma",
+     "Quý phi tha mạng! Tần thiếp biết sai rồi!",
+     "khocgap"
     ],
     [
      "dan",
-     "Lệnh cắt than mang dấu Vĩnh Thọ. Bát yến độc cũng đổ về Vĩnh Thọ. Nhưng Vương Quý phi… chưa từng ký lệnh nào.",
+     "Chỉ vì vài câu nói sau lưng. Còn Lưu tần đứng ngay bên cạnh… liệu có phải người tiếp theo?",
      "kephim"
     ]
    ]
@@ -38,7 +38,7 @@
     ],
     [
      "dan",
-     "Đêm đó, trâm bạc thử bát yến của Triệu Quý phi hóa đen. Nàng tin chắc Vĩnh Thọ vừa cắt than, vừa hạ độc.",
+     "Đêm đó, trâm bạc thử bát yến của Triệu Quý phi hóa đen. Kẻ hạ độc là ai… đến giờ vẫn chưa ai biết.",
      "kephim"
     ],
     [
@@ -70,266 +70,256 @@
     ],
     [
      "dan",
-     "Tiểu Bảo, thái giám nhỏ của Vĩnh Thọ. Lanh lợi, chạy việc khắp hậu cung.",
-     "kephim"
-    ],
-    [
-     "dan",
-     "Tiền quản sự ở Nội Vụ Phủ, người giữ sổ than của cả hậu cung. Ai đứng cao hơn, ông ta cúi thấp hơn.",
-     "kephim"
-    ],
-    [
-     "dan",
-     "Mẫn Nhi, cung nữ của Triệu Quý phi, người đã thử ra bát yến có độc.",
-     "kephim"
-    ],
-    [
-     "dan",
-     "Khang ma ma, tâm phúc của Thái hậu. Lời nào Thái hậu không tiện nói, đều qua miệng bà.",
-     "kephim"
-    ],
-    [
-     "dan",
-     "Và Phùng công công, tổng quản Dưỡng Tâm điện, đôi tai của Hoàng thượng.",
+     "Và Phùng công công, tổng quản Dưỡng Tâm điện, người theo Hoàng thượng như hình với bóng.",
      "kephim"
     ]
    ]
   },
   {
    "id": "S5",
-   "ten": "Ấn lệch nửa phân",
+   "ten": "Đêm thị tẩm",
    "loi": [
     [
      "dan",
-     "Chương một. Lệnh giả.",
+     "Chương một. Đêm thị tẩm.",
      "kephim"
     ],
     [
      "dan",
-     "Trời chưa sáng, Vương Quý phi đã cho mang sổ than của Nội Vụ Phủ về Vĩnh Thọ.",
+     "Trời chưa sáng. Đêm qua Hoàng thượng nghỉ lại Vĩnh Thọ, giờ đã phải lên triều.",
+     "ke"
+    ],
+    [
+     "phung",
+     "Hoàng thượng khởi giá!",
+     "xuong"
+    ],
+    [
+     "dan",
+     "Cửa vừa khép, A Trúc đã cầm lược chải tóc cho chủ, miệng không ngớt lời.",
      "ke"
     ],
     [
      "atruc",
-     "Nương nương, lệnh cắt nửa than Dực Khôn đóng dấu Nhiếp lục cung sự. Nô tỳ đã so, nét ấn… lệch nửa phân.",
-     "thi"
+     "Nương nương, cả tháng nay Hoàng thượng đến Vĩnh Thọ nhiều nhất. Trong cung này còn ai so được với nương nương?",
+     "ngot"
     ],
     [
      "vqp",
-     "Ấn của bổn cung chưa từng lệch. Kẻ khắc ấn giả… *tay *run rồi.",
+     "Ồ? Ngươi nói thử xem.",
      "mia"
     ],
     [
      "atruc",
-     "Còn bát yến của Dực Khôn, sổ phần lệ đêm qua không ghi một chữ nào.",
+     "Hoàng hậu thì không có hoàng tử, người lại già yếu. Triệu Quý phi thì nóng như lửa, chọc một câu là nổ.",
+     "ngot"
+    ],
+    [
+     "atruc",
+     "Dao tần à, cả nhà ngoại của nàng ta còn phải trông vào lão gia nhà mình. Còn Lưu tần… hiền đến nhạt, ai thèm để mắt.",
+     "mia"
+    ],
+    [
+     "atruc",
+     "Chỉ có đám tân nhân mới vào, Lục Thường tại với Tô Thường tại… nhan sắc thì cũng có.",
      "thi"
     ],
     [
      "vqp",
-     "Không qua sổ, tức là từ trong Dực Khôn bưng ra. Có kẻ muốn Triệu thị… *tin *là *ta.",
-     "lanh"
+     "Thì sao? Bổn cung là ai chứ. Mấy đứa thường tại nhỏ xíu như thế… *không *đáng để ta nhìn.",
+     "mia"
     ],
     [
-     "tieubao",
-     "Bẩm nương nương, mấy đêm nay nô tài thấy Tiền quản sự ra vào cửa sau Trữ Tú.",
-     "gap"
-    ],
-    [
-     "vqp",
-     "Trữ Tú… Đi. Bổn cung muốn nghe chính miệng hắn nói.",
-     "lanh"
+     "dan",
+     "Nàng không biết, hai cái tên vừa bị gạt đi ấy… sẽ còn quay lại.",
+     "kephim"
     ]
    ]
   },
   {
    "id": "S6",
-   "ten": "Lệnh miệng",
+   "ten": "Diên Hy",
    "loi": [
     [
      "dan",
-     "Nội Vụ Phủ. Tiền quản sự quỳ rạp, run như cầy sấy. Ba Đồ, thái giám Dực Khôn, cũng đang đứng đó đòi than.",
+     "Giờ Thìn, Diên Hy cung. Nội Vụ Phủ lại bớt than của các cung nhỏ.",
      "ke"
     ],
     [
-     "vqp",
-     "Tiền quản sự. Lệnh cắt than Dực Khôn… *ai đưa cho ngươi?",
-     "lanhgap"
-    ],
-    [
-     "tienquansu",
-     "Bẩm… bẩm nương nương, là Tiểu Bảo công công truyền lệnh miệng. Nói là ý của nương nương.",
+     "van",
+     "Nương nương, Hàm Phúc bên kia chỉ được phát than ẩm. Tô tỷ tỷ ho mấy đêm liền rồi.",
      "so"
     ],
     [
-     "tieubao",
-     "Ngươi ngậm máu phun người! Ta chưa từng bước chân tới đây!",
-     "het"
+     "lan",
+     "Ngươi định đi Nội Vụ Phủ đòi à? Đừng. Người mới vào cung, ai lên tiếng trước thì bị nhớ mặt trước.",
+     "lanh"
     ],
     [
-     "badu",
-     "Nghe rõ cả rồi. Nô tài phải về bẩm chủ tử ngay.",
-     "mia"
+     "van",
+     "Vậy… cứ để tỷ ấy ho sao?",
+     "buon"
     ],
     [
-     "vqp",
-     "Lệnh của Vĩnh Thọ xưa nay đều có ấn. Tiền quản sự, nhớ kỹ câu ngươi vừa nói. Sau này… *đừng *khai *lại.",
-     "mia"
-    ],
-    [
-     "dan",
-     "Kết quả: Vĩnh Thọ bị đổ tội ngay trước mặt người Dực Khôn. Ba Đồ đã chạy về báo tin.",
-     "ke"
-    ],
-    [
-     "dan",
-     "Cùng lúc ấy, ở Trữ Tú, Bích Hà vừa thì thầm xong. Dao tần phe phẩy quạt.",
-     "ke"
-    ],
-    [
-     "dao",
-     "Một câu lệnh miệng, đổi lấy cả Vĩnh Thọ. Rẻ thật.",
+     "lan",
+     "Phần than của ngươi, ngươi muốn mang cho ai thì mang. Bổn cung không thấy gì cả.",
      "ngot"
     ],
     [
-     "bichha",
-     "Còn Hồng Lăng bên Dực Khôn, nương nương có cần dặn thêm?",
-     "thi"
-    ],
-    [
-     "dao",
-     "Cho nó thêm bạc. Kẻ tham bạc thì sợ chết, mà sợ chết… *thì *biết *câm.",
-     "mia"
+     "van",
+     "Tạ nương nương!",
+     "ngot"
     ]
    ]
   },
   {
    "id": "S7",
-   "ten": "Trâm bạc đen",
+   "ten": "Nhất tam mây",
    "loi": [
     [
      "dan",
-     "Chương hai. Trâm bạc đen.",
+     "Chương hai. Nhất tam mây.",
      "kephim"
     ],
     [
      "dan",
-     "Vương Quý phi vừa về tới cửa, Triệu Quý phi đã dẫn người xông thẳng vào Vĩnh Thọ.",
-     "kegap"
-    ],
-    [
-     "tqp",
-     "Vương thị! Cắt than chưa đủ, còn *hạ *độc! Ngươi nhìn cho kỹ cây trâm này!",
-     "het"
-    ],
-    [
-     "atruc",
-     "Triệu Quý phi, đây là Vĩnh Thọ. Xin nương nương giữ lễ!",
-     "gap"
-    ],
-    [
-     "dan",
-     "Triệu Quý phi tát thẳng mặt A Trúc.",
-     "kegap"
-    ],
-    [
-     "vqp",
-     "Nếu là bổn cung hạ độc… thì trâm bạc *đã *không *thử *ra.",
-     "lanhgap"
-    ],
-    [
-     "tqp",
-     "Ngươi còn dám chối! Tiền quản sự đã khai người của ngươi truyền lệnh!",
-     "het"
-    ],
-    [
-     "vqp",
-     "Ngươi đánh người của ta, ta không đánh ngươi. Ta phạt người của ngươi.",
-     "lanhgap"
-    ],
-    [
-     "vqp",
-     "Mẫn Nhi. Ra sân tuyết… *quỳ *hai *canh *giờ.",
-     "lanh"
-    ],
-    [
-     "tqp",
-     "Ngươi dám động vào người của bổn cung!",
-     "het"
-    ],
-    [
-     "vqp",
-     "Ấn Nhiếp lục cung sự vẫn ở Vĩnh Thọ. Ngươi thử xem… bổn cung *có *dám *không.",
-     "mia"
-    ],
-    [
-     "manhi",
-     "Nương nương đừng cãi nữa… nô tỳ quỳ là được.",
-     "khoc"
-    ],
-    [
-     "dan",
-     "Người vừa cứu mạng chủ đêm qua, sáng nay quỳ thay chủ trong tuyết. Thù giữa Vĩnh Thọ và Dực Khôn… chồng thêm một lớp.",
-     "sau"
-    ],
-    [
-     "dan",
-     "Từ thiên điện, Hách Quý nhân nhìn ra sân tuyết. Trên tay nàng vẫn là đôi vòng ngọc Quý phi ban hôm qua.",
+     "Ngự Hoa Viên. Lưu tần đang ngắm tuyết cùng mấy cung nữ, nói cười rôm rả.",
      "ke"
     ],
     [
-     "sat",
-     "Thúy Liễu, ngươi thấy chưa? Người của một Quý phi khác, nói phạt là phạt.",
+     "dan",
+     "Lưu tần, con gái Lang trung Hộ bộ. Hiền lành, xưa nay ít khi tranh với ai.",
+     "ke"
+    ],
+    [
+     "xuandao",
+     "Nương nương, tuyết năm nay rơi sớm. Mai trong vườn sắp nở rồi.",
+     "ngot"
+    ],
+    [
+     "dan",
+     "Rồi Mã Quý nhân tới. Mẹ của Ngũ a ca, mấy hôm nay vừa được Hoàng thượng để mắt.",
+     "ke"
+    ],
+    [
+     "ma",
+     "Lưu tỷ tỷ! Muội vừa ở Dưỡng Tâm điện về, Hoàng thượng còn khen muội pha trà khéo đấy.",
+     "ngot"
+    ],
+    [
+     "luu",
+     "Muội được sủng là phúc. Nhưng nói nhỏ thôi, trong vườn đông người.",
+     "ngot"
+    ],
+    [
+     "ma",
+     "Sợ gì chứ. Triệu Quý phi bây giờ oai thế thôi, chứ hồi còn là Quý nhân, bị Vương Quý phi bắt nhảy điệu Côn khúc giữa tiệc, nhảy đến rách cả giày.",
+     "mia"
+    ],
+    [
+     "ma",
+     "Leo được lên ghế Quý phi, chẳng qua nhờ nhà ngoại có công. Gặp Vương Quý phi, vẫn phải nhường ba phần.",
+     "mia"
+    ],
+    [
+     "dan",
+     "Mã Quý nhân chưa dứt lời, Triệu Quý phi đã đứng ngay sau lưng.",
+     "kegap"
+    ],
+    [
+     "tqp",
+     "Nhảy đến rách cả giày… ngươi nhớ kỹ thật nhỉ.",
+     "mia"
+    ],
+    [
+     "ma",
+     "Quý… Quý phi nương nương! Tần thiếp chỉ nói đùa thôi!",
+     "khocgap"
+    ],
+    [
+     "tqp",
+     "Người đâu! Ban… *nhất *tam *mây!",
+     "het"
+    ],
+    [
+     "dan",
+     "Nhất tam mây: ba roi mây, quất cho tới khi máu thấm vào thân cây.",
+     "kegap"
+    ],
+    [
+     "ma",
+     "A! Quý phi tha mạng! Tần thiếp biết sai rồi!",
+     "khocgap"
+    ],
+    [
+     "luu",
+     "Quý phi nương nương, Mã Quý nhân còn đang nuôi Ngũ a ca…",
      "so"
     ],
     [
-     "sat",
-     "Ở gần mặt trời… hóa ra cũng *dễ *bị *thiêu.",
-     "thi"
+     "tqp",
+     "Lưu tần, vừa rồi ngươi cũng cười vui lắm. Có muốn nếm thử roi mây không?",
+     "mia"
+    ],
+    [
+     "luu",
+     "Tần thiếp không dám.",
+     "so"
+    ],
+    [
+     "tqp",
+     "Cha ngươi giữ sổ bạc ở Hộ bộ, phải không? Về nhắn ông ấy, sổ sách… nên ghi cho *cẩn *thận.",
+     "lanh"
+    ],
+    [
+     "dan",
+     "Triệu Quý phi đi rồi. Mã Quý nhân nằm trên tuyết, máu nhỏ xuống gốc mai. Lưu tần cúi đầu… nhưng tay nàng siết chặt chiếc khăn.",
+     "sau"
     ]
    ]
   },
   {
    "id": "S8",
-   "ten": "Trà Tuyết Sơn",
+   "ten": "Quốc mẫu",
    "loi": [
     [
      "dan",
-     "Giờ Ngọ, Từ Ninh cung. Hoàng hậu dâng trà, kể lại chuyện sáng nay.",
+     "Giờ Ngọ, Từ Ninh cung. Hoàng hậu dâng trà.",
      "ke"
     ],
     [
      "hh",
-     "Mẫu hậu, Vĩnh Thọ cầm ấn mà cắt than Dực Khôn, nay lại dính tới chén độc. Nhi thần sợ lục cung… sinh loạn.",
+     "Thưa Thái hậu, sáng nay Triệu Quý phi đánh Mã Quý nhân ngay giữa Ngự Hoa Viên. Thần thiếp… không biết nên xử thế nào.",
      "ngot"
     ],
     [
      "thaihau",
-     "Hai đứa nó cắn nhau, Khôn Ninh… chẳng phải *được *yên sao?",
+     "Con là Hoàng hậu. Cai quản lục cung là việc của con. Chạy sang Từ Ninh hỏi ai gia, người ngoài nhìn vào sẽ nói gì?",
      "lanh"
     ],
     [
      "hh",
-     "Nhi thần không dám.",
+     "Thần thiếp biết lỗi.",
      "so"
     ],
     [
-     "dan",
-     "Thái hậu không đáp thêm. Bà lần chuỗi hạt, rồi dặn Khang ma ma một câu rất bình thường.",
-     "ke"
+     "thaihau",
+     "Vương gia, Triệu gia bây giờ đang mạnh. Nhịn được thì cứ nhịn, không cần tranh với họ từng câu.",
+     "lanh"
     ],
     [
      "thaihau",
-     "Mùng Một này, trà Tuyết Sơn… vẫn gửi Vĩnh Thọ *như *cũ.",
+     "Nhưng con phải nhớ. Bọn họ ồn ào đến đâu, con vẫn là *quốc *mẫu Đại Khải.",
      "lanh"
     ],
     [
-     "khangmama",
-     "Nô tỳ hiểu. Vẫn như mọi năm.",
+     "hh",
+     "Thần thiếp nhớ rồi.",
      "lanh"
     ],
     [
      "dan",
-     "Một hộp trà. Một câu dặn. Hãy nhớ lấy chén trà này.",
+     "Hoàng hậu lui ra. Lần đầu tiên sau nhiều năm, nàng ngẩng đầu khi bước qua cửa Từ Ninh.",
      "kephim"
     ]
    ]
@@ -379,11 +369,6 @@
      "ngot"
     ],
     [
-     "van",
-     "Than tốt của cả hậu cung… rốt cuộc *đã *đi *đâu?",
-     "thi"
-    ],
-    [
      "dan",
      "Bên ngọn đèn dầu, hai người nắm tay, kết nghĩa tỷ muội.",
      "ke"
@@ -401,8 +386,59 @@
    ]
   },
   {
+   "id": "S9B",
+   "ten": "Cửu vương gia",
+   "loi": [
+    [
+     "dan",
+     "Trên đường về Diên Hy, trời đã tối. Tố Cầm cầm đèn đi trước.",
+     "ke"
+    ],
+    [
+     "dan",
+     "Đầu đường, một người đàn ông khoác áo choàng đứng ngắm tuyết. Sau lưng chỉ có một thái giám cầm đèn.",
+     "ke"
+    ],
+    [
+     "ht",
+     "Muộn thế này rồi, ngươi là người của cung nào?",
+     "ngot"
+    ],
+    [
+     "van",
+     "Tần thiếp là Lục Thường tại ở Diên Hy. Còn vị đại nhân đây là…",
+     "lanh"
+    ],
+    [
+     "van",
+     "À, nghe nói hôm nay Cửu vương gia vào cung thỉnh an Thái hậu. Chắc là Cửu vương gia rồi.",
+     "ngot"
+    ],
+    [
+     "phung",
+     "Ngươi…",
+     "gap"
+    ],
+    [
+     "ht",
+     "Phải. Là ta.",
+     "ngot"
+    ],
+    [
+     "van",
+     "Tuyết lớn, đường trơn. Vương gia đi cẩn thận.",
+     "ngot"
+    ],
+    [
+     "dan",
+     "Nàng không biết, người vừa được nàng gọi là Cửu thúc… chính là Hoàng thượng.",
+     "kephim"
+    ]
+   ]
+  },
+  {
    "id": "S10",
-   "ten": "Bài thơ trên quạt",
+   "ten": "Hai nhà ngoại tộc",
    "loi": [
     [
      "dan",
@@ -411,33 +447,38 @@
     ],
     [
      "phung",
-     "Bẩm Hoàng thượng, sáng nay Triệu Quý phi làm loạn ở Vĩnh Thọ. Cung nữ Dực Khôn còn đang quỳ trong tuyết.",
+     "Bẩm Hoàng thượng, sáng nay Triệu Quý phi ban roi mây cho Mã Quý nhân ở Ngự Hoa Viên.",
      "lanh"
     ],
     [
      "ht",
-     "Than, yến, ấn… Cứ để họ cắn nhau. Trẫm muốn xem Quốc sư… *lên *tiếng thế nào.",
+     "Anh của Triệu thị đang thay trẫm giữ hòa với Bắc Nhung. Thác Bạt thị năm ngoái dâng ba nghìn ngựa chiến. Hai nhà ngoại tộc ấy… đều có công.",
      "lanh"
     ],
     [
      "ht",
-     "Phải rồi. Bài thơ trên quạt hôm tuyển tú… là của ai?",
+     "Có công thì được nuông một chút. Ban thuốc cho Mã Quý nhân, thưởng thêm hai xấp gấm. Chuyện này… *dừng *ở *đây.",
      "lanh"
     ],
     [
      "phung",
-     "Bẩm, của Lục Thường tại ở Diên Hy cung.",
+     "Nô tài tuân chỉ.",
+     "lanh"
+    ],
+    [
+     "ht",
+     "Phải rồi. Tối nay có người gọi trẫm là Cửu vương gia.",
+     "ngot"
+    ],
+    [
+     "phung",
+     "Bẩm, là Lục Thường tại ở Diên Hy. Chính là người viết bài thơ trên quạt hôm tuyển tú.",
      "lanh"
     ],
     [
      "ht",
      "Tuyết phủ cành mai, hoa chưa nở. Chẳng vội tranh xuân… *đợi *gió *về.",
      "thi"
-    ],
-    [
-     "ht",
-     "Hậu cung này… lại có người *không *vội *tranh.",
-     "ngot"
     ],
     [
      "phung",
@@ -451,7 +492,7 @@
     ],
     [
      "dan",
-     "Than của ai, vẫn chưa ai biết. Nhưng đêm nay, Hoàng thượng đã nhớ tới một cái tên… Lục Tiểu Vân.",
+     "Sáng nay, Vương Quý phi gạt tên nàng đi vì không đáng. Đêm nay, Hoàng thượng đã nhớ tới cái tên ấy… Lục Tiểu Vân.",
      "kephim"
     ]
    ]

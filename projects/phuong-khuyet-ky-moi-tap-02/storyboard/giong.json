@@ -1,22 +1,65 @@
 {
- "xem": "xem/giong_v2.mp4",
- "poster": "S7_7",
- "ss": [
-  {"ten": "Tập 1 (cũ): Triệu Quý phi tố Hoàng hậu ở Khôn Ninh", "ghi": "Câu quát nhanh ngang người kể (3,6 chữ/giây), chỉ to hơn câu thường 2,3 dB, câu nào cũng chờ 0,24 giây rồi mới đáp. Đây là chỗ bạn nghe thấy “yếu”.", "src": "a/_t1_cu.mp3"},
-  {"ten": "Tập 2 (mới): Triệu Quý phi xông vào Vĩnh Thọ", "ghi": "Câu hét 4,5 chữ/giây, to hơn câu thường 4 dB, giọng gắt có lực. Cãi nhau thì đáp gần như ngay (0,06 giây), sau cú tát thì lặng hẳn 0,55 giây.", "src": "a/_t2_moi.mp3"}
- ],
+ "poster": "S7_12",
+ "ss": [],
  "tang": [
-  {"id": "cao", "khi": "Đỉnh cảnh: hét, tố cáo, tát, khóc gào", "toc": "4,5 chữ/giây (Tập 1: 3,6)", "to": "−12,8 LUFS · to hơn câu thường 4 dB (Tập 1: 2,3 dB)", "cho": "0,06 giây: cướp lời", "mau": ["S7_2", "S7_9", "S7_6", "S6_3"]},
-  {"id": "gap", "khi": "Đấu khẩu, người kể dồn nhịp, Quý phi lạnh mà gắt", "toc": "3,8 chữ/giây (người kể 4,0; Quý phi 3,55)", "to": "−14,3 LUFS", "cho": "0,06 giây", "mau": ["S7_3", "S7_4", "S7_5", "S7_7"]},
-  {"id": "binh", "khi": "Kể chuyện, nói chuyện thường: theo tâm trạng câu", "toc": "3,2 chữ/giây", "to": "−16,9 LUFS", "cho": "0,24 giây: thở bình thường", "mau": ["S1_3", "S9_9", "S8_2", "S9_7"]},
-  {"id": "tram", "khi": "Thì thầm, buồn, khóc nhỏ, đọc thơ: chậm và nhỏ lại", "toc": "3,0 chữ/giây", "to": "−17 LUFS", "cho": "0,24–0,4 giây", "mau": ["S7_11", "S7_12", "S10_5"]}
+  {
+   "id": "cao",
+   "khi": "Đỉnh cảnh: hét, tố cáo, tát, khóc gào",
+   "toc": "4,5 chữ/giây (Tập 1: 3,6)",
+   "to": "−12,8 LUFS · to hơn câu thường 4 dB (Tập 1: 2,3 dB)",
+   "cho": "0,06 giây: cướp lời",
+   "mau": [
+    "S7_12",
+    "S1_2"
+   ]
+  },
+  {
+   "id": "gap",
+   "khi": "Đấu khẩu, người kể dồn nhịp, Quý phi lạnh mà gắt",
+   "toc": "3,8 chữ/giây (người kể 4,0; Quý phi 3,55)",
+   "to": "−14,3 LUFS",
+   "cho": "0,06 giây",
+   "mau": [
+    "S1_1",
+    "S7_16"
+   ]
+  },
+  {
+   "id": "binh",
+   "khi": "Kể chuyện, nói chuyện thường: theo tâm trạng câu",
+   "toc": "3,2 chữ/giây",
+   "to": "−16,9 LUFS",
+   "cho": "0,24 giây: thở bình thường",
+   "mau": [
+    "S5_9",
+    "S6_2",
+    "S7_7",
+    "S8_5",
+    "S9B_4",
+    "S9B_6",
+    "S10_2",
+    "S5_5",
+    "S7_18"
+   ]
+  },
+  {
+   "id": "tram",
+   "khi": "Thì thầm, buồn, khóc nhỏ, đọc thơ: chậm và nhỏ lại",
+   "toc": "3,0 chữ/giây",
+   "to": "−17 LUFS",
+   "cho": "0,24–0,4 giây",
+   "mau": [
+    "S9_2",
+    "S10_7",
+    "S9_9"
+   ]
+  }
  ],
  "fx": [
-  "Cú tát: tiếng tát thật (CC0) + lớp va đập, to 1,0 (Tập 1: 0,85), rung máy + chớp trắng, rồi lặng 0,55 giây và nhạc tắt một nhịp.",
-  "Trâm bạc rơi: tiếng kim loại nảy 4 lần trên nền đá (mới), ở hook và lúc Triệu Quý phi ném trâm.",
-  "Gió tuyết thật (CC0) chạy nền khi Mẫn Nhi quỳ sân tuyết, ở thiên điện Hách Quý nhân và phòng Tiểu Bảo.",
-  "Lửa than lách tách (CC0) ở Hàm Phúc và Trữ Tú: nghe ra ai có than, ai không.",
-  "Trống, chén vỡ, hộp gỗ, cửa, bước chân, khóc: to hơn rõ (0,6 → 0,85–0,95). Tiếng pop của sticker hạ xuống 0,42 để không lấn lời.",
-  "Chưa có tiếng ho của Tô Mặc Hàm: kho âm thanh miễn phí bản quyền (CC0) không có bản đủ sạch."
+  "Roi mây (mới): tiếng vút gió rồi quất gọn, mỗi roi rung máy và chớp trắng. Ba roi ở hook và ba roi ở Chương 2.",
+  "Gió tuyết thật (CC0) chạy nền ở Ngự Hoa Viên và trên đường tuyết lúc gặp Hoàng thượng.",
+  "Lửa than lách tách (CC0) ở Hàm Phúc.",
+  "Cửa khép khi Hoàng thượng khởi giá; bước chân khi Mã Quý nhân, Triệu Quý phi, Tiểu Vân bước vào; khóc khi Mã Quý nhân bị đánh.",
+  "Không dùng tiếng ho (kho CC0 không có bản sạch); Tô Mặc Hàm ho được kể bằng lời."
  ]
 }
