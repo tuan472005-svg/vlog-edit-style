@@ -57,5 +57,5 @@ svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
   </div>
   <div class="grid"></div>
 </div>
-<script>if(location.hash==='#left')document.getElementById('led').classList.add('left')</script>
+<script>const h=location.hash;if(h.includes('left'))document.getElementById('led').classList.add('left');if(h.includes('nogrid'))document.querySelector('.grid').remove()</script>
 </body></html>
