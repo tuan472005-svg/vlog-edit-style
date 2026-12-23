@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#02040b}
+.abs{position:absolute}
+.bg{left:-40px;top:-30px;width:2000px;height:1125px;filter:blur(4px) brightness(.82) saturate(1.05)}
+.bokeh{border-radius:50%;mix-blend-mode:screen}
+.vig{inset:0;background:radial-gradient(85% 90% at 62% 45%,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.floorfade{left:0;right:0;bottom:0;height:260px;background:linear-gradient(transparent,rgba(2,4,12,.55))}
+.mc{left:360px;top:0;width:1920px;filter:contrast(1.06) brightness(.98) drop-shadow(0 0 5px rgba(140,200,255,.75)) drop-shadow(0 0 26px rgba(255,180,120,.22))}
+.badge{left:34px;top:30px;padding:8px 22px 10px;background:#FF4F9A;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:30px;
+  border:5px solid #000;border-radius:16px;box-shadow:6px 6px 0 #000;transform:rotate(-3deg)}
+.lt{left:70px;top:664px;font-family:'Baloo 2';font-weight:800}
+.lt .n{display:inline-block;background:#FFD21F;color:#111;font-size:58px;line-height:1;padding:12px 26px 6px;border:6px solid #000;border-radius:14px;box-shadow:7px 7px 0 #000;transform:rotate(-2deg)}
+.lt .r{display:block;width:max-content;margin:14px 0 0 26px;background:#fff;color:#111;font-family:'Be Vietnam Pro';font-weight:800;font-size:27px;padding:8px 18px;border:5px solid #000;border-radius:12px;box-shadow:6px 6px 0 #000}
+.lt .r b{color:#8B5CF6}
+.sub{left:0;right:0;top:930px;text-align:center;font-family:'Montserrat';font-weight:800;font-size:58px;color:#fff;
+  -webkit-text-stroke:20px #000;paint-order:stroke fill;letter-spacing:.01em}
+.sub .on{color:#FFD21F}
+.mark{left:1420px;top:150px;font-family:'Baloo 2';font-weight:800;font-size:34px;color:#fff;background:#22C7F0;padding:6px 18px 2px;border:5px solid #000;border-radius:12px;box-shadow:5px 5px 0 #000;transform:rotate(4deg)}
+.lt2{left:80px;top:752px;display:flex;align-items:stretch;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+.lt2 .bar{width:12px;background:linear-gradient(#ffe08a,#c8942e)}
+.lt2 .t{background:linear-gradient(90deg,rgba(8,18,52,.94),rgba(16,34,90,.90));padding:14px 34px 16px 24px;border-top:2px solid rgba(255,215,120,.55)}
+.lt2 .n2{font-family:'Be Vietnam Pro';font-weight:800;font-size:46px;color:#fff;letter-spacing:.04em;line-height:1.1}
+.lt2 .r2{font-family:'Be Vietnam Pro';font-weight:600;font-size:23px;color:#ffd77a;letter-spacing:.05em;margin-top:4px}
+</style></head>
+<body>
+<img class="abs bg" src="led_med.png">
+<div id="bk"></div>
+<div class="abs floorfade"></div>
+<img class="abs mc" src="../cut/a.png">
+<div class="abs vig"></div>
+<div class="abs badge">🎬 MÔ PHỎNG · BÀI TẬP DẪN</div>
+<div class="abs lt2"><div class="bar"></div><div class="t"><div class="n2">MC ANH QUÂN</div><div class="r2">Người dẫn chương trình · Lễ khai mạc</div></div></div>
+<div class="abs sub">Kính thưa quý vị <span class="on">đại</span> biểu,</div>
+<script>
+const B=document.getElementById('bk');
+const pts=[[120,40,70,'255,200,120'],[330,90,46,'150,200,255'],[560,30,90,'255,215,150'],[760,96,32,'255,160,200'],[980,50,64,'150,200,255'],
+ [1180,20,84,'255,200,120'],[1390,95,44,'255,215,150'],[1600,45,70,'150,200,255'],[1800,110,56,'255,200,120'],
+ [870,210,26,'180,220,255'],[1520,230,32,'255,210,160'],[1880,260,40,'150,200,255']];
+pts.forEach(([x,y,r,c],i)=>B.insertAdjacentHTML('beforeend',
+ `<div class="abs bokeh" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;background:radial-gradient(closest-side,rgba(${c},.55),rgba(${c},.35) 70%,rgba(${c},.05));filter:blur(${1+i%3}px)"></div>`));
+</script>
+</body></html>

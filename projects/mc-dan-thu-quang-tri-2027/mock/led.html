@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+.led{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(75% 70% at 50% 82%,#ffd27a 0%,#f29a45 14%,#c0566a 30%,#5a3f86 46%,#1f3170 62%,#0b1b48 80%,#050d26 100%)}
+.stars{position:absolute;inset:0;background-image:
+  radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent),radial-gradient(2px 2px at 28% 9%,#fff6 50%,transparent),
+  radial-gradient(1.5px 1.5px at 44% 22%,#fff7 50%,transparent),radial-gradient(2px 2px at 63% 12%,#fff6 50%,transparent),
+  radial-gradient(1.5px 1.5px at 77% 25%,#fff8 50%,transparent),radial-gradient(2px 2px at 91% 10%,#fff6 50%,transparent),
+  radial-gradient(1.5px 1.5px at 6% 33%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 86% 36%,#fff5 50%,transparent)}
+.rays{position:absolute;left:50%;bottom:-10%;width:160%;height:140%;transform:translateX(-50%);
+  background:repeating-conic-gradient(from 0deg at 50% 100%,rgba(255,214,140,.10) 0deg 3deg,transparent 3deg 11deg);
+  -webkit-mask:radial-gradient(60% 80% at 50% 100%,#000 30%,transparent 75%);mask:radial-gradient(60% 80% at 50% 100%,#000 30%,transparent 75%)}
+svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
+.title{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:'Be Vietnam Pro';color:#fff}
+.kicker{font-weight:700;font-size:2.0vw;letter-spacing:.55em;color:#ffd77a;margin-left:.55em}
+.l1{font-weight:800;font-size:3.7vw;letter-spacing:.06em;line-height:1.15;margin-top:.6vw;text-shadow:0 .3vw 1.2vw #0009}
+.l2{font-weight:900;font-size:7.2vw;line-height:1;margin-top:2.4vw;color:#ffd257;letter-spacing:.02em;
+  text-shadow:0 0 2vw #ffb54788,0 .35vw 0 #9a5a12,0 .6vw 2vw #000a}
+.theme{font-weight:600;font-style:italic;font-size:2.1vw;margin-top:1.1vw;opacity:.95}
+.theme b{color:#ffd77a;font-style:normal;margin:0 .6em}
+.grid{position:absolute;inset:0;pointer-events:none;background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 5px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 1px,transparent 1px 5px)}
+/* bố cục trái cho cảnh trung */
+.left .title{left:5%;right:auto;top:15%;text-align:left}
+.left .kicker{margin-left:0}
+.left .l1{font-size:2.6vw}.left .l2{font-size:5vw;margin-top:1.4vw}.left .theme{font-size:1.45vw}
+</style></head>
+<body>
+<div class="led" id="led">
+  <div class="stars"></div><div class="rays"></div>
+  <svg viewBox="0 0 1600 340" preserveAspectRatio="none">
+    <defs>
+      <radialGradient id="cave" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#7ff0e0" stop-opacity=".95"/><stop offset=".45" stop-color="#1f8f9a" stop-opacity=".8"/><stop offset="1" stop-color="#062033" stop-opacity="0"/></radialGradient>
+      <linearGradient id="river" x1="0" x2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".0"/><stop offset=".5" stop-color="#ffe2a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".0"/></linearGradient>
+    </defs>
+    <path d="M0 150 L120 95 L230 140 L360 70 L470 130 L600 85 L720 140 L860 60 L990 125 L1120 80 L1250 135 L1380 75 L1500 120 L1600 90 L1600 340 L0 340Z" fill="#3a5f8f" opacity=".75"/>
+    <path d="M0 205 L140 150 L260 195 L400 130 L540 190 L690 150 L820 200 L960 140 L1100 195 L1250 150 L1400 200 L1600 160 L1600 340 L0 340Z" fill="#1d4466"/>
+    <!-- cầu -->
+    <g stroke="#0d2a44" stroke-width="5" fill="none"><path d="M1060 262 L1560 262"/><path d="M1060 262 Q1185 205 1310 262 Q1435 205 1560 262"/>
+      <path d="M1110 262 L1110 240 M1160 262 L1160 226 M1210 262 L1210 221 M1260 262 L1260 232 M1360 262 L1360 232 M1410 262 L1410 221 M1460 262 L1460 226 M1510 262 L1510 240"/></g>
+    <path d="M0 270 L180 245 L330 268 L500 240 L700 275 L900 250 L1080 272 L1300 255 L1600 268 L1600 340 L0 340Z" fill="#0c2440"/>
+    <!-- hang động: khối đá có cửa hang phát sáng -->
+    <path d="M0 340 L0 150 Q50 112 120 128 Q170 88 240 104 Q320 96 370 140 Q430 160 455 225 L480 340Z" fill="#0b2236"/>
+    <path d="M150 340 Q155 222 245 208 Q338 220 348 340Z" fill="url(#cave)"/>
+    <path d="M150 340 Q155 222 245 208 Q338 220 348 340" fill="none" stroke="#7ff0e0" stroke-opacity=".35" stroke-width="3"/>
+    <path d="M0 312 Q400 286 800 300 T1600 296 L1600 340 L0 340Z" fill="#081a30"/>
+    <path d="M200 322 Q800 296 1400 320" stroke="url(#river)" stroke-width="7" fill="none"/>
+  </svg>
+  <div class="title">
+    <div class="kicker">LỄ KHAI MẠC</div>
+    <div class="l1">NĂM DU LỊCH QUỐC GIA</div>
+    <div class="l2">QUẢNG TRỊ 2027</div>
+    <div class="theme">Thiên nhiên kỳ vĩ<b>·</b>Điểm đến hòa bình</div>
+  </div>
+  <div class="grid"></div>
+</div>
+<script>if(location.hash==='#left')document.getElementById('led').classList.add('left')</script>
+</body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#02040b}
+.abs{position:absolute}
+.venue{inset:0;background:linear-gradient(#02050f 0%,#060c1f 55%,#02030a 100%)}
+.truss{left:0;right:0;top:0;height:44px;background:
+  repeating-linear-gradient(60deg,#2a2f3a 0 3px,transparent 3px 26px),repeating-linear-gradient(-60deg,#2a2f3a 0 3px,transparent 3px 26px),
+  linear-gradient(#1a1e27,#0c0f16);border-bottom:3px solid #2c313c}
+.lamp{top:30px;width:26px;height:20px;border-radius:0 0 13px 13px;background:#1b1f28;box-shadow:0 10px 18px 6px rgba(170,205,255,.55)}
+.beam{top:44px;width:260px;height:980px;transform-origin:50% 0;
+  background:linear-gradient(rgba(170,210,255,.22),rgba(170,210,255,.04) 60%,transparent);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(10px);mix-blend-mode:screen}
+.led{left:160px;top:62px;width:1600px;height:560px;border:6px solid #07080c;box-shadow:0 0 90px rgba(255,170,90,.22),0 0 0 2px #1d2230}
+.col{top:96px;width:96px;height:520px;border:5px solid #07080c;
+  background:linear-gradient(#0a1a45,#3d3f86 45%,#d0705a 80%,#ffcf6a);opacity:.9}
+.col::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,transparent 1px 5px)}
+.floor{left:0;right:0;top:622px;height:170px;background:linear-gradient(#141b38,#070b18);overflow:hidden}
+.refl{left:160px;top:0;width:1600px;height:170px;transform:scaleY(-1);opacity:.17;filter:blur(8px);
+  -webkit-mask:linear-gradient(to top,#000,transparent 85%);mask:linear-gradient(to top,#000,transparent 85%)}
+.front{left:0;right:0;top:792px;height:46px;background:#03050c;border-top:3px solid #5fd6ff;box-shadow:0 -6px 26px rgba(95,214,255,.45)}
+.pit{left:0;right:0;top:838px;bottom:0;background:linear-gradient(#020309,#000)}
+.pool{left:1370px;top:745px;width:460px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,232,190,.45),transparent);filter:blur(6px)}
+.spot{left:1450px;top:44px;width:300px;height:760px;background:linear-gradient(rgba(255,238,205,.22),rgba(255,238,205,.08));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(12px);mix-blend-mode:screen}
+.mc{left:1434px;top:143px;width:333px;filter:contrast(1.08) brightness(.97) drop-shadow(0 0 3px rgba(150,205,255,.85)) drop-shadow(0 0 16px rgba(255,190,130,.25))}
+.lip{left:1482px;top:318px;width:236px;height:22px;border-radius:5px;background:linear-gradient(#59607a,#1a2030 60%,#0c1019);box-shadow:0 6px 14px #000a}
+.body{left:1490px;top:338px;width:220px;height:454px;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%);
+  background:linear-gradient(90deg,#070b18,#1a2342 48%,#24305a 52%,#070b18)}
+.trim{left:1490px;top:338px;width:220px;height:6px;background:linear-gradient(90deg,#8a6a2a,#ffd77a,#8a6a2a)}
+.emb{left:1490px;top:420px;width:220px;text-align:center;font-family:'Be Vietnam Pro';color:#ffd77a}
+.emb .ring{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;border:3px solid #ffd77a;position:relative;overflow:hidden}
+.emb .ring i{position:absolute;left:-10%;width:120%;height:40%;border-top:3px solid #ffd77a;border-radius:50%}
+.emb .t1{font-weight:800;font-size:17px;letter-spacing:.04em}
+.emb .t2{font-weight:600;font-size:13px;letter-spacing:.3em;color:#cfd6ff;margin-top:6px}
+.head{border-radius:50% 50% 45% 45%;background:#03040a}
+.shou{border-radius:50% 50% 0 0;background:#03040a}
+.haze{inset:0;background:radial-gradient(60% 40% at 70% 55%,rgba(120,150,255,.07),transparent);pointer-events:none}
+.badge{left:34px;top:62px;padding:8px 22px 10px;background:#FF4F9A;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:30px;
+  border:5px solid #000;border-radius:16px;box-shadow:6px 6px 0 #000;transform:rotate(-3deg);letter-spacing:.02em}
+.hook{left:64px;top:800px;font-family:'Baloo 2';font-weight:800;line-height:1.02;transform:rotate(-2deg)}
+.hook div{-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:7px 7px 0 #000}
+.h1{font-size:60px;color:#fff}
+.h2{font-size:96px;color:#FFD21F;margin-top:22px}
+</style></head>
+<body>
+<div class="abs venue"></div>
+<div class="abs col" style="left:34px"></div><div class="abs col" style="left:1790px"></div>
+<img class="abs led" src="led_wide.png">
+<div class="abs floor"><img class="abs refl" src="led_wide.png"></div>
+<div class="abs spot"></div>
+<div class="abs pool"></div>
+<img class="abs mc" src="../cut/b.png">
+<div class="abs lip"></div><div class="abs body"></div><div class="abs trim"></div>
+<div class="abs emb"><div class="ring"><i style="top:30%"></i><i style="top:52%"></i><i style="top:74%"></i></div>
+  <div class="t1">QUẢNG TRỊ 2027</div><div class="t2">LỄ KHAI MẠC</div></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080">
+  <path d="M1574 319 C1570 298 1575 282 1584 266" stroke="#0b0d12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="1587" cy="259" rx="6" ry="10" transform="rotate(32 1587 259)" fill="#15181f" stroke="#3a3f4c" stroke-width="2"/>
+</svg>
+<div class="abs front"></div>
+<div class="abs pit" id="pit"></div>
+<div class="abs truss"></div>
+<div id="lamps"></div>
+<div class="abs haze"></div>
+<div class="abs badge">🎬 MÔ PHỎNG · BÀI TẬP DẪN</div>
+<div class="abs hook"><div class="h1">CHƯA AI THUÊ MÌNH DẪN…</div><div class="h2">THÌ TỰ DẪN TRƯỚC!</div></div>
+<script>
+// đèn + chùm sáng trên giàn
+const L=document.getElementById('lamps');
+[260,560,860,1060,1360,1660].forEach((x,i)=>{
+  L.insertAdjacentHTML('beforeend',`<div class="abs lamp" style="left:${x}px"></div>`);
+  const rot=[18,10,4,-4,-10,-18][i];
+  L.insertAdjacentHTML('beforeend',`<div class="abs beam" style="left:${x-117}px;transform:rotate(${rot}deg)"></div>`);
+});
+// khán giả (2 hàng, hàng gần bị nhòe)
+const P=document.getElementById('pit');
+function row(y,hw,gap,blur,off,shade){
+  for(let x=-40+off;x<1960;x+=gap){
+    const j=(Math.sin(x*12.9)*0.5+0.5)*14;
+    P.insertAdjacentHTML('beforeend',`<div class="abs shou" style="left:${x-hw*0.9}px;top:${y+hw*0.95-j}px;width:${hw*2.8}px;height:${hw*2}px;filter:blur(${blur}px);background:${shade}"></div>`);
+    P.insertAdjacentHTML('beforeend',`<div class="abs head" style="left:${x}px;top:${y-j}px;width:${hw}px;height:${hw*1.18}px;filter:blur(${blur}px);background:${shade};box-shadow:inset 0 3px 4px rgba(120,170,255,.25)"></div>`);
+  }
+}
+row(28,46,96,1,0,'#05070f'); row(110,92,170,4,50,'#010205');
+</script>
+</body></html>
