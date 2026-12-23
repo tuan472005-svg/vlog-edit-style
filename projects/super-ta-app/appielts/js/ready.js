@@ -104,6 +104,7 @@ const Ready = {
     };
     /* phương hướng: việc bắt buộc trước, rồi điểm yếu, rồi bằng chứng còn thiếu */
     const dir = [];
+    if (ex.credo?.sks?.length) dir.push(['bad', `<b>Bắt buộc:</b> làm lại phần ${ex.credo.sks.map(s => esc(EXAMS.ielts.skills[s])).join(', ')} của chuỗi bước nhỏ (câu hỏi mới, mỗi bước ≥ 80%).`]);
     if (ex.redo?.task) dir.push(['bad', `<b>Bắt buộc trước tiên:</b> làm lại ${esc(Exam.taskName(k, ex.redo.task))} (đề mới, có hướng dẫn) — lần trước ${Exam.fmt(k, ex.redo.v)}, cổng ${Exam.fmt(k, Exam.target(k))}.${ex.redo.focus?.length ? ' Tập trung: ' + ex.redo.focus.map(esc).join(' · ') : ''}`]);
     if (R.ph === 0) dir.push(['warn', `Hoàn thành ${Exam.placeMissing(k).length} bài đầu vào còn lại — app sẽ xếp giai đoạn và bắt đầu ước tính.`]);
     if (R.weak) dir.push(['warn', `${esc(R.weak.line)}${R.weak.tip ? `<br><b>Cách sửa:</b> ${esc(R.weak.tip)}` : ''}`]);

@@ -29,7 +29,7 @@ const Exam = {
   goal() { return 3; },
   fmt(k, v) { return v == null || isNaN(v) ? '—' : Number(v).toFixed(1); },
   skillOf(k, task) { return EXAMS.ielts.tasks[task]?.s || String(task)[0]; },
-  taskName(k, task) { return EXAMS.ielts.tasks[task]?.n || task; },
+  taskName(k, task) { return task === 'C' ? 'Chuỗi 4 kỹ năng' : EXAMS.ielts.tasks[task]?.n || task; },
   hist(k, sk) { return (this.ex(k).hist || {})[sk] || []; },
   skillGate(k, sk, ph = this.phase(k)) {
     const T = this.target(k, ph), a = this.hist(k, sk).filter(h => h.p === ph).slice(-3);
@@ -79,14 +79,37 @@ const Exam = {
     for (const sk of SK) for (const h of this.hist(k, sk)) all.push(h);
     return all.sort((a, b) => (a.ts || pd(a.d).getTime()) - (b.ts || pd(b.d).getTime())).map(h => h.t);
   },
+  /* bài đo band (đề đầy đủ) mà app chọn tiếp theo: bài bắt buộc làm lại, hoặc kỹ năng cần nhất */
+  nextFull(k) {
+    const ex = this.ex(k);
+    if (ex.redo?.task) return ex.redo.task;
+    return this.altTask(this.choose(this.rank(k), this.lastSkill(k)).sk, this.allTasks(k));
+  },
+  lastFullD(k) { let d = ''; for (const sk of SK) for (const h of this.hist(k, sk)) if (h.d > d) d = h.d; return d; },
+  /* xen ngày: 1 ngày chuỗi bước nhỏ, 1 ngày bài đo band như thi thật */
+  fullDue(k) { const d = this.lastFullD(k); return !d || dDiff(d, today()) >= 2; },
+  circuitToday(k) { return Sessions.list.some(s => s.kind === 'circuit' && !s.extra && s.d === today()); },
+  circuitTask(k, why) {
+    const sks = this.rank(k).map(r => r.sk);
+    return {task: 'C', circuit: true, sks, skill: sks[0], n: 'Chuỗi 4 kỹ năng', why};
+  },
   todayTask(k) {
     const ph = this.phase(k), ex = this.ex(k);
     if (ph === 0) { const m = this.placeMissing(k), t = this.placeTask(k, m[0] || 'L'); return {task: t, skill: m[0] || 'L', n: 'Đầu vào · ' + this.taskName(k, t), why: `Bài đầu vào ${5 - m.length}/4 — để app biết band hiện tại và xếp đúng giai đoạn`, place: true}; }
-    if (ex.redo?.task) return {task: ex.redo.task, skill: this.skillOf(k, ex.redo.task), n: 'Làm lại · ' + this.taskName(k, ex.redo.task), why: 'Buổi trước CHƯA ĐẠT — bắt buộc làm lại (đề mới, có hướng dẫn)' + (ex.redo.focus?.[0] ? ': ' + ex.redo.focus[0] : ''), redo: true};
-    const r = this.choose(this.rank(k), this.lastSkill(k));
-    const task = this.altTask(r.sk, this.allTasks(k));
-    return {task, skill: r.sk, n: this.taskName(k, task), why: r.why};
+    const tries = Number(ex.redo?.tries) || 1, cdone = this.circuitToday(k);
+    const fullRedo = () => ({task: ex.redo.task, skill: this.skillOf(k, ex.redo.task), n: 'Làm lại · ' + this.taskName(k, ex.redo.task), why: `Bài đo band trước CHƯA ĐẠT — bắt buộc làm lại (đề mới, có hướng dẫn), làm ngay được, không giới hạn số lần${tries > 1 ? ` · đã trượt ${tries} lần` : ''}` + (ex.redo.focus?.[0] ? ': ' + ex.redo.focus[0] : ''), redo: true});
+    if (ex.redo?.task && tries < 3) return fullRedo();
+    if (ex.credo?.sks?.length) return {task: 'C', circuit: true, sks: ex.credo.sks, skill: ex.credo.sks[0], n: 'Làm lại chuỗi · ' + ex.credo.sks.map(s => EXAMS.ielts.skills[s]).join(' + '), why: 'Phần chưa đạt của chuỗi — bắt buộc làm lại (câu hỏi mới), làm ngay được, không giới hạn số lần', redo: true};
+    if (ex.redo?.task && cdone) return fullRedo();
+    if (ex.redo?.task) return this.circuitTask(k, `Trượt bài đo ${this.taskName(k, ex.redo.task)} ${tries} lần: luyện chuỗi bước nhỏ trước, rồi làm lại bài đo`);
+    if (this.fullDue(k)) {
+      const r = this.choose(this.rank(k), this.lastSkill(k)), task = this.altTask(r.sk, this.allTasks(k));
+      return {task, skill: r.sk, n: 'Bài đo band · ' + this.taskName(k, task), why: r.why, full: true};
+    }
+    return this.circuitTask(k, `Luyện cả 4 kỹ năng bằng các bước nhỏ, kỹ năng yếu nhất trước (${EXAMS.ielts.skills[this.rank(k)[0].sk]})`);
   },
+  dayMin() { return Number(Store.settings.dayMin) || 20; },
+  minsToday() { return Math.round(Sessions.list.filter(s => s.d === today()).reduce((a, s) => a + (Number(s.dur) || 0), 0) / 60); },
   /* the next 7 sessions as the app would pick them (today first): urgent skills come back more often */
   plan7(k) {
     const first = this.todayTask(k), out = [{d: today(), task: first.task, why: first.why, must: !!(first.redo || first.place)}];
@@ -96,11 +119,14 @@ const Exam = {
       return out;
     }
     const rows = this.rank(k), sc = Object.fromEntries(rows.map(r => [r.sk, r])), tasks = this.allTasks(k);
-    let last = first.skill || this.skillOf(k, first.task);
-    tasks.push(first.task);
+    let last = first.circuit ? this.lastSkill(k) : first.skill || this.skillOf(k, first.task);
+    if (!first.circuit) tasks.push(first.task);
     const score = Object.fromEntries(rows.map(r => [r.sk, r.score]));
-    score[last] -= 1.5;
+    if (!first.circuit) score[last] -= 1.5;
+    let full = !first.circuit;
     for (let i = 1; i < 7; i++) {
+      full = !full;
+      if (!full) { out.push({d: addDays(today(), i), task: 'C', why: 'Chuỗi bước nhỏ: Nghe 5 câu · Đọc 5 câu · Viết 1 đoạn · Nói 2 câu'}); continue; }
       const cand = SK.map(sk => ({sk, score: score[sk], g: sc[sk].g})).sort((a, b) => b.score - a.score);
       const r = this.choose(cand, last);
       const task = this.altTask(r.sk, tasks);
@@ -109,12 +135,12 @@ const Exam = {
     }
     return out;
   },
-  doneToday(k) { return Sessions.list.some(s => s.kind === 'exam' && s.ex === k && s.d === today()); },
+  doneToday(k) { return Sessions.list.some(s => (s.kind === 'exam' && s.ex === k || s.kind === 'circuit' && !s.extra) && s.d === today()); },
   gate(k) {
     if (!Store.loaded) return {block: null};
     const ph = this.phase(k), ex = this.ex(k);
     if (ph === 0) return {block: `Còn ${this.placeMissing(k).length}/4 bài đầu vào — làm để app xếp đúng giai đoạn.`};
-    if (ex.redo?.task) return {block: `Bài ${this.taskName(k, ex.redo.task)} gần nhất CHƯA ĐẠT — buổi tới bắt buộc làm lại có hướng dẫn.`};
+    if (ex.redo?.task) return {block: `Bài ${this.taskName(k, ex.redo.task)} gần nhất CHƯA ĐẠT — bắt buộc làm lại có hướng dẫn (làm ngay được).`};
     if (this.allOk(k)) return {block: ph < this.goal(k) ? `Đủ điều kiện lên giai đoạn ${ph + 1} — vào Lộ trình để xác nhận.` : `Đã vững mức mục tiêu ${this.fmt(k, this.target(k))} ở cả 4 kỹ năng — xem "Đủ thi chưa?".`};
     return {block: null};
   },
@@ -142,9 +168,10 @@ const Exam = {
         patch.up = [...(ex.up || []), {d: today(), from: 0, to: out.placedTo}].slice(-20);
       }
     } else if (!pass) {
+      /* không giới hạn số lần làm lại; bài bắt buộc chỉ được xoá khi ĐẠT */
       const tries = ex.redo?.task === X.task ? (Number(ex.redo.tries) || 1) + 1 : 1;
-      if (tries <= 2) patch.redo = {task: X.task, focus: arr(extra.focus).map(str).filter(Boolean).slice(0, 3), tries, d: today(), v};
-      else { patch.redo = null; out.redoStop = true; patch.stuck = {[sk]: {d: today(), task: X.task, v}}; }
+      patch.redo = {task: X.task, focus: arr(extra.focus).map(str).filter(Boolean).slice(0, 3), tries, d: today(), v};
+      out.tries = tries;
     } else { if (ex.redo?.task === X.task) patch.redo = null; if (ex.stuck?.[sk]) patch.stuck = {[sk]: null}; }
     const next = {...ex, ...patch, hist: {...(ex.hist || {}), [sk]: hist}};
     if (patch.place) next.place = {...(ex.place || {}), ...patch.place};
@@ -245,6 +272,7 @@ Chỉ trả JSON: {"theme":"...","qs":["..."],"tips":["..."],"vocab":[{"x":"..."
   },
   minutes(k, task, X) {
     /* Task 2 thật là 40 phút: GĐ1 viết mở bài + 1 thân bài (20'), GĐ2 cả bài nhưng giờ mềm (30'), GĐ3 đúng giờ thi (40') */
+    if (task === 'C') return Circuit.minutes(X.sks || SK);
     return {L: 20, R: 20, W1: 20, W2: X.ph === 1 ? 20 : X.ph === 2 ? 30 : 40, S: 15, S3: 12}[task] || 20;
   },
   req(k, task, X) {
@@ -255,7 +283,11 @@ Chỉ trả JSON: {"theme":"...","qs":["..."],"tips":["..."],"vocab":[{"x":"..."
     if (!j || typeof j !== 'object') return null;
     const tips = arr(j.tips).map(str).filter(Boolean).slice(0, 5);
     const vocab = arr(j.vocab).filter(v => v && str(v.x)).map(v => ({x: str(v.x), p: str(v.p), v: str(v.v)})).slice(0, 10);
-    const qn = q => {
+    const qs = list => arr(list).map(q => this.qn(q)).filter(Boolean);
+    const line = x => ({sp: str(x?.sp) || 'A', t: str(x?.t), py: str(x?.py)});
+    return this.shape(k, task, j, X, tips, vocab, qs, line);
+  },
+  qn(q) {
       if (!q || !str(q.q) && q.type !== 'tfng') return null;
       const type = ['gap', 'tfng', 'mcq'].includes(q.type) ? q.type : (q.opts ? 'mcq' : 'gap');
       const o = {type, q: str(q.q), why: str(q.why)};
@@ -276,9 +308,8 @@ Chỉ trả JSON: {"theme":"...","qs":["..."],"tips":["..."],"vocab":[{"x":"..."
         if (!o.a.length) return null;
       }
       return o;
-    };
-    const qs = list => arr(list).map(qn).filter(Boolean);
-    const line = x => ({sp: str(x?.sp) || 'A', t: str(x?.t), py: str(x?.py)});
+  },
+  shape(k, task, j, X, tips, vocab, qs, line) {
     if (task === 'L' && k === 'ielts') {
       const script = arr(j.script).map(line).filter(x => x.t);
       const q = qs(j.questions);
@@ -468,7 +499,7 @@ ${ph ? `<p class="mute">${esc(E.phases[ph].d)}${ph >= G ? ' <b>⏱ Giai đoạn 
     <div class="big2" style="font-size:clamp(26px,4vw,38px);margin:8px 0">${esc(tt.n)}</div>
     <p class="mute">${esc(tt.why)} · ~${Gen.minutes(k, tt.task, {ph})} phút</p>
     ${redo?.focus?.length ? `<p style="color:#ffb3c8">Tập trung: ${redo.focus.map(esc).join(' · ')}</p>` : ''}
-    <div class="row" style="margin-top:10px"><button class="btn" data-act="exStart" data-k="${k}" data-t="${tt.task}" ${AI.ok() ? '' : 'disabled'}>${done ? 'Luyện thêm' : 'Bắt đầu'}</button>${done ? '<span class="chip ok" style="background:#45d69f;color:#06222e">✓ Đã luyện hôm nay</span>' : ''}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="${tt.circuit ? 'cxStart' : 'exStart'}" data-sk="plan" data-k="${k}" data-t="${tt.task}" ${AI.ok() ? '' : 'disabled'}>${tt.redo ? 'Làm lại ngay' : done ? 'Học tiếp' : 'Bắt đầu'}</button>${done ? '<span class="chip ok" style="background:#45d69f;color:#06222e">✓ Đã luyện hôm nay</span>' : ''}</div>
     ${AI.ok() ? '' : '<p class="mute">Cần cho phép app dùng Claude để tạo đề và chấm bài.</p>'}
   </div>
   <div><small>${ph ? `${ph < G ? 'Cổng lên giai đoạn ' + (ph + 1) : 'Cổng đích (mục tiêu)'}: mỗi kỹ năng 3 buổi gần nhất TB ≥ ${Exam.fmt(k, T)} và không buổi nào < ${Exam.fmt(k, T - Exam.tol(k))}` : 'Sau 4 bài đầu vào, app tự xếp giai đoạn: TB < 5.5 → GĐ1 · < 6.5 → GĐ2 · còn lại → GĐ3'}</small>
@@ -478,12 +509,13 @@ ${ph ? `<p class="mute">${esc(E.phases[ph].d)}${ph >= G ? ' <b>⏱ Giai đoạn 
 <section class="sec grid">${skills}</section>
 <section class="sec g2">
   <div class="card"><h3>Cách app chọn bài mỗi ngày</h3>
-    <p>1. Còn bài <b>chưa đạt</b> → buổi sau bắt buộc làm lại (đề mới cùng dạng, có hướng dẫn), tối đa 2 lần.</p>
-    <p>2. Chưa xong 4 bài đầu vào → làm bài đầu vào.</p>
-    <p>3. Còn lại: kỹ năng <b>chưa qua cổng</b>, thiếu buổi hoặc <b>cách cổng xa nhất</b> được ưu tiên; không lặp 1 kỹ năng 2 buổi liền; Writing ra Task 2 gấp đôi Task 1; Speaking xen kẽ Part 1+2 và Part 3.</p>
-    <p class="mute">Mỗi ngày: 1 bài 15–20 phút + ôn thẻ 5–10 phút = 20–30 phút. Ngoại lệ: Writing Task 2 ở giai đoạn Về đích là 40 phút (đúng giờ thi thật).</p></div>
-  <div class="card"><h3>Luyện thêm (tự chọn)</h3><div class="row">${Object.entries(E.tasks).map(([t, o]) => `<button class="btn ghost sm" data-act="exStart" data-k="${k}" data-t="${t}" ${AI.ok() ? '' : 'disabled'}>${esc(o.n)} · ${Gen.minutes(k, t, {ph: ph || 1})}'</button>`).join('')}</div>
-  <p class="mute">Bài ngoài kế hoạch vẫn được chấm, tính vào cổng giai đoạn và vào đánh giá "Đủ thi chưa?".</p></div>
+    <p>1. Chưa xong 4 bài đầu vào → làm bài đầu vào.</p>
+    <p>2. Còn bài <b>chưa đạt</b> → bắt buộc làm lại (đề mới, có hướng dẫn), làm ngay được, <b>không giới hạn số lần</b>; chưa đạt thì chưa sang bài mới. Trượt bài đo band từ lần 3: luyện chuỗi bước nhỏ trước rồi làm lại.</p>
+    <p>3. Xen ngày: <b>chuỗi 4 kỹ năng</b> (bước nhỏ: Nghe 5 câu · Đọc 5 câu · Viết 1 đoạn · Nói 2 câu, kỹ năng yếu nhất trước, mỗi bước cần ≥ 80%) và <b>bài đo band</b> (đề đầy đủ như thi thật, tính cổng giai đoạn; kỹ năng chưa qua cổng / cách cổng xa nhất được ưu tiên; Writing ra Task 2 gấp đôi Task 1).</p>
+    <p class="mute">Cơ sở: chia nhỏ để không quá tải trí nhớ làm việc, phản hồi ngay sau từng bước, đan xen 4 kỹ năng trong 1 buổi, bài đo đầy đủ để quen áp lực giờ thi; lỗi sai và từ mới vào lịch ôn L1–L4.</p>
+    <p class="mute">Mỗi ngày tối thiểu ${Exam.dayMin()} phút (đổi trong Cài đặt); học thêm không giới hạn.</p></div>
+  <div class="card"><h3>Luyện thêm (tự chọn)</h3><div class="row"><button class="btn sm" data-act="cxStart" data-sk="all" ${AI.ok() && ph && !Exam.ex(k).credo ? '' : 'disabled'}>Chuỗi 4 kỹ năng · ~${Circuit.minutes(SK)}'</button>${SK.map(s => `<button class="btn ghost sm" data-act="cxStart" data-sk="${s}" ${AI.ok() && ph && !Exam.ex(k).credo ? '' : 'disabled'}>Bước nhỏ ${esc(CSK[s])} · ~${Circuit.minutes([s])}'</button>`).join('')}</div><div class="row" style="margin-top:8px">${Object.entries(E.tasks).map(([t, o]) => `<button class="btn ghost sm" data-act="exStart" data-k="${k}" data-t="${t}" ${AI.ok() ? '' : 'disabled'}>${esc(o.n)} · ${Gen.minutes(k, t, {ph: ph || 1})}'</button>`).join('')}</div>
+  <p class="mute">Bước nhỏ / chuỗi thêm: không tạo bài nợ, câu sai thành thẻ ôn. Bài đo band ngoài kế hoạch vẫn được chấm, tính vào cổng giai đoạn và "Đủ thi chưa?".</p></div>
 </section>
 <section class="sec g2">
   <div class="card"><h3>Đề thi (thông tin chung)</h3>${E.facts.map(f => `<p class="mute">• ${esc(f)}</p>`).join('')}</div>
@@ -613,11 +645,10 @@ ${d.plan.length || d.ideas.length ? `<details><summary>Dàn ý gợi ý (nên t�
     } else if (rec.pass) {
       const g = Exam.skillGate(k, sk);
       next = `<p class="ok">Đạt cổng buổi này. Kỹ năng ${esc(EXAMS[k].skills[sk])}: ${g.n}/3 buổi tính cổng${g.ok ? ' — đã qua cổng giai đoạn' : ''}. Buổi tới app chọn theo kỹ năng cần nhất.</p>`;
-    } else if (rec.redoStop) {
-      next = `<p class="bad"><b>Đã làm lại 2 lần vẫn chưa đạt.</b> App chuyển sang kỹ năng khác để không bị kẹt, nhưng kỹ năng ${esc(EXAMS[k].skills[sk])} vẫn KHOÁ cổng giai đoạn. Mỗi ngày thêm 10 phút luyện đúng các điểm dưới đây, và ôn kỹ các thẻ từ vựng của bài này.</p>`;
     } else {
-      next = `<p class="bad"><b>Buổi tới bắt buộc: làm lại ${esc(Exam.taskName(k, X.task))} (đề mới cùng dạng, có hướng dẫn) cho đến khi đạt.</b></p>`;
+      next = `<p class="bad"><b>Bắt buộc: làm lại ${esc(Exam.taskName(k, X.task))} (đề mới cùng dạng, có hướng dẫn) cho đến khi đạt.</b> Làm lại ngay hoặc lúc khác trong ngày, không giới hạn số lần.${rec.tries >= 3 ? ` Đã trượt ${rec.tries} lần: nên làm chuỗi bước nhỏ (luyện đúng điểm yếu) trước rồi mới làm lại bài đo.` : ''}</p>`;
     }
+    next += `<p class="mute">Hôm nay đã học ${Exam.minsToday()}/${Exam.dayMin()} phút tối thiểu.</p>`;
     let body = '';
     if (sk === 'L' || sk === 'R') {
       body = `<p>${r.ok}/${r.n} câu đúng${k === 'ielts' ? ` · quy đổi ≈ ${Math.round(r.ok / r.n * 40)}/40 → band ${Exam.fmt(k, r.v)} (ước lượng)` : ''}</p>`;
@@ -638,7 +669,7 @@ ${why.length ? `<p class="bad">Chưa đạt vì: ${esc(why.join('; '))}.</p>` : 
 <div class="card sec"><h3>Hướng tiếp theo</h3>${next}${focus.length ? focus.map(f => `<p>• ${esc(f)}</p>`).join('') : ''}${X.autoN ? `<p class="mute" style="margin-top:8px">✓ ${X.autoN} thẻ (lỗi sai, từ mới) đã vào lịch ôn L1 ngày ${fmtD(addDays(today(), 3))} và Google Calendar — xem cuối trang.</p>` : ''}</div>
 ${body}
 ${this.cardsHtml(k)}
-<div class="row" style="margin-top:14px"><button class="btn" data-act="exHome" data-k="${k}">Về Lộ trình</button><button class="btn ghost" data-act="go" data-to="danh-gia">Đủ thi chưa?</button>${X.ph && !rec.pass && !rec.redoStop ? `<button class="btn ghost" data-act="exStart" data-k="${k}" data-t="${X.task}">Làm lại ngay (đề mới)</button>` : ''}</div></div>`;
+<div class="row" style="margin-top:14px"><button class="btn" data-act="exHome" data-k="${k}">Về Lộ trình</button><button class="btn ghost" data-act="go" data-to="danh-gia">Đủ thi chưa?</button>${X.ph && !rec.pass ? `<button class="btn ghost" data-act="exStart" data-k="${k}" data-t="${X.task}">Làm lại ngay (đề mới)</button>` : ''}</div></div>`;
   },
   /* ---- thẻ ôn từ bài làm: lỗi sai, từ vựng, câu nghe-điền sai ---- */
   cands(k) {
@@ -715,10 +746,11 @@ setInterval(() => {
 }, 1000);
 
 UI.views.ielts = {
-  busy() { return ['gen', 'run', 'grading'].includes(exState('ielts').view); },
-  key() { const X = exState('ielts'); return X.view + ':' + (X.si || 0); },
+  busy() { return ['gen', 'run', 'grading'].includes(exState('ielts').view) || ['gen', 'run', 'grading'].includes(cxState().view); },
+  key() { const X = exState('ielts'), C = cxState(); return C.view ? 'c' + C.view + ':' + (C.si || 0) + (C.res?.[C.sks?.[C.si]] ? 'r' : '') : X.view + ':' + (X.si || 0); },
   html() {
     const k = 'ielts', wait = loadingBlock(); if (wait) return `<h1>Lộ trình IELTS</h1>${wait}`;
+    if (cxState().view) return Circuit.html();
     const X = exState(k);
     if (X.view === 'gen') return ExamUI.genHtml(k);
     if (X.view === 'run') return ExamUI.runHtml(k);
@@ -726,12 +758,15 @@ UI.views.ielts = {
     if (X.view === 'done' && X.res) return ExamUI.doneHtml(k);
     return ExamUI.homeHtml(k);
   },
-  after() { ExamUI.after('ielts'); },
+  after() { if (cxState().view) Circuit.after(); else ExamUI.after('ielts'); },
   /* a finished result is shown once; coming back to Lộ trình later shows the roadmap */
-  leave() { const X = exState('ielts'); if (X.view === 'done') { X.view = 'home'; X.res = null; } },
+  leave() { const X = exState('ielts'), C = cxState(); if (X.view === 'done') { X.view = 'home'; X.res = null; } if (C.view === 'done') UI.state.cx = {view: null}; },
 };
 
 ACT.exStart = b => {
+  if (b.dataset.t === 'C') return ACT.cxStart(b);
+  if (cxState().view && cxState().view !== 'done') { location.hash = '#ielts'; return toast('Đang có chuỗi dở — làm xong hoặc bấm "Dừng" trước.'); }
+  UI.state.cx = {view: null};
   const X = exState(b.dataset.k);
   if (['gen', 'run', 'grading'].includes(X.view)) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc bấm "Bỏ bài" trước.'); }
   if (UI.route !== 'ielts') location.hash = '#ielts';

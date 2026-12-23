@@ -28,3 +28,21 @@ C.section = {s: 'Welcome everyone!', n: 'chào', why: 'ngắn gọn'};
 C.gtalk = {crit: {cau_truc: 16, noi_dung: 16, ngon_ngu: 15, cuon_hut: 15, phong_thai: 16}, secs: {open: {ok: true, note: 'tốt'}, info: {ok: true, note: ''}, compare: {ok: true}, story: {ok: true}, interact: {ok: true}, close: {ok: true}}, summary: 'Tốt', errors: [], facts_wrong: [], improve: ['Thêm cảm xúc'], model: 'Model text'};
 C.gsit = {crit: {binh_tinh: 20, dung_cach: 20, ngon_ngu: 18, ngan_gon: 20}, summary: 'Ổn', errors: [], improve: ['Nói chậm'], model: 'Ladies and gentlemen, please bear with us.', model_vi: 'Xin quý vị chờ'};
 })();
+
+/* chuỗi bước nhỏ IELTS */
+__canned.cgen = p => {
+  const o = {vocab: [{x: 'a knock-on effect', v: 'hiệu ứng dây chuyền'}, {x: 'commute', v: 'đi lại hằng ngày'}]};
+  if (/\n"L": 1 đoạn nghe/.test(p)) o.L = {context: 'You will hear a guide.', speakers: {A: 'female'}, script: [{sp: 'A', t: 'Welcome. The tour starts at 9.30, not 9 as printed.'}, {sp: 'A', t: 'The café is on the second floor.'}],
+    questions: Array.from({length: 5}, (_, i) => i % 2 ? {type: 'mcq', q: 'Where is the café?', opts: ['first floor', 'second floor', 'basement'], a: 'B', why: 'second floor'} : {type: 'gap', q: 'The tour starts at ______', a: ['9.30'], why: '9.30'})};
+  if (/\n"R": 1 bài đọc/.test(p)) o.R = {title: 'Bees', paras: [{k: 'A', t: 'Bees pollinate crops.'}, {k: 'B', t: 'Numbers are falling.'}, {k: 'C', t: 'Scientists are worried.'}],
+    questions: Array.from({length: 5}, (_, i) => i % 2 ? {type: 'mcq', q: 'What is falling?', opts: ['numbers', 'prices', 'heat', 'nothing'], a: 'A', why: 'B'} : {type: 'tfng', q: 'Bees pollinate crops.', a: 'TRUE', why: 'A'})};
+  if (/\n"W": bước viết/.test(p)) o.W = {prompt: 'Some people think cities should ban cars from the centre. To what extent do you agree or disagree?', point: 'Banning cars reduces air pollution.', tips: ['Câu chủ đề trước', 'Ví dụ cụ thể'],
+    ...(/Academic Task 1 có biểu đồ/.test(p) ? {chart: {kind: 'bar', title: 'Commuters by mode', unit: '%', labels: ['2000', '2010', '2020'], series: [{name: 'Car', values: [50, 45, 40]}, {name: 'Bus', values: [30, 35, 40]}]}} : {})};
+  if (/\n"S": 2 câu hỏi/.test(p)) o.S = {qs: [{part: 'Part 1', q: 'Do you like cooking?'}, {part: 'Part 3', q: 'Why do fewer young people cook today?'}]};
+  return o;
+};
+__canned.cjudge = p => {
+  const bad = /BADANSWER/.test(p);
+  return {checks: Array.from({length: 5}, (_, i) => ({ok: !bad || i === 0, why: bad ? 'chưa có giải thích và ví dụ' : 'đạt'})), band: bad ? 5 : 6.5,
+    errors: [{wrong: bad ? 'it make life easier' : 'peoples', right: bad ? 'it makes life easier' : 'people', why: 'chia động từ / danh từ số nhiều'}], tip: 'Thêm ví dụ cụ thể có số liệu.', model: 'Banning cars from city centres would markedly improve air quality.'};
+};

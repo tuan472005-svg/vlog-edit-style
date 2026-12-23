@@ -51,7 +51,7 @@ async function initCaps() {
 
 /* ---------------- storage ---------------- */
 const DEFAULTS = {failMode: 'back1', reflexSec: 0, calOn: true, calLinked: '', calTime: '20:30', calDur: 10, calId: '', tz: '',
-  rate: 1, appUrl: '', ieltsType: 'academic', ieltsTarget: 7};
+  rate: 1, appUrl: '', ieltsType: 'academic', ieltsTarget: 7, dayMin: 20};
 const CHUNK_MAX = 100;
 const Store = {
   uid: null, base: null, chunks: {}, pend: {}, fly: {}, known: new Set(), cards: new Map(),
@@ -489,7 +489,7 @@ const Cal = {
     if (rdN) parts.unshift(`ôn lại ${rdN}`);
     const summary = items.length ? `IELTS · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + làm lại bài' : ''}` : 'IELTS · Bắt buộc làm lại bài chưa đạt';
     const lines = [];
-    if (redo) lines.push(`BẮT BUỘC: làm lại ${redo.n} (đề mới cùng dạng, có hướng dẫn) — lần trước ${redo.v}, cổng ${redo.T}.`, ...(redo.focus || []).slice(0, 3).map(f => '  · ' + f));
+    if (redo) for (const r of redo.list) lines.push(`BẮT BUỘC: làm lại ${r.n} — lần trước ${r.v}, cần ${r.T}. Làm ngay được, không giới hạn số lần.`, ...(r.focus || []).slice(0, 3).map(f => '  · ' + f));
     const groups = [['Ôn lại (đã trượt)', items.filter(c => c.rd)], ...[1, 2, 3, 4].map(i => [`L${i} — ${LV_HINT[i]}`, items.filter(c => !c.rd && c.st === i)])];
     let n = 0;
     for (const [title, arr] of groups) {
@@ -511,12 +511,13 @@ const Cal = {
     for (const c of Store.cards.values()) put(c);
     return want;
   },
-  /* the redo the plan demands ("buổi sau bắt buộc làm lại"): due the day after the failed session, or today if overdue */
+  /* bài bắt buộc làm lại (bài đo band và/hoặc phần chuỗi chưa đạt): làm lại được ngay trong ngày, nên nằm ở sự kiện hôm nay */
   redo() {
     if (typeof Exam === 'undefined') return null;
-    const r = Exam.ex('ielts').redo; if (!r?.task) return null;
-    const d = r.d && addDays(r.d, 1) > today() ? addDays(r.d, 1) : today();
-    return {d, n: Exam.taskName('ielts', r.task), v: Exam.fmt('ielts', r.v), T: Exam.fmt('ielts', Exam.target('ielts')), focus: r.focus || []};
+    const ex = Exam.ex('ielts'), r = ex.redo, c = ex.credo, list = [];
+    if (r?.task) list.push({n: Exam.taskName('ielts', r.task) + ' (đề mới, có hướng dẫn)', v: Exam.fmt('ielts', r.v), T: 'band ' + Exam.fmt('ielts', Exam.target('ielts')), focus: r.focus || []});
+    if (c?.sks?.length) list.push({n: 'chuỗi bước nhỏ: phần ' + c.sks.map(s => EXAMS.ielts.skills[s]).join(', '), v: 'chưa đạt', T: '≥ 80% mỗi bước', focus: c.focus || []});
+    return list.length ? {d: today(), list} : null;
   },
   async call(tool, input) { return Cap.mcp.callTool(CAL, tool, input); },
   msg(e, pre = '') {
@@ -602,11 +603,12 @@ const Cal = {
     const [hh, mm] = (Store.settings.calTime || '20:30').split(':').map(Number);
     const start = new Date(); start.setHours(hh, mm + (Number(Store.settings.calDur) || 10), 0, 0);
     const d = ymd(start), s = `${d}T${pad(start.getHours())}:${pad(start.getMinutes())}:00`;
-    const e = new Date(start.getTime() + 20 * 60000);
+    const e = new Date(start.getTime() + Math.max(15, Number(Store.settings.dayMin) || 20) * 60000);
     try {
-      await this.call('create_event', {summary: 'IELTS · Bài luyện hằng ngày (~20 phút)', description: `Mở app → làm "Bài hôm nay" (15–20 phút, app tự chọn kỹ năng yếu nhất / bài bắt buộc làm lại) → ôn thẻ đến hạn.${Store.settings.appUrl ? '\nMở app: ' + Store.settings.appUrl : ''}`,
+      const mins = Math.max(15, Number(Store.settings.dayMin) || 20);
+      await this.call('create_event', {summary: `IELTS · Học tối thiểu ${mins} phút`, description: `Mở app → làm "Bài hôm nay" (xen ngày: chuỗi 4 kỹ năng bước nhỏ / bài đo band; bài bắt buộc làm lại trước) → ôn thẻ đến hạn. Đủ ${mins} phút rồi thì học thêm thoải mái.${Store.settings.appUrl ? '\nMở app: ' + Store.settings.appUrl : ''}`,
         startTime: s, endTime: `${ymd(e)}T${pad(e.getHours())}:${pad(e.getMinutes())}:00`, timeZone: this.tz(), recurrenceData: ['RRULE:FREQ=DAILY'], useDefaultReminders: true, colorId: '9', ...(this.calId() ? {calendarId: this.calId()} : {})});
-      toast('Đã tạo sự kiện lặp hằng ngày "IELTS · Bài luyện hằng ngày" trên Google Calendar.');
+      toast('Đã tạo sự kiện lặp hằng ngày "IELTS · Học tối thiểu" trên Google Calendar.');
     } catch (err) { toast(this.msg(err, 'Không tạo được: ')); }
   },
 };

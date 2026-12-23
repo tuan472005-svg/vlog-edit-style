@@ -51,6 +51,8 @@
     const s = d?.s; if (!s || typeof s !== 'object') return;
     const X = s.ex_ielts;
     if (X) { if (X.view === 'gen') X.view = 'home'; if (X.view === 'grading') X.view = 'run'; delete X.ctl; }
+    const C = s.cx;
+    if (C) { if (C.view === 'gen') s.cx = {view: null}; else if (C.view === 'grading') C.view = 'run'; delete C.ctl; }
     if (s.rv) { s.rv.checking = false; s.rv.cardT0 = Date.now(); }
     Object.assign(UI.state, s);
     if (d.r && ROUTES.includes(d.r) && d.r !== UI.route) location.hash = '#' + d.r; else UI.render(true);

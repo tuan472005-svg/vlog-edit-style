@@ -80,7 +80,8 @@ function loadingBlock() {
 /* =============================== HÔM NAY =============================== */
 function directions() {
   const out = [], n = counts(), S = Store.settings, k = 'ielts', ex = Exam.ex(k), ph = Exam.phase(k);
-  if (ex.redo?.task) out.push(['bad', `Bắt buộc: làm lại ${Exam.taskName(k, ex.redo.task)} (lần trước ${Exam.fmt(k, ex.redo.v)} < cổng ${Exam.fmt(k, Exam.target(k))}).`, 'ielts']);
+  if (ex.redo?.task) out.push(['bad', `Bắt buộc: làm lại ${Exam.taskName(k, ex.redo.task)} (lần trước ${Exam.fmt(k, ex.redo.v)} < cổng ${Exam.fmt(k, Exam.target(k))}) — làm ngay được, không giới hạn số lần.`, 'ielts']);
+  if (ex.credo?.sks?.length) out.push(['bad', `Bắt buộc: làm lại phần ${ex.credo.sks.map(s => CSK[s]).join(', ')} của chuỗi (câu hỏi mới) — đạt mới mở chuỗi mới.`, 'ielts']);
   if (ph === 0) out.push(['warn', `Còn ${Exam.placeMissing(k).length}/4 bài đầu vào — xong mới có lộ trình và đánh giá "Đủ thi chưa?".`, 'ielts']);
   if (n.redo) out.push(['bad', `${n.redo} thẻ đã trượt chưa ôn lại — ôn ngay đến khi đúng, rồi thẻ sẽ ${SRS.after()}.`, 'on-tap']);
   if (n.due) out.push(['warn', `${n.due} thẻ đến hạn hôm nay (L1 ${n.dueLv[1]} · L2 ${n.dueLv[2]} · L3 ${n.dueLv[3]} · L4 ${n.dueLv[4]}).`, 'on-tap']);
@@ -101,10 +102,11 @@ UI.views['hom-nay'] = {
     const wait = loadingBlock(), d = new Date(), title = `${WEEKDAYS[d.getDay()]}, ${fmtD(today())}`;
     if (wait) return `<h1>Hôm nay · ${esc(title)}</h1>${wait}`;
     if (!Sessions.loaded) Sessions.load();
-    const k = 'ielts', n = counts(), dueAll = n.due + n.redo, tt = Exam.todayTask(k), done = Exam.doneToday(k), ph = Exam.phase(k);
-    const mins = Gen.minutes(k, tt.task, {ph}), rvMin = dueAll ? clamp(Math.round(dueAll * 15 / 60), 2, 15) : 0;
+    const k = 'ielts', n = counts(), dueAll = n.due + n.redo, tt = Exam.todayTask(k), done = Exam.doneToday(k) && !tt.redo, ph = Exam.phase(k);
+    const mins = Gen.minutes(k, tt.task, {ph, sks: tt.sks}), rvMin = dueAll ? clamp(Math.round(dueAll * 15 / 60), 2, 15) : 0;
+    const act = `data-act="${tt.circuit ? 'cxStart' : 'exStart'}" data-sk="plan" data-k="ielts" data-t="${esc(tt.task)}" ${AI.ok() ? '' : 'disabled'}`;
     const steps = [
-      {done, t: done ? 'Đã làm bài IELTS hôm nay' : tt.n, s: done ? `Buổi sau${tt.redo ? ' bắt buộc' : ''}: ${tt.n} (~${mins} phút)` : `~${mins} phút · ${tt.why}`, btn: `<button class="btn sm" data-act="exStart" data-k="ielts" data-t="${esc(tt.task)}" ${AI.ok() ? '' : 'disabled'}>${tt.redo ? 'Làm lại' : 'Làm bài'}</button>`},
+      {done, t: done ? 'Đã xong phần bắt buộc hôm nay' : tt.n, s: done ? `Tiếp theo: ${tt.n} (~${mins} phút)` : `~${mins} phút · ${tt.why}`, btn: `<button class="btn sm" ${act}>${tt.redo ? 'Làm lại' : 'Bắt đầu'}</button>`},
       {done: !dueAll, t: dueAll ? `Ôn ${dueAll} thẻ đến hạn` : 'Không còn thẻ đến hạn', s: n.redo ? `${n.redo} thẻ trượt phải ôn lại trước` : dueAll ? `~${rvMin} phút · trượt là ${SRS.after()}` : 'Từ mới & lỗi sai của bài hôm nay sẽ đến hạn sau 3 ngày', btn: '<button class="btn sm" data-act="go" data-to="on-tap">Ôn ngay</button>'},
     ];
     const fc = new Array(14).fill(0), t = today();
@@ -114,11 +116,12 @@ UI.views['hom-nay'] = {
     return `<h1>Hôm nay · ${esc(title)}</h1>
 <section class="hero">
   <div>
-    <small>${done ? (tt.redo ? 'Buổi sau · BẮT BUỘC (làm ngay hôm nay cũng được)' : 'Bài tiếp theo (hôm nay đã luyện)') : 'Bài IELTS hôm nay' + (tt.redo ? ' · BẮT BUỘC' : tt.place ? ' · đầu vào' : '')}</small>
+    <small>${done ? 'Học tiếp (phần bắt buộc hôm nay đã xong)' : 'Bài IELTS hôm nay' + (tt.redo ? ' · BẮT BUỘC LÀM LẠI' : tt.place ? ' · đầu vào' : tt.full ? ' · đo band như thi thật' : ' · các bước nhỏ')}</small>
     <div class="big2" style="font-size:clamp(28px,4.6vw,44px);margin:8px 0">${esc(tt.n)}</div>
-    <p class="mute">${esc(tt.why)}</p>
-    <div class="row" style="margin-top:12px"><button class="btn" data-act="exStart" data-k="ielts" data-t="${esc(tt.task)}" ${AI.ok() ? '' : 'disabled'}>${done ? (tt.redo ? 'Làm lại ngay' : 'Luyện thêm 1 bài') : 'Bắt đầu · ' + mins + ' phút'}</button>${done ? '<span class="chip" style="background:#45d69f;color:#06222e;border:0">✓ Đã luyện hôm nay</span>' : ''}</div>
+    <p class="mute">${esc(tt.why)}${tt.circuit ? ` · ${tt.sks.map(s => CSK[s]).join(' → ')}` : ''}</p>
+    <div class="row" style="margin-top:12px"><button class="btn" ${act}>${tt.redo ? 'Làm lại ngay' : done ? 'Học tiếp · ' + mins + ' phút' : 'Bắt đầu · ' + mins + ' phút'}</button>${done ? '<span class="chip" style="background:#45d69f;color:#06222e;border:0">✓ Đã xong phần bắt buộc</span>' : ''}</div>
     ${AI.ok() ? '' : '<p class="mute">Cần cho phép app dùng Claude để tạo đề và chấm bài.</p>'}
+    ${dayMinBlock()}
     ${calLine()}
   </div>
   <div>
@@ -127,6 +130,7 @@ UI.views['hom-nay'] = {
     <p class="mute" style="margin-top:10px">${ph ? `Giai đoạn ${ph} · ${esc(EXAMS.ielts.phases[ph].n)} · cổng ${Exam.fmt(k, Exam.target(k))}` : 'Chưa xong 4 bài đầu vào'} · mục tiêu ${Exam.fmt(k, Exam.goalT())}</p>
   </div>
 </section>
+${moreHtml()}
 <section class="sec g2">
   <div class="card"><div class="row"><h3 style="flex:1;margin:0">Đủ thi chưa?</h3><button class="btn ghost sm" data-act="go" data-to="danh-gia">Xem phân tích</button></div>${Sessions.loaded ? Ready.miniHtml() : '<p class="skel">Đang tổng hợp…</p>'}</div>
   <div class="card"><h3>Hướng tiếp theo</h3>${directions().map(([c, m, to]) => `<p class="row" style="align-items:flex-start;flex-wrap:nowrap"><span class="${c}" style="flex:1">${esc(m)}</span><button class="btn ghost sm" data-act="go" data-to="${to}">Mở</button></p>`).join('') || '<p class="ok">Đúng tiến độ.</p>'}</div>
@@ -137,6 +141,28 @@ UI.views['hom-nay'] = {
 </section>`;
   },
 };
+
+function dayMinBlock() {
+  const m = Exam.minsToday(), min = Exam.dayMin();
+  return `<div style="margin-top:12px"><div class="row"><small>Hôm nay: <b>${m}/${min} phút</b> tối thiểu</small><span class="sp"></span><small>${m >= min ? '✓ Đã đạt — học thêm thoải mái' : `còn ~${min - m} phút`}</small></div><div class="prog"><i style="width:${clamp(m / min * 100, 0, 100)}%"></i></div></div>`;
+}
+/* học thêm: bước nhỏ 3–8 phút, làm bao nhiêu cũng được */
+function moreHtml() {
+  const k = 'ielts', ph = Exam.phase(k); if (!ph) return '';
+  const ex = Exam.ex(k), rd = !!ex.credo?.sks?.length, ai = AI.ok(), m = Exam.minsToday(), min = Exam.dayMin();
+  const learned = Store.live().filter(c => c.st >= 1).length, full = Exam.nextFull(k), fmin = Gen.minutes(k, full, {ph});
+  const item = (title, sub, btn) => `<div class="more-i"><div><b>${title}</b><span class="mute">${sub}</span></div>${btn}</div>`;
+  const dis = rd || !ai ? 'disabled' : '';
+  return `<section class="sec card"><div class="row"><h3 style="flex:1;margin:0">Học thêm ${m >= min ? '<span class="chip lv5">đã đủ tối thiểu — học thêm thoải mái</span>' : `<span class="chip">sau khi đủ ${min} phút</span>`}</h3></div>
+<p class="mute">Bước nhỏ, ít câu, phản hồi ngay — làm bao nhiêu lần cũng được, không tạo bài nợ. Thứ tự khuyên dùng: ôn chủ động thẻ vừa học → bước nhỏ của kỹ năng yếu → chuỗi 4 kỹ năng → bài đo band.</p>
+<div class="more">
+${item('Ôn chủ động 10 thẻ vừa học', '~4 phút · nhớ lại từ/lỗi sai từ trí nhớ, không đổi lịch ôn L1–L4', `<button class="btn sm" data-act="rvRecent" ${learned >= 4 ? '' : 'disabled'}>Bắt đầu</button>`)}
+${item('Bước nhỏ 1 kỹ năng', 'Nghe 5 câu ~4\' · Đọc 5 câu ~5\' · Viết 1 đoạn ~7\' · Nói 2 câu ~4\'', `<div class="row">${SK.map(s => `<button class="btn ghost sm" data-act="cxStart" data-sk="${s}" ${dis}>${CSK[s]}</button>`).join('')}</div>`)}
+${item('Chuỗi 4 kỹ năng', `~${Circuit.minutes(SK)} phút · ${Exam.rank(k).map(r => CSK[r.sk]).join(' → ')} (yếu nhất trước)`, `<button class="btn sm" data-act="cxStart" data-sk="all" ${dis}>Bắt đầu</button>`)}
+${item('Bài đo band (đề đầy đủ)', `~${fmin} phút · ${esc(Exam.taskName(k, full))}${ex.redo?.task ? ' — bài bắt buộc làm lại' : ''} · tính vào cổng giai đoạn`, `<button class="btn sm" data-act="exStart" data-k="ielts" data-t="${esc(full)}" ${ai ? '' : 'disabled'}>Làm bài</button>`)}
+</div>${rd ? '<p class="mute">Đang có phần chuỗi bắt buộc làm lại: bước nhỏ/chuỗi thêm bị khoá đến khi làm lại đạt (ôn thẻ, bài đo band vẫn được).</p>' : !ai ? '<p class="mute">Bước nhỏ và bài đo cần AI (mở app trên claude.ai).</p>' : ''}</section>`;
+}
+ACT.rvRecent = () => { location.hash = '#on-tap'; Review.start('recent'); };
 
 /* =============================== ÔN TẬP =============================== */
 function filterFn(f) { return c => (f.t === 'all' || String(c.t) === f.t) && (f.k === 'all' || String((c.c || 0) % 100) === f.k); }
@@ -175,6 +201,7 @@ UI.views['on-tap'] = {
     if (s?.phase === 'run') { const a = $('#rvAns'); if (a && !a.readOnly && matchMedia('(pointer:fine)').matches) a.focus(); else $('#rvGo')?.focus({preventScroll: true}); }
   },
 };
+const noSrs = m => m === 'free' || m === 'recent';
 const Review = {
   build(mode, f) {
     const fn = filterFn(f), t = today();
@@ -193,6 +220,7 @@ const Review = {
       if (pick.length) q.push({id: pick[pick.length - 1].id, step: 'test'});
       return q;
     }
+    if (mode === 'recent') return Store.live().filter(c => c.st >= 1).sort((a, b) => String(b.ld || b.ca || '').localeCompare(String(a.ld || a.ca || '')) || String(b.id).localeCompare(String(a.id))).slice(0, 10).map(c => ({id: c.id, step: 'test'}));
     const pool = Store.live().filter(c => c.st >= 1 && fn(c));
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     return pool.slice(0, 20).map(c => ({id: c.id, step: 'test'}));
@@ -214,7 +242,7 @@ const Review = {
     it.kind = kind;
     const lang = c.l === 'ZH' ? 'zh' : 'en', L = c.l === 'ZH' ? '中文' : 'tiếng Anh';
     const pct = Math.round(s.i / s.q.length * 100);
-    const head = `<div class="row" style="margin-bottom:8px"><span class="chip">${{due: 'Ôn đến hạn', new: 'Học mới', free: 'Luyện tự do', redo: 'Ôn lại thẻ trượt'}[s.mode]}</span>${lvChip(c)}<span class="chip">${esc(TOPICS[c.t] || 'Chung')} · ${esc(SIT[c.c]?.n || '')}</span><span class="sp"></span><span class="mute">${s.i + 1}/${s.q.length}</span><button class="btn ghost sm" data-act="rvStop">Dừng</button></div><div class="prog"><i style="width:${pct}%"></i></div>`;
+    const head = `<div class="row" style="margin-bottom:8px"><span class="chip">${{due: 'Ôn đến hạn', new: 'Học mới', free: 'Luyện tự do', recent: 'Ôn chủ động thẻ vừa học', redo: 'Ôn lại thẻ trượt'}[s.mode]}</span>${lvChip(c)}<span class="chip">${esc(TOPICS[c.t] || 'Chung')} · ${esc(SIT[c.c]?.n || '')}</span><span class="sp"></span><span class="mute">${s.i + 1}/${s.q.length}</span><button class="btn ghost sm" data-act="rvStop">Dừng</button></div><div class="prog"><i style="width:${pct}%"></i></div>`;
     const ex = [c.e1, c.e2].filter(Boolean).map(e => `<p class="mute">VD: <span class="${isZH(e) ? 'zh' : ''}">${esc(e)}</span></p>`).join('');
     if (kind === 'show') {
       return `<div class="rv">${head}<div class="card" style="margin-top:12px"><p class="mute">Thẻ mới · ${esc(sitName(c.c))}</p>
@@ -240,7 +268,7 @@ ${r ? res : `<div class="row"><span class="mute timer" id="rvTimer">0.0s${reflex
     const lang = c.l === 'ZH' ? 'zh' : 'en';
     const v = r.pass === true ? '<span class="verdict pass">ĐẠT</span>' : r.pass === false ? '<span class="verdict fail">CHƯA ĐẠT</span>' : '<span class="verdict" style="background:var(--warn)">TỰ CHẤM</span>';
     const s = UI.state.rv;
-    const next = r.pass === false && s.mode !== 'free' ? (c.st === 0 ? 'Thẻ sẽ quay lại sau vài thẻ — chưa tính là đã học.' : `Thẻ bị đánh dấu "ôn lại": sẽ hỏi lại trong buổi này đến khi đúng, sau đó ${SRS.after(Store.get(c.id) || c)}.`) : r.pass ? (s.mode === 'free' ? 'Luyện tự do: không đổi lịch.' : c.st === 0 ? `Đã học → L1 vào ${fmtD(SRS.gap(1, today()))}.` : '') : '';
+    const next = r.pass === false && !noSrs(s.mode) ? (c.st === 0 ? 'Thẻ sẽ quay lại sau vài thẻ — chưa tính là đã học.' : `Thẻ bị đánh dấu "ôn lại": sẽ hỏi lại trong buổi này đến khi đúng, sau đó ${SRS.after(Store.get(c.id) || c)}.`) : r.pass ? (noSrs(s.mode) ? 'Luyện tự do: không đổi lịch.' : c.st === 0 ? `Đã học → L1 vào ${fmtD(SRS.gap(1, today()))}.` : '') : '';
     return `<div style="margin:12px 0" class="row">${v}<span class="mute">${r.score != null ? 'Khớp ' + Math.round(r.score * 100) + '%' : ''}${r.ms ? ' · ' + (r.ms / 1000).toFixed(1) + 's' : ''}${r.slow ? ' · <b class="bad">quá giới hạn phản xạ</b>' : ''}</span></div>
 ${r.diff ? `<p class="diff">${r.diff}</p>` : ''}
 ${r.ai ? `<p class="note"><b>AI chấm:</b> ${esc(r.ai.reason)}${r.ai.better ? `<br>Nên nói: <span class="${isZH(r.ai.better) ? 'zh' : ''}">${esc(r.ai.better)}</span>` : ''}</p>` : ''}${r.aiErr ? `<p class="mute">${esc(r.aiErr)}</p>` : ''}
@@ -291,7 +319,7 @@ ${next ? `<p class="${r.pass ? 'ok' : 'bad'}">${esc(next)}</p>` : ''}
     const s = UI.state.rv, it = this.cur(), c = Store.get(it.id); if (!c) return;
     s.before = {id: c.id, snap: {st: c.st, due: c.due || '', rd: c.rd || 0, fs: c.fs || 0, lp: c.lp || 0, h: [...(c.h || [])], ld: c.ld || ''}, added: []};
     s.log.push({id: c.id, pass, lv: c.rd ? 'R' : c.st, kind: it.kind, ms: s.res?.ms || 0});
-    if (s.mode === 'free') return;
+    if (noSrs(s.mode)) return;
     if (c.st === 0) {
       if (pass) Store.patch(c.id, SRS.learn(c));
       else { this.requeue({id: c.id, step: 'show'}, 2); this.requeue({id: c.id, step: 'test'}, 4); }
@@ -317,8 +345,8 @@ ${next ? `<p class="${r.pass ? 'ok' : 'bad'}">${esc(next)}</p>` : ''}
     const s = UI.state.rv; if (s.phase === 'done') return;
     s.phase = 'done';
     const pass = s.log.filter(x => x.pass).length, fail = s.log.filter(x => x.pass === false).length;
-    if (s.mode !== 'free' && s.log.length) {
-      Store.saveSession({kind: 'srs', mode: s.mode, d: today(), ts: Date.now(), dur: Math.round((Date.now() - s.t0) / 1000), n: s.log.length, pass, fail, learned: s.log.filter(x => x.lv === 0 && x.pass).length});
+    if (s.log.length) {
+      Store.saveSession({kind: noSrs(s.mode) ? 'drill' : 'srs', mode: s.mode, d: today(), ts: Date.now(), dur: Math.round((Date.now() - s.t0) / 1000), n: s.log.length, pass, fail, learned: s.log.filter(x => x.lv === 0 && x.pass).length});
       Cal.sync();
     }
   },
@@ -454,6 +482,8 @@ UI.views['cai-dat'] = {
 <label for="sType">Loại bài thi</label><select id="sType"><option value="academic" ${S.ieltsType !== 'general' ? 'selected' : ''}>Academic</option><option value="general" ${S.ieltsType === 'general' ? 'selected' : ''}>General Training</option></select>
 <label for="sTarget">Band mục tiêu (cổng giai đoạn Về đích + đánh giá "Đủ thi chưa?")</label><select id="sTarget">${[6, 6.5, 7, 7.5, 8].map(v => `<option value="${v}" ${Number(S.ieltsTarget) === v ? 'selected' : ''}>${v.toFixed(1)}</option>`).join('')}</select>
 <p class="mute">Lộ trình: 4 bài đầu vào → GĐ1 cổng 5.5 → GĐ2 cổng 6.5 → GĐ3 cổng = mục tiêu. Mỗi cổng: 3 buổi gần nhất mỗi kỹ năng TB ≥ cổng, không buổi nào thấp hơn quá 0.5.</p>
+<label for="sMin">Thời gian học tối thiểu mỗi ngày</label><select id="sMin">${[15, 20, 25, 30, 45, 60].map(v => `<option value="${v}" ${Exam.dayMin() === v ? 'selected' : ''}>${v} phút</option>`).join('')}</select>
+<p class="mute">Chỉ là mức tối thiểu: đủ rồi vẫn học thêm thoải mái (Hôm nay › Học thêm).</p>
 <div class="row" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="placeReset">Làm lại 4 bài đầu vào</button></div></div>
 <div class="card"><h3>Ôn thẻ L1–L4</h3>
 <label for="sFail">Khi trượt (sau khi đã ôn lại đúng)</label><select id="sFail"><option value="reset" ${S.failMode === 'reset' ? 'selected' : ''}>Quay về L1 — nghiêm nhất</option><option value="back1" ${S.failMode === 'back1' ? 'selected' : ''}>Lùi 1 bậc — vẫn phải qua L4 mới thuộc</option></select>
@@ -479,7 +509,7 @@ UI.views['cai-dat'] = {
 };
 App.on('submit:settings', () => {
   const num = (id, a, b, d) => { const v = Number($('#' + id).value); return Number.isFinite(v) ? clamp(v, a, b) : d; };
-  Store.saveSettings({ieltsType: $('#sType').value === 'general' ? 'general' : 'academic', ieltsTarget: num('sTarget', 5, 9, 7), failMode: $('#sFail').value, reflexSec: num('sRef', 0, 60, 0), rate: num('sRate', 0.7, 1.5, 1),
+  Store.saveSettings({ieltsType: $('#sType').value === 'general' ? 'general' : 'academic', ieltsTarget: num('sTarget', 5, 9, 7), dayMin: num('sMin', 15, 60, 20), failMode: $('#sFail').value, reflexSec: num('sRef', 0, 60, 0), rate: num('sRate', 0.7, 1.5, 1),
     calOn: $('#sCal').checked, calTime: $('#sTime').value || '20:30', calDur: num('sDur', 5, 120, 10), tz: $('#sTz').value.trim(), calId: $('#sCid').value.trim(), appUrl: /^https:\/\//.test($('#sUrl').value.trim()) ? $('#sUrl').value.trim() : ''}).then(() => { toast('Đã lưu cài đặt.'); if (Store.settings.calOn) Cal.sync(); });
 });
 ACT.placeReset = async () => {

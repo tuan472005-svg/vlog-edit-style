@@ -24,6 +24,32 @@ fs.mkdirSync(SHOTS, {recursive: true});
   const today = await ev(() => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; });
   const plus = n => { const d = new Date(today + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
   const mcpCalls = () => ev(() => __calls.filter(c => c[0] === 'mcp').map(c => [c[2], c[3]]));
+  const cxView = async () => { for (let i = 0; i < 40; i++) { const v = await ev(() => cxState().view); if (v !== 'gen' && v !== 'grading') return v; await page.waitForTimeout(150); } return 'timeout'; };
+  const LONG = n => Array.from({length: n}, (_, i) => ['cities', 'should', 'reduce', 'traffic', 'because', 'cleaner', 'air', 'helps', 'everyone'][i % 9]).join(' ') + '.';
+  /* làm hết chuỗi: good(sk) = true → trả lời đúng bước đó */
+  const solveCircuit = async good => {
+    const seen = [];
+    for (let g = 0; g < 8; g++) {
+      if (await cxView() !== 'run') break;
+      const sk = await ev(() => Circuit.cur()); seen.push(sk);
+      const ok = good(sk);
+      if (sk === 'L' || sk === 'R') {
+        const qs = await ev(sk => cxState().data[sk].qs.map(q => [q.type, q.type === 'gap' ? q.a[0] : q.a]), sk);
+        for (let j = 0; j < qs.length; j++) {
+          const [t, a] = qs[j];
+          if (t === 'gap') await page.fill(`[data-cx=${sk}${j}]`, ok ? a : 'zzz');
+          else await page.check(`input[name=cx${sk}${j}][value="${ok ? a : (t === 'tfng' ? (a === 'TRUE' ? 'FALSE' : 'TRUE') : (a === 'A' ? 'C' : 'A'))}"]`);
+        }
+      } else if (sk === 'W') await page.fill('#cxW', (ok ? '' : 'BADANSWER ') + LONG(130));
+      else { await page.fill('#cxS0', (ok ? '' : 'BADANSWER ') + LONG(30)); await page.fill('#cxS1', LONG(30)); }
+      await click('[data-act=cxCheck]');
+      if (await cxView() !== 'run') throw new Error('after check ' + await ev(() => cxState().view + ' ' + cxState().err));
+      if (await ev(sk => cxState().res[sk]?.pass, sk) !== ok) throw new Error(sk + ' pass ≠ ' + ok + ' ' + JSON.stringify(await ev(sk => cxState().res[sk], sk)).slice(0, 300));
+      await click('[data-act=cxNext]');
+    }
+    await page.waitForTimeout(300);
+    return seen;
+  };
   const exRun = async () => { for (let i = 0; i < 20; i++) { const v = await ev(() => exState('ielts').view); if (v !== 'gen' && v !== 'grading') return v; await page.waitForTimeout(150); } return 'timeout'; };
 
   await page.goto(BASE + '#hom-nay');
@@ -107,10 +133,10 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (!/people/.test(last.description)) throw new Error('description lacks card ' + last.description.slice(0, 200));
     if (!(await ev(() => Store.settings.calLinked))) throw new Error('not marked linked');
   });
-  await step('adaptive pick after placement (not Speaking twice in a row)', async () => {
+  await step('after placement: today is the 4-skill circuit, weakest skill first', async () => {
     const tt = await ev(() => Exam.todayTask('ielts'));
-    if (tt.skill === 'S' || tt.redo || tt.place) throw new Error(JSON.stringify(tt));
-    console.log('     today →', tt.task, '|', tt.why);
+    if (!tt.circuit || tt.redo || tt.sks.length !== 4 || tt.sks[0] !== 'S') throw new Error(JSON.stringify(tt));
+    console.log('     today →', tt.sks.join(' '), '|', tt.why);
     await click('[data-act=exHome]');
     const t = await text(); if (!/Lộ trình IELTS Academic · mục tiêu 7\.0/.test(t) || !/Cổng lên giai đoạn 3/.test(t)) throw new Error(t.slice(0, 300));
     await shot('09-roadmap');
@@ -124,19 +150,19 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await click('[data-act=exSubmit]');
     if ((await exRun()) !== 'done') throw new Error('not done');
     const t = await text();
-    if (!/CHƯA ĐẠT/.test(t) || !/Buổi tới bắt buộc: làm lại Writing Task 2/.test(t)) throw new Error(t.slice(0, 400));
+    if (!/CHƯA ĐẠT/.test(t) || !/Bắt buộc: làm lại Writing Task 2/.test(t) || !/không giới hạn số lần/.test(t)) throw new Error(t.slice(0, 400));
     const r = await ev(() => [Exam.ex('ielts').redo?.task, Exam.todayTask('ielts').redo]);
     if (r.join() !== 'W2,true') throw new Error(JSON.stringify(r));
     await shot('10-W2-fail');
     await page.waitForTimeout(800);
     const c = await mcpCalls();
-    const redoEv = c.filter(x => x[0] === 'create_event' && x[1].startTime.startsWith(plus(1)));
+    const redoEv = c.filter(x => x[0] === 'create_event' && x[1].startTime.startsWith(today));
     if (!redoEv.length || !/Bắt buộc làm lại/.test(redoEv[0][1].summary) || !/Writing Task 2/.test(redoEv[0][1].description)) throw new Error(JSON.stringify(redoEv));
   });
   await step('home: redo is the forced task of the day', async () => {
     await go('hom-nay');
     const t = await text();
-    if (!/Làm lại · Writing Task 2/.test(t) || !/BẮT BUỘC/.test(t) || !/Buổi sau bắt buộc/.test(t)) throw new Error(t.slice(0, 400));
+    if (!/Làm lại · Writing Task 2/.test(t) || !/BẮT BUỘC LÀM LẠI/.test(t) || !/phút tối thiểu/.test(t) || !/Học thêm/.test(t)) throw new Error(t.slice(0, 400));
     await shot('11-home-redo');
   });
   // ---- readiness
@@ -245,7 +271,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await click('[data-act=calDaily]'); await page.waitForTimeout(300);
     const c = (await mcpCalls()).slice(before);
     const d = c.find(x => x[0] === 'create_event');
-    if (!d || !/IELTS · Bài luyện hằng ngày/.test(d[1].summary) || d[1].recurrenceData?.[0] !== 'RRULE:FREQ=DAILY') throw new Error(JSON.stringify(c));
+    if (!d || !/IELTS · Học tối thiểu 20 phút/.test(d[1].summary) || d[1].recurrenceData?.[0] !== 'RRULE:FREQ=DAILY') throw new Error(JSON.stringify(c));
   });
   await step('backup', async () => {
     await click('[data-act=backup]'); await page.waitForTimeout(300);
@@ -257,7 +283,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const h = doc.ielts.hist;
     if (doc.ielts.phase !== 2 || h.L.length !== 1 || h.W.length !== 2 || doc.ielts.redo?.task !== 'W2' || Object.keys(doc.ielts.place).length !== 4) throw new Error(JSON.stringify(doc).slice(0, 400));
   });
-  await step('guided redo: 2 more fails → stuck (no endless loop), then a pass clears it', async () => {
+  await step('guided redo: unlimited retries (no auto-release); from the 3rd fail the circuit comes first', async () => {
     const W = async () => {
       await go('hom-nay'); await click('.hero [data-act=exStart]');
       if ((await exRun()) !== 'run') throw new Error('not running');
@@ -266,21 +292,85 @@ fs.mkdirSync(SHOTS, {recursive: true});
       if ((await exRun()) !== 'done') throw new Error('not done');
     };
     await W();
-    if (!/LÀM LẠI CÓ HƯỚNG DẪN/.test(await ev(() => window.__lastPrompt || '')) && !/LÀM LẠI CÓ HƯỚNG DẪN/.test(await ev(() => Gen.prompt('ielts', 'W2', exState('ielts'))))) throw new Error('guided prompt missing');
-    let r = await ev(() => [Exam.ex('ielts').redo?.tries, !!Exam.ex('ielts').stuck?.W]);
-    if (r.join() !== '2,false') throw new Error('after 2nd fail ' + JSON.stringify(r));
+    if (!/LÀM LẠI CÓ HƯỚNG DẪN/.test(await ev(() => Gen.prompt('ielts', 'W2', exState('ielts'))))) throw new Error('guided prompt missing');
+    let r = await ev(() => Exam.ex('ielts').redo?.tries); if (r !== 2) throw new Error('after 2nd fail ' + r);
+    if (!(await page.isVisible('[data-act=exStart][data-t=W2]'))) throw new Error('no immediate retry button');
     await W();
-    r = await ev(() => [Exam.ex('ielts').redo, !!Exam.ex('ielts').stuck?.W, exState('ielts').res?.rec?.redoStop]);
-    if (r[0] || !r[1] || !r[2]) throw new Error('after 3rd fail ' + JSON.stringify(r));
-    const t = await text(); if (!/Đã làm lại 2 lần vẫn chưa đạt/.test(t)) throw new Error(t.slice(0, 300));
-    await go('danh-gia'); const t2 = await text(); if (!/Writing kẹt/.test(t2)) throw new Error('stuck not shown');
+    r = await ev(() => [Exam.ex('ielts').redo?.task, Exam.ex('ielts').redo?.tries, !!Exam.ex('ielts').stuck?.W]);
+    if (r.join() !== 'W2,3,false') throw new Error('after 3rd fail ' + JSON.stringify(r));
+    if (!/Đã trượt 3 lần/.test(await text())) throw new Error('no 3-fail advice');
+    const tt = await ev(() => Exam.todayTask('ielts')); if (!tt.circuit || !/Trượt bài đo/.test(tt.why)) throw new Error(JSON.stringify(tt));
+  });
+  await step('circuit: small steps with instant feedback; Writing fails → only Writing must be redone', async () => {
+    await go('hom-nay'); await click('.hero [data-act=cxStart]');
+    if (await cxView() !== 'run') throw new Error('view ' + await ev(() => cxState().view + ' ' + cxState().err));
+    const X = await ev(() => ({sks: cxState().sks, extra: cxState().extra, redo: cxState().redo, n: cxState().data.L.qs.length + cxState().data.R.qs.length, s: cxState().data.S.qs.length}));
+    if (X.sks.length !== 4 || X.extra || X.redo || X.n !== 10 || X.s !== 2) throw new Error(JSON.stringify(X));
+    await shot('21-circuit-step');
+    const seen = await solveCircuit(sk => sk !== 'W');
+    if (seen.join() !== X.sks.join()) throw new Error('steps ' + seen.join());
+    if (await ev(() => cxState().view) !== 'done') throw new Error('not done');
+    const t = await text();
+    if (!/CHƯA ĐẠT/.test(t) || !/Bắt buộc: làm lại phần Viết/.test(t) || !/không giới hạn số lần/.test(t)) throw new Error(t.slice(0, 500));
+    await shot('22-circuit-fail');
+    const c = await ev(() => Exam.ex('ielts').credo); if (c?.sks?.join() !== 'W' || c.d !== today) throw new Error(JSON.stringify(c));
+    const ses = await ev(() => Sessions.list.find(x => x.kind === 'circuit')); if (!ses || ses.pass || ses.per.W.pass || !ses.per.L.pass || !(ses.dur >= 0)) throw new Error(JSON.stringify(ses));
+    const cards = await ev(() => Store.live().filter(c => c.tk === 'C').map(c => c.x)); if (!cards.includes('it makes life easier') || !cards.includes('a knock-on effect')) throw new Error('cards ' + cards);
+    await page.waitForTimeout(800);
+    const ce = (await mcpCalls()).filter(x => (x[0] === 'create_event' || x[0] === 'update_event') && x[1].startTime.startsWith(today)).pop();
+    if (!ce || !/chuỗi bước nhỏ: phần Writing/.test(ce[1].description)) throw new Error('calendar ' + JSON.stringify(ce));
+  });
+  await step('circuit redo blocks new circuits; redo has only the failed step and passes', async () => {
+    await go('hom-nay');
+    const tt = await ev(() => Exam.todayTask('ielts')); if (!tt.circuit || !tt.redo || tt.sks.join() !== 'W') throw new Error(JSON.stringify(tt));
+    if (!(await page.isDisabled('.more [data-act=cxStart][data-sk=all]'))) throw new Error('extra circuit not locked');
+    await shot('23-home-credo');
+    await click('.hero [data-act=cxStart]');
+    if (await cxView() !== 'run') throw new Error('view');
+    const X = await ev(() => [cxState().sks.join(), cxState().redo, /LÀM LẠI/.test(window.__lastPrompt)]); if (X.join() !== 'W,true,true') throw new Error(JSON.stringify(X));
+    await solveCircuit(() => true);
+    const t = await text(); if (!/ĐẠT/.test(t) || /CHƯA ĐẠT/.test(t)) throw new Error(t.slice(0, 300));
+    if (await ev(() => Exam.ex('ielts').credo) !== null) throw new Error('credo not cleared');
+    const tt2 = await ev(() => Exam.todayTask('ielts')); if (tt2.task !== 'W2' || !tt2.redo) throw new Error('full redo should follow ' + JSON.stringify(tt2));
+  });
+  await step('full-test redo passes → cleared', async () => {
     await ev(() => { __canned.gw = {...__canned.gw, crit: {TR: 7, CC: 7, LR: 7, GRA: 6}}; });
-    await go('ielts'); await click('[data-act=exStart][data-t=W2]');
+    await go('hom-nay'); await click('.hero [data-act=exStart]');
     if ((await exRun()) !== 'run') throw new Error('not running');
-    await page.fill('#exW', 'A much better essay with enough words to be graded properly by the examiner in this test of the guided redo flow and the stuck flag, written clearly with examples and a firm position throughout.');
+    await page.fill('#exW', 'A much better essay with enough words to be graded properly by the examiner in this test of the guided redo flow, written clearly with examples and a firm position throughout.');
     await click('[data-act=exSubmit]'); await exRun();
-    r = await ev(() => [exState('ielts').res.rec.pass, !!Exam.ex('ielts').stuck?.W, exState('ielts').res.v]);
-    if (r.join() !== 'true,false,6.5') throw new Error('pass ' + JSON.stringify(r));
+    const r = await ev(() => [exState('ielts').res.rec.pass, Exam.ex('ielts').redo, exState('ielts').res.v]);
+    if (r.join() !== 'true,,6.5') throw new Error('pass ' + JSON.stringify(r));
+  });
+  await step('extra practice: single-skill step (no debt) + active recall of recent cards (no SRS change)', async () => {
+    await go('hom-nay');
+    await shot('24-home-more');
+    await click('.more [data-act=cxStart][data-sk=R]');
+    if (await cxView() !== 'run') throw new Error('view');
+    if (await ev(() => cxState().sks.join() + cxState().extra) !== 'Rtrue') throw new Error('extra R');
+    await solveCircuit(() => false);
+    if (!/không tạo bài nợ/.test(await text())) throw new Error('no extra note');
+    if (await ev(() => Exam.ex('ielts').credo) !== null) throw new Error('extra created debt');
+    await go('hom-nay');
+    const before = await ev(() => JSON.stringify(Store.live().map(c => [c.id, c.st, c.due, c.rd || 0])));
+    await click('.more [data-act=rvRecent]'); await page.waitForTimeout(300);
+    const q = await ev(() => [UI.route, UI.state.rv.mode, UI.state.rv.q.length]); if (q[0] !== 'on-tap' || q[1] !== 'recent' || q[2] < 4 || q[2] > 10) throw new Error(JSON.stringify(q));
+    for (let g = 0; g < 30; g++) {
+      if (await ev(() => UI.state.rv.phase) !== 'run') break;
+      const cur = await ev(() => { const it = Review.cur(); return {x: Store.get(it.id).x, res: !!UI.state.rv.res}; });
+      if (cur.res) { await click('#rvGo'); continue; }
+      await page.fill('#rvAns', g % 2 ? 'wrong answer here' : cur.x); await click('#rvGo');
+      const r = await ev(() => UI.state.rv.res); if (r && r.pass === null) await click('[data-act=rvSelf][data-v="0"]');
+    }
+    const after = await ev(() => JSON.stringify(Store.live().map(c => [c.id, c.st, c.due, c.rd || 0])));
+    if (before !== after) throw new Error('recent drill changed SRS');
+    const sec = await ev(() => Sessions.list.filter(s => s.d === today()).reduce((a, s) => a + (s.dur || 0), 0)); if (!(sec >= 0)) throw new Error('minutes');
+  });
+  await step('settings: daily minimum minutes', async () => {
+    await go('cai-dat');
+    await page.selectOption('#sMin', '30');
+    await click('form[data-form=settings] button.btn:not([type=button])'); await page.waitForTimeout(600);
+    await go('hom-nay'); if (!/\/30 phút/.test(await text())) throw new Error('dayMin not shown');
   });
   await step('mobile layout', async () => {
     await page.setViewportSize({width: 390, height: 844});

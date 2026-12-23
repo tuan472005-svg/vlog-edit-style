@@ -33,8 +33,11 @@ Lộ trình:
 - 4 bài đầu vào (Listening, Reading, Writing Task 2, Speaking) để xếp giai đoạn.
 - GĐ1 cổng 5.5 → GĐ2 cổng 6.5 → GĐ3 "Về đích" cổng bằng mục tiêu, bấm giờ như thi thật.
 - Lên giai đoạn khi 3 buổi gần nhất của mỗi kỹ năng có trung bình ≥ cổng và không buổi nào thấp hơn cổng quá 0.5.
-- Bài hôm nay được chọn theo kỹ năng yếu nhất và lâu chưa luyện. Không lặp lại kỹ năng của buổi trước, trừ khi các kỹ năng khác đã qua cổng.
-- Bài chưa đạt: buổi sau bắt buộc làm lại có hướng dẫn, tối đa 2 lần. Nếu vẫn chưa đạt, app đánh dấu kỹ năng đó là "kẹt" và đổi cách luyện.
+- Xen ngày giữa 2 loại buổi:
+  - Chuỗi 4 kỹ năng (~20 phút): các bước nhỏ, kỹ năng yếu nhất trước. Nghe 5 câu, Đọc 5 câu, Viết 1 đoạn (thân bài, mở bài Task 2, hoặc mở bài + overview Task 1, xoay vòng), Nói 2 câu. Mỗi bước có phản hồi ngay; đạt khi ≥ 80% (Nghe/Đọc 4/5 câu, Viết/Nói 4/5 tiêu chí do AI chấm). Band ước lượng của bước nhỏ chỉ để tham khảo.
+  - Bài đo band: đề đầy đủ như thi thật. Chỉ bài này tính vào cổng giai đoạn. App chọn kỹ năng yếu nhất và lâu chưa luyện, không lặp kỹ năng của bài đo trước.
+- Chưa đạt thì bắt buộc làm lại (câu hỏi mới, có hướng dẫn), làm ngay được, không giới hạn số lần. Chuỗi chỉ làm lại các bước chưa đạt; chưa đạt thì chưa mở chuỗi mới. Trượt bài đo từ lần 3: app xếp chuỗi bước nhỏ trước rồi mới làm lại bài đo.
+- Tối thiểu 20 phút mỗi ngày (đổi được 15–60 phút); "Học thêm" không giới hạn: ôn chủ động 10 thẻ vừa học (không đổi lịch ôn), bước nhỏ 1 kỹ năng, chuỗi 4 kỹ năng, bài đo band. Phần học thêm không tạo bài nợ.
 
 Trang "Đủ thi chưa?":
 - Ước tính band từng kỹ năng từ 3 bài gần nhất (làm tròn xuống), rồi tính band tổng theo quy tắc làm tròn của IELTS.
@@ -47,8 +50,8 @@ Thẻ ôn:
 - Google Calendar: mỗi ngày có thẻ đến hạn hoặc có bài bắt buộc làm lại thì có 1 sự kiện. Có thể tạo thêm nhắc luyện hằng ngày.
 
 Thư mục và lệnh chạy thử:
-- `appielts/`: các file của app (`data.js`, `core.js`, `exam.js`, `ready.js`, `ui.js`, `boot.js`).
-- `test/runielts.js`: kiểm thử bằng Playwright (23 bước). App này không cần dữ liệu nạp sẵn.
+- `appielts/`: các file của app (`data.js`, `core.js`, `exam.js`, `circuit.js`, `ready.js`, `ui.js`, `boot.js`).
+- `test/runielts.js`: kiểm thử bằng Playwright (28 bước). App này không cần dữ liệu nạp sẵn.
 
 ```bash
 (cd appielts && python3 -m http.server 8767 --bind 127.0.0.1) &
