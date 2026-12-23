@@ -62,7 +62,9 @@ App riêng cho người bắt đầu tiếng Trung từ con số 0, mục tiêu 
 Lộ trình:
 - Phát âm: 8 bài (thanh điệu, thanh mẫu, vận mẫu, biến điệu) và 1 bài kiểm tra (≥ 85%), sau đó mới vào HSK1. Có thể bỏ qua trong Cài đặt.
 - HSK1 → HSK5: 300 / 200 / 500 / 1000 / 1600 từ mới (tích lũy 3600), ngữ pháp và chữ viết tay theo đề cương.
-- Mỗi bài: 8 từ mới (có âm Hán Việt và câu ví dụ do AI viết) → kiểm tra từ (sai thì hỏi lại đến khi đúng) → 0–3 điểm ngữ pháp → luyện 1 kỹ năng (Nghe → Đọc → Viết → Nói xoay vòng, cần ≥ 80%).
+- Mỗi bài chia thành các bước nhỏ, mỗi bước ≤ 9 câu: học 4 từ → kiểm tra 4 từ (mỗi từ 2 câu) → 4 từ tiếp → kiểm tra → vòng tổng hợp (mỗi từ 1 câu, kiểu hỏi khác) → 0–3 điểm ngữ pháp → Nghe, Đọc, Viết, Nói mỗi kỹ năng 3 câu. Đạt khi tổng ≥ 80% và không kỹ năng nào dưới 60%; kỹ năng dưới 80% phải làm lại (4 câu mỗi kỹ năng).
+- Cơ sở: nhóm ≤ 4 mục cho trí nhớ làm việc, kiểm tra để nhớ (truy xuất chủ động), hỏi lại cách quãng ngay trong buổi, đan xen kỹ năng, lặp lại giãn cách L1–L4.
+- Học thêm (không giới hạn): ôn chủ động 10 từ vừa học (không đổi lịch ôn), chuỗi 4 kỹ năng (12 câu), luyện riêng 1 kỹ năng (5 câu), bài mới tiếp theo.
 - Cứ 5 bài có 1 kiểm tra chặng (≥ 85%). Học hết cấp thì thi thử bấm giờ (≥ 80% tổng, mỗi phần ≥ 70%).
 - Lên cấp khi thi thử đạt ở 2 ngày khác nhau và ≥ 90% từ của cấp đã qua ít nhất 1 lần ôn.
 
@@ -92,7 +94,7 @@ Thư mục và lệnh chạy thử:
 - `apphsk/`: `index.html`, `data/hsk1–5.json` và `js/`:
   - `data.js`, `core.js`, `syl.js`, `words.js`, `hsk.js` (lộ trình, ngữ pháp, AI soạn bài).
   - `run.js` (chạy bài), `ui.js`, `ready.js`, `boot.js`.
-- `test/runhsk.js`: kiểm thử bằng Playwright (22 bước; câu trả lời AI mẫu nằm trong `test/cannedhsk.js`).
+- `test/runhsk.js`: kiểm thử bằng Playwright (23 bước; câu trả lời AI mẫu nằm trong `test/cannedhsk.js`).
 
 ```bash
 python3 scripts/build_hsk.py /đường/dẫn/nguồn apphsk/data

@@ -88,7 +88,7 @@ function taskDesc(t) {
   if (t.k === 'pintest') return `20 câu nghe tổng hợp (thanh điệu, thanh mẫu, vận mẫu, biến điệu). Đạt ≥ ${PASS.pinTest}% thì vào HSK1.`;
   if (t.k === 'lesson') {
     const W = Words.list(t.lv), ws = W.slice(t.from, t.to), ng = ws.length ? clamp(Plan.gramDue(t.lv, t.to) - (Plan.L(t.lv).gp || 0), 0, 3) : Math.min(3, Words.gram(t.lv).length - (Plan.L(t.lv).gp || 0));
-    return ws.length ? `${ws.length} từ mới (${ws.slice(0, 4).map(w => w.x).join('、')}…)${ng ? ` + ${ng} điểm ngữ pháp` : ''} + 1 bài luyện kỹ năng. Từ nào sai phải làm lại đến khi đúng.` : `Ôn nốt ${ng} điểm ngữ pháp của HSK${t.lv} + 1 bài luyện kỹ năng.`;
+    return ws.length ? `${ws.length} từ mới (${ws.slice(0, 4).map(w => w.x).join('、')}…)${ng ? ` + ${ng} điểm ngữ pháp` : ''} + luyện 4 kỹ năng (mỗi kỹ năng 3 câu). Chia thành các bước nhỏ; câu sai hỏi lại đến khi đúng.` : `Ôn nốt ${ng} điểm ngữ pháp của HSK${t.lv} + luyện 4 kỹ năng (mỗi kỹ năng 3 câu).`;
   }
   if (t.k === 'unit') return `Kiểm tra ${t.to - t.from} từ vừa học (tối đa 20 câu) + ngữ pháp. Cần ≥ ${PASS.unit}%, mỗi câu 1 lần. Chưa đạt thì ôn các từ sai rồi làm lại ngay (không giới hạn số lần).`;
   if (t.k === 'mock') return `Đề thi thử rút gọn ${LEVELS[t.lv].secs.map(s => SKILL[s]).join(' · ')}, bấm giờ ${Run.mockMin(t.lv)} phút. Cần ≥ ${PASS.mock}% tổng và mỗi phần ≥ ${PASS.mockPart}%.`;
@@ -138,6 +138,7 @@ UI.views['hom-nay'] = {
   </div>
 </section>
 ${guidance()}
+${moreHtml()}
 <section class="sec g2">
   <div class="card"><div class="row"><h3 style="flex:1;margin:0">Đủ thi chưa?</h3><button class="btn ghost sm" data-act="go" data-to="danh-gia">Xem phân tích</button></div>${Ready.miniHtml()}</div>
   <div class="card"><div class="row"><h3 style="flex:1;margin:0">Tiến độ</h3><button class="btn ghost sm" data-act="go" data-to="lo-trinh">Lộ trình</button></div>${levelMini()}</div>
@@ -151,6 +152,21 @@ ${guidance()}
 function dayMinBlock() {
   const m = Plan.minsToday(), min = Plan.dayMin();
   return `<div style="margin-top:12px"><div class="row"><small>Hôm nay: <b>${m}/${min} phút</b> tối thiểu</small><span class="sp"></span><small>${m >= min ? '✓ Đã đạt — học thêm thoải mái' : `còn ~${min - m} phút`}</small></div>${bar(m / min * 100)}</div>`;
+}
+/* học thêm: các bài nhỏ 3–6 phút, làm bao nhiêu cũng được */
+function moreHtml() {
+  const ph = Plan.ph(); if (ph < 1 || ph > 5) return '';
+  const rd = !!Plan.redo(), ai = AI.ok(), nw = [...Store.cards.values()].filter(c => c.k === 'w').length, m = Plan.minsToday(), min = Plan.dayMin();
+  const t = Plan.task(), nextOk = t && !['done', 'loading'].includes(t.k) && !Plan.block(t);
+  const item = (title, sub, btn) => `<div class="more-i"><div><b>${title}</b><span class="mute">${sub}</span></div>${btn}</div>`;
+  return `<section class="sec card"><div class="row"><h3 style="flex:1;margin:0">Học thêm ${m >= min ? '<span class="chip lv5">đã đủ tối thiểu — học thêm thoải mái</span>' : `<span class="chip">sau khi đủ ${min} phút</span>`}</h3></div>
+<p class="mute">Các bài nhỏ, ít câu, làm bao nhiêu lần cũng được. Thứ tự khuyên dùng: ôn chủ động từ vừa học → luyện kỹ năng yếu → bài mới tiếp theo.</p>
+<div class="more">
+${item('Ôn chủ động 10 từ vừa học', '~4 phút · nhớ lại từ trí nhớ, không đổi lịch ôn L1–L4', `<button class="btn sm" data-act="runDrill" ${nw >= 4 ? '' : 'disabled'}>Bắt đầu</button>`)}
+${item('Chuỗi 4 kỹ năng', '~8 phút · Nghe, Đọc, Viết, Nói — mỗi kỹ năng 3 câu', `<button class="btn sm" data-act="runExtra" data-sk="all" ${rd || !ai ? 'disabled' : ''}>Bắt đầu</button>`)}
+${item('Luyện riêng 1 kỹ năng', '~3 phút · 5 câu', `<div class="row">${Object.entries(SKILL).map(([k, n]) => `<button class="btn ghost sm" data-act="runExtra" data-sk="${k}" ${rd || !ai ? 'disabled' : ''}>${esc(n.split(' ')[1])}</button>`).join('')}</div>`)}
+${item('Bài mới tiếp theo', nextOk ? esc(Plan.taskName(t)) : esc(Plan.block(t) || 'Chưa mở'), `<button class="btn sm" data-act="runStart" ${nextOk ? '' : 'disabled'}>Học tiếp</button>`)}
+</div>${rd ? '<p class="mute">Đang có bài bắt buộc làm lại: luyện kỹ năng thêm bị khoá đến khi làm lại đạt (ôn chủ động vẫn được).</p>' : !ai ? '<p class="mute">Luyện kỹ năng thêm cần AI (mở app trên claude.ai).</p>' : ''}</section>`;
 }
 function fmtMonth(s) { const d = pd(s); return `tháng ${d.getMonth() + 1}/${d.getFullYear()}`; }
 function guidance() {
@@ -210,7 +226,7 @@ UI.views['lo-trinh'] = {
         <h4>Cổng lên HSK${ph + 1 > T ? ' (hoàn thành mục tiêu)' : ph + 1}</h4>
         <ul class="checks">${[[g?.wordsOk, `Học hết ${W} từ và ${G} điểm ngữ pháp`], [g?.mockOk, `Thi thử đạt ≥ ${PASS.mock}% (mỗi phần ≥ ${PASS.mockPart}%) ở 2 ngày khác nhau (${g?.passDays || 0}/2)`], [g?.firmOk, `≥ 90% từ của cấp đã qua ít nhất 1 lần ôn (${g?.firmPct ?? 0}%)`], [!Plan.redo(), 'Không còn bài bắt buộc làm lại']].map(([ok, s]) => `<li class="${ok ? 'ok' : ''}"><span class="ic">${ok ? '✓' : '✗'}</span><span>${esc(s)}</span></li>`).join('')}</ul></div>`;
     }
-    const extra = ph >= 1 && ph <= 5 ? `<div class="card"><h3>Luyện thêm (không bắt buộc)</h3><p class="mute">AI soạn 5 câu chỉ dùng từ bạn đã học. Không ảnh hưởng cổng; câu sai thành thẻ ôn.</p><div class="row">${Object.entries(SKILL).map(([k, n]) => `<button class="btn ghost sm" data-act="runExtra" data-sk="${k}" ${Plan.redo() || !AI.ok() ? 'disabled' : ''}>${esc(n)}</button>`).join('')}</div>${Plan.redo() ? '<p class="mute">Làm xong bài bắt buộc trước.</p>' : ''}</div>` : '';
+    const extra = ph >= 1 && ph <= 5 ? `<div class="card"><h3>Luyện thêm (không bắt buộc)</h3><p class="mute">AI soạn câu hỏi chỉ dùng từ bạn đã học. Không ảnh hưởng cổng; câu sai thành thẻ ôn.</p><div class="row"><button class="btn sm" data-act="runDrill">Ôn chủ động 10 từ</button><button class="btn sm" data-act="runExtra" data-sk="all" ${Plan.redo() || !AI.ok() ? 'disabled' : ''}>Chuỗi 4 kỹ năng</button>${Object.entries(SKILL).map(([k, n]) => `<button class="btn ghost sm" data-act="runExtra" data-sk="${k}" ${Plan.redo() || !AI.ok() ? 'disabled' : ''}>${esc(n)}</button>`).join('')}</div>${Plan.redo() ? '<p class="mute">Làm xong bài bắt buộc trước.</p>' : ''}</div>` : '';
     return `<h1>Lộ trình HSK</h1>
 <p class="mute">Mục tiêu: HSK${T} (đề cương HSK 3.0, ${LEVELS[T].cum} từ). ${Plan.N()} từ mới/bài, tối thiểu ${Plan.dayMin()} phút/ngày, học thêm không giới hạn. ${(() => { const p = Plan.pace14(); return p ? `14 ngày qua: trung bình ${p.toFixed(1)} từ/ngày.` : ''; })()}</p>
 <ul class="phases">${phases.join('')}</ul>
@@ -218,7 +234,8 @@ UI.views['lo-trinh'] = {
 <div class="card"><h3>Nguyên tắc</h3><ul class="dir">
 <li>Mỗi ngày: <b>ôn hết thẻ đến hạn trước</b>, rồi mới được học bài mới. Tối thiểu ${Plan.dayMin()} phút; học thêm bao nhiêu bài cũng được.</li>
 <li>Bài nào chưa đạt thì <b>làm lại ngay trong ngày</b>, bao nhiêu lần cũng được (câu hỏi mới mỗi lần), đạt mới sang bài sau.</li>
-<li>Bài mới: từ mới → kiểm tra (sai phải làm lại đến khi đúng) → ngữ pháp → luyện 1 kỹ năng (Nghe → Đọc → Viết → Nói xoay vòng, cần ≥ ${PASS.skill}%).</li>
+<li>Bài mới chia thành các bước nhỏ: học 4 từ → kiểm tra 4 từ → 4 từ tiếp → kiểm tra → vòng tổng hợp → ngữ pháp → Nghe, Đọc, Viết, Nói mỗi kỹ năng 3 câu (cần tổng ≥ ${PASS.skill}%, không kỹ năng nào dưới 60%).</li>
+<li>Cơ sở: chia nhỏ theo giới hạn trí nhớ làm việc (~4 mục), kiểm tra để nhớ (truy xuất chủ động), hỏi lại cách quãng trong buổi, đan xen kỹ năng, lặp lại giãn cách L1–L4.</li>
 <li>Cứ ${Plan.unitSize} bài có 1 <b>kiểm tra chặng</b> (≥ ${PASS.unit}%). Chưa đạt: ôn các từ sai rồi làm lại ngay (không giới hạn số lần), bài mới bị khoá đến khi đạt.</li>
 <li>Học hết cấp: <b>thi thử</b> bấm giờ. Trượt thì thi lại ngay được. Lên cấp khi đạt 2 lần ở 2 ngày khác nhau (đo trí nhớ lâu) và ≥ 90% từ đã ôn qua 1 lần.</li>
 <li>Mọi từ, ngữ pháp, chữ viết tay, lỗi sai đều vào lịch ôn L1 (3 ngày) → L2 (7 ngày) → L3 (3 tuần) → L4 (2 tháng). Trượt thì ôn lại ngay rồi ${esc(SRS.after())}.</li>

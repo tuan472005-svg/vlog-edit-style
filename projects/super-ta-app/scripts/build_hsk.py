@@ -192,7 +192,7 @@ MANUAL = {
     '大': 'to, lớn', '小': 'nhỏ, bé', '好': 'tốt, hay, khỏe; rất (好多)', '看': 'xem, nhìn, đọc', '说': 'nói',
     '去': 'đi', '来': 'đến, tới', '做': 'làm', '吃': 'ăn', '喝': 'uống', '叫': 'gọi, tên là', '点儿': 'một chút',
     '一点儿': 'một chút, một ít', '不客气': 'đừng khách sáo, không có gì (đáp lời cảm ơn)', '对不起': 'xin lỗi',
-    '没关系': 'không sao, không có gì', '他': 'anh ấy, ông ấy (ngôi thứ ba, nam)', '你': 'bạn, anh, chị (ngôi thứ hai)', '有点儿': 'hơi, có chút (không hài lòng)', '会': 'biết (làm gì); sẽ', '那么': 'như thế; vậy thì',
+    '没关系': 'không sao, không có gì', '淡': 'nhạt; loãng; nhẹ; màu nhạt; thờ ơ, lạnh nhạt', '闲': 'rảnh rỗi, nhàn rỗi; không có việc', '他': 'anh ấy, ông ấy (ngôi thứ ba, nam)', '你': 'bạn, anh, chị (ngôi thứ hai)', '有点儿': 'hơi, có chút (không hài lòng)', '会': 'biết (làm gì); sẽ', '那么': 'như thế; vậy thì',
 }
 POS = {'名': 'danh từ', '动': 'động từ', '形': 'tính từ', '副': 'phó từ', '量': 'lượng từ', '代': 'đại từ', '数': 'số từ',
        '连': 'liên từ', '介': 'giới từ', '助': 'trợ từ', '叹': 'thán từ', '拟声': 'tượng thanh', '前缀': 'tiền tố',
@@ -208,12 +208,33 @@ def clean_sense(s):
     s = re.sub(r'^\((hình thức kết hợp|dạng kết hợp)\)\s*', '', s)
     s = re.sub(r'\s*\[[a-z1-5: ]+\]', '', s)
     s = re.sub(r'[\u3400-\u9fff]+\|([\u3400-\u9fff]+)', r'\1', s)  # 個|个 -> 个
+    s = re.sub(r'\s*\(biến thể[^)]*\)', '', s)  # "(biến thể của 划)" inside a sense
     return s.strip()
 
 
-def meaning(word, entry, pos):
+VARIANT = re.compile(r'^biến thể (?:(er hoá|cũ) )?của ([\u3400-\u9fff]+)')
+
+
+def is_variant(entry):
+    return all(VARIANT.match(clean_sense(x)) or x.startswith('LT:') for x in entry[2])
+
+
+def meaning(word, entry, pos, depth=0):
     if not entry:
         return ''
+    # an entry that only says "variant of X": use X's own meaning instead
+    m = next((VARIANT.match(clean_sense(x)) for x in entry[2] if VARIANT.match(clean_sense(x))), None)
+    if m and is_variant(entry) and depth < 2:
+        base = m.group(2)
+        ents = [c for c in cv.get(base, []) if not is_variant(c)]
+        if ents:
+            ents.sort(key=lambda c: (c[1][0][:1].isupper(), -len(c[2])))
+            got = meaning(base, ents[0], pos, depth + 1)
+            if got:
+                if m.group(1) != 'er hoá':
+                    return got
+                head, sep, lt = got.partition(' · LT: ')
+                return head + ' (khẩu ngữ, đọc uốn lưỡi -r)' + (sep + lt if sep else '')
     senses, lt = [], []
     for s in entry[2]:
         m = re.match(r'^\(?(LT|[Ll]ượng từ):\s*(.*?)\)?$', s)
@@ -255,7 +276,7 @@ def pick_entry(word, pinyin):
         tl = toneless(pinyin)
         exact = [c for c in cands if toneless(''.join(num2mark(s) for s in c[1])) == tl]
     pool = exact or cands
-    pool = sorted(pool, key=lambda c: (c[1][0][:1].isupper(), -len(c[2])))
+    pool = sorted(pool, key=lambda c: (is_variant(c), c[1][0][:1].isupper(), -len(c[2])))
     return pool[0]
 
 

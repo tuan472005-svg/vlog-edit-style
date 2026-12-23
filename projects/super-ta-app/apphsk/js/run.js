@@ -148,8 +148,12 @@ const Run = {
     else if (k === 'lesson') this.lesson(t);
     else if (k === 'unit') await this.unit(t);
     else if (k === 'mock') { this.s = {k, lv: t.lv, step: 'gen', redo: !!t.redo}; this.genMock(); }
-    else if (k === 'skill') { this.s = {k, lv: t.lv, sk: t.sk, step: 'gen', redo: !!t.redo, extra: !!t.extra}; this.genSkill(); }
+    else if (k === 'skill') {
+      const sks = (t.sks?.length ? t.sks : [t.sk || 'L']).filter(x => SKILL[x]);
+      this.s = {k, lv: t.lv, sks, si: 0, sk: sks[0], n: t.n || (t.redo ? 4 : sks.length > 1 ? 3 : 5), step: 'gen', redo: !!t.redo, extra: !!t.extra}; this.genSkill();
+    }
     else if (k === 'consol') this.consol(t);
+    else if (k === 'drill') this.drill(t);
     if (this.s) this.s.st0 = Date.now();
     location.hash = '#hoc'; UI.render(true);
   },
@@ -160,7 +164,13 @@ const Run = {
     const gp = st.gp || 0, want = Plan.gramDue(lv, t.to);
     const ng = words.length ? clamp(want - gp, 0, 3) : Math.min(3, Words.gram(lv).length - gp);
     const grams = Words.gram(lv).slice(gp, gp + ng).map(g => g.no);
-    this.s = {k: 'lesson', lv, from: t.from, to: t.to, words: words.map(w => w.no), grams, gi: 0, gphase: 'load', step: words.length ? 'learn' : 'gram', li: 0, ex: {}, committed: false};
+    /* chia từ mới thành nhóm ≤ 4 từ (giới hạn trí nhớ làm việc ~4 mục): học nhóm → kiểm tra nhóm → nhóm sau → vòng tổng hợp */
+    const nb = Math.max(1, Math.ceil(words.length / 4)), bs = Math.ceil(words.length / nb), bounds = [];
+    for (let i = 0; i < words.length; i += bs) bounds.push([i, Math.min(words.length, i + bs)]);
+    /* luyện cả 4 kỹ năng, mỗi kỹ năng 3 câu, đan xen; bắt đầu xoay vòng để kỹ năng nào cũng có lúc đứng đầu */
+    const rot = Store.hsk.rot || 0, seq = ['L', 'R', 'W', 'S'], sks = [0, 1, 2, 3].map(i => seq[(rot + i) % 4]);
+    this.s = {k: 'lesson', lv, from: t.from, to: t.to, words: words.map(w => w.no), grams, gi: 0, gphase: 'load', step: words.length ? 'learn' : 'gram', li: 0, ex: {}, committed: false,
+      bounds, bi: 0, qk: '', fr: 0, ft: 0, miss: [], sks, si: 0, sk: sks[0], n: 3};
     if (words.length && AI.ok()) {
       Gen.examples(lv, words).then(m => { if (this.s?.k === 'lesson') { this.s.ex = {...this.s.ex, ...m}; if (UI.route === 'hoc' && this.s.step === 'learn') UI.render(true); } }).catch(e => console.warn('examples', e));
     }
@@ -170,17 +180,19 @@ const Run = {
   secOf(s) { const now = Date.now(), v = Math.round((now - (s.st0 || now)) / 1000); s.st0 = now; return clamp(v, 0, 3600); },
   wordsOf() { return (this.s.words || []).map(no => Words.get(no)).filter(Boolean); },
   learnNext() {
-    const s = this.s;
-    if (s.li < s.words.length - 1) { s.li++; UI.render(true); setTimeout(() => Voice.say(Words.get(s.words[s.li])?.x, 'zh'), 200); return; }
+    const s = this.s, [, end] = s.bounds?.[s.bi] || [0, s.words.length];
+    if (s.li < end - 1) { s.li++; UI.render(true); setTimeout(() => Voice.say(Words.get(s.words[s.li])?.x, 'zh'), 200); return; }
+    /* kiểm tra nhóm vừa học: mỗi từ 2 câu (nghĩa + thanh điệu, hoặc nghe nếu không hỏi được thanh điệu) */
     const pool = Words.list(s.lv), items = [];
-    for (const w of this.wordsOf()) {
-      items.push(wordItem(w, 'hear', pool), wordItem(w, 'mean', pool));
-      if (PY.toneOpts(w)) items.push(wordItem(w, 'py', pool));
-    }
-    /* trộn nhưng tránh 2 câu cùng một từ đứng liền nhau */
-    let order = shuffle(items);
-    for (let k = 1; k < order.length; k++) if (order[k].w === order[k - 1].w) { const j = order.findIndex((x, m) => m > k && x.w !== order[k].w); if (j > 0) [order[k], order[j]] = [order[j], order[k]]; }
-    s.q = Q.make(order, 'master'); s.step = 'quiz'; UI.render(true);
+    for (const w of this.wordsOf().slice(s.bounds[s.bi][0], end)) items.push(wordItem(w, 'mean', pool), wordItem(w, PY.toneOpts(w) ? 'py' : 'hear', pool));
+    s.q = Q.make(spread(items), 'master'); s.qk = 'batch'; s.step = 'quiz'; UI.render(true);
+  },
+  /* cộng kết quả "đúng ngay lần đầu" của các vòng kiểm tra từ */
+  tally(q) { const s = this.s; s.fr += Q.right(q); s.ft += Q.total(q); s.miss = [...new Set([...s.miss, ...Q.missedWords(q)])]; },
+  /* vòng tổng hợp: mỗi từ 1 câu, kiểu khác (nghe → chữ / nghĩa → chữ), trộn mọi nhóm — truy xuất cách quãng ngay trong buổi */
+  mixQuiz() {
+    const s = this.s, pool = Words.list(s.lv);
+    s.q = Q.make(spread(shuffle(this.wordsOf()).map((w, i) => wordItem(w, i % 2 ? 'hear' : 'recall', pool))), 'master'); s.qk = 'mix'; s.step = 'quiz'; UI.render(true);
   },
   /* thẻ từ vào L1 + tiến độ cấp: lưu ngay khi qua phần kiểm tra từ */
   async commitWords() {
@@ -188,8 +200,8 @@ const Run = {
     const ws = this.wordsOf(), lv = s.lv, st = Plan.L(lv);
     const cards = ws.filter(w => !Store.get(w.id)).map(w => newCard({id: w.id, k: 'w', lv, x: w.x, p: w.p, hv: w.hv, v: w.v, pos: w.pos, n: w.n, ex: s.ex[w.x]}));
     if (cards.length) Store.add(cards);
-    s.acc = s.q ? Q.pct(s.q) : 100;
-    s.missed = s.q ? Q.missedWords(s.q) : [];
+    s.acc = s.ft ? Math.round(s.fr / s.ft * 100) : 100;
+    s.missed = s.miss || [];
     if (Store.settings.handOn && lv >= 2) this.addHand(lv);
     const ut = st.ut || 0;
     await Store.saveHsk({lv: {[lv]: {ptr: Math.max(st.ptr || 0, s.to), les: (st.les || 0) + 1, ut: ut + 1, ...(ut === 0 ? {us: s.from} : {})}}, day: {d: today(), n: Plan.dayLes() + 1}, ...(Store.hsk.start ? {} : {start: today()})}).catch(() => {});
@@ -240,27 +252,48 @@ const Run = {
     else this.toSkill();
   },
   toSkill() {
-    const s = this.s, rot = Store.hsk.rot || 0, seq = ['L', 'R', 'W', 'S'];
-    s.sk = seq[rot % 4]; s.step = 'skgen';
-    Store.saveHsk({rot: rot + 1}).catch(() => {});
+    const s = this.s; s.step = 'skgen';
+    Store.saveHsk({rot: (Store.hsk.rot || 0) + 1}).catch(() => {});
     this.genSkill();
   },
-  localSkill(lv, sk, focus) {
+  localSkill(lv, sk, focus, n = 5) {
     const pool = Words.list(lv), known = [...Store.cards.values()].filter(c => c.k === 'w' && c.lv === lv).map(c => Words.get(Number(c.id.slice(1)))).filter(Boolean);
-    const ws = shuffle([...focus.map(x => pool.find(w => w.x === x)).filter(Boolean), ...shuffle(known)]).slice(0, 5);
+    const ws = shuffle([...focus.map(x => pool.find(w => w.x === x)).filter(Boolean), ...shuffle(known)]).slice(0, n);
     const mode = {L: 'hear', R: 'mean', W: 'recall', S: 'py'}[sk];
     return ws.map(w => wordItem(w, mode, pool));
   },
+  /* soạn cùng lúc bài cho mọi kỹ năng của chuỗi (mỗi kỹ năng n câu) */
   async genSkill() {
-    const s = this.s, lv = s.lv, sk = s.sk;
+    const s = this.s, lv = s.lv;
     const focus = s.k === 'lesson' ? this.wordsOf().map(w => w.x) : (Plan.redo()?.focus || []).filter(isZH).slice(0, 6);
     s.step = s.k === 'lesson' ? 'skgen' : 'gen'; UI.render(true);
-    let items = null;
-    if (AI.ok()) { try { items = await Gen.skill(lv, sk, focus); } catch (e) { s.gerr = AI.msg(e); } }
+    const sq = {}, loc = [];
+    await Promise.all(s.sks.map(async sk => {
+      let items = null;
+      if (AI.ok()) { try { items = await Gen.skill(lv, sk, focus, s.n); } catch (e) { s.gerr = AI.msg(e); } }
+      if (!items) { items = this.localSkill(lv, sk, focus, s.n); loc.push(sk); }
+      sq[sk] = items;
+    }));
     if (this.s !== s) return;
-    if (!items) { items = this.localSkill(lv, sk, focus); s.local = true; }
-    if (!items.length) { this.finish(); return; }
-    s.q = Q.make(items, 'test'); s.step = 'skill'; UI.render(true);
+    s.sks = s.sks.filter(sk => sq[sk]?.length);
+    if (!s.sks.length) { this.finish(); return; }
+    Object.assign(s, {sq, loc, local: loc.length === s.sks.length, si: 0, sk: s.sks[0], skr: {}, wrong: []});
+    s.q = Q.make(sq[s.sk], 'test'); s.step = 'skill'; UI.render(true);
+  },
+  /* xong 1 kỹ năng trong chuỗi → kỹ năng tiếp, hết thì chấm */
+  skillNext() {
+    const s = this.s, q = s.q;
+    s.skr[s.sk] = {r: Q.right(q), t: Q.total(q)}; s.wrong.push(...Q.wrongItems(q));
+    if (s.si < s.sks.length - 1) { s.si++; s.sk = s.sks[s.si]; s.q = Q.make(s.sq[s.sk], 'test'); UI.render(true); return; }
+    this.finish();
+  },
+  /* luyện thêm: truy xuất chủ động 10 từ học gần nhất — không đổi lịch ôn L1–L4 */
+  drill(t) {
+    const lv = t.lv || Plan.ph(), pool = Words.list(lv);
+    const recent = [...Store.cards.values()].filter(c => c.k === 'w').sort((a, b) => (b.ld || '').localeCompare(a.ld || '') || (b.ca || '').localeCompare(a.ca || '')).slice(0, 10);
+    const ws = recent.map(c => Words.get(Number(c.id.slice(1)))).filter(Boolean);
+    const modes = ['recall', 'hear', 'py', 'mean'];
+    this.s = {k: 'drill', lv, step: 'quiz', q: Q.make(spread(ws.map((w, i) => wordItem(w, modes[i % 4], Words.list(w.lv).length ? Words.list(w.lv) : pool))), 'master')};
   },
   async unit(t) {
     const lv = t.lv, W = Words.list(lv).slice(t.from, t.to), pool = Words.list(lv);
@@ -298,10 +331,16 @@ const Run = {
   stepDone() {
     const s = this.s; if (!s) return;
     if (s.k === 'lesson') {
-      if (s.step === 'quiz') { this.commitWords(); s.q = null; s.step = 'gram'; if (s.grams.length) this.loadGram(); else this.toSkill(); return; }
+      if (s.step === 'quiz') {
+        this.tally(s.q);
+        if (s.qk === 'batch' && s.bi < s.bounds.length - 1) { s.bi++; s.li = s.bounds[s.bi][0]; s.q = null; s.step = 'learn'; UI.render(true); setTimeout(() => Voice.say(Words.get(s.words[s.li])?.x, 'zh'), 200); return; }
+        if (s.qk === 'batch' && s.bounds.length > 1) { this.mixQuiz(); return; }
+        this.commitWords(); s.q = null; s.step = 'gram'; if (s.grams.length) this.loadGram(); else this.toSkill(); return;
+      }
       if (s.step === 'gram') { this.gramDone(); return; }
-      if (s.step === 'skill') { this.finish(); return; }
+      if (s.step === 'skill') { this.skillNext(); return; }
     }
+    if (s.k === 'skill' && s.step === 'skill') { this.skillNext(); return; }
     if (s.k === 'mock') {
       const i = s.secs.indexOf(s.part);
       if (i < s.secs.length - 1) { s.part = s.secs[i + 1]; UI.render(true); return; }
@@ -314,8 +353,8 @@ const Run = {
     const s = this.s; if (!s || s.step === 'res') return;
     const now = Date.now(), d = today(), r = Plan.redo();
     let sec = null;
-    const save = o => { if (sec === null) sec = this.secOf(s); return Store.saveSession({...o, sec}); };
-    const isRedo = !!(r && s.redo && s.k === r.k && (s.k !== 'skill' || s.sk === r.sk));
+    const save = o => { let v = 0; if (sec === null) { sec = this.secOf(s); v = sec; } return Store.saveSession({...o, sec: v}); };
+    const isRedo = !!(r && s.redo && s.k === r.k);
     let pct = 0, need = 0, pass = true, focus = [];
     const setRedo = async (k, extra) => {
       const tries = isRedo ? (r.tries || 1) + 1 : 1;
@@ -335,13 +374,19 @@ const Run = {
       }
     } else if (s.k === 'lesson' || s.k === 'skill') {
       if (s.k === 'lesson' && !s.committed && s.words.length) await this.commitWords();
-      if (s.q && s.step === 'skill') {
-        pct = Q.pct(s.q); need = PASS.skill; pass = pct >= need;
-        const wrong = Q.wrongItems(s.q);
+      if (s.skr && Object.keys(s.skr).length) {
+        /* đạt khi: tổng ≥ 80% và không kỹ năng nào dưới 60%; kỹ năng < 80% phải làm lại */
+        let R = 0, T = 0; const per = {};
+        for (const [k, x] of Object.entries(s.skr)) { R += x.r; T += x.t; per[k] = x.t ? Math.round(x.r / x.t * 100) : 0; }
+        pct = T ? Math.round(R / T * 100) : 0; need = PASS.skill;
+        pass = pct >= need && Object.values(per).every(v => v >= 60);
+        const weak = Object.keys(per).filter(k => per[k] < need);
+        const wrong = s.wrong || [];
         focus = wrong.map(it => it.w ? Words.get(it.w)?.x : (it.exp || it.vi || '')).filter(Boolean);
-        await save({kind: 'skill', lv: s.lv, sk: s.sk, pct, pass, redo: isRedo, local: !!s.local, ts: now, d});
-        this.errCards(wrong, s.lv, 3);
-        if (pass) await clearRedo(); else if (!s.extra) await setRedo('skill', {sk: s.sk});
+        for (const k of Object.keys(per)) await save({kind: 'skill', lv: s.lv, sk: k, pct: per[k], pass: per[k] >= need, n: s.skr[k].t, redo: isRedo, local: (s.loc || []).includes(k), ts: now, d});
+        this.errCards(wrong, s.lv, 4);
+        s.per = per; s.weak = weak;
+        if (pass) await clearRedo(); else if (!s.extra) await setRedo('skill', {sks: weak.length ? weak : Object.keys(per)});
       }
     } else if (s.k === 'unit') {
       pct = Q.pct(s.q); need = PASS.unit; pass = pct >= need;
@@ -367,13 +412,14 @@ const Run = {
       this.errCards(s.secs.flatMap(x => Q.wrongItems(s.qs[x])), s.lv, 5);
       if (pass) { await clearRedo(); } else await setRedo('mock', {});
       s.parts = parts; s.o = o;
-    } else if (s.k === 'consol') {
+    } else if (s.k === 'consol' || s.k === 'drill') {
       pct = Q.pct(s.q); pass = true;
-      await save({kind: 'consol', lv: s.lv, pct, ts: now, d});
+      await save({kind: s.k, lv: s.lv, pct, ts: now, d});
     }
     s.res = {pct, need, pass, focus: [...new Set(focus)], isRedo}; s.step = 'res';
     if (s.k === 'mock' && pass) await Plan.checkLevelUp();
     else if (s.k === 'consol') await Plan.checkLevelUp();
+    s.res.sks = s.weak || [];
     Cal.sync();
     UI.render(true);
   },
@@ -392,7 +438,7 @@ const Run = {
 };
 
 /* ---------------- màn hình bài đang làm ---------------- */
-const RUN_TITLE = s => s.k === 'pin' ? Plan.taskName({k: 'pin', i: s.i}) : s.k === 'skill' ? Plan.taskName(s) : Plan.taskName({k: s.k, lv: s.lv});
+const RUN_TITLE = s => s.k === 'pin' ? Plan.taskName({k: 'pin', i: s.i}) : ['skill', 'drill'].includes(s.k) ? Plan.taskName(s) : Plan.taskName({k: s.k, lv: s.lv});
 UI.views.hoc = {
   key() { const s = UI.state.run; return s ? s.k + s.step + (s.li ?? '') + (s.gi ?? '') + (s.part || '') : ''; },
   html() {
@@ -421,7 +467,7 @@ UI.views.hoc = {
       return `<div class="row">${tabs}<span class="sp"></span><span class="chip" id="mockTimer"></span></div>${qHtml(q)}`;
     }
     const intro = s.k === 'unit' ? `<p class="mute">Mỗi câu chỉ trả lời 1 lần. Cần ≥ ${PASS.unit}% để qua chặng; từ sai sẽ phải học lại ngay hôm nay.</p>`
-      : s.k === 'pintest' ? `<p class="mute">Cần ≥ ${PASS.pinTest}% để bắt đầu HSK1.</p>` : s.k === 'skill' ? `<p class="mute">Cần ≥ ${PASS.skill}%.${s.local ? ' (AI chưa sẵn sàng — dùng câu hỏi từ vựng thay thế)' : ''}</p>` : '';
+      : s.k === 'pintest' ? `<p class="mute">Cần ≥ ${PASS.pinTest}% để bắt đầu HSK1.</p>` : s.k === 'skill' ? skillHead(s) : s.k === 'drill' ? '<p class="mute">Truy xuất chủ động các từ vừa học (không đổi lịch ôn). Sai thì hỏi lại đến khi đúng.</p>' : '';
     return intro + qHtml(s.q);
   },
   after() {
@@ -437,24 +483,29 @@ UI.views.hoc = {
 };
 
 function lessonHtml(s) {
-  const steps = [['learn', 'Từ mới'], ['quiz', 'Kiểm tra từ'], ['gram', 'Ngữ pháp'], ['skill', 'Luyện kỹ năng']].filter(([k]) => (k !== 'gram' || s.grams.length) && ((k !== 'learn' && k !== 'quiz') || s.words.length));
-  const curStep = s.step === 'skgen' ? 'skill' : s.step;
+  /* thanh các bước nhỏ: Từ 1–4 → Kiểm tra → Từ 5–8 → Kiểm tra → Tổng hợp → Ngữ pháp → Nghe → Đọc → Viết → Nói */
+  const B = s.bounds || (s.words.length ? [[0, s.words.length]] : []), steps = [];
+  B.forEach(([a, b], i) => steps.push(['l' + i, `Từ ${a + 1}–${b}`], ['q' + i, 'Kiểm tra']));
+  if (B.length > 1) steps.push(['mix', 'Tổng hợp']);
+  if (s.grams.length) steps.push(['gram', `Ngữ pháp ×${s.grams.length}`]);
+  for (const k of s.sks || ['L']) steps.push(['sk' + k, SKILL[k].split(' ')[1]]);
+  const curStep = s.step === 'learn' ? 'l' + (s.bi || 0) : s.step === 'quiz' ? (s.qk === 'mix' ? 'mix' : 'q' + (s.bi || 0)) : s.step === 'gram' ? 'gram' : 'sk' + (s.step === 'skgen' ? (s.sks || ['L'])[0] : s.sk);
   const idx = steps.findIndex(([k]) => k === curStep);
   const bar = `<div class="lsteps">${steps.map(([k, n], i) => `<span class="${i < idx ? 'done' : i === idx ? 'on' : ''}">${i + 1}. ${n}</span>`).join('')}</div>`;
   if (s.step === 'learn') {
     const w = Words.get(s.words[s.li]), ex = s.ex[w.x];
     return bar + `<div class="card learn">
-      <div class="mute">Từ ${s.li + 1}/${s.words.length} · HSK${s.lv}</div>
+      <div class="mute">Từ ${s.li + 1}/${s.words.length} · nhóm ${(s.bi || 0) + 1}/${B.length} · HSK${s.lv}</div>
       <div class="big zh">${esc(w.x)}</div>
       <div class="pyl">${esc(w.p)} ${playBtn(w.x, 'zh', 'Nghe')}</div>
       <div>Hán Việt: <b>${esc(w.hv)}</b>${w.pos ? ` · <span class="mute">${esc(w.pos)}</span>` : ''}</div>
       <div class="mean">${esc(w.v)}</div>
       ${ex ? `<div class="exbox"><span class="zh">${esc(ex[0])}</span> ${playBtn(ex[0], 'zh', '')}<div class="mute">${esc(ex[1])}</div><div>${esc(ex[2])}</div></div>` : (AI.ok() ? '<p class="mute skel">AI đang viết câu ví dụ…</p>' : '')}
       <p class="mute">Đọc to theo 2–3 lần, nhìn chữ và nhớ âm Hán Việt để liên tưởng nghĩa.</p>
-      <div class="row end">${s.li ? '<button class="btn ghost" data-act="learnPrev">‹ Trước</button>' : ''}<button class="btn" data-act="learnNext">${s.li < s.words.length - 1 ? 'Từ tiếp ›' : 'Bắt đầu kiểm tra ›'}</button></div>
+      <div class="row end">${s.li > (B[s.bi || 0]?.[0] || 0) ? '<button class="btn ghost" data-act="learnPrev">‹ Trước</button>' : ''}<button class="btn" data-act="learnNext">${s.li < (B[s.bi || 0]?.[1] || s.words.length) - 1 ? 'Từ tiếp ›' : `Kiểm tra nhóm ${(s.bi || 0) + 1} ›`}</button></div>
     </div>`;
   }
-  if (s.step === 'quiz') return bar + `<p class="mute">Mỗi từ hỏi 2–3 kiểu (nghe, nghĩa, thanh điệu). Sai thì hỏi lại đến khi đúng — đây là cổng "không đạt không cho qua".</p>` + qHtml(s.q);
+  if (s.step === 'quiz') return bar + `<p class="mute">${s.qk === 'mix' ? 'Vòng tổng hợp: mỗi từ 1 câu, trộn các nhóm, kiểu hỏi khác — nhớ lại sau vài phút giúp nhớ lâu hơn.' : `Kiểm tra nhóm ${(s.bi || 0) + 1}: mỗi từ 2 câu (nghĩa, thanh điệu/nghe).`} Sai thì hỏi lại đến khi đúng — cổng "không đạt không cho qua".</p>` + qHtml(s.q);
   if (s.step === 'gram') {
     const no = s.grams[s.gi], g = Words.gram(s.lv).find(x => x.no === no), p = Gram.get(s.lv, no);
     const head = `<div class="mute">Điểm ngữ pháp ${s.gi + 1}/${s.grams.length} · ${esc(g.cat)}</div><h3 class="zh">${esc(g.x)}</h3>`;
@@ -466,11 +517,19 @@ function lessonHtml(s) {
       <h4>Ví dụ</h4>${exs.map(e => `<div class="exbox"><span class="zh">${esc(e.zh)}</span> ${playBtn(e.zh, 'zh', '')}${e.py ? `<div class="mute">${esc(e.py)}</div>` : ''}${e.vi ? `<div>${esc(e.vi)}</div>` : ''}</div>`).join('')}
       <div class="row end">${!p && AI.ok() ? '<button class="btn ghost" data-act="gramRetry">Thử lại AI</button>' : ''}<button class="btn" data-act="gramQuiz">Luyện ›</button></div></div>`;
   }
-  if (s.step === 'skgen') return bar + `<div class="card"><p class="skel">AI đang soạn bài luyện ${esc(SKILL[s.sk])} chỉ dùng các từ bạn đã học…</p></div>`;
-  if (s.step === 'skill') return bar + `<p class="mute">Luyện ${esc(SKILL[s.sk])} · mỗi câu 1 lần · cần ≥ ${PASS.skill}%. Chưa đạt thì phải làm lại (làm ngay được) trước khi sang bài mới.${s.local ? ' (AI chưa sẵn sàng — dùng câu hỏi từ vựng thay thế)' : ''}</p>` + qHtml(s.q);
+  if (s.step === 'skgen') return bar + `<div class="card"><p class="skel">AI đang soạn ${s.sks.length} bài nhỏ (${esc(s.sks.map(k => SKILL[k].split(' ')[1]).join(', '))}, mỗi bài ${s.n} câu) chỉ dùng các từ bạn đã học…</p></div>`;
+  if (s.step === 'skill') return bar + skillHead(s) + qHtml(s.q);
   return bar;
 }
 
+function skillHead(s) {
+  const loc = (s.loc || []).includes(s.sk);
+  return `<p class="mute">${s.sks.length > 1 ? `Kỹ năng ${s.si + 1}/${s.sks.length}: ` : ''}<b>${esc(SKILL[s.sk])}</b> · ${s.q ? Q.total(s.q) : s.n} câu, mỗi câu 1 lần. Cần tổng ≥ ${PASS.skill}% và không kỹ năng nào dưới 60%; kỹ năng chưa đạt phải làm lại (làm ngay được).${loc ? ' (AI chưa sẵn sàng — dùng câu hỏi từ vựng thay thế)' : ''}</p>`;
+}
+function skillRows(s) {
+  if (!s.per) return '';
+  return `<div class="hbars" style="margin:6px 0 10px">${Object.entries(s.per).map(([k, v]) => `<div class="hb"><span>${esc(SKILL[k])}</span><div class="tr"><i style="width:${v}%;background:${v >= PASS.skill ? 'var(--ok)' : 'var(--bad)'}"></i><span class="tgt" style="left:${PASS.skill}%"></span></div><span>${s.skr[k].r}/${s.skr[k].t}</span></div>`).join('')}</div>`;
+}
 function resHtml(s) {
   const r = s.res || {};
   const verdict = r.pass ? '<span class="verdict pass">ĐẠT</span>' : '<span class="verdict fail">CHƯA ĐẠT</span>';
@@ -479,12 +538,13 @@ function resHtml(s) {
     lines.push(`<p>✓ ${s.words.length} từ mới đã vào lịch ôn L1 (ôn lại sau 3 ngày, ${fmtD(SRS.gap(1, today()))}). Đúng ngay lần đầu: ${s.acc ?? 100}%.</p>`);
     if (s.missed?.length) lines.push(`<p class="mute">Từ phải hỏi lại nhiều: <span class="zh">${esc(s.missed.map(no => Words.get(no)?.x).join('、'))}</span> — ôn thêm hôm nay.</p>`);
     if (s.grams.length) lines.push(`<p>✓ ${s.grams.length} điểm ngữ pháp đã vào lịch ôn.</p>`);
-    if (s.q && s.sk) lines.push(`<p>Luyện ${esc(SKILL[s.sk])}: <b>${r.pct}%</b> (cần ${PASS.skill}%).</p>`);
+    if (s.per) lines.push(`<p>Luyện ${Object.keys(s.per).length} kỹ năng: <b>${r.pct}%</b> (cần ${PASS.skill}%, mỗi kỹ năng ≥ 60%).</p>${skillRows(s)}`);
   }
   if (s.k === 'mock') lines.push(`<div class="checks">${s.secs.map(x => `<div class="vchip ${s.parts[x] >= PASS.mockPart ? 'ok' : 'bad'}">${esc(SKILL[x])}: <b>${s.parts[x]}%</b></div>`).join('')}</div><p>Tổng: <b>${r.pct}%</b> (cần ${PASS.mock}% và mỗi phần ≥ ${PASS.mockPart}%)${s.o ? ' · <span class="warn">quá giờ</span>' : ''}</p>`);
-  if (['unit', 'pin', 'pintest', 'skill', 'consol'].includes(s.k)) lines.push(`<p>Kết quả: <b>${r.pct}%</b>${r.need ? ` (cần ${r.need}%)` : ''}</p>`);
+  if (['unit', 'pin', 'pintest', 'skill', 'consol', 'drill'].includes(s.k)) lines.push(`<p>Kết quả: <b>${r.pct}%</b>${r.need ? ` (cần ${r.need}%)` : ''}</p>`);
+  if (s.k === 'skill') lines.push(skillRows(s));
   const dir = directionFor(s, r);
-  const show = s.k === 'consol' || (s.k === 'lesson' && !s.q);
+  const show = s.k === 'consol' || s.k === 'drill' || (s.k === 'lesson' && !s.per);
   return `<div class="card">${show ? '' : verdict}${lines.join('')}${dir ? `<div class="dir"><h4>Phương hướng</h4>${dir}</div>` : ''}
     <div class="row end">${s.k === 'pin' && !r.pass ? '<button class="btn ghost" data-act="pinAgain">Làm lại ngay (câu mới)</button>' : ''}${nextBtn(s, r)}<a href="#hom-nay" class="btn ghost">Về Hôm nay</a></div>${minsLine()}</div>
     ${reviewWrong(s)}`;
@@ -514,16 +574,15 @@ function directionFor(s, r) {
   const tips = [];
   if (s.k === 'pin' || s.k === 'pintest') tips.push('Nghe lại phần mẫu, đọc to theo từng âm. Để ý cặp âm trong nhãn của từng câu sai.', zh.length ? `Các từ sai: <span class="zh">${esc(zh.join('、'))}</span>` : '');
   if (s.k === 'unit') tips.push(`Các từ sai (đã chuyển sang "ôn lại", phải ôn hôm nay): <span class="zh">${esc(zh.join('、'))}</span>.`, 'Ôn ngay các thẻ trượt ở trang Ôn thẻ, rồi làm lại bài kiểm tra chặng (câu hỏi mới) — làm lại bao nhiêu lần trong ngày cũng được, đến khi đạt mới học từ mới.');
-  if (s.k === 'skill' || s.k === 'lesson') tips.push(`Xem lại các câu sai bên dưới, rồi làm lại bài luyện ${esc(SKILL[s.sk] || '')} (câu hỏi mới) — ngay bây giờ hoặc lúc khác trong ngày, không giới hạn số lần. Đạt mới mở bài mới.`, other.length ? '<ul>' + other.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '', zh.length ? `Từ cần ôn: <span class="zh">${esc(zh.join('、'))}</span>` : '');
+  if (s.k === 'skill' || s.k === 'lesson') tips.push(`Xem lại các câu sai bên dưới, rồi làm lại phần ${esc((r.sks?.length ? r.sks : s.sks || []).map(k => SKILL[k].split(' ')[1]).join(', '))} (câu hỏi mới, mỗi kỹ năng 4 câu) — ngay bây giờ hoặc lúc khác trong ngày, không giới hạn số lần. Đạt mới mở bài mới.`, other.length ? '<ul>' + other.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '', zh.length ? `Từ cần ôn: <span class="zh">${esc(zh.join('、'))}</span>` : '');
   if (s.k === 'mock') tips.push('Thi thử lại được ngay (đề mới). Nên xem lại câu sai và luyện thêm phần yếu ở trang Lộ trình trước khi thi lại.', '<ul>' + other.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>');
   const rd = Plan.redo();
   if (rd?.tries >= 3) tips.push(`<b>Đã trượt ${rd.tries} lần liên tiếp.</b> Đừng làm lại liên tục để "đoán" đáp án: nghỉ 10–15 phút, xem lại câu sai, ôn thẻ của cấp này rồi mới làm lại. Nếu vẫn trượt, giảm số từ mới mỗi bài trong Cài đặt (ví dụ 5 từ).`);
   return tips.filter(Boolean).map(t => t.startsWith('<') ? t : `<p>${t}</p>`).join('');
 }
 function reviewWrong(s) {
-  const qs = s.k === 'mock' ? (s.secs || []).map(x => s.qs[x]) : [s.q];
-  const wrong = qs.filter(Boolean).flatMap(q => Q.wrongItems(q));
-  if (!wrong.length || ['lesson', 'consol'].includes(s.k) && !s.q) return '';
+  const wrong = s.k === 'mock' ? (s.secs || []).flatMap(x => Q.wrongItems(s.qs[x])) : s.wrong ? s.wrong : s.q ? Q.wrongItems(s.q) : [];
+  if (!wrong.length || ['lesson', 'consol', 'drill'].includes(s.k) && !s.wrong) return '';
   return `<details class="card flat"><summary><b>Xem lại ${wrong.length} câu sai</b></summary>${wrong.slice(0, 20).map(it => {
     const right = it.t === 'order' ? it.ans[0] : it.t === 'open' ? it.model : it.opts?.[it.ans];
     const src = it.text || it.lines?.map(l => l.t).join(' / ') || (it.w ? Words.get(it.w)?.x : '') || '';
@@ -533,7 +592,13 @@ function reviewWrong(s) {
 
 ACT.runStart = () => { const t = Plan.task(), why = Plan.block(t); if (why) { toast(why, 5200); return; } Run.start(t); };
 ACT.runResume = () => { location.hash = '#hoc'; };
-ACT.runExtra = b => { const lv = Plan.ph(); if (lv < 1 || lv > 5) return; if (Plan.redo()) { toast('Làm xong bài bắt buộc trước.'); return; } Run.start({k: 'skill', lv, sk: b.dataset.sk, extra: true}); };
+ACT.runExtra = b => {
+  const lv = Plan.ph(); if (lv < 1 || lv > 5) return;
+  if (Plan.redo()) { toast('Làm xong bài bắt buộc trước.'); return; }
+  const sk = b.dataset.sk;
+  Run.start(sk === 'all' ? {k: 'skill', lv, sks: ['L', 'R', 'W', 'S'], n: 3, extra: true} : {k: 'skill', lv, sks: [sk], n: 5, extra: true});
+};
+ACT.runDrill = () => { const lv = Plan.ph(); if (lv < 1 || lv > 5) return; if ([...Store.cards.values()].filter(c => c.k === 'w').length < 4) { toast('Học ít nhất 4 từ trước.'); return; } Run.start({k: 'drill', lv}); };
 ACT.runQuit = async () => {
   const s = UI.state.run; if (!s) return;
   const msg = s.k === 'mock' ? 'Dừng thi thử? Bài sẽ được chấm với các câu đã làm (câu chưa làm tính sai).' : s.k === 'lesson' && s.committed ? 'Dừng bài? Từ mới đã lưu vào lịch ôn; phần còn lại bỏ qua.' : 'Dừng bài? Phần đang làm chưa được lưu.';
@@ -547,7 +612,13 @@ ACT.runQuit = async () => {
 ACT.pinGo = () => { const s = UI.state.run; s.q = Q.make(Pin.items(PIN[s.i].drill)); s.step = 'quiz'; UI.render(true); };
 ACT.pinAgain = () => { const s = UI.state.run; Run.start({k: 'pin', i: s.i}); };
 ACT.learnNext = () => Run.learnNext();
-ACT.learnPrev = () => { const s = UI.state.run; if (s.li) { s.li--; UI.render(true); } };
+ACT.learnPrev = () => { const s = UI.state.run, a = s.bounds?.[s.bi || 0]?.[0] || 0; if (s.li > a) { s.li--; UI.render(true); } };
 ACT.gramQuiz = () => Run.gramQuiz();
 ACT.gramRetry = () => { const s = UI.state.run; s.gerr = ''; Run.loadGram(); };
 ACT.runRetryGen = () => { const s = UI.state.run; if (s.k === 'mock') { s.step = 'gen'; Run.genMock(); } else Run.genSkill(); };
+/* trộn câu hỏi, tránh 2 câu cùng một từ đứng liền nhau */
+function spread(items) {
+  const order = shuffle(items);
+  for (let k = 1; k < order.length; k++) if (order[k].w && order[k].w === order[k - 1].w) { const j = order.findIndex((x, m) => m > k && x.w !== order[k].w); if (j > 0) [order[k], order[j]] = [order[j], order[k]]; }
+  return order;
+}

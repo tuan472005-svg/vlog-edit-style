@@ -23,10 +23,10 @@ const Plan = {
 
   taskName(t) {
     if (!t) return '';
-    const sk = t.sk ? SKILL[t.sk].split(' ')[1] : '';
+    const sk = (t.sks?.length ? t.sks : t.sk ? [t.sk] : []).map(k => SKILL[k]?.split(' ')[1]).filter(Boolean).join(' + ');
     return {pin: `Phát âm · Bài ${(t.i ?? 0) + 1}/${PIN.length}: ${PIN[t.i ?? 0]?.t || ''}`, pintest: 'Kiểm tra phát âm', lesson: `HSK${t.lv} · Bài học mới`,
       unit: `HSK${t.lv} · Kiểm tra chặng ${(this.L(t.lv).u || 0) + 1}`, mock: `Thi thử HSK${t.lv}`, skill: `HSK${t.lv} · Luyện ${sk}`,
-      consol: `HSK${t.lv} · Củng cố trước khi lên cấp`, done: 'Đã hoàn thành lộ trình', loading: 'Đang tải dữ liệu'}[t.k] || t.k;
+      consol: `HSK${t.lv} · Củng cố trước khi lên cấp`, drill: 'Ôn chủ động từ vừa học', done: 'Đã hoàn thành lộ trình', loading: 'Đang tải dữ liệu'}[t.k] || t.k;
   },
   redoInfo() {
     const r = this.redo(); if (!r) return null;
@@ -62,7 +62,7 @@ const Plan = {
   },
   minutes(t) {
     if (!t) return 0;
-    return {pin: 15, pintest: 10, lesson: Math.round(this.N() * 1.1 + 8), unit: 12, mock: t.lv >= 3 ? 35 : 22, skill: 6, consol: 10}[t.k] || 10;
+    return {pin: 15, pintest: 10, lesson: Math.round(this.N() * 1.3 + 12), unit: 12, mock: t.lv >= 3 ? 35 : 22, skill: 2 + 2 * ((t.sks || [t.sk]).length || 1), consol: 10, drill: 4}[t.k] || 10;
   },
   /* cổng lên cấp: 2 lần thi thử đạt (2 ngày khác nhau) + ≥ 90% từ của cấp đã qua ít nhất 1 lần ôn */
   gate(lv) {
