@@ -150,6 +150,7 @@ const Run = {
     else if (k === 'mock') { this.s = {k, lv: t.lv, step: 'gen', redo: !!t.redo}; this.genMock(); }
     else if (k === 'skill') { this.s = {k, lv: t.lv, sk: t.sk, step: 'gen', redo: !!t.redo, extra: !!t.extra}; this.genSkill(); }
     else if (k === 'consol') this.consol(t);
+    if (this.s) this.s.st0 = Date.now();
     location.hash = '#hoc'; UI.render(true);
   },
 
@@ -165,6 +166,8 @@ const Run = {
     }
     if (!words.length) this.loadGram();
   },
+  /* số giây đã làm kể từ lần đếm trước (để cộng vào thời gian học trong ngày) */
+  secOf(s) { const now = Date.now(), v = Math.round((now - (s.st0 || now)) / 1000); s.st0 = now; return clamp(v, 0, 3600); },
   wordsOf() { return (this.s.words || []).map(no => Words.get(no)).filter(Boolean); },
   learnNext() {
     const s = this.s;
@@ -190,7 +193,7 @@ const Run = {
     if (Store.settings.handOn && lv >= 2) this.addHand(lv);
     const ut = st.ut || 0;
     await Store.saveHsk({lv: {[lv]: {ptr: Math.max(st.ptr || 0, s.to), les: (st.les || 0) + 1, ut: ut + 1, ...(ut === 0 ? {us: s.from} : {})}}, day: {d: today(), n: Plan.dayLes() + 1}, ...(Store.hsk.start ? {} : {start: today()})}).catch(() => {});
-    Store.saveSession({kind: 'lesson', lv, n: ws.length, g: s.grams.length, acc: s.acc, ts: Date.now(), d: today()});
+    Store.saveSession({kind: 'lesson', lv, n: ws.length, g: s.grams.length, acc: s.acc, sec: this.secOf(s), ts: Date.now(), d: today()});
   },
   addHand(lv) {
     const have = new Set([...Store.cards.values()].filter(c => c.k === 'h').map(c => c.x));
@@ -230,7 +233,7 @@ const Run = {
     if (!s.words.length && !s.committed) {
       s.committed = true;
       Store.saveHsk({lv: {[lv]: {les: (st.les || 0) + 1}}, day: {d: today(), n: Plan.dayLes() + 1}}).catch(() => {});
-      Store.saveSession({kind: 'lesson', lv, n: 0, g: s.grams.length, acc: 100, ts: Date.now(), d: today()});
+      Store.saveSession({kind: 'lesson', lv, n: 0, g: s.grams.length, acc: 100, sec: this.secOf(s), ts: Date.now(), d: today()});
     }
     s.q = null;
     if (s.gi < s.grams.length - 1) { s.gi++; this.loadGram(); }
@@ -310,6 +313,8 @@ const Run = {
   async finish() {
     const s = this.s; if (!s || s.step === 'res') return;
     const now = Date.now(), d = today(), r = Plan.redo();
+    let sec = null;
+    const save = o => { if (sec === null) sec = this.secOf(s); return Store.saveSession({...o, sec}); };
     const isRedo = !!(r && s.redo && s.k === r.k && (s.k !== 'skill' || s.sk === r.sk));
     let pct = 0, need = 0, pass = true, focus = [];
     const setRedo = async (k, extra) => {
@@ -322,7 +327,7 @@ const Run = {
     if (s.k === 'pin' || s.k === 'pintest') {
       pct = Q.pct(s.q); need = s.k === 'pin' ? PASS.pin : PASS.pinTest; pass = pct >= need;
       focus = Q.wrongItems(s.q).map(it => Words.get(it.w)?.x).filter(Boolean);
-      await Store.saveSession({kind: s.k, i: s.i ?? -1, pct, pass, ts: now, d});
+      await save({kind: s.k, i: s.i ?? -1, pct, pass, ts: now, d});
       if (s.k === 'pin' && pass) await Store.saveHsk({pin: {n: Math.max(Store.hsk.pin?.n || 0, s.i + 1)}}).catch(() => {});
       if (s.k === 'pintest') {
         if (pass) { await Store.saveHsk({ph: Math.max(1, Plan.ph()), redo: null, stuck: null, start: Store.hsk.start || d}).catch(() => {}); Words.load(1).catch(() => {}); }
@@ -334,7 +339,7 @@ const Run = {
         pct = Q.pct(s.q); need = PASS.skill; pass = pct >= need;
         const wrong = Q.wrongItems(s.q);
         focus = wrong.map(it => it.w ? Words.get(it.w)?.x : (it.exp || it.vi || '')).filter(Boolean);
-        await Store.saveSession({kind: 'skill', lv: s.lv, sk: s.sk, pct, pass, redo: isRedo, local: !!s.local, ts: now, d});
+        await save({kind: 'skill', lv: s.lv, sk: s.sk, pct, pass, redo: isRedo, local: !!s.local, ts: now, d});
         this.errCards(wrong, s.lv, 3);
         if (pass) await clearRedo(); else if (!s.extra) await setRedo('skill', {sk: s.sk});
       }
@@ -345,7 +350,7 @@ const Run = {
       for (const no of miss) { const c = Store.get('w' + no); if (c && !c.rd) Store.patch(c.id, SRS.fail(c)); }
       for (const it of Q.wrongItems(s.q)) if (it.g) { const c = Store.get(it.g); if (c && !c.rd) Store.patch(c.id, SRS.fail(c)); }
       const st = Plan.L(s.lv);
-      await Store.saveSession({kind: 'unit', lv: s.lv, u: (st.u || 0) + 1, pct, pass, miss, redo: isRedo, ts: now, d});
+      await save({kind: 'unit', lv: s.lv, u: (st.u || 0) + 1, pct, pass, miss, redo: isRedo, ts: now, d});
       if (pass) { await Store.saveHsk({lv: {[s.lv]: {u: (st.u || 0) + 1, ut: 0, us: s.to}}, day: {d, n: Plan.dayLes() + 1}, ...(isRedo ? {redo: null, stuck: null} : {})}).catch(() => {}); }
       else await setRedo('unit', {from: s.from, to: s.to});
     } else if (s.k === 'mock') {
@@ -356,7 +361,7 @@ const Run = {
       pass = pct >= need && !weakPart.length;
       const o = now - s.t0 > s.lim;
       focus = [...weakPart.map(x => `Phần ${SKILL[x]} ${parts[x]}% (< ${PASS.mockPart}%)`), ...s.secs.flatMap(x => Q.wrongItems(s.qs[x]).map(it => it.exp)).filter(Boolean).slice(0, 4)];
-      await Store.saveSession({kind: 'mock', lv: s.lv, parts, pct, pass, o, redo: isRedo, ts: now, d});
+      await save({kind: 'mock', lv: s.lv, parts, pct, pass, o, redo: isRedo, ts: now, d});
       const st = Plan.L(s.lv);
       await Store.saveHsk({lv: {[s.lv]: {mk: [...(st.mk || []), {d, pct, pass}].slice(-6)}}}).catch(() => {});
       this.errCards(s.secs.flatMap(x => Q.wrongItems(s.qs[x])), s.lv, 5);
@@ -364,7 +369,7 @@ const Run = {
       s.parts = parts; s.o = o;
     } else if (s.k === 'consol') {
       pct = Q.pct(s.q); pass = true;
-      await Store.saveSession({kind: 'consol', lv: s.lv, pct, ts: now, d});
+      await save({kind: 'consol', lv: s.lv, pct, ts: now, d});
     }
     s.res = {pct, need, pass, focus: [...new Set(focus)], isRedo}; s.step = 'res';
     if (s.k === 'mock' && pass) await Plan.checkLevelUp();
@@ -462,7 +467,7 @@ function lessonHtml(s) {
       <div class="row end">${!p && AI.ok() ? '<button class="btn ghost" data-act="gramRetry">Thử lại AI</button>' : ''}<button class="btn" data-act="gramQuiz">Luyện ›</button></div></div>`;
   }
   if (s.step === 'skgen') return bar + `<div class="card"><p class="skel">AI đang soạn bài luyện ${esc(SKILL[s.sk])} chỉ dùng các từ bạn đã học…</p></div>`;
-  if (s.step === 'skill') return bar + `<p class="mute">Luyện ${esc(SKILL[s.sk])} · mỗi câu 1 lần · cần ≥ ${PASS.skill}%. Chưa đạt thì buổi sau bắt buộc làm lại.${s.local ? ' (AI chưa sẵn sàng — dùng câu hỏi từ vựng thay thế)' : ''}</p>` + qHtml(s.q);
+  if (s.step === 'skill') return bar + `<p class="mute">Luyện ${esc(SKILL[s.sk])} · mỗi câu 1 lần · cần ≥ ${PASS.skill}%. Chưa đạt thì phải làm lại (làm ngay được) trước khi sang bài mới.${s.local ? ' (AI chưa sẵn sàng — dùng câu hỏi từ vựng thay thế)' : ''}</p>` + qHtml(s.q);
   return bar;
 }
 
@@ -481,8 +486,22 @@ function resHtml(s) {
   const dir = directionFor(s, r);
   const show = s.k === 'consol' || (s.k === 'lesson' && !s.q);
   return `<div class="card">${show ? '' : verdict}${lines.join('')}${dir ? `<div class="dir"><h4>Phương hướng</h4>${dir}</div>` : ''}
-    <div class="row end">${s.k === 'pin' && !r.pass ? '<button class="btn ghost" data-act="pinAgain">Làm lại ngay (câu mới)</button>' : ''}<a href="#hom-nay" class="btn">Về Hôm nay</a></div></div>
+    <div class="row end">${s.k === 'pin' && !r.pass ? '<button class="btn ghost" data-act="pinAgain">Làm lại ngay (câu mới)</button>' : ''}${nextBtn(s, r)}<a href="#hom-nay" class="btn ghost">Về Hôm nay</a></div>${minsLine()}</div>
     ${reviewWrong(s)}`;
+}
+/* nút đi tiếp ngay sau khi xong bài: làm lại (chưa đạt) hoặc bài kế tiếp (đã đạt) */
+function nextBtn(s, r) {
+  if (s.k === 'pin' && !r.pass) return '';
+  const t = Plan.task(); if (!t || ['done', 'loading'].includes(t.k)) return '';
+  const due = Plan.dueN();
+  if (t.redo && due) return `<button class="btn" data-act="go" data-to="on-tap">Ôn ${due} thẻ trượt rồi làm lại</button>`;
+  if (t.redo) return '<button class="btn" data-act="runStart">Làm lại ngay (câu hỏi mới)</button>';
+  if (Plan.block(t)) return '';
+  return `<button class="btn" data-act="runStart">Học tiếp: ${esc(Plan.taskName(t))} ›</button>`;
+}
+function minsLine() {
+  const m = Plan.minsToday(), min = Plan.dayMin();
+  return `<p class="mute" style="margin-top:8px">Hôm nay đã học ${m}/${min} phút${m >= min ? ' — ✓ đạt mức tối thiểu, học thêm thoải mái.' : '.'}</p>`;
 }
 function directionFor(s, r) {
   const f = r.focus || [], zh = f.filter(isZH), other = f.filter(x => !isZH(x));
@@ -494,11 +513,11 @@ function directionFor(s, r) {
   }
   const tips = [];
   if (s.k === 'pin' || s.k === 'pintest') tips.push('Nghe lại phần mẫu, đọc to theo từng âm. Để ý cặp âm trong nhãn của từng câu sai.', zh.length ? `Các từ sai: <span class="zh">${esc(zh.join('、'))}</span>` : '');
-  if (s.k === 'unit') tips.push(`Các từ sai (đã chuyển sang "ôn lại", phải ôn hôm nay): <span class="zh">${esc(zh.join('、'))}</span>.`, 'Hôm nay: ôn hết thẻ đến hạn. Ngày mai: làm lại bài kiểm tra chặng (câu hỏi mới) trước khi học từ mới.');
-  if (s.k === 'skill' || s.k === 'lesson') tips.push(`Buổi sau bắt buộc làm lại bài luyện ${esc(SKILL[s.sk] || '')} với câu hỏi mới.`, other.length ? '<ul>' + other.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '', zh.length ? `Từ cần ôn: <span class="zh">${esc(zh.join('、'))}</span>` : '');
-  if (s.k === 'mock') tips.push('Ngày mai thi thử lại (đề mới). Trước đó: ôn thẻ, luyện thêm phần yếu ở trang Lộ trình.', '<ul>' + other.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>');
+  if (s.k === 'unit') tips.push(`Các từ sai (đã chuyển sang "ôn lại", phải ôn hôm nay): <span class="zh">${esc(zh.join('、'))}</span>.`, 'Ôn ngay các thẻ trượt ở trang Ôn thẻ, rồi làm lại bài kiểm tra chặng (câu hỏi mới) — làm lại bao nhiêu lần trong ngày cũng được, đến khi đạt mới học từ mới.');
+  if (s.k === 'skill' || s.k === 'lesson') tips.push(`Xem lại các câu sai bên dưới, rồi làm lại bài luyện ${esc(SKILL[s.sk] || '')} (câu hỏi mới) — ngay bây giờ hoặc lúc khác trong ngày, không giới hạn số lần. Đạt mới mở bài mới.`, other.length ? '<ul>' + other.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '', zh.length ? `Từ cần ôn: <span class="zh">${esc(zh.join('、'))}</span>` : '');
+  if (s.k === 'mock') tips.push('Thi thử lại được ngay (đề mới). Nên xem lại câu sai và luyện thêm phần yếu ở trang Lộ trình trước khi thi lại.', '<ul>' + other.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>');
   const rd = Plan.redo();
-  if (rd?.tries >= 3) tips.push(`<b>Đã trượt ${rd.tries} lần liên tiếp.</b> Giảm số từ mới mỗi ngày trong Cài đặt (ví dụ 5 từ), ôn lại thẻ của cấp này 2–3 ngày, rồi mới làm lại.`);
+  if (rd?.tries >= 3) tips.push(`<b>Đã trượt ${rd.tries} lần liên tiếp.</b> Đừng làm lại liên tục để "đoán" đáp án: nghỉ 10–15 phút, xem lại câu sai, ôn thẻ của cấp này rồi mới làm lại. Nếu vẫn trượt, giảm số từ mới mỗi bài trong Cài đặt (ví dụ 5 từ).`);
   return tips.filter(Boolean).map(t => t.startsWith('<') ? t : `<p>${t}</p>`).join('');
 }
 function reviewWrong(s) {
@@ -521,6 +540,7 @@ ACT.runQuit = async () => {
   if (!(await UI.confirm(msg, 'Dừng'))) return;
   Voice.stop(); Mic.stop();
   if (s.k === 'mock' && s.step === 'mock') { Run.finish(); return; }
+  { const sec = Run.secOf(s); if (sec >= 30) Store.saveSession({kind: 'time', sec, ts: Date.now(), d: today()}); }
   if (s.k === 'lesson' && s.committed) { UI.state.run = null; location.hash = '#hom-nay'; return; }
   UI.state.run = null; location.hash = '#hom-nay';
 };

@@ -11,6 +11,9 @@ const Plan = {
   target() { return clamp(Number(Store.settings.hskTarget) || 5, 1, 5); },
   N() { return clamp(Number(Store.settings.newPerDay) || 8, 3, 20); },
   maxLes() { return clamp(Number(Store.settings.maxLes) || 2, 1, 4); },
+  dayMin() { return clamp(Number(Store.settings.dayMin) || 20, 10, 120); },
+  /* số phút đã học hôm nay (cộng thời gian của các bài và buổi ôn) */
+  minsToday() { const t = today(); return Math.round(Sessions.list.filter(s => s.d === t).reduce((a, s) => a + (Number(s.sec) || 0), 0) / 60); },
   dayLes() { const d = this.H.day; return d && d.d === today() ? (d.n || 0) : 0; },
   redo() { const r = this.H.redo; return r && r.k ? r : null; },
   unitSize: 5,
@@ -27,14 +30,14 @@ const Plan = {
   },
   redoInfo() {
     const r = this.redo(); if (!r) return null;
-    const d = r.d && addDays(r.d, 1) > today() ? addDays(r.d, 1) : today();
+    const d = today();
     return {d, n: this.taskName(r), v: r.v + '%', T: r.need + '%', focus: r.focus || []};
   },
 
   /* bài chính của hôm nay */
   task() {
     const r = this.redo();
-    if (r) return {...r, redo: true, wait: r.d === today()};
+    if (r) return {...r, redo: true};
     const ph = this.ph();
     if (ph === 0) { const n = this.H.pin?.n || 0; return n < PIN.length ? {k: 'pin', i: n} : {k: 'pintest'}; }
     if (ph > this.target()) return {k: 'done'};
@@ -50,12 +53,11 @@ const Plan = {
   block(t) {
     if (!t || ['done', 'loading'].includes(t.k)) return t?.k === 'loading' ? 'Đang tải danh sách từ…' : '';
     if (!Store.loaded) return 'Đang tải dữ liệu…';
-    if (t.wait) return `Hôm nay đã làm bài này nhưng chưa đạt. Buổi sau (từ ${fmtD(addDays(t.d, 1))}) bắt buộc làm lại trước khi học tiếp. Hôm nay hãy ôn kỹ các thẻ bên dưới.`;
     const due = this.dueN();
     if (due) return `Ôn hết ${due} thẻ đến hạn trước (bắt buộc), rồi mới làm bài.`;
     if (t.k === 'consol') return '';
-    if (t.k === 'mock' && (this.L(t.lv).mk || []).some(m => m.d === today())) return 'Mỗi ngày chỉ thi thử 1 lần. Hẹn ngày mai.';
-    if (['lesson', 'unit'].includes(t.k) && this.dayLes() >= this.maxLes()) return `Hôm nay đã học đủ ${this.maxLes()} bài. Học dồn sẽ quên nhanh; ôn thẻ rồi hẹn ngày mai.`;
+    /* thi thử trượt thì làm lại ngay được; chỉ lần ĐẠT thứ 2 phải ở ngày khác (đo trí nhớ lâu, không phải nhớ đề) */
+    if (t.k === 'mock' && (this.L(t.lv).mk || []).some(m => m.d === today() && m.pass)) return 'Hôm nay đã ĐẠT thi thử. Lần đạt thứ 2 phải ở một ngày khác để chắc là nhớ lâu — hôm nay hãy ôn thẻ hoặc luyện thêm kỹ năng ở trang Lộ trình.';
     return '';
   },
   minutes(t) {

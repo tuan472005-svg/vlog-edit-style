@@ -68,8 +68,9 @@ Lộ trình:
 
 Cổng chặn:
 - Còn thẻ đến hạn thì chưa được học bài mới.
-- Bài chưa đạt thì buổi sau bắt buộc làm lại (câu hỏi mới). Bài mới bị khoá cho đến khi đạt.
-- Mỗi ngày tối đa 2 bài mới và 1 lần thi thử.
+- Bài chưa đạt thì phải làm lại (câu hỏi mới), làm ngay trong ngày được và không giới hạn số lần. Bài mới bị khoá cho đến khi đạt.
+- Mỗi ngày học tối thiểu 20 phút (chỉnh trong Cài đặt), học thêm không giới hạn. App cộng thời gian của các bài và buổi ôn trong ngày.
+- Thi thử trượt thì thi lại ngay được; riêng lần đạt thứ 2 phải ở một ngày khác.
 - Từ sai trong kiểm tra chặng chuyển sang "ôn lại" ngay.
 
 Thẻ ôn:

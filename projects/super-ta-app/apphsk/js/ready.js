@@ -70,7 +70,7 @@ const Ready = {
     for (let i = 0; i < 7; i++) {
       const d = addDays(t, i), parts = [];
       const due = dueOn(d); if (due) parts.push(`ôn ${due} thẻ`);
-      if (i === 0 && R.redo) parts.push(`làm lại ${Plan.taskName(R.redo)}${R.redo.d === t ? ' (từ ngày mai)' : ''}`);
+      if (i === 0 && R.redo) parts.push(`làm lại ${Plan.taskName(R.redo)}`);
       else if (ph === 0) parts.push('bài phát âm tiếp theo');
       else if (ph < R.n) parts.push(`học HSK${ph} (${N} từ mới)`);
       else if (ph === R.n) {

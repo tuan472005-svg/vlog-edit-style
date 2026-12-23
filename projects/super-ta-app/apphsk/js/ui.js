@@ -90,7 +90,7 @@ function taskDesc(t) {
     const W = Words.list(t.lv), ws = W.slice(t.from, t.to), ng = ws.length ? clamp(Plan.gramDue(t.lv, t.to) - (Plan.L(t.lv).gp || 0), 0, 3) : Math.min(3, Words.gram(t.lv).length - (Plan.L(t.lv).gp || 0));
     return ws.length ? `${ws.length} từ mới (${ws.slice(0, 4).map(w => w.x).join('、')}…)${ng ? ` + ${ng} điểm ngữ pháp` : ''} + 1 bài luyện kỹ năng. Từ nào sai phải làm lại đến khi đúng.` : `Ôn nốt ${ng} điểm ngữ pháp của HSK${t.lv} + 1 bài luyện kỹ năng.`;
   }
-  if (t.k === 'unit') return `Kiểm tra ${t.to - t.from} từ vừa học (tối đa 20 câu) + ngữ pháp. Cần ≥ ${PASS.unit}%, mỗi câu 1 lần. Chưa đạt thì từ sai phải học lại và ngày mai làm lại.`;
+  if (t.k === 'unit') return `Kiểm tra ${t.to - t.from} từ vừa học (tối đa 20 câu) + ngữ pháp. Cần ≥ ${PASS.unit}%, mỗi câu 1 lần. Chưa đạt thì ôn các từ sai rồi làm lại ngay (không giới hạn số lần).`;
   if (t.k === 'mock') return `Đề thi thử rút gọn ${LEVELS[t.lv].secs.map(s => SKILL[s]).join(' · ')}, bấm giờ ${Run.mockMin(t.lv)} phút. Cần ≥ ${PASS.mock}% tổng và mỗi phần ≥ ${PASS.mockPart}%.`;
   if (t.k === 'consol') { const g = Plan.gate(t.lv); return `Đã đạt thi thử 2 lần. Chờ các từ cuối cấp qua lần ôn đầu: ${g.firmPct}%/90%. Làm bài củng cố các từ yếu trong lúc chờ.`; }
   if (t.k === 'done') return `Bạn đã qua cổng HSK${Plan.target()}. Duy trì: ôn thẻ mỗi ngày, luyện thêm kỹ năng, xem trang "Đủ thi chưa?" trước khi đăng ký thi.`;
@@ -112,7 +112,7 @@ UI.views['hom-nay'] = {
     const doneToday = Sessions.list.some(s => s.d === today() && ['lesson', 'unit', 'mock', 'pin', 'pintest', 'skill'].includes(s.kind));
     const steps = [
       {done: !due, t: due ? `Ôn ${due} thẻ đến hạn` : 'Không còn thẻ đến hạn', s: due ? `${n.redo ? n.redo + ' thẻ trượt phải ôn lại · ' : ''}~${rvMin} phút · bắt buộc trước bài mới` : 'Từ mới hôm nay sẽ đến hạn sau 3 ngày', btn: '<button class="btn sm" data-act="go" data-to="on-tap">Ôn ngay</button>'},
-      {done: doneToday && (why || t.wait), t: t.redo ? 'Bắt buộc làm lại: ' + Plan.taskName(t) : Plan.taskName(t), s: t.wait ? `Từ ${fmtD(addDays(t.d, 1))}` : `~${mins} phút`, btn: ''},
+      {done: doneToday && !!why && !due, t: t.redo ? 'Bắt buộc làm lại: ' + Plan.taskName(t) : Plan.taskName(t), s: t.redo ? 'Làm lại ngay được, đến khi đạt' : `~${mins} phút`, btn: ''},
       {done: !!Store.settings.calLinked, t: Store.settings.calLinked ? 'Google Calendar đã nhắc lịch ôn' : 'Liên kết Google Calendar', s: Store.settings.calLinked ? `Sự kiện "HSK · Ôn N thẻ" lúc ${Store.settings.calTime}` : 'Để mỗi ngày ôn có sự kiện nhắc', btn: Cap.mcp ? '<button class="btn sm" data-act="calLink">Liên kết</button>' : ''},
     ];
     const target = Plan.target(), learned = [...Store.cards.values()].filter(c => c.k === 'w').length, need = LEVELS[target].cum;
@@ -128,6 +128,7 @@ UI.views['hom-nay'] = {
       ${t.k !== 'done' && t.k !== 'loading' ? `<button class="btn ${run ? 'ghost' : ''}" data-act="runStart" ${why ? 'disabled' : ''}>${t.redo ? 'Làm lại' : 'Bắt đầu'} · ~${mins} phút</button>` : ''}
     </div>
     ${why ? `<p class="hint-block">${esc(why)}</p>` : ''}
+    ${dayMinBlock()}
     ${calLine()}
   </div>
   <div>
@@ -147,10 +148,14 @@ ${guidance()}
 </section>`;
   },
 };
+function dayMinBlock() {
+  const m = Plan.minsToday(), min = Plan.dayMin();
+  return `<div style="margin-top:12px"><div class="row"><small>Hôm nay: <b>${m}/${min} phút</b> tối thiểu</small><span class="sp"></span><small>${m >= min ? '✓ Đã đạt — học thêm thoải mái' : `còn ~${min - m} phút`}</small></div>${bar(m / min * 100)}</div>`;
+}
 function fmtMonth(s) { const d = pd(s); return `tháng ${d.getMonth() + 1}/${d.getFullYear()}`; }
 function guidance() {
   const r = Plan.redo(), st = Store.hsk.stuck, out = [];
-  if (r) out.push(`<li class="bad"><b>Bắt buộc làm lại ${esc(Plan.taskName(r))}</b> (lần ${r.tries || 1}: ${r.v}% &lt; ${r.need}%). ${r.d === today() ? 'Hôm nay: ôn thẻ, nhất là các từ sai. ' : ''}Bài mới bị khoá đến khi đạt.${(r.focus || []).length ? `<br><span class="mute">Trọng tâm: ${esc(r.focus.slice(0, 6).join(' · '))}</span>` : ''}</li>`);
+  if (r) out.push(`<li class="bad"><b>Bắt buộc làm lại ${esc(Plan.taskName(r))}</b> (lần ${r.tries || 1}: ${r.v}% &lt; ${r.need}%). Xem lại câu sai, ôn thẻ trượt rồi làm lại ngay — không giới hạn số lần trong ngày. Bài mới bị khoá đến khi đạt.${(r.focus || []).length ? `<br><span class="mute">Trọng tâm: ${esc(r.focus.slice(0, 6).join(' · '))}</span>` : ''}</li>`);
   if (st && r) out.push(`<li class="warn"><b>Đã trượt ${st.n} lần.</b> Phương hướng: giảm số từ mới/ngày (Cài đặt), ôn lại thẻ "Hay quên" trong Sổ từ, nghe lại câu ví dụ rồi mới làm lại.</li>`);
   const n = counts();
   if (n.redo) out.push(`<li class="warn">${n.redo} thẻ đã trượt phải ôn lại đến khi đúng, rồi ${esc(SRS.after())}.</li>`);
@@ -207,14 +212,15 @@ UI.views['lo-trinh'] = {
     }
     const extra = ph >= 1 && ph <= 5 ? `<div class="card"><h3>Luyện thêm (không bắt buộc)</h3><p class="mute">AI soạn 5 câu chỉ dùng từ bạn đã học. Không ảnh hưởng cổng; câu sai thành thẻ ôn.</p><div class="row">${Object.entries(SKILL).map(([k, n]) => `<button class="btn ghost sm" data-act="runExtra" data-sk="${k}" ${Plan.redo() || !AI.ok() ? 'disabled' : ''}>${esc(n)}</button>`).join('')}</div>${Plan.redo() ? '<p class="mute">Làm xong bài bắt buộc trước.</p>' : ''}</div>` : '';
     return `<h1>Lộ trình HSK</h1>
-<p class="mute">Mục tiêu: HSK${T} (đề cương HSK 3.0, ${LEVELS[T].cum} từ). ${Plan.N()} từ mới/bài, tối đa ${Plan.maxLes()} bài/ngày. ${(() => { const p = Plan.pace14(); return p ? `14 ngày qua: trung bình ${p.toFixed(1)} từ/ngày.` : ''; })()}</p>
+<p class="mute">Mục tiêu: HSK${T} (đề cương HSK 3.0, ${LEVELS[T].cum} từ). ${Plan.N()} từ mới/bài, tối thiểu ${Plan.dayMin()} phút/ngày, học thêm không giới hạn. ${(() => { const p = Plan.pace14(); return p ? `14 ngày qua: trung bình ${p.toFixed(1)} từ/ngày.` : ''; })()}</p>
 <ul class="phases">${phases.join('')}</ul>
 <div class="g2">${cur}
 <div class="card"><h3>Nguyên tắc</h3><ul class="dir">
-<li>Mỗi ngày: <b>ôn hết thẻ đến hạn trước</b>, rồi mới được học bài mới.</li>
+<li>Mỗi ngày: <b>ôn hết thẻ đến hạn trước</b>, rồi mới được học bài mới. Tối thiểu ${Plan.dayMin()} phút; học thêm bao nhiêu bài cũng được.</li>
+<li>Bài nào chưa đạt thì <b>làm lại ngay trong ngày</b>, bao nhiêu lần cũng được (câu hỏi mới mỗi lần), đạt mới sang bài sau.</li>
 <li>Bài mới: từ mới → kiểm tra (sai phải làm lại đến khi đúng) → ngữ pháp → luyện 1 kỹ năng (Nghe → Đọc → Viết → Nói xoay vòng, cần ≥ ${PASS.skill}%).</li>
-<li>Cứ ${Plan.unitSize} bài có 1 <b>kiểm tra chặng</b> (≥ ${PASS.unit}%). Chưa đạt: từ sai học lại ngay, ngày mai bắt buộc làm lại, bài mới bị khoá.</li>
-<li>Học hết cấp: <b>thi thử</b> bấm giờ. Lên cấp khi đạt 2 lần ở 2 ngày khác nhau và ≥ 90% từ đã ôn qua 1 lần.</li>
+<li>Cứ ${Plan.unitSize} bài có 1 <b>kiểm tra chặng</b> (≥ ${PASS.unit}%). Chưa đạt: ôn các từ sai rồi làm lại ngay (không giới hạn số lần), bài mới bị khoá đến khi đạt.</li>
+<li>Học hết cấp: <b>thi thử</b> bấm giờ. Trượt thì thi lại ngay được. Lên cấp khi đạt 2 lần ở 2 ngày khác nhau (đo trí nhớ lâu) và ≥ 90% từ đã ôn qua 1 lần.</li>
 <li>Mọi từ, ngữ pháp, chữ viết tay, lỗi sai đều vào lịch ôn L1 (3 ngày) → L2 (7 ngày) → L3 (3 tuần) → L4 (2 tháng). Trượt thì ôn lại ngay rồi ${esc(SRS.after())}.</li>
 </ul></div>
 ${extra}
@@ -239,7 +245,7 @@ const Review = {
     s.phase = 'load'; UI.render(true);
     try { await Words.need(lvs); await Promise.all(lvs.map(lv => Gram.load(lv))); }
     catch (e) { toast('Chưa tải được danh sách từ — thử lại.'); s.phase = 'setup'; UI.render(true); return; }
-    Object.assign(s, {phase: 'run', ids, i: 0, ok: 0, fail: 0, again: {}, done: [], failed: []});
+    Object.assign(s, {phase: 'run', ids, i: 0, ok: 0, fail: 0, again: {}, done: [], failed: [], t0: Date.now()});
     this.prep(); UI.render(true);
   },
   card() { const s = rvState(); return Store.get(s.ids[s.i]); },
@@ -277,7 +283,7 @@ const Review = {
   cardDone(q) { const s = rvState(); s.seenInfo = false; this.apply(Q.right(q) === Q.total(q)); },
   finish() {
     const s = rvState(); s.phase = 'done';
-    Store.saveSession({kind: 'review', n: s.ok + s.fail, ok: s.ok, fail: s.fail, ts: Date.now(), d: today()});
+    Store.saveSession({kind: 'review', n: s.ok + s.fail, ok: s.ok, fail: s.fail, sec: clamp(Math.round((Date.now() - (s.t0 || Date.now())) / 1000), 0, 3600), ts: Date.now(), d: today()});
     Cal.sync();
     setTimeout(() => Plan.checkLevelUp().catch(() => {}), 1500);
   },
@@ -426,7 +432,7 @@ UI.views['cai-dat'] = {
 <div class="card"><h3>Lộ trình</h3>
 <label for="sTarget">Mục tiêu</label><select id="sTarget">${[1, 2, 3, 4, 5].map(n => opt(n, S.hskTarget, `HSK${n} (${LEVELS[n].cum} từ)`)).join('')}</select>
 <label for="sNew">Số từ mới mỗi bài</label><select id="sNew">${[5, 6, 8, 10, 12, 15].map(n => opt(n, S.newPerDay, n + ' từ' + (n === 8 ? ' (khuyên dùng, ~25 phút/ngày)' : ''))).join('')}</select>
-<label for="sMax">Số bài mới tối đa mỗi ngày</label><select id="sMax">${[1, 2, 3].map(n => opt(n, S.maxLes, n + ' bài')).join('')}</select>
+<label for="sMin">Thời gian học tối thiểu mỗi ngày</label><select id="sMin">${[15, 20, 25, 30, 45, 60].map(n => opt(n, S.dayMin, n + ' phút' + (n === 20 ? ' (khuyên dùng)' : ''))).join('')}</select><p class="mute">Chỉ là mức tối thiểu: học thêm không giới hạn. Bài chưa đạt làm lại được ngay trong ngày.</p>
 <label class="row" style="font-weight:600"><input id="sHand" type="checkbox" style="width:auto" ${S.handOn ? 'checked' : ''}> Luyện viết tay chữ Hán (từ HSK2, mỗi bài thêm tối đa 3 chữ)</label>
 <p class="mute">Ước tính với cài đặt hiện tại: ${Plan.forecast().filter(x => x.d).map(x => `HSK${x.lv} ~${fmtMonth(x.d)}`).join(' · ') || '—'}.</p>
 ${Plan.ph() === 0 ? '<div class="row"><button type="button" class="btn ghost sm" data-act="skipPin">Bỏ qua phần phát âm (chỉ khi đã đọc pinyin thành thạo)</button></div>' : ''}</div>
@@ -453,7 +459,7 @@ ${Plan.ph() === 0 ? '<div class="row"><button type="button" class="btn ghost sm"
 };
 App.on('submit:settings', () => {
   const num = (id, a, b, d) => { const v = Number($('#' + id).value); return Number.isFinite(v) ? clamp(v, a, b) : d; };
-  Store.saveSettings({hskTarget: num('sTarget', 1, 5, 5), newPerDay: num('sNew', 3, 20, 8), maxLes: num('sMax', 1, 4, 2), handOn: $('#sHand').checked, failMode: $('#sFail').value, rate: num('sRate', 0.7, 1.5, 1),
+  Store.saveSettings({hskTarget: num('sTarget', 1, 5, 5), newPerDay: num('sNew', 3, 20, 8), dayMin: num('sMin', 10, 120, 20), handOn: $('#sHand').checked, failMode: $('#sFail').value, rate: num('sRate', 0.7, 1.5, 1),
     calOn: $('#sCal').checked, calTime: $('#sTime').value || '21:00', calDur: num('sDur', 5, 120, 15), tz: $('#sTz').value.trim(), calId: $('#sCid').value.trim(), appUrl: /^https:\/\//.test($('#sUrl').value.trim()) ? $('#sUrl').value.trim() : ''}).then(() => { toast('Đã lưu cài đặt.'); if (Store.settings.calOn) Cal.sync(); });
 });
 ACT.skipPin = async () => {

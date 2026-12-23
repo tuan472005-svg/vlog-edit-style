@@ -158,7 +158,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const st = await ev(() => Plan.L(1)); if (st.ptr !== 8 || st.les !== 1 || st.ut !== 1) throw new Error(JSON.stringify(st));
   });
 
-  await step('lesson 2: skill (Reading) fail → forced redo, locked today', async () => {
+  await step('lesson 2: skill (Reading) fail → redo now, fail again, still unlocked for retry', async () => {
     await go('hom-nay');
     await click('.hero [data-act=runStart]');
     await waitFor(() => UI.state.run?.step === 'learn');
@@ -174,20 +174,30 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (await ev(() => UI.state.run.sk) !== 'R') throw new Error('sk');
     await solveAll(false);
     await waitFor(() => UI.state.run?.step === 'res');
-    const t = await text(); if (!/CHƯA ĐẠT/.test(t) || !/bắt buộc làm lại/i.test(t)) throw new Error(t.slice(0, 400));
+    const t = await text(); if (!/CHƯA ĐẠT/.test(t) || !/không giới hạn số lần/.test(t) || !/Hôm nay đã học \d+\/20 phút/.test(t)) throw new Error(t.slice(0, 600));
     await shot('12-skill-fail');
     const r = await ev(() => Store.hsk.redo); if (!r || r.k !== 'skill' || r.sk !== 'R' || r.d !== today) throw new Error(JSON.stringify(r));
     const e = await ev(() => Store.live().filter(c => c.k === 'e').length); if (e !== 3) throw new Error('error cards ' + e);
+    /* làm lại ngay trong ngày, trượt tiếp → vẫn được làm lại */
+    await click('[data-act=runStart]');
+    await waitFor(() => UI.state.run?.k === 'skill' && UI.state.run.step === 'skill' && UI.state.run.redo);
+    await solveAll(false);
+    await waitFor(() => UI.state.run?.step === 'res');
+    const r2 = await ev(() => Store.hsk.redo); if (r2?.tries !== 2) throw new Error('tries ' + JSON.stringify(r2));
+    if (!(await page.isVisible('[data-act=runStart]'))) throw new Error('no retry button after 2nd fail');
+    const sec = await ev(() => Sessions.list.filter(x => x.d === today()).reduce((a, x) => a + (x.sec || 0), 0)); if (!(sec > 0)) throw new Error('no time counted');
     await go('hom-nay');
     const h = await text();
     if (!/Làm lại: HSK1 · Luyện/.test(h) || !/Bắt buộc làm lại/.test(h)) throw new Error(h.slice(0, 500));
-    if (!(await page.isDisabled('.hero [data-act=runStart]'))) throw new Error('not locked');
+    if (await page.isDisabled('.hero [data-act=runStart]')) throw new Error('redo locked until tomorrow');
+    if (!/phút tối thiểu/.test(h)) throw new Error('no daily minutes');
+    const t2 = await ev(() => Plan.task()); if (!t2.redo || t2.k !== 'skill') throw new Error('next lesson not blocked by redo ' + JSON.stringify(t2));
     await shot('13-home-redo');
     await waitFor(() => __calls.some(c => c[0] === 'mcp' && /làm lại bài/.test(c[3]?.summary || '')));
   });
 
-  await step('next day: due cards block the redo until reviewed', async () => {
-    await ev(async () => { await Store.saveHsk({redo: {d: addDays(today(), -1)}, day: {d: addDays(today(), -1)}}); for (const c of Store.live()) Store.patch(c.id, {due: today()}); });
+  await step('due cards block the redo until reviewed', async () => {
+    await ev(async () => { for (const c of Store.live()) Store.patch(c.id, {due: today()}); });
     await page.waitForTimeout(300);
     await go('hom-nay');
     const why = await ev(() => Plan.block(Plan.task()));
@@ -234,12 +244,13 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (await ev(() => Store.hsk.redo) !== null) throw new Error('redo not cleared');
   });
 
-  await step('daily lesson cap (maxLes)', async () => {
-    await ev(async () => { await Store.saveHsk({day: {d: today(), n: 2}}); });
+  await step('no daily lesson cap: many lessons allowed, minutes counted', async () => {
+    await ev(async () => { await Store.saveHsk({day: {d: today(), n: 6}}); });
     await go('hom-nay');
     const why = await ev(() => Plan.block(Plan.task()));
-    if (!/đã học đủ 2 bài/.test(why)) throw new Error(why);
-    await ev(async () => { await Store.saveHsk({day: {d: today(), n: 0}}); });
+    if (why) throw new Error(why);
+    if (await page.isDisabled('.hero [data-act=runStart]')) throw new Error('locked');
+    const m = await ev(() => Plan.minsToday()); if (typeof m !== 'number') throw new Error('mins');
   });
 
   await step('unit test fail → cards to relearn, redo unit', async () => {
@@ -252,12 +263,13 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await solveAll(n => n % 3 !== 0);
     await waitFor(() => UI.state.run?.step === 'res');
     const t = await text(); if (!/CHƯA ĐẠT/.test(t) || !/ôn lại/.test(t)) throw new Error(t.slice(0, 300));
+    if (!(await page.isVisible('[data-act=go][data-to=on-tap]'))) throw new Error('no review-then-retry button');
     const r = await ev(() => Store.hsk.redo); if (r?.k !== 'unit') throw new Error(JSON.stringify(r));
     const rd = await ev(() => Store.live().filter(c => c.rd).length); if (!rd) throw new Error('no relearn cards');
     await shot('18-unit-fail');
   });
 
-  await step('mock exam (HSK1 L+R) pass, gate shows 1/2', async () => {
+  await step('mock exam fail → retry same day → pass, gate shows 1/2', async () => {
     await ev(async () => {
       for (const c of Store.live()) Store.patch(c.id, {rd: 0, due: addDays(today(), 5)});
       await Store.saveHsk({redo: null, stuck: null, lv: {1: {ptr: 300, gp: 70, ut: 0}}});
@@ -268,12 +280,17 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await waitFor(() => UI.state.run?.step === 'mock');
     if (!(await page.isVisible('#mockTimer'))) throw new Error('timer');
     await shot('19-mock');
+    await solveAll(false);
+    await waitFor(() => UI.state.run?.step === 'res');
+    if (await ev(() => Store.hsk.redo?.k) !== 'mock') throw new Error('mock redo');
+    await click('[data-act=runStart]');
+    await waitFor(() => UI.state.run?.step === 'mock');
     await solveAll(true);
     await waitFor(() => UI.state.run?.step === 'res');
     const t = await text(); if (!/ĐẠT/.test(t) || !/Thi thử đạt 1\/2 ngày/.test(t)) throw new Error(t.slice(0, 400));
     await shot('20-mock-res');
     await go('hom-nay');
-    const why = await ev(() => Plan.block(Plan.task())); if (!/chỉ thi thử 1 lần/.test(why)) throw new Error(why);
+    const why = await ev(() => Plan.block(Plan.task())); if (!/đã ĐẠT thi thử/.test(why)) throw new Error(why);
   });
 
   await step('readiness page (Đủ thi chưa?)', async () => {

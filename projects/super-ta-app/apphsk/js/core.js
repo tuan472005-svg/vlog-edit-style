@@ -51,7 +51,7 @@ async function initCaps() {
 
 /* ---------------- storage ---------------- */
 const DEFAULTS = {failMode: 'back1', calOn: true, calLinked: '', calTime: '21:00', calDur: 15, calId: '', tz: '',
-  rate: 1, appUrl: '', hskTarget: 5, newPerDay: 8, handOn: true, maxLes: 2};
+  rate: 1, appUrl: '', hskTarget: 5, newPerDay: 8, handOn: true, maxLes: 2, dayMin: 20};
 const CHUNK_MAX = 100;
 const Store = {
   uid: null, base: null, chunks: {}, pend: {}, fly: {}, known: new Set(), cards: new Map(),
@@ -410,7 +410,7 @@ const Cal = {
     for (const c of Store.cards.values()) put(c);
     return want;
   },
-  /* the redo the plan demands ("buổi sau bắt buộc làm lại"): due the day after the failed session, or today if overdue */
+  /* the redo the plan demands: làm lại ngay trong ngày (không giới hạn số lần) → luôn là hôm nay */
   redo() { return typeof Plan === 'undefined' ? null : Plan.redoInfo(); },
   async call(tool, input) { return Cap.mcp.callTool(CAL, tool, input); },
   msg(e, pre = '') {
@@ -496,9 +496,9 @@ const Cal = {
     const [hh, mm] = (Store.settings.calTime || '21:00').split(':').map(Number);
     const start = new Date(); start.setHours(hh, mm + (Number(Store.settings.calDur) || 15), 0, 0);
     const d = ymd(start), s = `${d}T${pad(start.getHours())}:${pad(start.getMinutes())}:00`;
-    const e = new Date(start.getTime() + 25 * 60000);
+    const mins = Math.max(15, Number(Store.settings.dayMin) || 20), e = new Date(start.getTime() + mins * 60000);
     try {
-      await this.call('create_event', {summary: 'HSK · Bài học hằng ngày (~25 phút)', description: `Mở app → ôn thẻ đến hạn → làm "Bài hôm nay" (từ mới, ngữ pháp, luyện kỹ năng; hoặc kiểm tra chặng / thi thử khi đến lượt).${Store.settings.appUrl ? '\nMở app: ' + Store.settings.appUrl : ''}`,
+      await this.call('create_event', {summary: `HSK · Học tối thiểu ${mins} phút`, description: `Mở app → ôn thẻ đến hạn → làm "Bài hôm nay" (từ mới, ngữ pháp, luyện kỹ năng; hoặc kiểm tra chặng / thi thử khi đến lượt). Trượt thì làm lại ngay đến khi đạt; đủ giờ tối thiểu rồi vẫn học thêm được.${Store.settings.appUrl ? '\nMở app: ' + Store.settings.appUrl : ''}`,
         startTime: s, endTime: `${ymd(e)}T${pad(e.getHours())}:${pad(e.getMinutes())}:00`, timeZone: this.tz(), recurrenceData: ['RRULE:FREQ=DAILY'], useDefaultReminders: true, colorId: '9', ...(this.calId() ? {calendarId: this.calId()} : {})});
       toast('Đã tạo sự kiện lặp hằng ngày "HSK · Bài học hằng ngày" trên Google Calendar.');
     } catch (err) { toast(this.msg(err, 'Không tạo được: ')); }
