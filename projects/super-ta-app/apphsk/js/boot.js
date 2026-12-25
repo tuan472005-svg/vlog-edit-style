@@ -60,6 +60,7 @@
     Words.need(lvs.length ? lvs : [1]).catch(() => {}).finally(() => {
       if (R && (R.step === 'gen' || R.step === 'skgen')) { if (R.k === 'mock') Run.genMock(); else Run.genSkill(); }
       else if (R?.k === 'lesson' && R.step === 'gram' && R.gphase === 'load') Run.loadGram();
+      else if (R?.step === 'rem' || R?.step === 'tintro' || R?.step === 'test') Gram.load(R.lv).then(() => UI.render(true)).catch(() => {});
       if (d.r && ROUTES.includes(d.r) && d.r !== UI.route) location.hash = '#' + d.r; else UI.render(true);
     });
   };

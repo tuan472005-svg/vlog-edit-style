@@ -1,9 +1,11 @@
-/* hsk.js — lộ trình HSK cho người bắt đầu từ 0: phát âm → HSK1 … HSK5, cổng chặn, bài bắt buộc làm lại, AI soạn bài */
+/* hsk.js — lộ trình HSK cho người bắt đầu từ 0: phát âm → HSK1 … HSK5, mỗi bài: học → luyện → kiểm tra nhỏ → đánh giá, chưa đạt thì học bù rồi kiểm tra lại, AI soạn bài */
 'use strict';
 
 /* Store.hsk = {ph: 0 phát âm | 1..5 cấp đang học | 6 xong mục tiêu, start, pin:{n}, rot,
      lv:{n:{ptr (số từ đã học), gp (số điểm ngữ pháp), les, ut (bài kể từ lần kiểm tra chặng trước), us (từ bắt đầu chặng), u (số chặng đã qua), mk:[{d,pct,pass}], done}},
-     day:{d, n}, redo:{k, lv, sk, from, to, d, tries, v, need, focus:[]}|null, stuck:{…}} */
+     day:{d, n}, redo:{k: 'ltest'|'unit'|'pintest', lv, from, to, grams, d, tries, v, need, focus, miss, gmiss, rem}|null, stuck:{…}}
+   redo = bài kiểm tra đang chờ: kiểm tra nhỏ của bài vừa học (tries 0), hoặc bài chưa đạt → học bù (rem 0) → kiểm tra lại (rem 1).
+   Luyện kỹ năng và thi thử KHÔNG tạo bài nợ. */
 const Plan = {
   get H() { return Store.hsk || {}; },
   ph() { return Number(this.H.ph) || 0; },
@@ -15,7 +17,19 @@ const Plan = {
   /* số phút đã học hôm nay (cộng thời gian của các bài và buổi ôn) */
   minsToday() { const t = today(); return Math.round(Sessions.list.filter(s => s.d === t).reduce((a, s) => a + (Number(s.sec) || 0), 0) / 60); },
   dayLes() { const d = this.H.day; return d && d.d === today() ? (d.n || 0) : 0; },
-  redo() { const r = this.H.redo; return r && r.k ? r : null; },
+  /* bản ghi kiểu cũ (luyện kỹ năng / thi thử chưa đạt) không còn là bài bắt buộc */
+  redo() { const r = this.H.redo; return r && r.k && !['skill', 'mock'].includes(r.k) ? r : null; },
+  /* bản ghi bài kiểm tra đang chờ — ghi đủ mọi trường để không lẫn trường cũ (db gộp lồng nhau) */
+  mkRedo(o) { return {k: '', lv: 0, from: 0, to: 0, grams: [], d: today(), tries: 0, v: null, need: PASS.ltest, focus: [], miss: [], gmiss: [], rem: 1, sk: null, sks: null, ...o}; },
+  /* chữ hiển thị cho bài kiểm tra đang chờ: tiêu đề, nút, mô tả */
+  redoView(t) {
+    const n = this.taskName(t), nm = (t.miss || []).length, ng = (t.gmiss || []).length;
+    const what = [nm ? `${nm} từ` : '', ng ? `${ng} điểm ngữ pháp` : ''].filter(Boolean).join(' + ');
+    if (t.k === 'pintest') return {title: 'Làm lại: ' + n, btn: 'Làm lại', desc: `Lần trước ${t.v}% (cần ${t.need}%). Nghe lại phần mẫu rồi làm đề mới.`, tag: 'làm lại'};
+    if (!t.tries) return {title: n, btn: 'Làm kiểm tra nhỏ', desc: `Chỉ hỏi đúng các từ và ngữ pháp của bài vừa học, mỗi câu 1 lần, cần ≥ ${t.need}%. Đạt thì mở bài mới.`, tag: 'bước cuối của bài'};
+    if (!t.rem) return {title: 'Học bù: ' + n, btn: 'Học bù', desc: `Lần ${t.tries}: ${t.v}% (cần ${t.need}%). Học lại đúng ${what || 'phần sai'} (~3 phút), luyện có hướng dẫn, rồi kiểm tra lại bằng câu hỏi mới. Không giới hạn số lần.`, tag: 'học bù'};
+    return {title: 'Kiểm tra lại: ' + n, btn: 'Kiểm tra lại', desc: `Đã học bù ${what || 'phần sai'}. Câu hỏi mới, mỗi câu 1 lần, cần ≥ ${t.need}%.`, tag: 'kiểm tra lại'};
+  },
   unitSize: 5,
   /* điểm ngữ pháp nên học đến khi đã học `ptr` từ: rải đều theo cấp */
   gramDue(lv, ptr) { const W = Words.list(lv).length || 1, G = Words.gram(lv).length; return Math.min(G, Math.ceil(G * Math.min(1, ptr / W))); },
@@ -25,13 +39,14 @@ const Plan = {
     if (!t) return '';
     const sk = (t.sks?.length ? t.sks : t.sk ? [t.sk] : []).map(k => SKILL[k]?.split(' ')[1]).filter(Boolean).join(' + ');
     return {pin: `Phát âm · Bài ${(t.i ?? 0) + 1}/${PIN.length}: ${PIN[t.i ?? 0]?.t || ''}`, pintest: 'Kiểm tra phát âm', lesson: `HSK${t.lv} · Bài học mới`,
-      unit: `HSK${t.lv} · Kiểm tra chặng ${(this.L(t.lv).u || 0) + 1}`, mock: `Thi thử HSK${t.lv}`, skill: `HSK${t.lv} · Luyện ${sk}`,
+      unit: `HSK${t.lv} · Kiểm tra chặng ${(this.L(t.lv).u || 0) + 1}`, ltest: `HSK${t.lv} · Kiểm tra nhỏ bài ${this.L(t.lv).les || 1}`, mock: `Thi thử HSK${t.lv}`, skill: `HSK${t.lv} · Luyện ${sk}`,
       consol: `HSK${t.lv} · Củng cố trước khi lên cấp`, drill: 'Ôn chủ động từ vừa học', done: 'Đã hoàn thành lộ trình', loading: 'Đang tải dữ liệu'}[t.k] || t.k;
   },
   redoInfo() {
     const r = this.redo(); if (!r) return null;
     const d = today();
-    return {d, n: this.taskName(r), v: r.v + '%', T: r.need + '%', focus: r.focus || []};
+    const v = this.redoView(r);
+    return {d, n: this.taskName(r), v: r.v == null ? '' : r.v + '%', T: r.need + '%', focus: r.focus || [], what: v.title, tries: r.tries || 0};
   },
 
   /* bài chính của hôm nay */
@@ -53,8 +68,10 @@ const Plan = {
   block(t) {
     if (!t || ['done', 'loading'].includes(t.k)) return t?.k === 'loading' ? 'Đang tải danh sách từ…' : '';
     if (!Store.loaded) return 'Đang tải dữ liệu…';
+    /* kiểm tra nhỏ / học bù / kiểm tra lại thuộc bài đang học: làm ngay được, không phải chờ ôn thẻ */
+    if (t.redo) return '';
     const due = this.dueN();
-    if (due) return `Ôn hết ${due} thẻ đến hạn trước (bắt buộc), rồi mới làm bài.`;
+    if (due) return `Ôn ${due} thẻ đến hạn trước (~${clamp(Math.round(due * 12 / 60), 2, 20)} phút), rồi học bài mới — ôn trước giúp không dồn nợ thẻ.`;
     if (t.k === 'consol') return '';
     /* thi thử trượt thì làm lại ngay được; chỉ lần ĐẠT thứ 2 phải ở ngày khác (đo trí nhớ lâu, không phải nhớ đề) */
     if (t.k === 'mock' && (this.L(t.lv).mk || []).some(m => m.d === today() && m.pass)) return 'Hôm nay đã ĐẠT thi thử. Lần đạt thứ 2 phải ở một ngày khác để chắc là nhớ lâu — hôm nay hãy ôn thẻ hoặc luyện thêm kỹ năng ở trang Lộ trình.';
@@ -62,7 +79,8 @@ const Plan = {
   },
   minutes(t) {
     if (!t) return 0;
-    return {pin: 15, pintest: 10, lesson: Math.round(this.N() * 1.3 + 12), unit: 12, mock: t.lv >= 3 ? 35 : 22, skill: 2 + 2 * ((t.sks || [t.sk]).length || 1), consol: 10, drill: 4}[t.k] || 10;
+    if (t.redo && ['ltest', 'unit'].includes(t.k)) return t.tries && !t.rem ? (t.k === 'unit' ? 9 : 6) : (t.k === 'unit' ? 8 : 4);
+    return {pin: 15, pintest: 10, lesson: Math.round(this.N() * 1.3 + 15), unit: 8, ltest: 4, mock: t.lv >= 3 ? 35 : 22, skill: 2 + 2 * ((t.sks || [t.sk]).length || 1), consol: 10, drill: 4}[t.k] || 10;
   },
   /* cổng lên cấp: 2 lần thi thử đạt (2 ngày khác nhau) + ≥ 90% từ của cấp đã qua ít nhất 1 lần ôn */
   gate(lv) {

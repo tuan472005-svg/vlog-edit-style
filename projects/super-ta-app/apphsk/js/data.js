@@ -14,7 +14,8 @@ const LEVELS = {
   4: {w: 1000, cum: 2000, ch: 1096, hw: 400, gr: 95, secs: ['L', 'R', 'W'], d: 'Bàn về chủ đề quen thuộc khá chi tiết, đọc đoạn văn ngắn, viết đoạn ngắn.'},
   5: {w: 1600, cum: 3600, ch: 1527, hw: 550, gr: 70, secs: ['L', 'R', 'W'], d: 'Đọc báo, nghe hội thoại dài, trình bày quan điểm, viết bài có bố cục.'},
 };
-const PASS = {lesson: 100, skill: 80, unit: 85, mock: 80, mockPart: 70, pin: 80, pinTest: 85};
+/* mọi bài kiểm tra trong lộ trình dùng cùng ngưỡng 80% (tỉ lệ đúng mà nghiên cứu dạy học khuyên giữ khi học cái mới) */
+const PASS = {lesson: 100, skill: 80, ltest: 80, unit: 80, mock: 80, mockPart: 70, pin: 80, pinTest: 85};
 
 /* 8 bài phát âm cho người bắt đầu từ 0 — so sánh với âm tiếng Việt chỉ là gần đúng, luôn nghe mẫu để bắt chước */
 const PIN = [

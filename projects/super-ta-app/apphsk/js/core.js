@@ -386,9 +386,10 @@ const Cal = {
     for (const c of items) if (!c.rd) by[c.st]++;
     const parts = [1, 2, 3, 4].filter(i => by[i]).map(i => `L${i} ${by[i]}`);
     if (rdN) parts.unshift(`ôn lại ${rdN}`);
-    const summary = items.length ? `HSK · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + làm lại bài' : ''}` : 'HSK · Bắt buộc làm lại bài chưa đạt';
+    const rw = redo ? (redo.tries ? 'học bù & kiểm tra lại' : 'kiểm tra nhỏ bài vừa học') : '';
+    const summary = items.length ? `HSK · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + ' + rw : ''}` : `HSK · ${redo?.what || 'Kiểm tra bài đang chờ'}`;
     const lines = [];
-    if (redo) lines.push(`BẮT BUỘC: làm lại ${redo.n} — lần trước ${redo.v}, cần ${redo.T}.`, ...(redo.focus || []).slice(0, 3).map(f => '  · ' + f));
+    if (redo) lines.push(`Việc đang chờ: ${redo.what}${redo.v ? ` — lần trước ${redo.v}, cần ${redo.T}` : ''}. Làm ngay được, không giới hạn số lần.`, ...(redo.focus || []).slice(0, 3).map(f => '  · ' + f));
     const groups = [['Ôn lại (đã trượt)', items.filter(c => c.rd)], ...[1, 2, 3, 4].map(i => [`L${i} — ${LV_HINT[i]}`, items.filter(c => !c.rd && c.st === i)])];
     let n = 0;
     for (const [title, arr] of groups) {
@@ -428,7 +429,7 @@ const Cal = {
     catch (e) { this.err = e; this.busy = false; setStatus(); App.emit('cal'); toast(this.msg(e, 'Chưa liên kết được: '), 5200); return false; }
     this.busy = false; this.err = null;
     await Store.saveSettings({calLinked: today(), calOn: true}).catch(() => {});
-    toast('Đã liên kết Google Calendar ✓ Mỗi ngày có thẻ đến hạn (hoặc bài bắt buộc làm lại) sẽ có 1 sự kiện "HSK · …".', 5200);
+    toast('Đã liên kết Google Calendar ✓ Mỗi ngày có thẻ đến hạn (hoặc bài kiểm tra đang chờ) sẽ có 1 sự kiện "HSK · …".', 5200);
     await this.sync(false);
     App.emit('cal');
     return true;

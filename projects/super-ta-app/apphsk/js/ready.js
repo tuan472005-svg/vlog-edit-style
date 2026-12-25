@@ -32,7 +32,7 @@ const Ready = {
       {ok: gram.learned >= G && gram.firm >= G * 0.85, t: `Học đủ ${G} điểm ngữ pháp, ≥ 85% đã qua ôn`, v: `${gram.learned}/${G} · ${gram.pctFirm}%`},
       {ok: secs.every(k => skills[k].n >= 3 && skills[k].avg >= PASS.skill), t: `Luyện kỹ năng ${secs.map(k => SKILL[k].split(' ')[1]).join(', ')}: 3 bài gần nhất trung bình ≥ ${PASS.skill}%`, v: secs.map(k => `${SKILL[k].split(' ')[1]} ${skills[k].avg ?? '—'}${skills[k].n < 3 ? ` (${skills[k].n}/3 bài)` : '%'}`).join(' · ')},
       {ok: mocks.length >= 2 && mocks.every(m => m.pass && !m.o), t: `2 lần thi thử HSK${n} gần nhất đều đạt (≥ ${PASS.mock}%, mỗi phần ≥ ${PASS.mockPart}%, đúng giờ)`, v: mocks.length ? mocks.map(m => `${m.pct}%${m.pass ? '✓' : '✗'}${m.o ? '⏱' : ''}`).join(' · ') : 'chưa thi thử'},
-      {ok: !redo && !rdN, t: 'Không còn bài bắt buộc làm lại hay thẻ trượt tồn đọng', v: redo ? 'còn bài làm lại' : rdN ? `${rdN} thẻ trượt` : 'sạch'},
+      {ok: !redo && !rdN, t: 'Không còn bài kiểm tra đang chờ hay thẻ trượt tồn đọng', v: redo ? 'còn bài kiểm tra' : rdN ? `${rdN} thẻ trượt` : 'sạch'},
     ];
     const okN = conds.filter(c => c.ok).length;
     let verdict = 'not';
@@ -70,7 +70,7 @@ const Ready = {
     for (let i = 0; i < 7; i++) {
       const d = addDays(t, i), parts = [];
       const due = dueOn(d); if (due) parts.push(`ôn ${due} thẻ`);
-      if (i === 0 && R.redo) parts.push(`làm lại ${Plan.taskName(R.redo)}`);
+      if (i === 0 && R.redo) parts.push(Plan.redoView(R.redo).title.toLowerCase());
       else if (ph === 0) parts.push('bài phát âm tiếp theo');
       else if (ph < R.n) parts.push(`học HSK${ph} (${N} từ mới)`);
       else if (ph === R.n) {
@@ -91,7 +91,7 @@ const Ready = {
     const est = R.est != null ? `<div class="vnum">≈ ${R.est}<small style="font-size:18px">/${R.scale}</small></div><p class="mute">Ước tính từ 2 lần thi thử gần nhất (thang điểm cũ: đỗ ${R.passLine}/${R.scale}). App yêu cầu ≥ 80% để chắc đỗ.</p>` : `<div class="vnum">—</div><p class="mute">Chưa có bài thi thử HSK${R.n}.</p>`;
     const fc = Plan.forecast(5).find(x => x.lv === R.n);
     const dirs = [];
-    if (R.redo) dirs.push(['bad', `Làm lại ${Plan.taskName(R.redo)} (bắt buộc, ${R.redo.v}% < ${R.redo.need}%).`]);
+    if (R.redo) dirs.push([R.redo.tries ? 'bad' : 'warn', `${Plan.redoView(R.redo).title}${R.redo.tries ? ` (lần trước ${R.redo.v}% < ${R.redo.need}%)` : ''}.`]);
     if (R.rdN) dirs.push(['bad', `Ôn lại ${R.rdN} thẻ đang trượt (trang Ôn thẻ).`]);
     if (R.voc.learned < R.W) dirs.push(['warn', `Học tiếp ${R.W - R.voc.learned} từ còn lại${fc?.d ? ` — với ${Plan.N()} từ/bài, dự kiến xong ~${fmtMonth(fc.d)}` : ''}. Muốn nhanh hơn: tăng số từ mới/bài trong Cài đặt (thời gian mỗi ngày tăng theo).`]);
     if (R.voc.learned >= R.W * 0.5 && R.voc.firm < R.W * 0.9) dirs.push(['warn', `Nhớ bền mới ${R.voc.pctFirm}%: ôn thẻ đúng hạn mỗi ngày, đừng bỏ ngày nào.`]);
