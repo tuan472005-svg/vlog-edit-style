@@ -46,3 +46,35 @@ __canned.cjudge = p => {
   return {checks: Array.from({length: 5}, (_, i) => ({ok: !bad || i === 0, why: bad ? 'chưa có giải thích và ví dụ' : 'đạt'})), band: bad ? 5 : 6.5,
     errors: [{wrong: bad ? 'it make life easier' : 'peoples', right: bad ? 'it makes life easier' : 'people', why: 'chia động từ / danh từ số nhiều'}], tip: 'Thêm ví dụ cụ thể có số liệu.', model: 'Banning cars from city centres would markedly improve air quality.'};
 };
+
+/* lộ trình theo unit */
+(function () {
+  const C = window.__canned;
+  const keys = p => ((p.match(/khung ([A-Z](?:-[A-Z])+)/) || [])[1] || 'A-R-E').split('-');
+  const sents = ks => ks.map((k, i) => ({t: ['Yes, I really love my hometown.', 'Mainly because it is quiet and friendly.', 'For example, last weekend I walked along the river with my friends.', 'Overall, it is a lovely place to grow up.'][i] || 'It is great.', k}));
+  const gram = n => Array.from({length: n}, (_, i) => ({wrong: `My brother live${i ? '' : ''} in Hue number ${i + 1}.`, right: `My brother lives in Hue number ${i + 1}.`, alt: [], why: 'chủ ngữ số ít + động từ thêm -s'}));
+  const q = p => /khung W-T-Y-F/.test(p) ? {q: 'Describe a place in your hometown you like', bullets: ['where it is', 'when you go there', 'why you like it'], end: 'and explain how you feel about it'} : {q: 'Do you like your hometown?'};
+  const test = p => ({qs: Array.from({length: /khung W-T-Y-F/.test(p) ? 1 : 4}, (_, i) => ({...q(p), q: q(p).q + ' (' + (i + 1) + ')'})), gram: gram(5), spare: [q(p), q(p), q(p)], gram2: gram(3).map((g, i) => ({...g, wrong: `She work in a bank ${i + 1}.`, right: `She works in a bank ${i + 1}.`}))});
+  const chart = {kind: 'bar', title: 'Visitors to the city', unit: 'thousand', labels: ['2010', '2015', '2020'], series: [{name: 'Domestic', values: [100, 150, 210]}, {name: 'Foreign', values: [40, 60, 30]}]};
+  C.upack = p => ({
+    models: [{...q(p), sents: sents(keys(p))}, {...q(p), q: 'Is your hometown a good place for young people?', sents: sents(keys(p))}],
+    label: {...q(p), q: 'Would you like to live in your hometown in the future?', sents: sents(keys(p))},
+    phrases: Array.from({length: 8}, (_, i) => ({x: ['a close-knit community', 'off the beaten track', 'a laid-back pace of life', 'grow up in', 'a stone’s throw from', 'hustle and bustle', 'within walking distance', 'a lot going on'][i], v: 'nghĩa ' + (i + 1), ex: 'I grew up in a close-knit community.'})),
+    gram: gram(7), guided: [{q: 'Where is your hometown?', hint: 'A: tên nơi · R: vì sao thích · E: 1 chi tiết'}, {q: 'What do you like about it?', hint: 'A · R · E'}, {q: 'Has it changed much?', hint: 'A · R · E'}],
+    f432: {q: 'Talk about your hometown and how it has changed.', notes: ['vị trí', 'con người', 'thay đổi gần đây']},
+    wmodel: {prompt: 'Write a paragraph about your hometown.', text: 'My hometown is a small city in central Vietnam. It is peaceful and friendly. For example, neighbours often help each other.', notes: ['Câu chủ đề', 'Câu hỗ trợ'], chart},
+    wpara: {prompt: 'Write a paragraph: Is it better to live in a small town or a big city?', point: '', chart},
+    test: test(p),
+  });
+  C.uretest = p => test(p);
+  C.uqset = p => /BÀI NGHE NGẮN/.test(p)
+    ? {context: 'You will hear a guide.', speakers: {A: 'female'}, script: [{sp: 'A', t: 'Welcome. The tour starts at 9.30, not 9.'}, {sp: 'A', t: 'The café is on the second floor.'}],
+      questions: Array.from({length: 5}, (_, i) => i % 2 ? {type: 'mcq', q: 'Where is the café?', opts: ['first floor', 'second floor', 'basement'], a: 'B', why: 'second floor'} : {type: 'gap', q: 'The tour starts at ____.', a: ['9.30', 'nine thirty'], why: 'đổi ý'})}
+    : {title: 'Hometowns', paras: [{k: 'A', t: 'Many people move to cities.'}, {k: 'B', t: 'Some return home later.'}, {k: 'C', t: 'Small towns are changing.'}],
+      questions: Array.from({length: 5}, (_, i) => i % 2 ? {type: 'mcq', q: 'Who return home?', opts: ['some people', 'nobody', 'tourists', 'children'], a: 'A', why: 'B'} : {type: 'tfng', q: 'Many people move to cities.', a: 'TRUE', why: 'A'})};
+  C.ugjudge = p => ({items: [0, 1, 2].map(i => ({has: {A: true, R: i !== 2, E: i === 0, W: true, T: true, Y: true, F: true, O: true, C: true}, fix: [{wrong: 'it make me happy', right: 'it makes me happy', why: 'chia động từ'}], better: 'My hometown is Hue, mainly because it is calm. For example, I often walk by the river.', good: 'Trả lời thẳng'})), tip: 'Luôn thêm ví dụ cụ thể.'});
+  C.uf432 = {fix: [{wrong: 'it have many tree', right: 'it has many trees', why: 'chia động từ + số nhiều'}], phrases: [{x: 'a laid-back pace of life', v: 'nhịp sống thong thả'}], tip: 'Lần 2 nói theo thứ tự: vị trí → con người → thay đổi.'};
+  C.uwjudge = p => ({checks: Array.from({length: 5}, (_, i) => ({ok: i !== 4, why: i === 4 ? 'thiếu câu kết' : 'đạt'})), band: 6, errors: [{wrong: 'peoples', right: 'people', why: 'danh từ số nhiều'}], tip: 'Thêm câu kết đoạn.', model: 'A model paragraph.'});
+  C.utest = p => { const bad = /BADANSWER/.test(p); return {checks: Array.from({length: 5}, (_, i) => ({ok: !bad || i === 0 || i === 4, why: bad ? 'thiếu lý do / ví dụ' : 'đạt'})), band: bad ? 4.5 : 6, errors: [{wrong: 'it make me happy', right: 'it makes me happy', why: 'chia động từ'}], tip: bad ? 'Thêm because + ví dụ.' : 'Giữ vững.', model: 'Yes, I do, mainly because it is calm. For example, last Sunday I went fishing.'}; };
+  C.is1 = {p1: ['Where are you from?', 'Do you like your hometown?', 'What do you do?', 'Do you like your job?', 'What do you do at weekends?', 'Do you like music?'], tips: ['Trả lời A-R-E'], vocab: [{x: 'laid-back', v: 'thong thả'}]};
+})();

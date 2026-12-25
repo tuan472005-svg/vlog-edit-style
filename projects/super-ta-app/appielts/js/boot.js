@@ -32,6 +32,8 @@
   App.on('caps', () => {
     if (!started && Cap.tried) { started = true; Store.init(); }
   });
+  /* lộ trình theo unit: tạo Unit 1 khi dữ liệu bài thi đã tải (lần đầu mở bản này, hoặc vừa xong đầu vào) */
+  App.on('meta', p => { if (p === 'exam' && Store.examExists != null) Course.ensure(); });
   App.on('data', () => {
     if (!Store.loaded || warmed) return;
     warmed = true; Sessions.load();
@@ -53,6 +55,8 @@
     if (X) { if (X.view === 'gen') X.view = 'home'; if (X.view === 'grading') X.view = 'run'; delete X.ctl; }
     const C = s.cx;
     if (C) { if (C.view === 'gen') s.cx = {view: null}; else if (C.view === 'grading') C.view = 'run'; delete C.ctl; }
+    const O = s.co;
+    if (O) { if (O.view === 'gen') s.co = {view: null}; else if (O.view === 'grading') O.view = 'run'; delete O.ctl; if (O.fr) O.fr = null; O.ending = false; O.ffbL = false; if (O.f && O.f.length === 1 && !O.ffb) O.ffb = {fix: [], phrases: [], tip: ''}; }
     if (s.rv) { s.rv.checking = false; s.rv.cardT0 = Date.now(); }
     Object.assign(UI.state, s);
     if (d.r && ROUTES.includes(d.r) && d.r !== UI.route) location.hash = '#' + d.r; else UI.render(true);

@@ -286,18 +286,14 @@ ${d.qs.map((q, i) => `<div class="q"><p class="mute">${esc(q.part)}</p><div clas
 };
 
 ACT.cxStart = b => {
-  const C = cxState(), k = 'ielts', ex = Exam.ex(k), want = b.dataset.sk || 'plan';
+  const C = cxState(), k = 'ielts', want = b.dataset.sk || 'all';
   if (['gen', 'run', 'grading'].includes(C.view)) { location.hash = '#ielts'; return toast('Đang có chuỗi dở — làm xong hoặc bấm "Dừng" trước.'); }
-  if (['gen', 'run', 'grading'].includes(exState(k).view)) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc bấm "Bỏ bài" trước.'); }
+  if (['gen', 'run', 'grading'].includes(exState(k).view) || coBusy()) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc dừng bài đó trước.'); }
   if (!AI.ok()) return toast('Cần quyền dùng Claude để soạn câu hỏi (mở app trên claude.ai và bấm cho phép).');
   if (!Exam.phase(k)) return toast('Làm xong 4 bài đầu vào trước để app biết độ khó phù hợp.');
-  const order = Exam.rank(k).map(r => r.sk);
-  if (want === 'plan' || want === 'redo') {
-    if (ex.credo?.sks?.length) return Circuit.start(ex.credo.sks, {redo: true, focus: ex.credo.focus || []});
-    return Circuit.start(order, {extra: Exam.circuitToday(k)});
-  }
-  if (ex.credo?.sks?.length) return toast('Đang có phần chuỗi bắt buộc làm lại — làm lại đạt trước đã.');
-  Circuit.start(want === 'all' ? order : [want], {extra: true});
+  UI.state.co = {view: null};
+  /* lộ trình theo unit: bước nhỏ chỉ còn là luyện thêm, không tạo bài nợ */
+  Circuit.start(SK.includes(want) ? [want] : Exam.rank(k).map(r => r.sk), {extra: true});
 };
 ACT.cxRegen = () => Circuit.gen();
 ACT.cxCheck = () => Circuit.check();

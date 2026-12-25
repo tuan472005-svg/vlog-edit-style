@@ -487,9 +487,9 @@ const Cal = {
     for (const c of items) if (!c.rd) by[c.st]++;
     const parts = [1, 2, 3, 4].filter(i => by[i]).map(i => `L${i} ${by[i]}`);
     if (rdN) parts.unshift(`ôn lại ${rdN}`);
-    const summary = items.length ? `IELTS · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + làm lại bài' : ''}` : 'IELTS · Bắt buộc làm lại bài chưa đạt';
+    const summary = items.length ? `IELTS · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + học bù/kiểm tra lại' : ''}` : 'IELTS · Học bù + kiểm tra lại unit';
     const lines = [];
-    if (redo) for (const r of redo.list) lines.push(`BẮT BUỘC: làm lại ${r.n} — lần trước ${r.v}, cần ${r.T}. Làm ngay được, không giới hạn số lần.`, ...(r.focus || []).slice(0, 3).map(f => '  · ' + f));
+    if (redo) for (const r of redo.list) lines.push(`BẮT BUỘC: ${r.n} — ${r.v}, cần ${r.T}. Làm ngay được, không giới hạn số lần.`, ...(r.focus || []).slice(0, 3).map(f => '  · ' + f));
     const groups = [['Ôn lại (đã trượt)', items.filter(c => c.rd)], ...[1, 2, 3, 4].map(i => [`L${i} — ${LV_HINT[i]}`, items.filter(c => !c.rd && c.st === i)])];
     let n = 0;
     for (const [title, arr] of groups) {
@@ -511,13 +511,13 @@ const Cal = {
     for (const c of Store.cards.values()) put(c);
     return want;
   },
-  /* bài bắt buộc làm lại (bài đo band và/hoặc phần chuỗi chưa đạt): làm lại được ngay trong ngày, nên nằm ở sự kiện hôm nay */
+  /* kiểm tra nhỏ của unit chưa đạt: học bù + kiểm tra lại làm được ngay trong ngày, nên nằm ở sự kiện hôm nay */
   redo() {
-    if (typeof Exam === 'undefined') return null;
-    const ex = Exam.ex('ielts'), r = ex.redo, c = ex.credo, list = [];
-    if (r?.task) list.push({n: Exam.taskName('ielts', r.task) + ' (đề mới, có hướng dẫn)', v: Exam.fmt('ielts', r.v), T: 'band ' + Exam.fmt('ielts', Exam.target('ielts')), focus: r.focus || []});
-    if (c?.sks?.length) list.push({n: 'chuỗi bước nhỏ: phần ' + c.sks.map(s => EXAMS.ielts.skills[s]).join(', '), v: 'chưa đạt', T: '≥ 80% mỗi bước', focus: c.focus || []});
-    return list.length ? {d: today(), list} : null;
+    if (typeof Course === 'undefined') return null;
+    const C = Course.c(); if (!C || C.step !== 3 || !C.test?.tries || C.test.pass) return null;
+    const R = RUNGS[C.rung] || RUNGS[1], miss = (C.test.rem?.crit || []).map(i => R.crit[i]?.t).filter(Boolean);
+    const n = C.test.rem && !C.test.rem.done ? `học bù ~5 phút rồi kiểm tra lại Unit ${C.u}` : `kiểm tra lại Unit ${C.u} (đề mới)`;
+    return {d: today(), list: [{n, v: `đã thử ${C.test.tries} lần`, T: '≥ 80% mỗi phần', focus: [...miss, ...(C.test.rem?.g ? ['Ngữ pháp: ' + (GRAM[C.g]?.n || '')] : [])]}]};
   },
   async call(tool, input) { return Cap.mcp.callTool(CAL, tool, input); },
   msg(e, pre = '') {
@@ -606,7 +606,7 @@ const Cal = {
     const e = new Date(start.getTime() + Math.max(15, Number(Store.settings.dayMin) || 20) * 60000);
     try {
       const mins = Math.max(15, Number(Store.settings.dayMin) || 20);
-      await this.call('create_event', {summary: `IELTS · Học tối thiểu ${mins} phút`, description: `Mở app → làm "Bài hôm nay" (xen ngày: chuỗi 4 kỹ năng bước nhỏ / bài đo band; bài bắt buộc làm lại trước) → ôn thẻ đến hạn. Đủ ${mins} phút rồi thì học thêm thoải mái.${Store.settings.appUrl ? '\nMở app: ' + Store.settings.appUrl : ''}`,
+      await this.call('create_event', {summary: `IELTS · Học tối thiểu ${mins} phút`, description: `Mở app → làm "Bài hôm nay" (1 bước của unit: Học → Luyện có hướng dẫn → Luyện tự do → Kiểm tra nhỏ → Đánh giá; 2 unit/lần có bài đo định kỳ) → ôn thẻ đến hạn. Đủ ${mins} phút rồi thì học thêm thoải mái.${Store.settings.appUrl ? '\nMở app: ' + Store.settings.appUrl : ''}`,
         startTime: s, endTime: `${ymd(e)}T${pad(e.getHours())}:${pad(e.getMinutes())}:00`, timeZone: this.tz(), recurrenceData: ['RRULE:FREQ=DAILY'], useDefaultReminders: true, colorId: '9', ...(this.calId() ? {calendarId: this.calId()} : {})});
       toast('Đã tạo sự kiện lặp hằng ngày "IELTS · Học tối thiểu" trên Google Calendar.');
     } catch (err) { toast(this.msg(err, 'Không tạo được: ')); }

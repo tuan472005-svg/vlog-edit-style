@@ -31,6 +31,8 @@
   const C = window.__canned = {};
   const pick = p => {
     const rules = [
+      [/Soạn 1 UNIT HỌC/, 'upack'], [/BÀI KIỂM TRA LẠI cho unit/, 'uretest'], [/BÀI (NGHE|ĐỌC) NGẮN cho unit/, 'uqset'], [/bài LUYỆN CÓ HƯỚNG DẪN/, 'ugjudge'],
+      [/bài luyện 4\/3\/2/, 'uf432'], [/ĐOẠN VIẾT LUYỆN TẬP/, 'uwjudge'], [/BÀI KIỂM TRA NHỎ của unit/, 'utest'], [/\(chỉ Part 1\)/, 'is1'],
       [/Soạn CHUỖI BƯỚC NHỎ IELTS/, 'cgen'], [/chấm BƯỚC LUYỆN NHỎ/, 'cjudge'],
       [/Với MỖI từ sau, viết 1 câu ví dụ/, 'hex'], [/Giải thích điểm ngữ pháp HSK/, 'hgram'], [/Bạn soạn bài luyện kỹ năng tiếng Trung/, 'hskill'], [/ĐỀ THI THỬ RÚT GỌN HSK/, 'hmock'], [/Bạn là giám khảo HSK\d, chấm NGHIÊM/, 'hjudge'],
       [/giám khảo chấm thẻ/, 'judge'], [/trợ lý soạn thẻ/, 'cardai'], [/Chấm NGHIÊM buổi luyện nói/, 'chatend'], [/bạn luyện nói/, 'chat'], [/huấn luyện viên học ngôn ngữ/, 'coach'],

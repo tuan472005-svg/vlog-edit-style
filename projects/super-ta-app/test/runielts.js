@@ -133,52 +133,230 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (!/people/.test(last.description)) throw new Error('description lacks card ' + last.description.slice(0, 200));
     if (!(await ev(() => Store.settings.calLinked))) throw new Error('not marked linked');
   });
-  await step('after placement: today is the 4-skill circuit, weakest skill first', async () => {
-    const tt = await ev(() => Exam.todayTask('ielts'));
-    if (!tt.circuit || tt.redo || tt.sks.length !== 4 || tt.sks[0] !== 'S') throw new Error(JSON.stringify(tt));
-    console.log('     today →', tt.sks.join(' '), '|', tt.why);
+  // ---- lộ trình theo unit
+  const coView = async () => { for (let i = 0; i < 60; i++) { const v = await ev(() => coState().view); if (v !== 'gen' && v !== 'grading') return v; await page.waitForTimeout(150); } return 'timeout'; };
+  const part = () => ev(() => coState().parts[coState().pi]);
+  const next = async () => { await click('[data-act=coNext]'); await page.waitForTimeout(150); };
+  const CU = () => ev(() => JSON.parse(JSON.stringify(Course.c())));
+  await step('after placement: Unit 1 is created (Speaking 5.5 → Part 2 rung), no forced redo', async () => {
+    for (let i = 0; i < 20 && !(await ev(() => !!Course.c())); i++) await page.waitForTimeout(150);
+    const c = await CU();
+    if (!c || c.u !== 1 || c.rung !== 2 || c.topic !== 'home' || c.step !== 0) throw new Error(JSON.stringify(c));
+    if (await ev(() => Exam.ex('ielts').redo) != null) throw new Error('redo left');
     await click('[data-act=exHome]');
-    const t = await text(); if (!/Lộ trình IELTS Academic · mục tiêu 7\.0/.test(t) || !/Cổng lên giai đoạn 3/.test(t)) throw new Error(t.slice(0, 300));
-    await shot('09-roadmap');
-  });
-  // ---- a failed session in phase 2 → redo tomorrow, on Google Calendar too
-  await step('W2 below the 6.5 gate → mandatory redo', async () => {
-    await click('[data-act=exStart][data-t=W2]');
-    if ((await exRun()) !== 'run') throw new Error('not running');
-    const mins = await ev(() => exState('ielts').mins); if (mins !== 30) throw new Error('W2 minutes in phase 2: ' + mins);
-    await page.fill('#exW', 'Technology is good for peoples because it help them to learn and to work. Many people use phones every day and it make life easier for everyone in the modern world today and tomorrow.');
-    await click('[data-act=exSubmit]');
-    if ((await exRun()) !== 'done') throw new Error('not done');
     const t = await text();
-    if (!/CHƯA ĐẠT/.test(t) || !/Bắt buộc: làm lại Writing Task 2/.test(t) || !/không giới hạn số lần/.test(t)) throw new Error(t.slice(0, 400));
-    const r = await ev(() => [Exam.ex('ielts').redo?.task, Exam.todayTask('ielts').redo]);
-    if (r.join() !== 'W2,true') throw new Error(JSON.stringify(r));
-    await shot('10-W2-fail');
-    await page.waitForTimeout(800);
-    const c = await mcpCalls();
-    const redoEv = c.filter(x => x[0] === 'create_event' && x[1].startTime.startsWith(today));
-    if (!redoEv.length || !/Bắt buộc làm lại/.test(redoEv[0][1].summary) || !/Writing Task 2/.test(redoEv[0][1].description)) throw new Error(JSON.stringify(redoEv));
+    if (!/Lộ trình IELTS Academic · mục tiêu 7\.0/.test(t) || !/Cổng lên giai đoạn 3/.test(t) || !/Unit 1 · Quê hương/.test(t) || !/Thang Speaking/.test(t)) throw new Error(t.slice(0, 500));
   });
-  await step('home: redo is the forced task of the day', async () => {
+  await step('migration of an existing learner (Speaking 4.0, old Part 3 debt) → Unit 1 Part 1, debt removed', async () => {
+    await ev(async () => {
+      await Store.saveExam({ielts: {course: null, redo: {task: 'S3', tries: 3, v: 4, focus: ['x'], d: '2026-12-20'}, credo: {sks: ['W']}, place: {S: 4}}});
+      Store.exam = {ielts: {...Store.exam.ielts, course: null, redo: {task: 'S3', tries: 3, v: 4}, credo: {sks: ['W']}, place: {...Store.exam.ielts.place, S: 4}}};
+    });
+    for (let i = 0; i < 30; i++) { const c = await CU(); if (c && c.rung === 1) break; await page.waitForTimeout(150); }
+    const c = await CU(), ex = await ev(() => [Exam.ex('ielts').redo, Exam.ex('ielts').credo]);
+    if (!c || c.rung !== 1 || c.u !== 1 || ex[0] != null || ex[1] != null) throw new Error(JSON.stringify([c, ex]));
+    const doc = await ev(() => JSON.parse(JSON.stringify(__store.get('data/users/u-test/exam'))));
+    if (doc.ielts.redo != null || doc.ielts.course?.rung !== 1 || doc.ielts.hist.L.length !== 1) throw new Error(JSON.stringify(doc).slice(0, 300));
+    await go('ielts'); await shot('09-roadmap-unit');
+    await page.screenshot({path: path.join(SHOTS, '09b-roadmap-full.png'), fullPage: true});
+  });
+  await step('step 1 Học: lecture + model with labels, phrases, grammar, writing, concept check → 8 phrase cards', async () => {
     await go('hom-nay');
-    const t = await text();
-    if (!/Làm lại · Writing Task 2/.test(t) || !/BẮT BUỘC LÀM LẠI/.test(t) || !/phút tối thiểu/.test(t) || !/Học thêm/.test(t)) throw new Error(t.slice(0, 400));
-    await shot('11-home-redo');
+    const t0 = await text(); if (!/Unit 1 · Bước 1: Học/.test(t0)) throw new Error(t0.slice(0, 300));
+    await shot('10-home-unit');
+    await click('.hero [data-act=coGo]');
+    if (await coView() !== 'run') throw new Error('view ' + await ev(() => coState().view + ' ' + coState().err));
+    if (await ev(() => [Course.pack?.u, Course.pack?.phrases.length, Course.pack?.test.qs.length].join()) !== '1,8,4') throw new Error('pack');
+    let t = await text(); if (!/Khung A-R-E/.test(t) || !/Bài mẫu band 6/.test(t) || !/Vì sao học phần này/.test(t)) throw new Error(t.slice(0, 300));
+    if ((await page.$$('.msents .tag')).length < 6) throw new Error('labels');
+    await shot('11-learn-khung');
+    await next();
+    if (await part() !== 'phrases') throw new Error(await part());
+    await page.fill('#coP0', 'I grew up in a close-knit community.'); await click('[data-act=coCheck]');
+    if (!(await ev(() => coState().res.phrases[0].pass))) throw new Error('phrase say');
+    await shot('12-learn-phrases');
+    await next();
+    const g = await ev(() => Course.pack.gram.slice(0, 2).map(x => x.right));
+    await page.fill('[data-co=g0]', g[0]); await page.fill('[data-co=g1]', 'My brother live in Hue number 2.');
+    await click('[data-act=coCheck]');
+    if (await ev(() => coState().res.gram.map(m => m.ok).join()) !== 'true,false') throw new Error('gram marks');
+    await next(); if (await part() !== 'write') throw new Error('write');
+    await next();
+    const qs = await ev(() => Course.concepts().map(q => q.a));
+    for (let i = 0; i < qs.length; i++) await page.check(`input[name=coc${i}][value="${qs[i]}"]`);
+    await click('[data-act=coCheck]');
+    if (!/5\/5 câu đúng/.test(await text())) throw new Error('concept');
+    await next();
+    if (await ev(() => coState().view) !== 'done') throw new Error('not done');
+    t = await text(); if (!/Xong bước 1/.test(t) || !/8 thẻ/.test(t)) throw new Error(t.slice(0, 300));
+    const c = await CU(); if (c.step !== 1 || c.done[0] !== today) throw new Error(JSON.stringify(c));
+    const n = await ev(() => Store.live().filter(c => c.tk === 'U' && c.st === 1).length); if (n !== 8) throw new Error('cards ' + n);
+    if (!(await ev(() => Course.doneToday()))) throw new Error('doneToday');
+    await shot('13-learn-done');
+  });
+  await step('step 2 Luyện có hướng dẫn: label sentences, fix sentences, guided speaking with per-answer feedback, short listening', async () => {
+    await click('[data-act=coGo]');
+    if (await coView() !== 'run' || await part() !== 'label') throw new Error('label ' + await part());
+    const ks = await ev(() => Course.pack.label.sents.map(s => s.k));
+    for (let i = 0; i < ks.length; i++) await page.selectOption(`[data-co=l${i}]`, i === 1 ? 'E' : ks[i]);
+    await click('[data-act=coCheck]');
+    if (await ev(() => coState().res.label.filter(m => m.ok).length) !== ks.length - 1) throw new Error('label marks');
+    await next();
+    const gr = await ev(() => Course.pack.gram.slice(2, 7).map(x => x.right));
+    for (let i = 0; i < 5; i++) await page.fill(`[data-co=x${i}]`, i === 4 ? 'My brother live in Hue number 7.' : gr[i]);
+    await click('[data-act=coCheck]');
+    if (await ev(() => coState().res.gfix.filter(m => m.ok).length) !== 4) throw new Error('gfix');
+    await next(); if (await part() !== 'guided') throw new Error('guided');
+    if (!(await page.isDisabled('[data-act=coNext]'))) throw new Error('next should wait for feedback');
+    for (let i = 0; i < 3; i++) await page.fill(`#coS${i}`, 'My hometown is Hue because it is calm. For example I walk by the river.');
+    await click('[data-act=coCheck]'); await coView();
+    const t = await text(); if (!/Bản sửa band 6/.test(t) || !/✗ thiếu/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('14-guided-feedback');
+    await next(); if (await part() !== 'qset') throw new Error('qset');
+    for (let i = 0; i < 30 && !(await ev(() => !!coState().qs)); i++) await page.waitForTimeout(150);
+    await page.waitForTimeout(200);
+    const q = await ev(() => coState().qs.qs.map(x => [x.type, x.type === 'gap' ? x.a[0] : x.a]));
+    for (let j = 0; j < q.length; j++) { const [ty, a] = q[j]; if (ty === 'gap') await page.fill(`[data-co=q${j}]`, j === 0 ? 'zzz' : a); else await page.check(`input[name=coq${j}][value="${a}"]`); }
+    await click('[data-act=coCheck]');
+    if (await ev(() => coState().res.qset.ok) !== q.length - 1) throw new Error('qset marks');
+    await next();
+    if (await ev(() => coState().view) !== 'done') throw new Error('not done');
+    const c = await CU(); if (c.step !== 2 || c.errs.length < 1) throw new Error(JSON.stringify(c));
+    const cards = await ev(() => Store.live().filter(c => c.tk === 'U').map(c => c.x));
+    if (!cards.includes('My brother lives in Hue number 7.') || !cards.includes('it makes me happy')) throw new Error('cards ' + cards.join(' | '));
+  });
+  await step('step 3 Luyện tự do: 4/3/2 speaking (timer, feedback after round 1, fluency table), paragraph, short reading', async () => {
+    await click('[data-act=coGo]');
+    if (await coView() !== 'run' || await part() !== 'f432') throw new Error('f432');
+    const say = 'My hometown is a small city in central Vietnam and it is very peaceful because people are friendly and kind and there are many trees along the river and I love walking there every evening with my family um';
+    for (let r = 0; r < 3; r++) {
+      await click('[data-act=coRound]');
+      if (!(await ev(() => !!coState().fr))) throw new Error('round not started');
+      await page.fill('#coF', say);
+      await ev(r => { coState().fr.t0 -= [100, 70, 61][r] * 1000; }, r);
+      if (r < 2) await click('[data-act=coRoundEnd]');
+      await page.waitForTimeout(1600);
+      if (await ev(() => coState().f.length) !== r + 1) throw new Error('round ' + r + ' not saved');
+      if (r === 0) { for (let i = 0; i < 20 && !(await ev(() => !!coState().ffb)); i++) await page.waitForTimeout(150); await page.waitForTimeout(300); if (!/Sửa trước khi nói lần 2/.test(await text())) throw new Error('no feedback'); await shot('15-f432-feedback'); }
+    }
+    const f = await ev(() => coState().f.map(x => [x.s, x.wpm, x.fill]));
+    if (f[0][0] !== 100 || f[2][0] !== 60 || !(f[2][1] > f[0][1]) || f[0][2] < 1) throw new Error(JSON.stringify(f));
+    if (!/Từ\/phút: lần 1/.test(await text())) throw new Error('no comparison');
+    await shot('16-f432-done');
+    await next(); if (await part() !== 'wpara') throw new Error('wpara');
+    await page.fill('#coW', LONG(60)); await click('[data-act=coCheck]'); await coView();
+    if (!/4\/5 tiêu chí/.test(await text())) throw new Error('wpara judge ' + (await text()).slice(0, 300));
+    await next();
+    for (let i = 0; i < 30 && !(await ev(() => !!coState().qs)); i++) await page.waitForTimeout(150);
+    await page.waitForTimeout(200);
+    if (!(await page.isVisible('.passage'))) throw new Error('reading passage');
+    await click('[data-act=coSkip]');
+    if (await ev(() => coState().view) !== 'done') throw new Error('not done');
+    const c = await CU(); if (c.step !== 3 || c.f?.length !== 3) throw new Error(JSON.stringify(c));
+    const s = await ev(() => Sessions.list.find(x => x.kind === 'unit' && x.step === 2)); if (!s?.skip?.includes('qset') || s.f?.length !== 3) throw new Error(JSON.stringify(s));
+  });
+  const doTest = async good => {
+    if (await coView() !== 'run' || await part() !== 'tgram') throw new Error('tgram ' + await part());
+    const gr = await ev(() => coState().td.gram.map(x => x.right));
+    for (let i = 0; i < 5; i++) await page.fill(`[data-co=t${i}]`, gr[i]);
+    await click('[data-act=coCheck]');
+    if (!(await ev(() => coState().res.tgram.pass))) throw new Error('tgram');
+    await next();
+    const n = await ev(() => coState().td.qs.length);
+    for (let i = 0; i < n; i++) await page.fill(`#coA${i}`, (good ? '' : 'BADANSWER ') + 'Yes, I really like it, mainly because it is calm. For example, last Sunday I walked along the river with my friends and we had a great time together.');
+    await click('[data-act=coCheck]'); await coView();
+    await next();
+  };
+  await step('step 4 Kiểm tra nhỏ: fails → CHƯA ĐẠT, remedial on exactly the missed criteria, on Calendar today', async () => {
+    await click('[data-act=coGo]');
+    await doTest(false);
+    if (await ev(() => coState().view) !== 'done') throw new Error('not done');
+    const t = await text(); if (!/CHƯA ĐẠT/.test(t) || !/học bù ~5 phút/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('17-test-fail');
+    const c = await CU(); if (c.step !== 3 || c.test.tries !== 1 || c.test.pass || c.test.rem.crit.join() !== '1,2,3' || c.test.rem.g) throw new Error(JSON.stringify(c.test));
+    await page.waitForTimeout(800);
+    const ce = (await mcpCalls()).filter(x => (x[0] === 'create_event' || x[0] === 'update_event') && x[1].startTime.startsWith(today)).pop();
+    if (!ce || !/học bù/.test(ce[1].description)) throw new Error('calendar ' + JSON.stringify(ce));
+  });
+  await step('remedial: local practice must pass (unlimited), then a NEW test → ĐẠT', async () => {
+    await go('hom-nay');
+    if (!/HỌC BÙ RỒI KIỂM TRA LẠI/.test(await text())) throw new Error((await text()).slice(0, 300));
+    await click('.hero [data-act=coGo]');
+    if (await coView() !== 'run' || await part() !== 'rem') throw new Error('rem');
+    const keys = await ev(() => Course.remItems().map(i => i.key)); if (keys.join() !== 'r1,r2,r3') throw new Error(keys.join());
+    await page.fill('#coRr1', 'Yes.'); await click('[data-act=coCheck]');
+    if (await ev(() => !!coState().res.rem)) throw new Error('should not pass');
+    await shot('18-remedial');
+    await page.fill('#coRr1', 'I like it because it is calm and quiet.');
+    await page.fill('#coRr2', 'Yes, I do. For example, last weekend I went fishing there with my dad.');
+    await page.fill('#coRr3', 'Yes, I do. Mainly because it is calm and the people are friendly. For example, last Sunday I walked along the river with my friends and we had a lot of fun together.');
+    await click('[data-act=coCheck]');
+    if (!(await ev(() => !!coState().res.rem?.all))) throw new Error('rem not passed ' + JSON.stringify(await ev(() => coState().res.remMarks)));
+    await next();
+    if (!/Xong học bù/.test(await text())) throw new Error('rem done');
+    await click('[data-act=coGo]');
+    if (await coView() !== 'run') throw new Error('retest ' + await ev(() => coState().err));
+    if (await ev(() => [Course.pack.rtN, __calls.filter(c => c[1] === 'uretest').length].join()) !== '1,1') throw new Error('retest not generated');
+    await doTest(true);
+    const t = await text(); if (!/ĐẠT/.test(t) || /CHƯA ĐẠT/.test(t)) throw new Error(t.slice(0, 300));
+    await shot('19-test-pass');
+    const c = await CU(); if (c.step !== 4 || c.rp !== 1 || c.test.tries !== 2 || !c.test.pass || c.done[3] !== today) throw new Error(JSON.stringify(c));
+  });
+  await step('step 5 Đánh giá: compare, self-rating, choose next topic → Unit 2', async () => {
+    await click('[data-act=coGo]');
+    if (await coView() !== 'run' || await part() !== 'review') throw new Error('review');
+    const t = await text(); if (!/2 lần/.test(t) || !/từ\/phút lần 1 → lần 3/.test(t) || !/từng phải học bù/.test(t)) throw new Error(t.slice(0, 500));
+    await click('[data-act=coConf][data-v="4"]'); await click('[data-act=coTopic][data-v=work]');
+    await shot('20-review');
+    await click('[data-act=coFinishUnit]');
+    if (!/XONG UNIT 1/.test(await text())) throw new Error('unit done');
+    const c = await CU(); if (c.u !== 2 || c.topic !== 'work' || c.rung !== 1 || c.rp !== 1 || c.step !== 0 || c.hist.length !== 1 || c.hist[0].conf !== 4 || c.cp || c.g !== 1 || c.test.tries !== 0) throw new Error(JSON.stringify(c));
+  });
+  await step('after Unit 2: rung up to Part 2 + periodic band check (Speaking Part 1 + weakest-evidence skill), no debt', async () => {
+    await ev(async () => { const C = Course.c(); await Course.save({...C, step: 4, done: C.done.map(() => today()), rp: 2, test: {...C.test, tries: 1, pass: true}}); });
+    await go('hom-nay'); await click('.hero [data-act=coGo]');
+    if (await coView() !== 'run' || await part() !== 'review') throw new Error('review');
+    if (!/lên nấc mới/.test(await text())) throw new Error('no rung-up note');
+    await click('[data-act=coFinishUnit]');
+    let c = await CU(); if (c.u !== 3 || c.rung !== 2 || c.rp !== 0 || !c.cp || c.cp.parts[0] !== 'S1' || c.cp.got.join() !== ',') throw new Error(JSON.stringify(c));
+    console.log('     checkpoint →', c.cp.parts.join(' + '));
+    await go('hom-nay');
+    if (!/Bài đo định kỳ · Speaking Part 1/.test(await text())) throw new Error((await text()).slice(0, 300));
+    await click('.hero [data-act=exStart]');
+    if ((await exRun()) !== 'run') throw new Error('S1 not running');
+    const n = await ev(() => exState('ielts').data.steps.length); if (n !== 6) throw new Error('S1 steps ' + n);
+    for (let i = 0; i < n; i++) { await page.fill('#exS', 'Yes, I like it mainly because it is calm, for example last Sunday I walked by the river.'); if (i < n - 1) await click('[data-act=exNextStep]'); }
+    await click('[data-act=exSubmit]');
+    if ((await exRun()) !== 'done') throw new Error('S1 not done');
+    let t = await text(); if (/Bắt buộc/.test(t) || !/Đã ghi vào bài đo định kỳ/.test(t)) throw new Error(t.slice(0, 500));
+    await shot('21-checkpoint-S1');
+    c = await CU(); if (c.cp?.got[0] == null || c.cp.got[1] != null) throw new Error(JSON.stringify(c.cp));
+    if (await ev(() => Exam.ex('ielts').redo) != null) throw new Error('band check created debt');
+    const t2 = c.cp.parts[1];
+    await go('hom-nay'); await click('.hero [data-act=exStart]');
+    if ((await exRun()) !== 'run') throw new Error('part 2 not running');
+    if (t2 === 'L') { for (let j = 0; j < 10; j++) { if (j % 2) await page.check(`input[name=q0_${j}][value=B]`); else await page.fill(`[data-ans=q0_${j}]`, j === 0 ? '9.30' : '10.45'); } }
+    else if (t2 === 'R') { const q = await ev(() => exState('ielts').data.qs.map(x => [x.type, x.type === 'gap' ? x.a[0] : x.a])); for (let j = 0; j < q.length; j++) { const [ty, a] = q[j]; if (ty === 'gap') await page.fill(`[data-ans=q0_${j}]`, a); else await page.check(`input[name=q0_${j}][value="${a}"]`); } }
+    else await page.fill('#exW', LONG(200));
+    await click('[data-act=exSubmit]'); await exRun();
+    if (!/Xong bài đo định kỳ/.test(await text())) throw new Error(JSON.stringify(await ev(() => [exState('ielts').res.rec, exState('ielts').task, Course.c().cp, Course.c().cpl])) + (await text()).slice(0, 200));
+    c = await CU(); if (c.cp !== null || c.cpl?.got.some(g => g == null)) throw new Error(JSON.stringify([c.cp, c.cpl]));
+    const tt = await ev(() => Course.next()); if (tt.kind !== 'step' || tt.step !== 0) throw new Error(JSON.stringify(tt));
+    await go('hom-nay'); await go('ielts'); t = await text(); if (!/Bài đo định kỳ gần nhất/.test(t) || !/Unit 3/.test(t) || !/Part 2 · khung 4 ý/.test(t)) throw new Error(t.slice(0, 600));
+    const ses = await ev(() => Sessions.list.filter(s => s.kind === 'exam' && s.cp).length); if (ses !== 2) throw new Error('cp sessions ' + ses);
   });
   // ---- readiness
-  await step('readiness: CHƯA ĐỦ with weakest skill and 7-day plan', async () => {
+  await step('readiness: CHƯA ĐỦ, plan from the unit route', async () => {
     await go('danh-gia'); await page.waitForTimeout(300);
     const t = await text();
-    if (!/CHƯA ĐỦ/.test(t) || !/Kế hoạch 7 ngày/.test(t) || !/Speaking/.test(t)) throw new Error(t.slice(0, 500));
-    const R = await ev(() => { const R = Ready.compute(); return {o: R.overall, v: R.verdict, w: R.weak?.sk, est: R.all.map(s => s.est), basis: R.all.map(s => s.basis)}; });
-    if (R.o !== 6 || R.v !== 'not' || R.w !== 'S' || R.est.join() !== '6,6.5,6,5.5') throw new Error(JSON.stringify(R));
-    const rows = await page.$$eval('table.stack tbody tr', trs => trs.length);
-    if (rows < 11) throw new Error('rows ' + rows);
-    const plan = await ev(() => Exam.plan7('ielts').map(p => p.task));
-    if (plan[0] !== 'W2' || plan.length !== 7) throw new Error(plan.join());
-    console.log('     plan →', plan.join(' '));
-    await shot('12-ready-not');
-    await page.screenshot({path: path.join(SHOTS, '12b-ready-full.png'), fullPage: true});
+    if (!/CHƯA ĐỦ/.test(t) || !/Kế hoạch 7 ngày/.test(t) || !/Unit 3/.test(t)) throw new Error(t.slice(0, 500));
+    const R = await ev(() => { const R = Ready.compute(); return {v: R.verdict, w: R.weak?.sk}; });
+    if (R.v !== 'not') throw new Error(JSON.stringify(R));
+    const plan = await ev(() => Course.plan7().map(p => p.n));
+    if (plan.length !== 7 || !/Đã xong phần bắt buộc/.test(plan[0])) throw new Error(plan.join(' | '));
+    console.log('     plan →', plan.join(' | '));
+    await shot('22-ready-not');
+    await page.screenshot({path: path.join(SHOTS, '22b-ready-full.png'), fullPage: true});
   });
   await step('readiness: AI coach', async () => {
     await click('[data-act=coach]'); await page.waitForTimeout(400);
@@ -204,7 +382,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (r.late[0] === 'ready') throw new Error('over-time must block ready ' + JSON.stringify(r));
   });
   await step('readiness page shows SẴN SÀNG for a ready history', async () => {
-    await ev(() => { window.__keep = Store.exam; const mk = vals => vals.map((v, i) => ({d: '2026-12-0' + (i + 1), v, p: 3, t: 'x', ts: i})); Store.exam = {ielts: {phase: 3, hist: {L: mk([7, 7.5, 7]), R: mk([7, 7, 7.5]), W: mk([7, 7, 7]), S: mk([7, 7, 7])}}}; UI.render(true); });
+    await ev(() => { window.__keep = Store.exam; const mk = vals => vals.map((v, i) => ({d: '2026-12-0' + (i + 1), v, p: 3, t: 'x', ts: i})); Store.exam = {ielts: {phase: 3, course: window.__keep.ielts.course, hist: {L: mk([7, 7.5, 7]), R: mk([7, 7, 7.5]), W: mk([7, 7, 7]), S: mk([7, 7, 7])}}}; UI.render(true); });
     const t = await text(); if (!/SẴN SÀNG/.test(t) || !/Đăng ký thi/.test(t)) throw new Error(t.slice(0, 300));
     await shot('13-ready-yes');
     await ev(() => { Store.exam = window.__keep; UI.render(true); });
@@ -217,7 +395,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await shot('14-review-setup');
     await click('[data-act=rvStart][data-mode=due]');
     const kinds = new Set(); let failed = null;
-    for (let guard = 0; guard < 40; guard++) {
+    for (let guard = 0; guard < 160; guard++) {
       const st = await ev(() => UI.state.rv.phase); if (st !== 'run') break;
       const cur = await ev(() => { const it = Review.cur(); const c = Store.get(it.id); return {id: c.id, x: c.x, kind: it.kind, res: !!UI.state.rv.res}; });
       if (cur.res) { await click('#rvGo'); continue; }
@@ -278,69 +456,12 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const d = await ev(() => __calls.filter(c => c[0] === 'download').map(c => c[1]));
     if (!d.some(n => /^super-ta-ielts-/.test(n))) throw new Error(JSON.stringify(d));
   });
-  await step('stored exam doc keeps phase + history after nested updates', async () => {
+  await step('stored exam doc keeps phase + history + course after nested updates', async () => {
     const doc = await ev(() => JSON.parse(JSON.stringify(__store.get('data/users/u-test/exam'))));
-    const h = doc.ielts.hist;
-    if (doc.ielts.phase !== 2 || h.L.length !== 1 || h.W.length !== 2 || doc.ielts.redo?.task !== 'W2' || Object.keys(doc.ielts.place).length !== 4) throw new Error(JSON.stringify(doc).slice(0, 400));
-  });
-  await step('guided redo: unlimited retries (no auto-release); from the 3rd fail the circuit comes first', async () => {
-    const W = async () => {
-      await go('hom-nay'); await click('.hero [data-act=exStart]');
-      if ((await exRun()) !== 'run') throw new Error('not running');
-      await page.fill('#exW', 'Technology is good for peoples because it help them to learn and to work. Many people use phones every day and it make life easier for everyone in the modern world today and tomorrow.');
-      await click('[data-act=exSubmit]');
-      if ((await exRun()) !== 'done') throw new Error('not done');
-    };
-    await W();
-    if (!/LÀM LẠI CÓ HƯỚNG DẪN/.test(await ev(() => Gen.prompt('ielts', 'W2', exState('ielts'))))) throw new Error('guided prompt missing');
-    let r = await ev(() => Exam.ex('ielts').redo?.tries); if (r !== 2) throw new Error('after 2nd fail ' + r);
-    if (!(await page.isVisible('[data-act=exStart][data-t=W2]'))) throw new Error('no immediate retry button');
-    await W();
-    r = await ev(() => [Exam.ex('ielts').redo?.task, Exam.ex('ielts').redo?.tries, !!Exam.ex('ielts').stuck?.W]);
-    if (r.join() !== 'W2,3,false') throw new Error('after 3rd fail ' + JSON.stringify(r));
-    if (!/Đã trượt 3 lần/.test(await text())) throw new Error('no 3-fail advice');
-    const tt = await ev(() => Exam.todayTask('ielts')); if (!tt.circuit || !/Trượt bài đo/.test(tt.why)) throw new Error(JSON.stringify(tt));
-  });
-  await step('circuit: small steps with instant feedback; Writing fails → only Writing must be redone', async () => {
-    await go('hom-nay'); await click('.hero [data-act=cxStart]');
-    if (await cxView() !== 'run') throw new Error('view ' + await ev(() => cxState().view + ' ' + cxState().err));
-    const X = await ev(() => ({sks: cxState().sks, extra: cxState().extra, redo: cxState().redo, n: cxState().data.L.qs.length + cxState().data.R.qs.length, s: cxState().data.S.qs.length}));
-    if (X.sks.length !== 4 || X.extra || X.redo || X.n !== 10 || X.s !== 2) throw new Error(JSON.stringify(X));
-    await shot('21-circuit-step');
-    const seen = await solveCircuit(sk => sk !== 'W');
-    if (seen.join() !== X.sks.join()) throw new Error('steps ' + seen.join());
-    if (await ev(() => cxState().view) !== 'done') throw new Error('not done');
-    const t = await text();
-    if (!/CHƯA ĐẠT/.test(t) || !/Bắt buộc: làm lại phần Viết/.test(t) || !/không giới hạn số lần/.test(t)) throw new Error(t.slice(0, 500));
-    await shot('22-circuit-fail');
-    const c = await ev(() => Exam.ex('ielts').credo); if (c?.sks?.join() !== 'W' || c.d !== today) throw new Error(JSON.stringify(c));
-    const ses = await ev(() => Sessions.list.find(x => x.kind === 'circuit')); if (!ses || ses.pass || ses.per.W.pass || !ses.per.L.pass || !(ses.dur >= 0)) throw new Error(JSON.stringify(ses));
-    const cards = await ev(() => Store.live().filter(c => c.tk === 'C').map(c => c.x)); if (!cards.includes('it makes life easier') || !cards.includes('a knock-on effect')) throw new Error('cards ' + cards);
-    await page.waitForTimeout(800);
-    const ce = (await mcpCalls()).filter(x => (x[0] === 'create_event' || x[0] === 'update_event') && x[1].startTime.startsWith(today)).pop();
-    if (!ce || !/chuỗi bước nhỏ: phần Writing/.test(ce[1].description)) throw new Error('calendar ' + JSON.stringify(ce));
-  });
-  await step('circuit redo blocks new circuits; redo has only the failed step and passes', async () => {
-    await go('hom-nay');
-    const tt = await ev(() => Exam.todayTask('ielts')); if (!tt.circuit || !tt.redo || tt.sks.join() !== 'W') throw new Error(JSON.stringify(tt));
-    if (!(await page.isDisabled('.more [data-act=cxStart][data-sk=all]'))) throw new Error('extra circuit not locked');
-    await shot('23-home-credo');
-    await click('.hero [data-act=cxStart]');
-    if (await cxView() !== 'run') throw new Error('view');
-    const X = await ev(() => [cxState().sks.join(), cxState().redo, /LÀM LẠI/.test(window.__lastPrompt)]); if (X.join() !== 'W,true,true') throw new Error(JSON.stringify(X));
-    await solveCircuit(() => true);
-    const t = await text(); if (!/ĐẠT/.test(t) || /CHƯA ĐẠT/.test(t)) throw new Error(t.slice(0, 300));
-    if (await ev(() => Exam.ex('ielts').credo) !== null) throw new Error('credo not cleared');
-    const tt2 = await ev(() => Exam.todayTask('ielts')); if (tt2.task !== 'W2' || !tt2.redo) throw new Error('full redo should follow ' + JSON.stringify(tt2));
-  });
-  await step('full-test redo passes → cleared', async () => {
-    await ev(() => { __canned.gw = {...__canned.gw, crit: {TR: 7, CC: 7, LR: 7, GRA: 6}}; });
-    await go('hom-nay'); await click('.hero [data-act=exStart]');
-    if ((await exRun()) !== 'run') throw new Error('not running');
-    await page.fill('#exW', 'A much better essay with enough words to be graded properly by the examiner in this test of the guided redo flow, written clearly with examples and a firm position throughout.');
-    await click('[data-act=exSubmit]'); await exRun();
-    const r = await ev(() => [exState('ielts').res.rec.pass, Exam.ex('ielts').redo, exState('ielts').res.v]);
-    if (r.join() !== 'true,,6.5') throw new Error('pass ' + JSON.stringify(r));
+    const h = doc.ielts.hist, c = doc.ielts.course;
+    if (doc.ielts.phase !== 2 || h.L.length < 1 || h.S.length !== 2 || doc.ielts.redo != null || Object.keys(doc.ielts.place).length !== 4 || c.u !== 3 || c.hist.length !== 2 || c.cp !== null) throw new Error(JSON.stringify(doc).slice(0, 500));
+    const unit = await ev(() => JSON.parse(JSON.stringify(__store.get('data/users/u-test/unit'))));
+    if (!unit || unit.u !== 1 || unit.rtN !== 1) throw new Error('unit pack ' + JSON.stringify(unit)?.slice(0, 100));
   });
   await step('extra practice: single-skill step (no debt) + active recall of recent cards (no SRS change)', async () => {
     await go('hom-nay');
@@ -350,7 +471,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (await ev(() => cxState().sks.join() + cxState().extra) !== 'Rtrue') throw new Error('extra R');
     await solveCircuit(() => false);
     if (!/không tạo bài nợ/.test(await text())) throw new Error('no extra note');
-    if (await ev(() => Exam.ex('ielts').credo) !== null) throw new Error('extra created debt');
+    if (await ev(() => Exam.ex('ielts').credo) != null || await ev(() => Course.c().test.tries) !== 0) throw new Error('extra created debt');
     await go('hom-nay');
     const before = await ev(() => JSON.stringify(Store.live().map(c => [c.id, c.st, c.due, c.rd || 0])));
     await click('.more [data-act=rvRecent]'); await page.waitForTimeout(300);

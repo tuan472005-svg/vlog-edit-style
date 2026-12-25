@@ -22,7 +22,7 @@ const EXAMS = {
       {id: 3, n: 'Về đích', target: 7.0, d: 'Đề mức thi thật, bấm giờ như thi thật, từ vựng ít phổ biến đúng collocation, câu phức không lỗi, bài đầy đủ.'},
     ],
     skills: {L: 'Listening', R: 'Reading', W: 'Writing', S: 'Speaking'},
-    tasks: {L: {s: 'L', n: 'Listening – 1 section'}, R: {s: 'R', n: 'Reading – 1 passage'}, W1: {s: 'W', n: 'Writing Task 1'}, W2: {s: 'W', n: 'Writing Task 2'}, S: {s: 'S', n: 'Speaking Part 1 + 2'}, S3: {s: 'S', n: 'Speaking Part 3'}},
+    tasks: {L: {s: 'L', n: 'Listening – 1 section'}, R: {s: 'R', n: 'Reading – 1 passage'}, W1: {s: 'W', n: 'Writing Task 1'}, W2: {s: 'W', n: 'Writing Task 2'}, S1: {s: 'S', n: 'Speaking Part 1'}, S: {s: 'S', n: 'Speaking Part 1 + 2'}, S3: {s: 'S', n: 'Speaking Part 3'}},
     topics: ['Education', 'Technology', 'Environment', 'Health', 'Work & careers', 'Cities & housing', 'Travel & tourism', 'Media & advertising', 'Family & society', 'Food & diet', 'Sport & leisure', 'Science', 'Economy & money', 'Arts & culture', 'Crime & law', 'Transport'],
     facts: ['Bài thi gồm 4 kỹ năng, dạng câu hỏi và thang band 0–9 như hiện hành. Hình thức thi (trên máy hay giấy) tuỳ trung tâm — hỏi IDP/British Council tại Việt Nam khi đăng ký.',
       'Listening: 4 phần, 40 câu, ~30 phút. Reading (Academic): 3 bài, 40 câu, 60 phút. Writing: Task 1 (≥150 từ) + Task 2 (≥250 từ), 60 phút. Speaking: 3 phần, 11–14 phút.',

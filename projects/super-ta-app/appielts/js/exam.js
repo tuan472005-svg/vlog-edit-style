@@ -32,10 +32,10 @@ const Exam = {
   taskName(k, task) { return task === 'C' ? 'Chuỗi 4 kỹ năng' : EXAMS.ielts.tasks[task]?.n || task; },
   hist(k, sk) { return (this.ex(k).hist || {})[sk] || []; },
   skillGate(k, sk, ph = this.phase(k)) {
-    const T = this.target(k, ph), a = this.hist(k, sk).filter(h => h.p === ph).slice(-3);
+    const T = this.target(k, ph), a = this.hist(k, sk).filter(h => h.p === ph).slice(-2);
     const avg = a.length ? a.reduce((s, h) => s + Number(h.v), 0) / a.length : null;
     const min = a.length ? Math.min(...a.map(h => Number(h.v))) : null;
-    return {n: a.length, avg, min, T, ok: T != null && a.length >= 3 && avg >= T && min >= T - this.tol(k)};
+    return {n: a.length, avg, min, T, ok: T != null && a.length >= 2 && avg >= T && min >= T - this.tol(k)};
   },
   allOk(k) { return this.phase(k) > 0 && SK.every(s => this.skillGate(k, s).ok); },
   placeMissing(k) { const pl = this.ex(k).place || {}; return SK.filter(s => pl[s] == null); },
@@ -167,12 +167,8 @@ const Exam = {
         patch.phase = out.placedTo;
         patch.up = [...(ex.up || []), {d: today(), from: 0, to: out.placedTo}].slice(-20);
       }
-    } else if (!pass) {
-      /* không giới hạn số lần làm lại; bài bắt buộc chỉ được xoá khi ĐẠT */
-      const tries = ex.redo?.task === X.task ? (Number(ex.redo.tries) || 1) + 1 : 1;
-      patch.redo = {task: X.task, focus: arr(extra.focus).map(str).filter(Boolean).slice(0, 3), tries, d: today(), v};
-      out.tries = tries;
-    } else { if (ex.redo?.task === X.task) patch.redo = null; if (ex.stuck?.[sk]) patch.stuck = {[sk]: null}; }
+    } else if (ex.redo) patch.redo = null;   /* lộ trình theo unit: bài đo band không tạo bài nợ */
+    out.cp = typeof Course === 'undefined' ? -1 : Course.cpHit(X.task);
     const next = {...ex, ...patch, hist: {...(ex.hist || {}), [sk]: hist}};
     if (patch.place) next.place = {...(ex.place || {}), ...patch.place};
     if (patch.stuck) next.stuck = {...(ex.stuck || {}), ...patch.stuck};
@@ -183,7 +179,9 @@ const Exam = {
     if (extra.summary) s.sum = String(extra.summary).slice(0, 500);
     if (extra.qt) s.qt = extra.qt;
     if (X.guided) s.redo = 1;
+    if (out.cp >= 0) s.cp = 1;
     Store.saveSession(s);
+    if (out.cp >= 0) await Course.onBand(X.task, v);
     return out;
   },
   async advance(k) {
@@ -263,6 +261,10 @@ Soạn 1 bài Speaking IELTS Part 1 + Part 2 như đề thật quý hiện tại
 "cue": thẻ Part 2 liên quan chủ đề ${topic}: {"topic":"Describe ...","bullets":["what ...","when ...","who ..."],"end":"and explain ..."};
 ${this.common(X)} (vocab là cụm nói tự nhiên dùng được cho bài này)
 Chỉ trả JSON: {"p1":["..."],"cue":{"topic":"...","bullets":["..."],"end":"..."},"tips":["..."],"vocab":[{"x":"...","v":"..."}]}`;
+      if (task === 'S1') return `${head}
+Soạn 1 bài Speaking IELTS Part 1 (chỉ Part 1) như đề thật: "p1": 6 câu hỏi Part 1 thuộc 2 chủ đề quen thuộc (mỗi chủ đề 3 câu: quê, việc học/công việc, sở thích, thói quen…), hỏi tự nhiên như giám khảo;
+${this.common(X)} (vocab là cụm nói tự nhiên dùng được cho bài này)
+Chỉ trả JSON: {"p1":["..."],"tips":["..."],"vocab":[{"x":"...","v":"..."}]}`;
       if (task === 'S3') return `${head}
 Soạn 1 bài Speaking IELTS Part 3: "theme" (chủ đề thảo luận), "qs": 5 câu hỏi thảo luận trừu tượng tăng dần độ khó (so sánh, nguyên nhân–hệ quả, dự đoán tương lai, đánh giá chính sách);
 ${this.common(X)}
@@ -273,7 +275,7 @@ Chỉ trả JSON: {"theme":"...","qs":["..."],"tips":["..."],"vocab":[{"x":"..."
   minutes(k, task, X) {
     /* Task 2 thật là 40 phút: GĐ1 viết mở bài + 1 thân bài (20'), GĐ2 cả bài nhưng giờ mềm (30'), GĐ3 đúng giờ thi (40') */
     if (task === 'C') return Circuit.minutes(X.sks || SK);
-    return {L: 20, R: 20, W1: 20, W2: X.ph === 1 ? 20 : X.ph === 2 ? 30 : 40, S: 15, S3: 12}[task] || 20;
+    return {L: 20, R: 20, W1: 20, W2: X.ph === 1 ? 20 : X.ph === 2 ? 30 : 40, S: 15, S1: 8, S3: 12}[task] || 20;
   },
   req(k, task, X) {
     return task === 'W1' ? {min: 150, unit: 'từ'} : X.ph === 1 ? {min: 150, unit: 'từ', note: 'Giai đoạn 1: viết Mở bài + 1 đoạn Thân bài (đúng cấu trúc), chưa cần cả bài.'} : {min: 250, unit: 'từ'};
@@ -348,6 +350,11 @@ Chỉ trả JSON: {"theme":"...","qs":["..."],"tips":["..."],"vocab":[{"x":"..."
       if (p1.length < 2 || !str(cue.topic)) return null;
       return {steps: [...p1.map(q => ({kind: 'q', part: 'Part 1', q, max: 45})), {kind: 'cue', part: 'Part 2', q: str(cue.topic), bullets: arr(cue.bullets).map(str).filter(Boolean), end: str(cue.end), prep: 60, max: 120}], tips, vocab};
     }
+    if (task === 'S1') {
+      const p1 = arr(j.p1).map(str).filter(Boolean).slice(0, 6);
+      if (p1.length < 3) return null;
+      return {steps: p1.map(q => ({kind: 'q', part: 'Part 1', q, max: 45})), tips, vocab};
+    }
     if (task === 'S3') {
       const q = arr(j.qs).map(str).filter(Boolean).slice(0, 6);
       if (q.length < 3) return null;
@@ -385,7 +392,7 @@ Chỉ trả JSON: {"crit":{"${t1 ? 'TA' : 'TR'}":6,"CC":6,"LR":6,"GRA":5},"summa
       return `Bạn là giám khảo IELTS Speaking, chấm theo band descriptors công khai. Chấm NGHIÊM trên bản chép lời (do nhận dạng giọng nói tạo ra hoặc người học gõ, có thể sai vài từ đồng âm — không trừ điểm vì lỗi chính tả/dấu câu). KHÔNG chấm Phát âm vì không có âm thanh.
 ${qa}
 Cho điểm nguyên 0–9: FC (Fluency & Coherence: độ dài, phát triển ý, mạch lạc), LR, GRA. Câu trả lời quá ngắn (Part 1 dưới 2 câu, Part 2 dưới 1 phút / dưới ~120 từ, Part 3 không giải thích lý do) phải bị trừ FC.
-Chỉ trả JSON: {"crit":{"FC":6,"LR":6,"GRA":6},"summary":"nhận xét 2–3 câu tiếng Việt","good":["..."],"errors":[{"wrong":"trích chỗ sai","right":"sửa","why":"≤ 15 từ tiếng Việt"}],"improve":["3 việc cụ thể, tiếng Việt"],"model":"câu trả lời mẫu band ${(Math.max(T || 6.5, 6.5) + 0.5).toFixed(1)} cho ${X.task === 'S' ? 'Part 2' : 'câu Part 3 khó nhất'}, khoảng 120–160 từ, giọng nói tự nhiên","vocab":[{"x":"cụm nói tự nhiên","v":"nghĩa + dùng khi nào"}]}`;
+Chỉ trả JSON: {"crit":{"FC":6,"LR":6,"GRA":6},"summary":"nhận xét 2–3 câu tiếng Việt","good":["..."],"errors":[{"wrong":"trích chỗ sai","right":"sửa","why":"≤ 15 từ tiếng Việt"}],"improve":["3 việc cụ thể, tiếng Việt"],"model":"câu trả lời mẫu band ${(Math.max(T || 6.5, 6.5) + 0.5).toFixed(1)} cho ${X.task === 'S' ? 'Part 2' : X.task === 'S1' ? '1 câu Part 1, khoảng 50–70 từ thay vì 120–160' : 'câu Part 3 khó nhất'}, khoảng 120–160 từ, giọng nói tự nhiên","vocab":[{"x":"cụm nói tự nhiên","v":"nghĩa + dùng khi nào"}]}`;
     }
   },
   parse(k, X, r) {
@@ -644,10 +651,11 @@ ${d.plan.length || d.ideas.length ? `<details><summary>Dàn ý gợi ý (nên t�
       next = rec.placedTo ? `<p class="ok"><b>Đã xong 4 bài đầu vào: trung bình ${Exam.fmt(k, rec.placeAvg)} → xếp vào Giai đoạn ${rec.placedTo}: ${esc(EXAMS[k].phases[rec.placedTo].n)} (cổng ${Exam.fmt(k, Exam.target(k, rec.placedTo))}).</b></p>` : `<p>Còn ${m.length} bài đầu vào: ${m.map(s => esc(EXAMS[k].skills[s])).join(', ')}. Làm tiếp để app xếp giai đoạn.</p>`;
     } else if (rec.pass) {
       const g = Exam.skillGate(k, sk);
-      next = `<p class="ok">Đạt cổng buổi này. Kỹ năng ${esc(EXAMS[k].skills[sk])}: ${g.n}/3 buổi tính cổng${g.ok ? ' — đã qua cổng giai đoạn' : ''}. Buổi tới app chọn theo kỹ năng cần nhất.</p>`;
+      next = `<p class="ok">Đạt cổng buổi này. Kỹ năng ${esc(EXAMS[k].skills[sk])}: ${g.n}/2 bài tính cổng${g.ok ? ' — đã qua cổng giai đoạn' : ''}.</p>`;
     } else {
-      next = `<p class="bad"><b>Bắt buộc: làm lại ${esc(Exam.taskName(k, X.task))} (đề mới cùng dạng, có hướng dẫn) cho đến khi đạt.</b> Làm lại ngay hoặc lúc khác trong ngày, không giới hạn số lần.${rec.tries >= 3 ? ` Đã trượt ${rec.tries} lần: nên làm chuỗi bước nhỏ (luyện đúng điểm yếu) trước rồi mới làm lại bài đo.` : ''}</p>`;
+      next = `<p class="warn">Chưa tới cổng ${Exam.fmt(k, T)} của giai đoạn — bình thường khi đang học. Bài đo không tạo bài nợ: kết quả này giúp app biết bạn đang ở đâu; cứ tiếp tục các unit, lần đo sau sẽ thấy tiến bộ.</p>`;
     }
+    if (rec.cp >= 0) { const C = Course.c(); next += C?.cp ? `<p>✓ Đã ghi vào bài đo định kỳ. Còn: ${C.cp.parts.filter((p, i) => C.cp.got[i] == null).map(t => esc(Exam.taskName(k, t))).join(', ')} (làm hôm nay hoặc buổi sau).</p>` : '<p class="ok">✓ Xong bài đo định kỳ — tiếp tục unit mới.</p>'; }
     next += `<p class="mute">Hôm nay đã học ${Exam.minsToday()}/${Exam.dayMin()} phút tối thiểu.</p>`;
     let body = '';
     if (sk === 'L' || sk === 'R') {
@@ -669,7 +677,7 @@ ${why.length ? `<p class="bad">Chưa đạt vì: ${esc(why.join('; '))}.</p>` : 
 <div class="card sec"><h3>Hướng tiếp theo</h3>${next}${focus.length ? focus.map(f => `<p>• ${esc(f)}</p>`).join('') : ''}${X.autoN ? `<p class="mute" style="margin-top:8px">✓ ${X.autoN} thẻ (lỗi sai, từ mới) đã vào lịch ôn L1 ngày ${fmtD(addDays(today(), 3))} và Google Calendar — xem cuối trang.</p>` : ''}</div>
 ${body}
 ${this.cardsHtml(k)}
-<div class="row" style="margin-top:14px"><button class="btn" data-act="exHome" data-k="${k}">Về Lộ trình</button><button class="btn ghost" data-act="go" data-to="danh-gia">Đủ thi chưa?</button>${X.ph && !rec.pass ? `<button class="btn ghost" data-act="exStart" data-k="${k}" data-t="${X.task}">Làm lại ngay (đề mới)</button>` : ''}</div></div>`;
+<div class="row" style="margin-top:14px"><button class="btn" data-act="exHome" data-k="${k}">Về Lộ trình</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button><button class="btn ghost" data-act="go" data-to="danh-gia">Đủ thi chưa?</button></div></div>`;
   },
   /* ---- thẻ ôn từ bài làm: lỗi sai, từ vựng, câu nghe-điền sai ---- */
   cands(k) {
@@ -746,25 +754,28 @@ setInterval(() => {
 }, 1000);
 
 UI.views.ielts = {
-  busy() { return ['gen', 'run', 'grading'].includes(exState('ielts').view) || ['gen', 'run', 'grading'].includes(cxState().view); },
-  key() { const X = exState('ielts'), C = cxState(); return C.view ? 'c' + C.view + ':' + (C.si || 0) + (C.res?.[C.sks?.[C.si]] ? 'r' : '') : X.view + ':' + (X.si || 0); },
+  busy() { return ['gen', 'run', 'grading'].includes(exState('ielts').view) || ['gen', 'run', 'grading'].includes(cxState().view) || coBusy(); },
+  key() { const X = exState('ielts'), C = cxState(), O = coState(); return O.view ? 'u' + O.view + ':' + O.step + ':' + (O.pi || 0) : C.view ? 'c' + C.view + ':' + (C.si || 0) + (C.res?.[C.sks?.[C.si]] ? 'r' : '') : X.view + ':' + (X.si || 0); },
   html() {
     const k = 'ielts', wait = loadingBlock(); if (wait) return `<h1>Lộ trình IELTS</h1>${wait}`;
+    if (coState().view) return Course.html();
     if (cxState().view) return Circuit.html();
     const X = exState(k);
     if (X.view === 'gen') return ExamUI.genHtml(k);
     if (X.view === 'run') return ExamUI.runHtml(k);
     if (X.view === 'grading') return ExamUI.gradingHtml(k);
     if (X.view === 'done' && X.res) return ExamUI.doneHtml(k);
-    return ExamUI.homeHtml(k);
+    return Course.homeHtml();
   },
-  after() { if (cxState().view) Circuit.after(); else ExamUI.after('ielts'); },
+  after() { if (coState().view) Course.after(); else if (cxState().view) Circuit.after(); else ExamUI.after('ielts'); },
   /* a finished result is shown once; coming back to Lộ trình later shows the roadmap */
-  leave() { const X = exState('ielts'), C = cxState(); if (X.view === 'done') { X.view = 'home'; X.res = null; } if (C.view === 'done') UI.state.cx = {view: null}; },
+  leave() { const X = exState('ielts'), C = cxState(); if (X.view === 'done') { X.view = 'home'; X.res = null; } if (C.view === 'done') UI.state.cx = {view: null}; if (coState().view === 'done') UI.state.co = {view: null}; },
 };
 
 ACT.exStart = b => {
   if (b.dataset.t === 'C') return ACT.cxStart(b);
+  if (coBusy()) { location.hash = '#ielts'; return toast('Đang có bước học dở — làm xong hoặc bấm "Dừng" trước.'); }
+  UI.state.co = {view: null};
   if (cxState().view && cxState().view !== 'done') { location.hash = '#ielts'; return toast('Đang có chuỗi dở — làm xong hoặc bấm "Dừng" trước.'); }
   UI.state.cx = {view: null};
   const X = exState(b.dataset.k);

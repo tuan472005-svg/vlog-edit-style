@@ -43,7 +43,7 @@ const Ready = {
       {ok: overall != null && overall >= T, t: `Band tổng ước tính ≥ ${T.toFixed(1)}`, d: overall != null ? 'hiện ' + overall.toFixed(1) : 'chưa đủ dữ liệu'},
       {ok: have && all.every(s => s.est >= T - 0.5), t: `Không kỹ năng nào dưới ${(T - 0.5).toFixed(1)}`, d: have ? all.filter(s => s.est < T - 0.5).map(s => `${s.name} ${s.est.toFixed(1)}`).join(', ') || 'đạt' : 'chưa đủ dữ liệu'},
       {ok: have && all.every(s => s.min >= T - 1), t: `Không bài nào (3 bài gần nhất) dưới ${(T - 1).toFixed(1)}`, d: have ? all.filter(s => s.min < T - 1).map(s => `${s.name} có bài ${s.min.toFixed(1)}`).join(', ') || 'đạt' : 'chưa đủ dữ liệu'},
-      {ok: !ex.redo?.task && !all.some(s => s.stuck), t: 'Không còn bài bắt buộc làm lại / kỹ năng bị kẹt', d: ex.redo?.task ? 'còn ' + Exam.taskName(k, ex.redo.task) : all.filter(s => s.stuck).map(s => s.name + ' kẹt').join(', ') || 'đạt'},
+      {ok: !Cal.redo() && !all.some(s => s.stuck), t: 'Không còn kiểm tra nhỏ chưa đạt / kỹ năng bị kẹt', d: Cal.redo() ? 'còn ' + Cal.redo().list[0].n : all.filter(s => s.stuck).map(s => s.name + ' kẹt').join(', ') || 'đạt'},
       {ok: all.every(s => !s.over), t: 'Nộp đúng giờ ở các bài gần nhất', d: all.filter(s => s.over).map(s => `${s.name} quá giờ ${s.over} bài`).join(', ') || 'đạt'},
     ];
     let verdict;
@@ -104,8 +104,9 @@ const Ready = {
     };
     /* phương hướng: việc bắt buộc trước, rồi điểm yếu, rồi bằng chứng còn thiếu */
     const dir = [];
-    if (ex.credo?.sks?.length) dir.push(['bad', `<b>Bắt buộc:</b> làm lại phần ${ex.credo.sks.map(s => esc(EXAMS.ielts.skills[s])).join(', ')} của chuỗi bước nhỏ (câu hỏi mới, mỗi bước ≥ 80%).`]);
-    if (ex.redo?.task) dir.push(['bad', `<b>Bắt buộc trước tiên:</b> làm lại ${esc(Exam.taskName(k, ex.redo.task))} (đề mới, có hướng dẫn) — lần trước ${Exam.fmt(k, ex.redo.v)}, cổng ${Exam.fmt(k, Exam.target(k))}.${ex.redo.focus?.length ? ' Tập trung: ' + ex.redo.focus.map(esc).join(' · ') : ''}`]);
+    const rd = Cal.redo()?.list[0], CU = Course.c();
+    if (rd) dir.push(['bad', `<b>Bắt buộc trước tiên:</b> ${esc(rd.n)} — ${esc(rd.v)}, cần ${esc(rd.T)}.${rd.focus.length ? ' Phần còn thiếu: ' + rd.focus.map(esc).join(' · ') : ''}`]);
+    if (CU?.cp) dir.push(['warn', `Bài đo định kỳ đang chờ: ${CU.cp.parts.filter((p, i) => CU.cp.got[i] == null).map(t => esc(Exam.taskName(k, t))).join(', ')} — để cập nhật band và cổng giai đoạn.`]);
     if (R.ph === 0) dir.push(['warn', `Hoàn thành ${Exam.placeMissing(k).length} bài đầu vào còn lại — app sẽ xếp giai đoạn và bắt đầu ước tính.`]);
     if (R.weak) dir.push(['warn', `${esc(R.weak.line)}${R.weak.tip ? `<br><b>Cách sửa:</b> ${esc(R.weak.tip)}` : ''}`]);
     for (const s of R.all) if (s.est != null && s.sk !== R.weak?.sk && s.est < T - 0.5) dir.push(['', `${esc(s.name)} ≈ ${s.est.toFixed(1)} cũng dưới ${(T - 0.5).toFixed(1)} — app sẽ xếp thêm bài kỹ năng này trong tuần.`]);
@@ -113,7 +114,7 @@ const Ready = {
     if (R.all.some(s => s.over)) dir.push(['warn', 'Có bài nộp quá giờ — giai đoạn Về đích tính như thi thật: quá giờ là chưa đạt. Tập chia giờ: đọc đề/lập dàn ý 5 phút, viết, chừa 2–3 phút soát lỗi.']);
     if (n.redo || n.due) dir.push([n.redo ? 'bad' : '', `Thẻ ôn: ${n.redo ? `<b>${n.redo} thẻ trượt</b> phải ôn lại · ` : ''}${n.due} thẻ đến hạn — từ vựng và lỗi sai chỉ thành phản xạ khi qua đủ L1 → L4.`]);
     if (R.verdict === 'ready') dir.push(['ok', 'Đăng ký thi trong 2–4 tuần tới. Trước ngày thi: giữ 1 bài/ngày đúng giờ thật, mỗi tuần 1 lần làm Listening + Reading liền nhau để quen sức bền, và nhờ người nghe trực tiếp phần Speaking (app không chấm phát âm).']);
-    const plan = Exam.plan7(k);
+    const plan = Course.plan7(), tt = Course.today();
     return `<h1>Đủ thi chưa?</h1>
 <p class="mute">Tổng hợp mọi bài bạn đã làm, so với mục tiêu <b>IELTS ${Store.settings.ieltsType === 'general' ? 'General Training' : 'Academic'} ${T.toFixed(1)}</b> (đổi trong Cài đặt). Đánh giá lại tự động sau mỗi bài.</p>
 <section class="vbox ${cls}">
@@ -129,10 +130,10 @@ const Ready = {
   <div class="card"><h3>Listening · theo dạng câu</h3>${qtBox('L')}<h3 style="margin-top:14px">Reading · theo dạng câu</h3>${qtBox('R')}<p class="mute">% đúng trong 5 bài gần nhất; vạch 75% ≈ 30/40 ≈ band 7.0.</p></div>
 </section>
 <section class="card sec"><h3>Phương hướng</h3>${dir.length ? `<ol class="dir">${dir.map(([c, t]) => `<li class="${c}">${t}</li>`).join('')}</ol>` : '<p class="ok">Đúng tiến độ — tiếp tục bài hôm nay.</p>'}
-  <div class="row" style="margin-top:10px"><button class="btn" data-act="exStart" data-k="ielts" data-t="${esc(plan[0].task)}" ${AI.ok() ? '' : 'disabled'}>Làm bài hôm nay: ${esc(Exam.taskName(k, plan[0].task))}</button>${n.redo + n.due ? '<button class="btn ghost" data-act="go" data-to="on-tap">Ôn thẻ</button>' : ''}</div></section>
-<section class="card sec"><h3>Kế hoạch 7 ngày (20–30 phút/ngày)</h3>
-<table class="stack"><thead><tr><th>Ngày</th><th>Bài</th><th>Phút</th><th>Vì sao</th></tr></thead><tbody>${plan.map((p, i) => `<tr><td>${i ? WEEKDAYS[pd(p.d).getDay()] + ' ' + fmtD(p.d) : '<b>Hôm nay</b>'}</td><td>${p.must ? '<b>' : ''}${esc(Exam.taskName(k, p.task))}${p.must ? '</b>' : ''}</td><td>${Gen.minutes(k, p.task, {ph: R.ph})}' + ôn thẻ</td><td>${esc(p.why)}</td></tr>`).join('')}</tbody></table>
-<p class="mute">Kế hoạch tự điều chỉnh: kỹ năng yếu hơn xuất hiện nhiều hơn; bài chưa đạt luôn được xếp làm lại ngay buổi sau.</p></section>
+  <div class="row" style="margin-top:10px"><button class="btn" ${tt.attrs} ${AI.ok() ? '' : 'disabled'}>${tt.done ? 'Học tiếp' : 'Làm bài hôm nay'}: ${esc(tt.n)}</button>${n.redo + n.due ? '<button class="btn ghost" data-act="go" data-to="on-tap">Ôn thẻ</button>' : ''}</div></section>
+<section class="card sec"><h3>Kế hoạch 7 ngày (1 bước/ngày, ~20 phút + ôn thẻ)</h3>
+${plan.length ? `<table class="stack"><thead><tr><th>Ngày</th><th>Việc</th><th>Phút</th><th>Nội dung</th></tr></thead><tbody>${plan.map((p, i) => `<tr><td>${p.d === today() ? '<b>Hôm nay</b>' : WEEKDAYS[pd(p.d).getDay()] + ' ' + fmtD(p.d)}</td><td>${p.done ? esc(p.n) : '<b>' + esc(p.n) + '</b>'}</td><td>${p.mins ? p.mins + "' + ôn thẻ" : '—'}</td><td>${esc(p.why)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute">Làm xong 4 bài đầu vào để có kế hoạch.</p>'}
+<p class="mute">Mỗi unit 5 bước; chỉ bước Kiểm tra nhỏ chặn tiến độ (chưa đạt thì học bù rồi kiểm tra lại, có thể làm ngay trong ngày). Làm nhanh hơn 1 bước/ngày thì kế hoạch tự dồn lên.</p></section>
 <section class="card sec"><h3>Phân tích sâu bằng AI</h3><p class="mute">Gửi số liệu tổng hợp ở trên (không gửi bài làm) để AI nhận xét thẳng và đề xuất kế hoạch.</p><div id="coach"></div>${AI.ok() ? '<button class="btn ghost" data-act="coach">Phân tích & lập kế hoạch</button>' : ''}</section>
 <details class="card sec"><summary>Giới hạn của đánh giá này</summary>
 <p class="mute">• Band là <b>ước tính</b> từ đề do AI soạn và AI chấm theo band descriptors công khai — gần với thi thật nhưng không thay được bài thi thử chính thức. Trước khi đăng ký, nên làm 1 đề thi thử đầy đủ (Cambridge IELTS) bấm giờ.</p>
