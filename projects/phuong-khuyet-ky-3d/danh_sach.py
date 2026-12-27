@@ -3,7 +3,7 @@ S = ", cinematic film still from a Chinese Qing dynasty palace drama, Forbidden 
 TOC = "Manchu hairstyle of the Qianlong era: hair parted in the middle and combed into two low flat horizontal buns at the back of the head, three small earrings in each ear"
 AO = "straight-cut ankle-length Manchu robe with round collar, curved right-side opening edged with a contrasting trim band, narrow straight sleeves"
 def phi(tuoi, mat, ao, dau, them, nen):
-    return f"three-quarter length portrait of a {tuoi} imperial concubine in Qing dynasty Manchu court costume, {mat}, (Qing dynasty qizhuang robe:1.3) of {ao} with embroidered trim, (no belt, no sash:1.3), {dau} on a low Manchu hair bun, earrings, {them}, {nen}{S}"
+    return f"photorealistic three-quarter length portrait photo of a {tuoi} Manchu imperial consort of the Qing dynasty, {mat}, black hair combed flat with (two low buns at the back of the head:1.2) decorated with {dau}, earrings, straight loose ankle-length Manchu robe of {ao}, round collar, embroidered trim along the curved side opening and hem, narrow sleeves with white cuffs, no belt, {them}, {nen}, cinematic film still, natural skin texture, real person, highly detailed, fictional person"
 NV, CANH, SHOT, VAT = 'Nhân vật chính', 'Cung và cảnh', 'Cảnh quay Tập 1', 'Đồ vật và con vật'
 P = 'Nhân vật phụ'; NG = 'Ngoài cung'
 D = [
@@ -93,9 +93,9 @@ D += [
  ('c_doanhtrai', CANH, 'Đại doanh biên ải', 'Nơi Đại tướng quân trấn biên.', "Qing army frontier camp on the northern steppe, rows of tents, banners, horses, snowy mountains, dusk"+C.replace(", no people", ""), (864,576)),
  ('c_pho', CANH, 'Phố kinh thành', 'Ngoài cung.', "busy street of 18th century Beijing, shops with wooden signboards, lanterns, carts, people in Qing clothing, snow"+C.replace(", no people", ""), (864,576)),
 ]
-H = ", cinematic film still from a Chinese Qing dynasty palace drama, women in Qing dynasty Manchu court costume with flowers on low hair buns, no belts, photorealistic, dramatic lighting, highly detailed, fictional people"
+H = ", photorealistic cinematic film still, Qing dynasty Forbidden City, women in straight loose ankle-length Manchu robes with embroidered trim and round collars, no belts, black hair with two low buns decorated with flowers, natural skin texture, dramatic lighting, highly detailed, fictional people"
 D += [
- ('s_cuaso', SHOT, 'Diên Hy · Tiểu Vân thức trắng nhìn tuyết', 'Cảnh S7.', "a young consort in pale aqua robe sitting by a paper lattice window at night watching snow fall, candle light on her face, melancholy"+H, (576,864)),
+ ('s_cuaso', SHOT, 'Diên Hy · Tiểu Vân thức trắng nhìn tuyết', 'Cảnh S7.', "a young consort in pale aqua robe standing by a paper lattice window at night watching snow fall, candle light on her face, melancholy"+H, (576,864)),
  ('s_lo', SHOT, 'Hai người một lò', 'Tiểu Vân và Tô Mặc Hàm chung lò sưởi tay.', "two young consorts, one in pale aqua and one in pale lilac, sharing a small brass hand warmer, both hands on it, smiling softly at each other, snowy night corridor, lanterns"+H, (864,576)),
  ('s_vettro', SHOT, 'Khôn Ninh · vệt tro trên tay áo', 'Thẩm Lệ kéo chậu than sát ghế đầu.', "a stern head maid in dark brown robe dragging a bronze charcoal brazier next to the first chair in a palace hall, close-up of grey ash on her sleeve, a young consort watching from the doorway"+H, (864,576)),
  ('s_doidau', SHOT, 'Hai Quý phi đối đầu', 'Lam đậm đối đỏ son, Hoàng hậu ngồi giữa.', "two imperial consorts confronting each other in a palace hall, one in deep royal blue cold and proud, one in vermilion red angry and defiant, an empress in crimson seated on the throne behind them, other consorts watching"+H, (864,576)),
@@ -124,7 +124,36 @@ D += [
  ('a_ngua', VAT, 'Ngựa ngự', '', "a white horse with an ornate Qing dynasty saddle and yellow tassels, palace courtyard, photorealistic", (576,576)),
  ('a_cho', VAT, 'Chó cung', '', "a small Pekingese dog on a silk cushion in a Qing palace room, photorealistic", (576,576)),
 ]
+# Khung dáng (img2img) cho nhân vật nữ và cảnh có phụ nữ
+def F(ao, vien, hoa=('#ffffff',), cx=288, s=1.45, kieu='phi', toc='#161112'):
+    return dict(cx=cx, s=s, ao=ao, vien=vien, hoa=hoa, kieu=kieu, toc=toc)
+K = {
+ 'van': dict(nen='dem', nguoi=[F('#86bfc6','#f3f6f3',('#ffffff','#a9d6dc'))]),
+ 'vqp': dict(nen='dien', nguoi=[F('#1d3a86','#cfd6e0',('#dfe6ee','#5b8fd6','#c9a24a'))]),
+ 'hh': dict(nen='dien', nguoi=[F('#8c1a1a','#e1b443',('#f0c24b','#ffffff','#e05050'))]),
+ 'th': dict(nen='phong', nguoi=[F('#c79a2a','#4b2470',('#f3d36b','#7b3fa0'), toc='#4a4444')]),
+ 'tqp': dict(nen='phong', nguoi=[F('#c4361c','#f6f0e4',('#e2573a','#2fb5a5','#f4c542'))]),
+ 'lan': dict(nen='san', nguoi=[F('#2c877b','#eef4f0',('#ffffff','#bfe3da'))]),
+ 'dao': dict(nen='phong', nguoi=[F('#e6a4b4','#f7eddd',('#f6d1db','#ffffff','#d77a92'))]),
+ 'ham': dict(nen='dem', nguoi=[F('#c3b0d8','#f4f0f7',('#ffffff','#d9c8ea'))]),
+ 'luu': dict(nen='phong', nguoi=[F('#9f9ab2','#e6e3ea',('#e6e3ea',))]),
+ 'sat': dict(nen='phong', nguoi=[F('#e5835f','#f8e2c0',('#3fa37a','#f8e2c0','#f05a5a'))]),
+ 'quach': dict(nen='san', nguoi=[F('#b49bd0','#f3eef8',('#ffffff','#e3c9f2'))]),
+ 'thuy': dict(nen='dem', nguoi=[F('#d6caae','#f5f0e4',('#f5f0e4',))]),
+ 'ma': dict(nen='phong', nguoi=[F('#bfb76a','#f5f2dc',('#f5f2dc','#e9c46a'))]),
+ 'atruc': dict(nen='san', nguoi=[F('#4c7688','#d6e2e6', kieu='cungnu')]),
+ 'thamle': dict(nen='dien', nguoi=[F('#4a3833','#b8996a', kieu='cungnu')]),
+ 'manhi': dict(nen='dem', nguoi=[F('#8a4b2f','#e9d2a8', kieu='cungnu')]),
+ 'khang': dict(nen='phong', nguoi=[F('#4b3a5a','#c8b48a', kieu='cungnu', toc='#5a5252')]),
+ 'vuongphunhan': dict(nen='phong', nguoi=[F('#6a4a7a','#efe2d0',('#f2d36b','#ffffff'))]),
+ 'cungnu': dict(nen='san', nguoi=[F('#5d8a6c','#dfeadf',cx=200,s=.62,kieu='cungnu'),F('#4c7688','#d6e2e6',cx=432,s=.62,kieu='cungnu'),F('#7a5a44','#e8dcc8',cx=664,s=.62,kieu='cungnu')]),
+ 's_cuaso': dict(nen='dem', nguoi=[F('#86bfc6','#f3f6f3',('#ffffff','#a9d6dc'), cx=250, s=1.2)]),
+ 's_lo': dict(nen='dem', nguoi=[F('#86bfc6','#f3f6f3',('#ffffff',),cx=330,s=.64),F('#c3b0d8','#f4f0f7',('#ffffff',),cx=540,s=.64)]),
+ 's_vettro': dict(nen='dien', vat=[('ghe',560,420),('chauthan',470,470)], nguoi=[F('#86bfc6','#f3f6f3',('#ffffff',),cx=780,s=.45),F('#4a3833','#b8996a',cx=300,s=.64,kieu='cungnu')]),
+ 's_doidau': dict(nen='dien', nguoi=[F('#8c1a1a','#e1b443',('#f0c24b',),cx=432,s=.46),F('#1d3a86','#cfd6e0',('#dfe6ee','#5b8fd6'),cx=240,s=.66),F('#c4361c','#f6f0e4',('#2fb5a5','#f4c542'),cx=624,s=.66)]),
+ 's_tuibac': dict(nen='dem', nguoi=[F('#7a6a94','#e6e0ee',cx=330,s=.64,kieu='cungnu'),F('#5d8a6c','#dfeadf',cx=540,s=.64,kieu='cungnu')]),
+}
 if __name__ == '__main__':
     import json, sys
-    json.dump([dict(ma=a, nhom=b, ten=c, ghi=d, p=e, w=f[0], h=f[1]) for a,b,c,d,e,f in D], open('danh_sach.json','w'), ensure_ascii=False, indent=1)
+    json.dump([dict(ma=a, nhom=b, ten=c, ghi=d, p=e, w=f[0], h=f[1], khung=K.get(a)) for a,b,c,d,e,f in D], open('danh_sach.json','w'), ensure_ascii=False, indent=1)
     print(len(D))
