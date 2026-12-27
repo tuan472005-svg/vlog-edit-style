@@ -12,8 +12,8 @@ const {fontFamily: VN} = loadVN('normal', {weights: ['500', '600', '700', '800']
 const {fontFamily: MONO} = loadMono('normal', {weights: ['500', '700', '800'], subsets: ['latin', 'vietnamese']});
 
 const A = '#FF3D5A'; // màu nhấn duy nhất
-const GL = {background: 'rgba(12,14,20,0.74)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 20,
-  boxShadow: '0 14px 40px rgba(0,0,0,0.35)', backdropFilter: 'blur(10px)'} as const;
+const GL = {background: 'rgba(12,14,20,0.80)', border: '1px solid rgba(255,255,255,0.14)', borderRadius: 20,
+  boxShadow: '0 14px 40px rgba(0,0,0,0.35)'} as const;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.out(Easing.cubic);
 const K = data.key;
@@ -22,7 +22,7 @@ type Piece = (typeof data.edl)[number];
 
 const Shot: React.FC<{p: Piece}> = ({p}) => (
   <AbsoluteFill style={{overflow: 'hidden', backgroundColor: '#000'}}>
-    <OffthreadVideo src={staticFile(`p5/v/p${String(p.i).padStart(2, '0')}.mp4`)} muted
+    <OffthreadVideo src={staticFile(`p5/bt/p${String(p.i).padStart(2, '0')}.mp4`)} muted
       style={{width: '100%', height: '100%', transform: `scale(${p.zoom})`, transformOrigin: '50% 38%',
         filter: 'contrast(1.05) saturate(0.86) brightness(0.94)'}} />
   </AbsoluteFill>

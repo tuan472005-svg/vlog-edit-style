@@ -8,3 +8,7 @@ Dựng lại video "3 phút khởi động giọng trước khi dẫn" theo 3 vi
 - `final_p6.sh` — render hình (muted) + WAV, master -16 LUFS (loudnorm 2 lượt + alimiter 0.8), ghép → `out/khoi-dong-giong-mc-v2.mp4`.
 
 Khác bản 1: bỏ sticker Baloo nhiều màu/viền đen/nảy; bỏ karaoke vàng; 1 màu nhấn `#FF3D5A`; thẻ kính tối + chữ mono gõ từng ký tự; thanh tiến trình 3 bài; grade trầm + vignette; nhạc thân bài ~-22 dB dưới giọng; SFX chỉ còn whoosh/swoosh/ding rất nhỏ.
+
+## Cập nhật 27/12 — bộ lọc làm đẹp
+- `beauty_all.sh`: chạy `tools/beauty.py` (thon mặt 7%, mịn da 0.55) trên 25 shot `public/p5/hq` → `public/p5/bt`, rồi render. `P6.tsx` đọc `p5/bt/`.
+- Bỏ `backdrop-filter` (gây ô xám trống khi render); vá 4 khung hỏng bằng still + overlay. Giao: `out/khoi-dong-giong-mc-v2.mp4` (-16,0 LUFS, peak -1,9 dB).

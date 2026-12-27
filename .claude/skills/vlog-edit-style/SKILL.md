@@ -36,7 +36,7 @@ Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như 
 - Vị trí: ngang → bottom 70 px; dọc → khoảng 62–68% chiều cao (giữa-dưới như mẫu), tránh cột nút phải.
 
 **Thẻ thông tin (thay sticker)**
-- "Kính tối": nền `rgba(12,14,20,0.74)`, viền 1 px trắng 14%, bo 20 px, bóng mềm, `backdrop-filter: blur(10px)`.
+- "Kính tối": nền `rgba(12,14,20,0.74)`, viền 1 px trắng 14%, bo 20 px, bóng mềm. **Không dùng `backdrop-filter`** — Chrome headless khi render nhiều tab làm thẻ thành ô xám trống ở vài khung.
 - Thẻ kiểu **cửa sổ terminal**: 3 chấm đỏ-vàng-xanh mờ + nhãn mono nhỏ ("bài 1 · tập thở"); nội dung **JetBrains Mono**, mỗi dòng bắt đầu bằng `›` màu nhấn, **gõ từng ký tự** (~2 ký tự/frame) có con trỏ ▍ màu nhấn, xuất hiện đúng mốc lời nói.
 - **Số bước**: ô vuông bo 18 px màu nhấn, số mono 800 + tiêu đề Be Vietnam Pro 800 (~58 px) + dòng phụ mono.
 - Đồng hồ/đếm: số **mono 800 to (110–120 px)**, thanh tiến độ mảnh 8 px màu nhấn trên nền trắng 16% (không gradient xanh→đỏ); đếm số → **lưới ô** (30 ô, ô đã đếm tô màu nhấn).
@@ -52,6 +52,8 @@ Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như 
 - Làm mượt điểm mặt theo thời gian (Gaussian σ = 1 khung, không trễ) → không rung viền hàm.
 - Chạy **sau ESRGAN, trước Remotion** (trên shot 2560×1440). Chạy song song 3 shot (`xargs -P 3`).
 - Giới hạn: **không thon người/vai** (kéo vai sẽ làm cong khung tranh/cạnh tường phía sau); thon mặt ≤ 0.09 — quá mức đó mặt mất tự nhiên.
+
+- **Kiểm khung lỗi trước khi giao** (Remotion thỉnh thoảng chụp hỏng 1 khung → ảnh vỡ thành lưới lặp): đọc video thu nhỏ 160×90 xám, khung nào lệch > 30 so với cả khung trước lẫn sau trong khi hai khung đó giống nhau → render lại khung đó bằng `remotion still --frame=N` rồi đè vào bằng `overlay=enable='eq(n,N)'`. Bản v2 có 4 khung như vậy (1664, 2009, 2200, 2326).
 
 **Âm thanh (nhẹ hơn hẳn bản sticker)**
 - Giọng giữ chuỗi chống ồm ở mục 17/12.
