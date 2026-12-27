@@ -13,7 +13,9 @@ import numpy as np
 import mediapipe as mp
 from mediapipe.tasks.python import vision, BaseOptions
 
-MODEL = os.path.join(os.path.dirname(__file__), '..', 'models', 'face_landmarker.task')
+MODEL = next((p for p in [os.environ.get('BEAUTY_MODEL', ''), os.path.expanduser('~/.cache/mediapipe/face_landmarker.task'),
+                           os.path.join(os.path.dirname(__file__), '..', 'models', 'face_landmarker.task')] if p and os.path.exists(p)),
+             os.path.expanduser('~/.cache/mediapipe/face_landmarker.task'))
 DET_W = 1280  # dò mặt trên ảnh thu nhỏ (nhanh, đủ chính xác)
 
 OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152,
