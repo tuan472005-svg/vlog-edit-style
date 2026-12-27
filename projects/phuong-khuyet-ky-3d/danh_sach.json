@@ -1,7 +1,7 @@
 [
  {
   "ma": "mat_van",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
+  "nhom": "Lục Tiểu Vân",
   "ten": "Mặt gốc Lục Tiểu Vân",
   "ghi": "Khuôn mặt hư cấu dùng chung cho mọi ảnh của Vân.",
   "w": 640,
@@ -10,65 +10,801 @@
  },
  {
   "ma": "van_1_dapung",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "1. Đáp ứng",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 1 · Đáp ứng",
   "ghi": "Bậc thấp nhất. Lưỡng bả đầu nhỏ, 2–4 hoa nhung, áo hồng đào, viền đơn.",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_2_thuongtai",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "2. Thường tại",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 2 · Thường tại",
   "ghi": "Lưỡng bả đầu thêm hoa, áo xanh ngọc (màu nhận diện của Vân).",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_3_quynhan",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "3. Quý nhân",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 3 · Quý nhân",
   "ghi": "Cánh tóc lớn hơn, có trâm điểm thuý, áo tím oải hương.",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_4_tan",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "4. Tần",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 4 · Tần",
   "ghi": "Chủ vị một cung. Bản đầu satin đen (đại lạp sí) có hoa và tua, áo xanh lam ngọc bích.",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_5_phi",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "5. Phi",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 5 · Phi",
   "ghi": "Bản đầu dày điểm thuý, áo đỏ son thêu mẫu đơn vàng, khăn cổ đính huy vàng.",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_6_quyphi",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "6. Quý phi",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 6 · Quý phi",
   "ghi": "Mũ phượng điểm thuý xanh rủ tua ngọc (kiểu Hoàn Châu), áo kim hoàng.",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_7_hoangquyphi",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "7. Hoàng quý phi",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 7 · Hoàng quý phi",
   "ghi": "Dưới Hoàng hậu một bậc. Mũ phượng lớn, áo minh hoàng (vàng sáng).",
   "w": 576,
   "h": 864
  },
  {
   "ma": "van_8_hoanghau",
-  "nhom": "Lục Tiểu Vân · 8 bậc cấp bậc",
-  "ten": "8. Hoàng hậu",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Bậc 8 · Hoàng hậu",
   "ghi": "Triều phục lễ: mũ triều lông đỏ gắn phượng vàng, phi lĩnh trên vai, ba chuỗi triều châu, áo minh hoàng.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "van_thai",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng xanh ngọc, bụng bầu, tay đỡ bụng.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "van_thatsung",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "van_dong",
+  "nhom": "Lục Tiểu Vân",
+  "ten": "Mùa đông",
+  "ghi": "Áo choàng cổ lông trắng giữa tuyết.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thaihau_ngay1",
+  "nhom": "Thái hậu",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thaihau_ngay2",
+  "nhom": "Thái hậu",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thaihau_daile",
+  "nhom": "Thái hậu",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thaihau_tang",
+  "nhom": "Thái hậu",
+  "ten": "Để tang",
+  "ghi": "Áo tang trắng, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thaihau_benh",
+  "nhom": "Thái hậu",
+  "ten": "Lâm bệnh",
+  "ghi": "Ốm nặng, khoác áo lông, sắc mặt nhợt.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ht_thuong",
+  "nhom": "Hoàng thượng",
+  "ten": "Thường phục",
+  "ghi": "Áo thường phục thêu rồng tròn, mũ hè.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ht_longbao",
+  "nhom": "Hoàng thượng",
+  "ten": "Long bào",
+  "ghi": "Long bào vàng, khăn choàng vai, triều châu, mũ đông lông đỏ.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ht_trieu",
+  "nhom": "Hoàng thượng",
+  "ten": "Triều phục đại lễ",
+  "ghi": "Triều phục, mũ triều đỉnh vàng nhiều tầng, ngồi trên ngai.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "hh_ngay1",
+  "nhom": "Hoàng hậu",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "hh_ngay2",
+  "nhom": "Hoàng hậu",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "hh_daile",
+  "nhom": "Hoàng hậu",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "hh_thai",
+  "nhom": "Hoàng hậu",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "hh_thatsung",
+  "nhom": "Hoàng hậu",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vqp_ngay1",
+  "nhom": "Vương Quý phi",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vqp_ngay2",
+  "nhom": "Vương Quý phi",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vqp_daile",
+  "nhom": "Vương Quý phi",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vqp_thai",
+  "nhom": "Vương Quý phi",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vqp_thatsung",
+  "nhom": "Vương Quý phi",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "tqp_ngay1",
+  "nhom": "Triệu Quý phi",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "tqp_ngay2",
+  "nhom": "Triệu Quý phi",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "tqp_daile",
+  "nhom": "Triệu Quý phi",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "tqp_thai",
+  "nhom": "Triệu Quý phi",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "tqp_thatsung",
+  "nhom": "Triệu Quý phi",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "lan_ngay1",
+  "nhom": "Lan phi",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "lan_ngay2",
+  "nhom": "Lan phi",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "lan_daile",
+  "nhom": "Lan phi",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "lan_thai",
+  "nhom": "Lan phi",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "lan_thatsung",
+  "nhom": "Lan phi",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dao_ngay1",
+  "nhom": "Dao tần",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dao_ngay2",
+  "nhom": "Dao tần",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dao_daile",
+  "nhom": "Dao tần",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dao_thai",
+  "nhom": "Dao tần",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dao_thatsung",
+  "nhom": "Dao tần",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luu_ngay1",
+  "nhom": "Lưu tần",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luu_ngay2",
+  "nhom": "Lưu tần",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luu_daile",
+  "nhom": "Lưu tần",
+  "ten": "Đại lễ",
+  "ghi": "Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luu_thai",
+  "nhom": "Lưu tần",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luu_thatsung",
+  "nhom": "Lưu tần",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "sat_ngay1",
+  "nhom": "Hách Quý nhân",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "sat_ngay2",
+  "nhom": "Hách Quý nhân",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "sat_daile",
+  "nhom": "Hách Quý nhân",
+  "ten": "Đại lễ",
+  "ghi": "Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "sat_thai",
+  "nhom": "Hách Quý nhân",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "sat_thatsung",
+  "nhom": "Hách Quý nhân",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ma_ngay1",
+  "nhom": "Mã Quý nhân",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ma_ngay2",
+  "nhom": "Mã Quý nhân",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ma_daile",
+  "nhom": "Mã Quý nhân",
+  "ten": "Đại lễ",
+  "ghi": "Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ma_thai",
+  "nhom": "Mã Quý nhân",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ma_thatsung",
+  "nhom": "Mã Quý nhân",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ham_ngay1",
+  "nhom": "Tô Thường tại",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ham_ngay2",
+  "nhom": "Tô Thường tại",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ham_daile",
+  "nhom": "Tô Thường tại",
+  "ten": "Đại lễ",
+  "ghi": "Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ham_thai",
+  "nhom": "Tô Thường tại",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "ham_thatsung",
+  "nhom": "Tô Thường tại",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "nguyet_ngay1",
+  "nhom": "Quách Thường tại",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "nguyet_ngay2",
+  "nhom": "Quách Thường tại",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "nguyet_daile",
+  "nhom": "Quách Thường tại",
+  "ten": "Đại lễ",
+  "ghi": "Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "nguyet_thai",
+  "nhom": "Quách Thường tại",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "nguyet_thatsung",
+  "nhom": "Quách Thường tại",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thuy_ngay1",
+  "nhom": "Hà Đáp ứng",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thuy_ngay2",
+  "nhom": "Hà Đáp ứng",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thuy_daile",
+  "nhom": "Hà Đáp ứng",
+  "ten": "Đại lễ",
+  "ghi": "Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thuy_thai",
+  "nhom": "Hà Đáp ứng",
+  "ten": "Mang thai",
+  "ghi": "Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thuy_thatsung",
+  "nhom": "Hà Đáp ứng",
+  "ten": "Thất sủng",
+  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongphunhan_ngay1",
+  "nhom": "Vương phu nhân",
+  "ten": "Thường ngày 1",
+  "ghi": "Trang phục thường ngày, màu nhận diện.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongphunhan_ngay2",
+  "nhom": "Vương phu nhân",
+  "ten": "Thường ngày 2",
+  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongphunhan_daile",
+  "nhom": "Vương phu nhân",
+  "ten": "Đại lễ",
+  "ghi": "Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongphunhan_chau",
+  "nhom": "Vương phu nhân",
+  "ten": "Vào cung chầu",
+  "ghi": "Lễ phục cáo mệnh phu nhân khi vào cung thăm con.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongphunhan_nan",
+  "nhom": "Vương phu nhân",
+  "ten": "Gia tộc gặp nạn",
+  "ghi": "Áo tối giản dị, lo âu, nước mắt.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "quocsu_trieu",
+  "nhom": "Vương Quốc sư",
+  "ten": "Triều phục",
+  "ghi": "Bổ tử hạc nhất phẩm, triều châu, mũ đông đỉnh đỏ.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "quocsu_thuong",
+  "nhom": "Vương Quốc sư",
+  "ten": "Ở phủ",
+  "ghi": "Áo lụa ở nhà, mũ quả dưa.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "quocsu_thatthe",
+  "nhom": "Vương Quốc sư",
+  "ten": "Thất thế",
+  "ghi": "Bị cách chức: áo vải xám, đầu trần, tóc bạc rối.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongtuong_giap",
+  "nhom": "Vương Đại tướng quân",
+  "ten": "Giáp trận",
+  "ghi": "Giáp đinh tán, mũ trụ tua đỏ, ở doanh trại.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongtuong_trieu",
+  "nhom": "Vương Đại tướng quân",
+  "ten": "Triều phục",
+  "ghi": "Bổ tử kỳ lân võ quan, triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "vuongtuong_thuong",
+  "nhom": "Vương Đại tướng quân",
+  "ten": "Thường phục",
+  "ghi": "Áo cưỡi ngựa ngắn, đeo kiếm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dongngac_trieu",
+  "nhom": "Đổng Ngạc Thượng thư",
+  "ten": "Triều phục",
+  "ghi": "Bổ tử cẩm kê nhị phẩm, triều châu.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dongngac_thuong",
+  "nhom": "Đổng Ngạc Thượng thư",
+  "ten": "Ở phủ",
+  "ghi": "Áo lụa ở nhà, mũ quả dưa.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "dongngac_thatthe",
+  "nhom": "Đổng Ngạc Thượng thư",
+  "ten": "Thất thế",
+  "ghi": "Bị giáng chức: áo vải, đầu trần.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luulangtrung_trieu",
+  "nhom": "Nữu Hỗ Lộc Lang trung",
+  "ten": "Quan phục",
+  "ghi": "Bổ tử ngũ phẩm, mũ hè đỉnh pha lê.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luulangtrung_thuong",
+  "nhom": "Nữu Hỗ Lộc Lang trung",
+  "ten": "Ở nhà",
+  "ghi": "Áo vải xanh giản dị.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "luulangtrung_thatthe",
+  "nhom": "Nữu Hỗ Lộc Lang trung",
+  "ten": "Bị liên lụy",
+  "ghi": "Đầu trần, áo bạc màu, quỳ chờ tội.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thive_thivi",
+  "nhom": "Nạp Lan thị vệ",
+  "ten": "Ngự tiền thị vệ",
+  "ghi": "Áo thị vệ, mũ có lông công (hoa linh), đeo kiếm.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thive_giap",
+  "nhom": "Nạp Lan thị vệ",
+  "ten": "Giáp hộ giá",
+  "ghi": "Giáp đinh tán, mũ trụ.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "thive_thuong",
+  "nhom": "Nạp Lan thị vệ",
+  "ten": "Thường phục",
+  "ghi": "Áo dài xanh nhạt, đầu trần.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "trieusu_le",
+  "nhom": "Triệu sứ thần",
+  "ten": "Lễ phục bộ tộc",
+  "ghi": "Áo bộ tộc viền lông, mũ lông, vào triều.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "trieusu_thuong",
+  "nhom": "Triệu sứ thần",
+  "ten": "Ở sứ quán",
+  "ghi": "Áo ngắn bộ tộc, đầu trần.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "trieusu_dong",
+  "nhom": "Triệu sứ thần",
+  "ten": "Mùa đông",
+  "ghi": "Áo choàng lông dày giữa tuyết.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "khahan_giap",
+  "nhom": "Đồ Lỗ Khả hãn",
+  "ten": "Chiến bào",
+  "ghi": "Giáp da lông, mũ lông, trên thảo nguyên.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "khahan_le",
+  "nhom": "Đồ Lỗ Khả hãn",
+  "ten": "Lễ phục Khả hãn",
+  "ghi": "Áo gấm đỏ thêu vàng, viền lông, trong lều lớn.",
+  "w": 576,
+  "h": 864
+ },
+ {
+  "ma": "khahan_thuong",
+  "nhom": "Đồ Lỗ Khả hãn",
+  "ten": "Thường ngày",
+  "ghi": "Áo da, đầu trần tết tóc.",
   "w": 576,
   "h": 864
  }

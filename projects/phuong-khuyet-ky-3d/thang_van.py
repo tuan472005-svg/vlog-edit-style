@@ -34,7 +34,7 @@ BAC = [
          p="(ornate blue kingfisher feather phoenix crown with dangling pearl tassels:1.3), golden apricot yellow robe with phoenix and peony embroidery, "
            "deep blue and gold trim, gold medallions on the white neck scarf",
          k=dict(ao='#e9a92a', vien='#1d3a86', hoa=('#d8344a', '#ffffff', '#2a7fc4'), dau_kieu='phuong', huy=True)),
-    dict(ma='van_7_hoangquyphi', neg='(bird, birds, flying animal, statue:1.5), (belt, waistband:1.4)', seed=7771, ten='Hoàng quý phi', ghi='Dưới Hoàng hậu một bậc. Mũ phượng lớn, áo minh hoàng (vàng sáng).',
+    dict(ma='van_7_hoangquyphi', neg='(bird, birds, flying animal, statue:1.5), (belt, white sash, white belt, waistband, girdle:1.6)', seed=7919, ten='Hoàng quý phi', ghi='Dưới Hoàng hậu một bậc. Mũ phượng lớn, áo minh hoàng (vàng sáng).',
          p="(grand blue kingfisher phoenix crown with gold phoenixes and pearl tassels:1.3), bright imperial yellow robe with colorful phoenix embroidery, "
            "black and gold layered trim, gold medallions on the white neck scarf, three strings of court beads",
          k=dict(ao='#f4cf1f', vien='#1b1b1b', hoa=('#d8344a', '#2a7fc4', '#ffffff'), dau_kieu='phuong', huy=True)),
