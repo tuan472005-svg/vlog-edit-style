@@ -170,7 +170,7 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     for x in (234, 342):
         g.append(f'<path d="M{x} 310 L{x} 352" stroke="{vang}" stroke-width="3"/><circle cx="{x}" cy="356" r="6" fill="#f4efe6"/>')
     if gia:
-        toc = '#4a4440'
+        toc = '#2a2624'
     g.append(dau(dau_kieu, toc, hoa, thuy, vang))
     return ''.join(g)
 

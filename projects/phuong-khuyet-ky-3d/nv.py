@@ -90,7 +90,7 @@ def bo_nu(ma, ten, cap, ai, m1, m2):
         st = 0.66 if k.get('bung') else 0.58
         k.setdefault('gia', gia)
         n = k.get('nen', 'phong')
-        return dict(ma=f'{ma}_{hau}', ten=f'{ten} · {ten_anh}', ghi=ghi, seed=seed, s=st,
+        return dict(ma=f'{ma}_{hau}', ten=f'{ten} · {ten_anh}', ghi=ghi, seed=seed + 7 * len(ma), s=st,
                     p=f"{ai}, {TOC[k['dau_kieu']]}, {mota}, {NEN[n]}", k=k)
 
     a1, v1, d1, h1 = m1
