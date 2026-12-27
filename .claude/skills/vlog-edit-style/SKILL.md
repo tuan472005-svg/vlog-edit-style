@@ -1,6 +1,6 @@
 ---
 name: vlog-edit-style
-description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Mặc định hiện tại (27/12/2026) là kiểu TỐI GIẢN / explainer: tông tối, 1 màu nhấn, phụ đề gọn có 1 từ khóa tô ô màu, thẻ kính tối chữ mono gõ từng ký tự, thanh tiến trình bước, SFX nhẹ. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
+description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Mặc định hiện tại (27/12/2026) là "ĐIỆN ẢNH SÁNG": viền đen 2.39:1, phụ đề trong viền, chữ serif, màu sáng ấm có bloom, nét vẽ tay mực đỏ (khoanh tròn, mũi tên, gạch chân); tránh mọi thứ trông như template AI (chữ mono, thẻ terminal). Kèm bộ lọc làm đẹp mịn da + thon mặt. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
 ---
 
 # Phong cách edit vlog ngắn của người dùng
@@ -11,7 +11,29 @@ Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Com
 >
 > **Mục "Sở thích đã xác nhận" ngay dưới đây đến từ góp ý trực tiếp của người dùng và ưu tiên hơn mọi quy tắc khác trong file.** Ví dụ hoàn chỉnh đã được duyệt: `projects/giong-co-vs-giong-bung/` ở gốc repo.
 
-## Phong cách tối giản / explainer — MẶC ĐỊNH (27/12/2026)
+## Hướng đã chọn: "ĐIỆN ẢNH SÁNG" (lai cách 3 + cách 2) — MẶC ĐỊNH (27/12/2026)
+
+Người dùng chê kiểu tối giản/explainer bên dưới là **"vibe AI quá"** (thẻ kính tối, chữ mono gõ máy, ba chấm cửa sổ = ngôn ngữ template công nghệ). Đã cho chọn 3 hướng (`projects/khoi-dong-giong-mc/3-huong-edit/`): MC truyền hình / vlog tay làm / điện ảnh. Người dùng: *"thích cái cuối (điện ảnh), nhưng muốn sự sáng tạo, hình ảnh sáng của cái thứ hai"* → bản lai `Cach3cong2.jpg`, code `Looks.tsx` (look 4).
+
+**Tuyệt đối tránh** (bị coi là "AI"): chữ monospace, thẻ kiểu terminal/cửa sổ, chấm đỏ-vàng-xanh, chữ gõ từng ký tự có con trỏ, thẻ kính mờ tối, ô màu sau từ khóa, sticker nhiều màu.
+
+**Khung**
+- Viền đen điện ảnh **2.39:1** (khung 1920×1080 → viền trên/dưới 138 px). Viền trên: small caps chương bên trái ("CHƯƠNG II — ĐẾM"), tên "ANH QUÂN" bên phải — Be Vietnam Pro 500 19 px, giãn chữ 0.42em, trắng 55%.
+- **Phụ đề nằm trong viền đen dưới**: Be Vietnam Pro 400 36 px trắng 93%, cả câu ngắn; **từ khóa = serif nghiêng Cormorant Garamond 600 46 px màu vàng ấm `#FFD27A`** (không ô, không viền).
+
+**Màu — SÁNG, ẤM (từ cách 2), không trầm tối**
+- `sepia(0.15) saturate(1.08) contrast(0.97) brightness(1.06)` + lớp ấm `rgba(255,170,90,.07)` multiply + **bloom**: bản sao ảnh `blur(22px) brightness(1.15)` 26% chế độ screen + vignette nâu rất nhẹ + hạt film 8%.
+
+**Chữ trên hình**
+- Đặt ở khoảng tường trống (thường bên trái người), **mực tối `#2B2420`** trên tường sáng (không cần gradient tối): small caps nhỏ → tiêu đề **Cormorant Garamond 600 ~130 px** → dòng phụ **serif nghiêng màu mực đỏ `#C8402C`**.
+- Số liệu (đếm/đồng hồ): numeral serif 300 rất to (~330 px) + "/ 30" nhỏ + vạch mảnh + small caps.
+
+**Nét sáng tạo vẽ tay (từ cách 2) — mỗi cảnh 1–2 nét, mực đỏ `#C8402C` hoặc mực tối, nét 4–5 px**
+- Gạch chân tay dưới chữ quan trọng; khoanh tròn (miệng, đồ vật); mũi tên cong chỉ vào đồ vật; chú thích chữ viết tay **Patrick Hand** 40–46 px, nghiêng ±3–6°.
+- Nét vẽ dùng `handLine / handEllipse / handArrow` trong `Looks.tsx` (lệch ngẫu nhiên cố định theo seed). Khi dựng video: nét **vẽ dần ra** (stroke-dashoffset 10–14 khung), chữ hiện mờ dần — không nảy.
+- Chú thích chỉ nói điều người dùng thật sự nói trong video, không tự bịa mẹo.
+
+## Phong cách tối giản / explainer — ⚠️ BỊ CHÊ "vibe AI" (27/12/2026), chỉ giữ phần âm thanh, phụ đề tách cụm và bộ lọc làm đẹp
 
 Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như thế này, thay vì cho tôi quá màu mè"*. Từ nay **không dùng sticker Baloo nhiều màu, viền đen dày, nảy spring, karaoke vàng** trừ khi được xin lại. Ví dụ đã dựng: `projects/khoi-dong-giong-mc/v2-toi-gian/`, template `templates/MinimalExplainer.tsx`.
 
