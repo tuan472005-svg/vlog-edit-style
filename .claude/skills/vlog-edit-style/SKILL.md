@@ -45,6 +45,14 @@ Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như 
 - Hook giây 0: 2 thẻ kính tối đối lập (nhãn mono nhỏ màu nhấn + tiêu đề 76 px), từ quan trọng nhất trong ô màu nhấn. Giới thiệu tên: lower-third kính tối có vạch màu nhấn bên trái.
 - Đặt thẻ hai bên người như cũ (trái/phải ~70 px từ mép), không che mặt.
 
+**Bộ lọc làm đẹp tự nhiên (người dùng yêu cầu 27/12/2026: "hài hoà nhất, cho gầy đi xíu")** — mặc định cho mọi video người dùng xuất hiện trước camera
+- Công cụ: `tools/beauty.py video <in.mp4> <out.mp4> --slim 0.07 --smooth 0.55` (ảnh: `beauty.py image a.png b.png`). Cần `pip install mediapipe` + `apt-get install -y libegl1` + model `face_landmarker.task` (tải từ `storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`, đặt ở `../models/`). Sau khi cài mediapipe phải gỡ `opencv-contrib-python` nó kéo theo và cài lại `opencv-python-headless`.
+- **Thon mặt**: kéo viền hàm/má (điểm 361–377 / 132–148) về trục giữa mặt 7%, nặng nhất ở góc hàm, nhẹ dần lên tai và xuống cằm; **ghim** mắt, mũi, khóe miệng, cằm → đồ vật ngang miệng (đũa, bút) vẫn thẳng. Tự giảm khi quay nghiêng, tắt/bật dần khi mất mặt.
+- **Mịn da**: chỉ trong vùng da (đa giác mặt × xác suất màu da lấy mẫu ở hai má, trừ mắt/lông mày/môi/tóc mái), bilateral 2 lớp ở nửa độ phân giải, **trả lại 65% vân da mịn** → không bị "da nhựa".
+- Làm mượt điểm mặt theo thời gian (Gaussian σ = 1 khung, không trễ) → không rung viền hàm.
+- Chạy **sau ESRGAN, trước Remotion** (trên shot 2560×1440). Chạy song song 3 shot (`xargs -P 3`).
+- Giới hạn: **không thon người/vai** (kéo vai sẽ làm cong khung tranh/cạnh tường phía sau); thon mặt ≤ 0.09 — quá mức đó mặt mất tự nhiên.
+
 **Âm thanh (nhẹ hơn hẳn bản sticker)**
 - Giọng giữ chuỗi chống ồm ở mục 17/12.
 - Nhạc: hook ~0.3, thân bài ~0.075 (**thấp hơn giọng ~22 dB**), tắt dần cuối.
