@@ -136,9 +136,8 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
         else:
             g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
                      f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
-            if not thatsung:
-                g.append(f'<path d="M{288+sx*150} 590 L{288+sx*58} 640" stroke="{vien}" stroke-width="20"/>')
-                g.append(f'<path d="M{288+sx*152} 610 L{288+sx*64} 656" stroke="{vang}" stroke-width="7"/>')
+            if not thatsung:  # viền cổ tay ngắn, không chạm nhau giữa bụng (tránh máy vẽ thành đai)
+                g.append(f'<path d="M{288+sx*150} 590 L{288+sx*104} 616" stroke="{vien}" stroke-width="16"/>')
             g.append(f'<path d="M{288+sx*62} 644 L{288+sx*40} 606 L{288+sx*24} 640 L{288+sx*46} 668 Z" fill="#f6f2ea"/>')
     if tay == 'bung':  # hai bàn tay xoè đặt trên đỉnh bụng
         g.append(f'<ellipse cx="236" cy="616" rx="30" ry="20" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(20 236 616)"/>'

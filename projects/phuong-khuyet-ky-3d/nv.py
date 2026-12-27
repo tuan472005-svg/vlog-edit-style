@@ -217,6 +217,11 @@ VAN_THEM = [
 BO = {r[0]: bo_nu(*r) for r in NU}
 BO.update({r[0]: bo_nam(*r) for r in NAM})
 BO['van'] = VAN_THEM
+# ảnh làm lại: đổi seed
+SEED_THEM = {'hh_ngay1': 23}
+for _ds in BO.values():
+    for _b in _ds:
+        _b['seed'] += SEED_THEM.get(_b['ma'], 0)
 TEN = {r[0]: r[1] for r in NU + NAM}
 TEN['van'] = 'Lục Tiểu Vân'
 # thứ tự chạy theo cấp bậc
