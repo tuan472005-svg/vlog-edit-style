@@ -14,20 +14,21 @@ from gen import gen
 
 NEG = ('cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, doll, airbrushed, blurry, lowres, text, '
        'watermark, western, caucasian, celebrity, famous person, heavy makeup, (pale white powdered skin:1.2), '
-       'jewelry, earrings, hair ornaments, hairpin, flowers in hair, headdress, crown, hat, deformed, asymmetrical eyes, '
+       'jewelry, earrings, (hair ornaments, hairpin, flowers in hair:1.3), headdress, crown, deformed, asymmetrical eyes, '
        'cross-eyed, bad teeth, double chin, standing collar, qipao, (blue eyes, grey eyes, light eyes, colored contacts:1.4), '
        '(messy hair, flyaway hair, loose strands, wet hair, slicked back gel hair:1.3), tank top, t-shirt, modern clothes, bare shoulders')
-NU = ('beautiful close-up portrait photo of a fictional Chinese woman, {tuoi} years old, {net}, refined elegant features, '
+NU = ('beautiful close-up portrait photo of a fictional Chinese woman, {tuoi}, {net}, refined elegant features, '
       'smooth natural skin with fine real skin texture, bright soulful dark brown eyes, {trang}, soft natural black hair parted in the middle and '
       'combed smoothly back into a neat simple low bun with no ornaments, wearing a plain white silk Qing dynasty inner robe with a round collar '
       'and a side fastening, head and shoulders, looking at the camera, Chinese historical costume drama still, '
       'soft cinematic studio light, plain warm grey background, 85mm lens, sharp focus, photorealistic')
-NAM = ('handsome close-up portrait photo of a fictional Chinese man, {tuoi} years old, {net}, refined strong features, natural healthy '
+NAM = ('handsome close-up portrait photo of a fictional Chinese man, {tuoi}, {net}, refined strong features, natural healthy '
        'warm skin tone with real skin texture, dark brown eyes, {toc}, plain {ao} Qing dynasty robe with a round collar, head and shoulders, '
        'looking at the camera, Chinese historical costume drama still, soft cinematic studio light, plain warm grey background, 85mm lens, sharp focus, photorealistic')
 TRANG = 'light natural makeup, soft rosy lips'
-TRANG_GIA = 'very light natural makeup, a few strands of grey in the hair'
-TOC_MAN = 'Manchu hairstyle with the front of the head shaved clean and the hair braided into a queue at the back'
+TRANG_GIA = ('very light natural makeup, (visible signs of age:1.3), fine wrinkles around the eyes and mouth, nasolabial folds, '
+             '(salt-and-pepper hair with grey streaks:1.25)')
+TOC_MAN = 'wearing a simple black silk Qing dynasty skullcap with a small red knot on top, hairline hidden under the cap'
 TOC_THAO = 'steppe hairstyle with long braids, a few beads in the braids'
 
 # ma, tên, tuổi, giới, khí chất chung, [4 nét mặt khác nhau]
@@ -42,7 +43,7 @@ DAN = [
         'square face, heavy-lidded calm eyes, soft laugh lines, stern closed mouth, commanding look',
         'oval face, sharp observant narrow eyes, faint wrinkles, a thin smile that does not reach the eyes',
         'full round face, kind yet piercing eyes, soft jowls, gentle wrinkles, serene authoritative look']),
-    ('ht', 'Hoàng thượng', 28, 'nam', 'authoritative imperial', [
+    ('ht', 'Hoàng thượng', 28, 'nam', 'authoritative imperial, handsome Chinese costume drama leading man, fair smooth skin, sword-like straight eyebrows, long narrow phoenix eyes', [
         'long face, strong straight high nose, deep-set sharp eyes, clean defined jawline, clean shaven, calm commanding gaze',
         'chiseled angular face, sharp upturned eyes, thick straight eyebrows, firm lips, clean shaven, aloof cold gaze',
         'oval face, deep calm eyes with double eyelids, high nose bridge, gentle full lips, clean shaven, warm but guarded gaze',
@@ -127,7 +128,7 @@ DAN = [
         'round face, kind weary eyes, short thin beard, humble look',
         'thin face, sincere eyes, sparse moustache, worried brow',
         'square face, steady honest eyes, short moustache, plain decent look']),
-    ('thive', 'Nạp Lan thị vệ', 22, 'nam', 'loyal handsome imperial guard', [
+    ('thive', 'Nạp Lan thị vệ', 22, 'nam', 'loyal handsome imperial guard, handsome Chinese costume drama young hero, sword-like eyebrows', [
         'lean handsome face, sharp jawline, clean shaven, thick straight eyebrows, resolute calm eyes',
         'angular face, bright clear eyes, high nose, firm lips, loyal earnest look',
         'oval face, gentle deep eyes, straight brows, clean shaven, warm steady look',
@@ -156,12 +157,18 @@ if __name__ == '__main__':
             out = f'mat_goc/ung_vien/{ma}_{j}.png'
             if os.path.exists(out):
                 continue
+            tu = f'({tuoi} year old elderly person:1.3)' if tuoi >= 45 else f'{tuoi} years old'
+            neg = NEG + (', (young, youthful, smooth young skin, jet black hair:1.3)' if tuoi >= 45 else '')
             if gioi == 'nu':
-                p = NU.format(tuoi=tuoi, net=f'{khi}, {net}', trang=TRANG_GIA if tuoi >= 45 else TRANG)
+                p = NU.format(tuoi=tu, net=f'{khi}, {net}', trang=TRANG_GIA if tuoi >= 45 else TRANG)
+                neg += ', hat'
             else:
-                p = NAM.format(tuoi=tuoi, net=f'{khi}, {net}', toc=TOC.get(ma, TOC_MAN), ao=AO.get(ma, 'white silk'))
+                p = NAM.format(tuoi=tu, net=f'{khi}, {net}', toc=TOC.get(ma, TOC_MAN), ao=AO.get(ma, 'white silk'))
+                neg += ', (modern hairstyle, slicked back hair, undercut:1.3)'
+                if 'clean shaven' in net:
+                    neg += ', (moustache, beard, goatee, stubble:1.4)'
             t = time.time()
-            gen(p, NEG, 576, 720, 3000 + si * 101 + j * 17, out, steps=6)
+            gen(p, neg, 576, 720, 3000 + si * 101 + j * 17, out, steps=6)
             print('uv', ma, j, round(time.time() - t), flush=True)
         print('XONG_UV', ma, flush=True)
     print('HET_UV', flush=True)
