@@ -10,6 +10,11 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 DA = '#ecc9ae'
+
+
+def toi(h, k=0.78):
+    h = h.lstrip('#')
+    return '#' + ''.join(f'{int(int(h[i:i+2], 16) * k):02x}' for i in (0, 2, 4))
 W, H = 576, 864
 
 
@@ -46,7 +51,7 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
         g.append(f'<ellipse cx="288" cy="214" rx="62" ry="30" fill="{toc}"/>')
         return ''.join(g)
     if kieu == 'canh':  # lưỡng bả đầu: hai cánh tóc ngang
-        g.append(f'<path d="M156 196 Q170 150 288 160 Q406 150 420 196 Q404 222 288 214 Q172 222 156 196 Z" fill="{toc}"/>')
+        g.append(f'<path d="M136 200 Q146 138 288 150 Q430 138 440 200 Q424 232 288 222 Q152 232 136 200 Z" fill="{toc}"/>')
         for i, x in enumerate((206, 250, 326, 370)):
             g.append(f'<circle cx="{x}" cy="{188 - (i in (1, 2)) * 8}" r="15" fill="{hoa[i % len(hoa)]}"/>')
         return ''.join(g)
@@ -96,19 +101,20 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     # viền to nhiều tầng: cổ tròn -> vạt cong sang nách phải -> dọc xuống
     for w, c in ((46, vien), (30, vang), (14, vien)) if not thatsung else ((22, vien),):
         g.append(f'<path d="M248 412 Q288 432 328 412 M300 426 Q262 470 196 482 L182 {H}" stroke="{c}" stroke-width="{w}" fill="none"/>')
-    # tay áo + cổ tay móng ngựa nhiều tầng (áo trắng lót, rồi viền màu)
+    # tay áo: tối hơn thân, viền đường tối, khuỷu gập vào giữa; cổ tay móng ngựa trắng + viền màu
     for sx in (1, -1):
-        x = 288 + sx * 124
-        g.append(f'<path d="M{288+sx*118} 424 L{288+sx*156} 470 L{288+sx*120} 640 L{288+sx*50} 640 L{288+sx*80} 480 Z" fill="{ao}"/>')
+        g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
+                 f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
         if not thatsung:
-            g.append(f'<path d="M{288+sx*124} 600 L{288+sx*54} 606" stroke="{vien}" stroke-width="18"/>')
-            g.append(f'<path d="M{288+sx*124} 620 L{288+sx*52} 624" stroke="{vang}" stroke-width="8"/>')
-        g.append(f'<path d="M{288+sx*120} 632 L{288+sx*50} 636 L{288+sx*46} 660 L{288+sx*112} 662 Z" fill="#f6f2ea"/>')
-    # tay
+            g.append(f'<path d="M{288+sx*150} 590 L{288+sx*58} 640" stroke="{vien}" stroke-width="20"/>')
+            g.append(f'<path d="M{288+sx*152} 610 L{288+sx*64} 656" stroke="{vang}" stroke-width="7"/>')
+        g.append(f'<path d="M{288+sx*62} 644 L{288+sx*40} 606 L{288+sx*24} 640 L{288+sx*46} 668 Z" fill="#f6f2ea"/>')
+    # hai bàn tay đan vào nhau trước bụng
     if tay == 'bung' and bung:
-        g.append(f'<ellipse cx="300" cy="640" rx="64" ry="22" fill="{DA}"/>')
+        g.append(f'<ellipse cx="300" cy="630" rx="54" ry="24" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
     else:
-        g.append(f'<ellipse cx="288" cy="664" rx="62" ry="22" fill="{DA}"/>')
+        g.append(f'<ellipse cx="276" cy="646" rx="34" ry="22" fill="{DA}" stroke="#b88a70" stroke-width="3"/>'
+                 f'<ellipse cx="302" cy="652" rx="34" ry="22" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
     # triều phục: phi lĩnh nhọn trên vai + ba chuỗi triều châu
     if trieuphuc:
         g.append(f'<path d="M150 430 Q288 520 426 430 L404 410 Q288 470 172 410 Z" fill="{vien}"/>')
