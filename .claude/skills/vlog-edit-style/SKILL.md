@@ -1,13 +1,55 @@
 ---
 name: vlog-edit-style
-description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ 5 video mẫu và từ góp ý trực tiếp khi dựng — vlog "một ngày của mình" có timestamp, vlog kể chuyện bằng voiceover với chữ nhảy theo lời, talking-head có hook chữ to, sticker chữ màu, subtitle karaoke, SFX rõ. Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
+description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Mặc định hiện tại (27/12/2026) là kiểu TỐI GIẢN / explainer: tông tối, 1 màu nhấn, phụ đề gọn có 1 từ khóa tô ô màu, thẻ kính tối chữ mono gõ từng ký tự, thanh tiến trình bước, SFX nhẹ. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
 ---
 
 # Phong cách edit vlog ngắn của người dùng
 
-Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Component Remotion dựng sẵn: `templates/VlogStyles.tsx` (kiểu tối giản) và `templates/StickerStyle-example.tsx` (kiểu sticker màu — **kiểu người dùng đang chọn**).
+Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Component Remotion dựng sẵn: `templates/MinimalExplainer.tsx` (**kiểu tối giản — mặc định hiện tại**), `templates/VlogStyles.tsx` (3 công thức gốc) và `templates/StickerStyle-example.tsx` (sticker màu — chỉ dùng khi người dùng xin lại).
 
+> **Mục mới nhất ở trên cùng thắng.** Mục "Phong cách tối giản" (27/12/2026) thay phần *chữ, sticker, subtitle karaoke, mức SFX/nhạc* của mục 17/12; các phần còn lại của mục 17/12 (storyboard, khung & zoom, chuỗi giọng chống ồm, chất lượng hình, video bài tập) vẫn giữ.
+>
 > **Mục "Sở thích đã xác nhận" ngay dưới đây đến từ góp ý trực tiếp của người dùng và ưu tiên hơn mọi quy tắc khác trong file.** Ví dụ hoàn chỉnh đã được duyệt: `projects/giong-co-vs-giong-bung/` ở gốc repo.
+
+## Phong cách tối giản / explainer — MẶC ĐỊNH (27/12/2026)
+
+Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như thế này, thay vì cho tôi quá màu mè"*. Từ nay **không dùng sticker Baloo nhiều màu, viền đen dày, nảy spring, karaoke vàng** trừ khi được xin lại. Ví dụ đã dựng: `projects/khoi-dong-giong-mc/v2-toi-gian/`, template `templates/MinimalExplainer.tsx`.
+
+**Đo từ 3 mẫu** (đều quay dọc 9:16)
+| Mẫu | Thể loại | Nhịp cắt | Âm lượng | Điểm học được |
+|---|---|---|---|---|
+| r1 | recap kể chuyện (128 s) | 59 cắt, ~2,2 s/shot | -16,5 LUFS, LRA 3,9 | split-screen trên/dưới; phụ đề trắng gọn ở giữa; từ khóa = **chữ hồng** hoặc **chữ trắng trong ô xanh bo góc**; emoji rất ít; nguồn ghi chữ nhỏ |
+| r2 | tips công nghệ (24 s) | 27 cắt, ~0,9 s/shot | -19,5 LUFS | cảnh tối low-key; thẻ ảnh chụp màn hình nổi có quầng sáng; phụ đề 1 dòng trắng, **1 từ trên ô đỏ/hồng** |
+| r3 | explainer motion graphics (88 s) | 3 cắt (toàn đồ họa) | -19,7 LUFS, LRA 2,1 | nền navy lưới; **thẻ terminal/code, chữ mono gõ từng ký tự**; bong bóng "trả lời bình luận"; thanh tiến trình chia đoạn ở trên; **số bước 1-2-3** trong ô màu + tiêu đề + dòng phụ; chip tag; phụ đề ngắn trên **nền tối mờ**, từ khóa màu |
+
+**Nguyên tắc chung**
+- Tông **tối/trung tính**, **đúng 1 màu nhấn** cho cả video (mặc định đỏ-hồng `#FF3D5A`; có thể đổi xanh `#2F8CFF` / cyan `#22D3EE` tùy chủ đề — nhưng chỉ 1). Còn lại trắng + xám trong suốt.
+- Grade footage hơi trầm: `contrast 1.05, saturate 0.86, brightness 0.94` + vignette nhẹ (viền tối 0.4) để thẻ chữ nổi.
+- Không emoji trang trí dày; tối đa 1 emoji cho câu đùa/blooper.
+- Chuyển động: **trượt lên 16 px + hiện dần 8 frame (ease-out cubic), mờ dần 6 frame khi hết**. Không nảy, không nghiêng, không scale bật.
+- Nhịp cắt giữ theo nội dung (talking-head ~2–3 s/shot); đồ họa thay cho cắt khi giải thích.
+
+**Phụ đề**
+- **Be Vietnam Pro 700**, 46 px trên 1080p ngang (dọc: ~54 px), trắng, hiện **cả cụm** (không karaoke từng từ), mỗi dòng ≤ ~24 ký tự / ≤ 6 từ, tách theo mốc Whisper, **không tách giữa từ ghép** ("chuẩn | bị", "cổ | họng"), mỗi dòng ≥ 0,8 s.
+- Nền **ô tối mờ** `rgba(8,10,14,0.62)` bo 14 px, không viền chữ dày (chỉ bóng 0 2px 6px).
+- **1 từ khóa/dòng** (nếu có) tô **ô màu nhấn** chữ trắng, bo 10 px. Dòng không có từ khóa thì để trắng hết — không cố tô.
+- Vị trí: ngang → bottom 70 px; dọc → khoảng 62–68% chiều cao (giữa-dưới như mẫu), tránh cột nút phải.
+
+**Thẻ thông tin (thay sticker)**
+- "Kính tối": nền `rgba(12,14,20,0.74)`, viền 1 px trắng 14%, bo 20 px, bóng mềm, `backdrop-filter: blur(10px)`.
+- Thẻ kiểu **cửa sổ terminal**: 3 chấm đỏ-vàng-xanh mờ + nhãn mono nhỏ ("bài 1 · tập thở"); nội dung **JetBrains Mono**, mỗi dòng bắt đầu bằng `›` màu nhấn, **gõ từng ký tự** (~2 ký tự/frame) có con trỏ ▍ màu nhấn, xuất hiện đúng mốc lời nói.
+- **Số bước**: ô vuông bo 18 px màu nhấn, số mono 800 + tiêu đề Be Vietnam Pro 800 (~58 px) + dòng phụ mono.
+- Đồng hồ/đếm: số **mono 800 to (110–120 px)**, thanh tiến độ mảnh 8 px màu nhấn trên nền trắng 16% (không gradient xanh→đỏ); đếm số → **lưới ô** (30 ô, ô đã đếm tô màu nhấn).
+- Checklist: ô vuông viền mảnh → tô màu nhấn + ✓ khi xong.
+- Góc trái trên: **thanh tiến trình chia đoạn** (mỗi bài 1 đoạn 92×6 px, tự chạy theo thời gian) + nhãn mono in hoa "TÊN SERIES · BÀI x/3". Góc phải trên: nhãn mono "▶▶ x4".
+- Hook giây 0: 2 thẻ kính tối đối lập (nhãn mono nhỏ màu nhấn + tiêu đề 76 px), từ quan trọng nhất trong ô màu nhấn. Giới thiệu tên: lower-third kính tối có vạch màu nhấn bên trái.
+- Đặt thẻ hai bên người như cũ (trái/phải ~70 px từ mép), không che mặt.
+
+**Âm thanh (nhẹ hơn hẳn bản sticker)**
+- Giọng giữ chuỗi chống ồm ở mục 17/12.
+- Nhạc: hook ~0.3, thân bài ~0.075 (**thấp hơn giọng ~22 dB**), tắt dần cuối.
+- SFX: chỉ whoosh nhẹ ở giây 0 (0.32), swoosh rất nhỏ khi thẻ xuất hiện (0.1), ding rất nhỏ khi hoàn thành (0.1–0.12). **Bỏ impact, pop, boing, sparkle.**
+- Master **-16 LUFS** (mẫu -16,5 đến -19,7), `loudnorm` 2 lượt linear + `alimiter=limit=0.8` → true peak ≤ -1,5 dBTP.
 
 ## Sở thích đã xác nhận (17/12/2026, video "Giọng cổ vs giọng bụng")
 
@@ -21,7 +63,7 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - Footage quay ngang → **giữ khung ngang 1920×1080**, không ép sang dọc.
 - Khung nền là **toàn cảnh (100%)**, chỉ punch-in **tối đa ~120%** ở điểm nhấn; đẩy máy chậm 100→112% ở đoạn cao trào. Người dùng thích zoom ra/vào theo câu, nhưng ghét khung quá cận.
 
-**Chữ — "màu mè" là đúng ý**
+**Chữ — kiểu sticker "màu mè"** — ⚠️ *ĐÃ THAY bằng kiểu tối giản (27/12/2026). Chỉ dùng khi người dùng xin lại sticker màu.*
 - Keytext = **sticker màu**: font **Baloo 2** 800, nền vàng `#FFD21F` / hồng `#FF4F9A` / xanh `#22C7F0` / tím `#8B5CF6` / trắng, chữ đen (hoặc trắng trên hồng/tím), **viền đen 6px, bóng đặc 8–10px, nghiêng ±2–5°, nảy vào (spring)**, kèm emoji. Đặt **hai bên người** (trái 3–36%, phải 64–97%), không đè lên mặt.
 - Hook giây 0: hai sticker đối lập hai bên + huy hiệu tròn "VS" màu vàng ở giữa.
 - **Subtitle karaoke**: Montserrat 800, ~58px trên 1080p, trắng **viền đen 10px** (`paint-order: stroke fill`), **từ đang nói chuyển vàng + phóng 1.08**, ở đáy khung (bottom ~6%), rộng tối đa 74%.
@@ -36,7 +78,7 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
   - Câu cảm thán lẫn tiếng nước/gió: `nr=5` (lọc mạnh làm tiếng nước méo).
   - Phòng ồn hơn (quạt, điều hòa) → `nr` 15–20; nghe kỹ để không méo giọng. Ghép đoạn: fade 10–20 ms ở mối nối.
 - Tiếng môi trường (suối, thác, rừng): `highpass=f=150:poles=2,equalizer=f=260:t=q:w=1.0:g=-3.5,equalizer=f=8000:t=h:w=0.7:g=1.5,acompressor=threshold=-26dB:ratio=2` — bỏ gió/rung, **không** lọc ồn mạnh. Chuẩn từng shot về một mức (thác -20/-21, rừng -22/-24 LUFS), giới hạn tăng ≤ +12 dB.
-- **Nhạc & SFX chỉ to ở hook** (người dùng yêu cầu):
+- **Nhạc & SFX chỉ to ở hook** (người dùng yêu cầu) — *mức dưới đây là của kiểu sticker; kiểu tối giản dùng mức nhẹ hơn ở mục 27/12:*
   - Hook: nhạc ~0.6 (nhạc -15,8 LUFS) + impact 0.85 + pop/whoosh 0.75–0.85 → hook to hơn thân bài ~5 dB.
   - Thân bài: nhạc ~0.38; SFX nhỏ 0.3–0.45 (pop sticker 0.4, swoosh 0.3, whoosh 0.4).
   - Có lời: nhạc hạ còn 0.14–0.2 (thấp hơn giọng 16–18 dB). Slow-motion/đoạn thị phạm: tắt nhạc 1 nhịp.
