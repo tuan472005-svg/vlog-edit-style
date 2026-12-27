@@ -14,7 +14,7 @@ CHUNG_NAM = ("photo, Chinese Qing dynasty palace TV drama costume in the style o
              "Manchu man with (shaved front of the head and a long braided queue:1.1), straight Manchu robe with horse-hoof cuffs, "
              "cinematic warm light, rich colors, highly detailed embroidery, 85mm photo, sharp focus")
 NEG = NEG_NU + ", (belt, waistband, girdle, belt buckle, sash, obi, cummerbund, waist tie:1.6), (bird, birds, statue:1.3)"
-NEG_NAM = NEG + ", woman, female, earrings, makeup"
+NEG_NAM = NEG + ", woman, female, earrings, makeup, (white face, pale skin, powdered face, heavy makeup:1.35)"
 NEN = {'phong': "palace interior with carved lattice windows, hanging lanterns and silk curtains",
        'vuon': "imperial garden with red palace wall, yellow glazed tiles and plum blossoms",
        'dien': "grand throne hall with gold screen and red pillars",
@@ -131,8 +131,8 @@ NAM = [
     ('ht', 'Hoàng thượng', "a fictional 28 year old emperor, handsome authoritative face, sharp eyes", [
         ('thuong', 'Thường phục', 'Áo thường phục thêu rồng tròn, mũ hè.', "imperial casual robe in deep blue with golden dragon roundels, summer conical hat with red fringe",
          dict(ao='#2a4a8a', vien='#e2b322', mu='he', rong=True)),
-        ('longbao', 'Long bào', 'Long bào vàng, khăn choàng vai, triều châu, mũ đông lông đỏ.', "bright yellow dragon robe densely embroidered with five-colored dragons, black embroidered shoulder cape collar, long court beads, red fur winter hat",
-         dict(ao='#f2c21c', vien='#1b1b1b', mu='dong', rong=True, philinh=True, chau=True)),
+        ('longbao', 'Long bào', 'Long bào vàng, khăn choàng vai, triều châu, mũ đông lông đỏ.', "bright yellow dragon robe densely embroidered with five-colored dragons and sea waves at the hem, black satin collar, a long string of amber court beads, winter hat with upturned black brim and red silk tassel top",
+         dict(ao='#f2c21c', vien='#1b1b1b', mu='dong', rong=True, philinh=True, chau=True), 'neg_them', "(fur, black fur, fur trim, long hair, hair strands, wig:1.5)"),
         ('trieu', 'Triều phục đại lễ', 'Triều phục, mũ triều đỉnh vàng nhiều tầng, ngồi trên ngai.', "emperor court ceremonial robe in bright yellow with dragons, pointed cape collar, court beads, tall gold finial court hat, throne hall",
          dict(ao='#f4cf1f', vien='#1d3a86', mu='trieu', rong=True, philinh=True, chau=True, nen='dien'))]),
     ('quocsu', 'Vương Quốc sư', "a fictional 58 year old senior minister, shrewd stern face, long grey beard", [
@@ -188,9 +188,16 @@ NAM = [
 
 
 def bo_nam(ma, ten, ai, ds):
-    return [dict(ma=f'{ma}_{h}', ten=f'{ten} · {t}', ghi=g, seed=600 + i * 101,
-                 p=f"{ai}, {mota}, {NEN[k.get('nen', 'phong')]}", k=dict(k, gioi='nam'), nam=True)
-            for i, (h, t, g, mota, k) in enumerate(ds)]
+    L = []
+    for i, it in enumerate(ds):
+        h, t, g, mota, k = it[:5]
+        d = dict(ma=f'{ma}_{h}', ten=f'{ten} · {t}', ghi=g, seed=600 + i * 101,
+                 p=f"{ai}, natural skin tone, {mota}, {NEN[k.get('nen', 'phong')]}", k=dict(k, gioi='nam'), nam=True)
+        if len(it) > 5:  # ('neg_them', "...")
+            d['neg'] = it[6]
+            d['seed'] += 37
+        L.append(d)
+    return L
 
 
 # ---- Thêm cho Lục Tiểu Vân -------------------------------------------------------------------------
