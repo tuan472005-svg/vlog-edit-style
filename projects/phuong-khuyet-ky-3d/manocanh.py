@@ -19,6 +19,22 @@ def nguoi(cx, s, ao, vien, hoa=('#ffffff',), kieu='phi', toc='#161112', H=864):
     if kieu == 'phi':
         g += ['<rect x="176" y="268" width="224" height="10" rx="4" fill="#c9a24a"/>',
               f'<ellipse cx="212" cy="276" rx="56" ry="28" fill="{toc}"/><ellipse cx="364" cy="276" rx="56" ry="28" fill="{toc}"/>']
+    if kieu == 'nam':
+        g += [f'<path d="M196 318 Q288 296 380 318 L404 830 L172 830 Z" fill="{ao}"/>',
+              f'<path d="M196 322 L164 362 L156 560 L210 560 L222 380 Z" fill="{ao}"/><path d="M380 322 L412 362 L420 560 L366 560 L354 380 Z" fill="{ao}"/>',
+              f'<path d="M150 548 L214 548 L206 580 L156 574 Z" fill="{vien}"/><path d="M362 548 L426 548 L420 574 L370 580 Z" fill="{vien}"/>',
+              f'<ellipse cx="288" cy="590" rx="56" ry="20" fill="{DA}"/>',
+              f'<path d="M262 312 Q288 330 314 312" stroke="{vien}" stroke-width="14" fill="none"/><path d="M284 324 Q262 358 206 376" stroke="{vien}" stroke-width="18" fill="none"/>',
+              f'<path d="M204 378 L182 830" stroke="{vien}" stroke-width="12" fill="none"/>',
+              '<path d="M246 318 Q288 470 330 318" stroke="#7a4a2a" stroke-width="7" fill="none"/>' if hoa and hoa[0] == 'chau' else '',
+              '<rect x="236" y="830" width="44" height="14" fill="#141414"/><rect x="296" y="830" width="44" height="14" fill="#141414"/>',
+              f'<rect x="270" y="270" width="36" height="50" fill="{DA}"/><ellipse cx="288" cy="226" rx="50" ry="62" fill="{DA}"/>',
+              # mũ tròn Thanh: vành, chóp phủ tua đỏ, đỉnh
+              f'<path d="M224 196 Q288 120 352 196 Z" fill="#b3261e"/><ellipse cx="288" cy="198" rx="70" ry="16" fill="#1a1a1a"/>',
+              f'<circle cx="288" cy="132" r="9" fill="{toc}"/>',
+              '<ellipse cx="268" cy="228" rx="9" ry="4" fill="#2a1a1a"/><ellipse cx="308" cy="228" rx="9" ry="4" fill="#2a1a1a"/>',
+              '<rect x="276" y="262" width="24" height="5" fill="#9a5a50"/>', '</g>']
+        return ''.join(g)
     g += [f'<path d="M206 318 Q288 300 370 318 L398 830 L178 830 Z" fill="{ao}"/>',
           f'<path d="M206 322 L176 360 L168 560 L214 560 L226 380 Z" fill="{ao}"/><path d="M370 322 L400 360 L408 560 L362 560 L350 380 Z" fill="{ao}"/>',
           '<rect x="166" y="540" width="50" height="26" fill="#f3efe6"/><rect x="360" y="540" width="50" height="26" fill="#f3efe6"/>',

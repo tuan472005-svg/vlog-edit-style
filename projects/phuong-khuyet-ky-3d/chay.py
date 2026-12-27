@@ -1,10 +1,11 @@
 import json, os, subprocess
 from gen import gen, i2i, NEG
 import manocanh
-D = json.load(open('danh_sach.json'))
 goc = '/tmp/claude-0/s/510861199362/scratchpad/goc3d'; os.makedirs(goc, exist_ok=True)
 STEPS = int(os.environ.get('STEPS', 5))
-for i, d in enumerate(D):
+N = len(json.load(open('danh_sach.json')))
+for i in range(N):
+    D = json.load(open('danh_sach.json')); d = D[i]  # đọc lại mỗi vòng để nhận chỉnh sửa
     jpg = f"img/{d['ma']}.jpg"
     if os.path.exists(jpg): continue
     png = f"{goc}/{d['ma']}.png"

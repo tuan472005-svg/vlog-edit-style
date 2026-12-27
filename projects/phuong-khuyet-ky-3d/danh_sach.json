@@ -57,10 +57,25 @@
   "nhom": "Nhân vật chính",
   "ten": "Hoàng thượng · Tiêu Thừa Diễn",
   "ghi": "Dưỡng Tâm điện, 28 tuổi. Long bào minh hoàng, bím tóc mảnh kiểu Càn Long.",
-  "p": "three-quarter length portrait of a 28-year-old Qing dynasty emperor, handsome stern face, thoughtful eyes, clean shaven, Qianlong era queue hairstyle with shaved front and a thin braid, round Qing hat with red silk fringe and a pearl finial, bright yellow dragon robe with horse-hoof cuffs, court beads, seated at a rosewood desk with scrolls and brush in the imperial study, large carved screen behind, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
+  "p": "three-quarter length portrait of a 28-year-old Qing dynasty emperor, handsome stern face, thoughtful eyes, clean shaven, Qianlong era queue hairstyle with shaved front and a thin braid, round Qing hat with red silk fringe and a pearl finial, bright yellow straight Manchu dragon robe with round collar, curved right-side opening, horse-hoof cuffs, no cross collar, court beads, seated at a rosewood desk with scrolls and brush in the imperial study, large carved screen behind, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "phong",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#e2b322",
+     "vien": "#1d3a86",
+     "hoa": [
+      "chau"
+     ],
+     "kieu": "nam",
+     "toc": "#f3efe6"
+    }
+   ]
+  }
  },
  {
   "ma": "hh",
@@ -383,7 +398,22 @@
   "p": "three-quarter portrait of a 16-year-old Qing dynasty young eunuch servant, boyish beardless face, nervous eager eyes, Qianlong era queue with thin braid, round black Qing hat, dark blue long robe with a short black sleeveless vest, holding a lantern, palace courtyard at dusk, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "san",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#2b3450",
+     "vien": "#141414",
+     "hoa": [
+      ""
+     ],
+     "kieu": "nam",
+     "toc": "#c9a24a"
+    }
+   ]
+  }
  },
  {
   "ma": "thamle",
@@ -418,7 +448,22 @@
   "p": "three-quarter portrait of a 50-year-old Qing dynasty chief palace eunuch, beardless aged face, shrewd narrow eyes, faint smile, round Qing official hat with a finial, dark purple long robe with a black riding jacket, holding a white horsetail whisk, standing before a palace gate, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "san",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#3a2c4f",
+     "vien": "#141414",
+     "hoa": [
+      ""
+     ],
+     "kieu": "nam",
+     "toc": "#3a6ab0"
+    }
+   ]
+  }
  },
  {
   "ma": "giangphuc",
@@ -428,7 +473,22 @@
   "p": "three-quarter portrait of a 30-year-old Qing dynasty palace eunuch, beardless face, polite bowed head, round black hat, grey-blue robe with black sleeveless vest, standing at a palace doorway calling out an arrival, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "dien",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#4a5a6a",
+     "vien": "#141414",
+     "hoa": [
+      ""
+     ],
+     "kieu": "nam",
+     "toc": "#c9a24a"
+    }
+   ]
+  }
  },
  {
   "ma": "manhi",
@@ -488,7 +548,22 @@
   "p": "three-quarter portrait of a 45-year-old Qing dynasty imperial physician, calm scholarly face with a thin beard, Qianlong era queue, round official hat, dark slate robe with a rank badge, carrying a wooden medicine box, palace room, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "phong",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#26303a",
+     "vien": "#141414",
+     "hoa": [
+      ""
+     ],
+     "kieu": "nam",
+     "toc": "#9ab0c8"
+    }
+   ]
+  }
  },
  {
   "ma": "tienquansu",
@@ -498,7 +573,22 @@
   "p": "three-quarter portrait of a 40-year-old Qing dynasty household department steward, plump greedy face, small eyes, Qianlong era queue, round hat, dark blue robe, holding an abacus and a ledger, storeroom with charcoal baskets, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "phong",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#2b3a5a",
+     "vien": "#141414",
+     "hoa": [
+      ""
+     ],
+     "kieu": "nam",
+     "toc": "#c9a24a"
+    }
+   ]
+  }
  },
  {
   "ma": "naplan",
@@ -508,7 +598,22 @@
   "p": "three-quarter portrait of a 25-year-old Qing dynasty imperial bodyguard, handsome resolute face, Qianlong era queue, round official hat with a peacock feather plume, dark blue military robe with rank badge, a sword at his waist, standing at a red palace gate in snow, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "san",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#2a3a5a",
+     "vien": "#141414",
+     "hoa": [
+      ""
+     ],
+     "kieu": "nam",
+     "toc": "#2f6ad0"
+    }
+   ]
+  }
  },
  {
   "ma": "cungnu",
@@ -575,7 +680,22 @@
   "p": "three-quarter portrait of a 58-year-old Qing dynasty high minister and state preceptor, authoritative face with grey beard, piercing eyes, Qianlong era queue, round official hat with a red finial and peacock plume, dark slate-blue court robe with a crane rank badge, court beads, in a grand study, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "phong",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#1a2438",
+     "vien": "#141414",
+     "hoa": [
+      "chau"
+     ],
+     "kieu": "nam",
+     "toc": "#d0302a"
+    }
+   ]
+  }
  },
  {
   "ma": "daituong",
@@ -621,7 +741,22 @@
   "p": "three-quarter portrait of a 60-year-old Qing dynasty minister, cautious lean face with white beard, Qianlong era queue, round official hat, dark court robe with a golden pheasant rank badge, court beads, holding a memorial, cinematic film still from a Chinese Qing dynasty palace drama, Forbidden City, 18th century, photorealistic, natural skin texture, highly detailed face, fictional person",
   "w": 576,
   "h": 864,
-  "khung": null
+  "khung": {
+   "nen": "phong",
+   "nguoi": [
+    {
+     "cx": 288,
+     "s": 1.45,
+     "ao": "#24202e",
+     "vien": "#141414",
+     "hoa": [
+      "chau"
+     ],
+     "kieu": "nam",
+     "toc": "#d0302a"
+    }
+   ]
+  }
  },
  {
   "ma": "trieusu",

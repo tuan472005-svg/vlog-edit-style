@@ -12,7 +12,7 @@ D = [
  ('vqp', NV, 'Vương Quý phi · Vương Chiêu thị', 'Vĩnh Thọ cung, 24 tuổi, Nhiếp lục cung sự. Lam đậm viền bạc, trâm phượng điểm thúy, hộ giáp.',
   phi('24-year-old', 'striking beautiful face, sharp almond eyes, faint cold smile, proud raised chin', 'deep royal blue silk embroidered with silver clouds', 'a gold phoenix hairpin with blue kingfisher-feather inlay and pearl tassels on the buns', 'long gold nail guards on two fingers, commanding presence', 'seated on a carved rosewood throne chair in a palace hall with red pillars'), (576,864)),
  ('ht', NV, 'Hoàng thượng · Tiêu Thừa Diễn', 'Dưỡng Tâm điện, 28 tuổi. Long bào minh hoàng, bím tóc mảnh kiểu Càn Long.',
-  "three-quarter length portrait of a 28-year-old Qing dynasty emperor, handsome stern face, thoughtful eyes, clean shaven, Qianlong era queue hairstyle with shaved front and a thin braid, round Qing hat with red silk fringe and a pearl finial, bright yellow dragon robe with horse-hoof cuffs, court beads, seated at a rosewood desk with scrolls and brush in the imperial study, large carved screen behind"+S, (576,864)),
+  "three-quarter length portrait of a 28-year-old Qing dynasty emperor, handsome stern face, thoughtful eyes, clean shaven, Qianlong era queue hairstyle with shaved front and a thin braid, round Qing hat with red silk fringe and a pearl finial, bright yellow straight Manchu dragon robe with round collar, curved right-side opening, horse-hoof cuffs, no cross collar, court beads, seated at a rosewood desk with scrolls and brush in the imperial study, large carved screen behind"+S, (576,864)),
  ('hh', NV, 'Hoàng hậu · Đổng Ngạc Tuệ Nghi', 'Khôn Ninh cung, khoảng 30 tuổi. Đỏ thẫm viền vàng, trang sức tiết chế, điềm tĩnh.',
   phi('30-year-old', 'dignified serene face, composed gentle eyes that hide everything, faint polite smile', 'deep crimson silk with subtle gold phoenix roundels', 'a small gold phoenix ornament, a few pearl pins and pink pith flowers, restrained', 'a string of court beads, upright elegant posture', 'seated on the main throne of a solemn palace hall, golden screen behind'), (576,864)),
  ('th', NV, 'Thái hậu', 'Từ Ninh cung, khoảng 50 tuổi. Vàng nghệ viền tím, chuỗi hạt, uy nghi.',
@@ -127,7 +127,18 @@ D += [
 # Khung dáng (img2img) cho nhân vật nữ và cảnh có phụ nữ
 def F(ao, vien, hoa=('#ffffff',), cx=288, s=1.45, kieu='phi', toc='#161112'):
     return dict(cx=cx, s=s, ao=ao, vien=vien, hoa=hoa, kieu=kieu, toc=toc)
+def M(ao, vien, chau=False, dinh='#c9a24a', cx=288, s=1.45):
+    return dict(cx=cx, s=s, ao=ao, vien=vien, hoa=('chau',) if chau else ('',), kieu='nam', toc=dinh)
 K = {
+ 'ht': dict(nen='phong', nguoi=[M('#e2b322','#1d3a86', True, '#f3efe6')]),
+ 'tieubao': dict(nen='san', nguoi=[M('#2b3450','#141414')]),
+ 'phung': dict(nen='san', nguoi=[M('#3a2c4f','#141414', dinh='#3a6ab0')]),
+ 'giangphuc': dict(nen='dien', nguoi=[M('#4a5a6a','#141414')]),
+ 'chuthaiy': dict(nen='phong', nguoi=[M('#26303a','#141414', dinh='#9ab0c8')]),
+ 'tienquansu': dict(nen='phong', nguoi=[M('#2b3a5a','#141414')]),
+ 'naplan': dict(nen='san', nguoi=[M('#2a3a5a','#141414', dinh='#2f6ad0')]),
+ 'quocsu': dict(nen='phong', nguoi=[M('#1a2438','#141414', True, '#d0302a')]),
+ 'dongngac': dict(nen='phong', nguoi=[M('#24202e','#141414', True, '#d0302a')]),
  'van': dict(nen='dem', nguoi=[F('#86bfc6','#f3f6f3',('#ffffff','#a9d6dc'))]),
  'vqp': dict(nen='dien', nguoi=[F('#1d3a86','#cfd6e0',('#dfe6ee','#5b8fd6','#c9a24a'))]),
  'hh': dict(nen='dien', nguoi=[F('#8c1a1a','#e1b443',('#f0c24b','#ffffff','#e05050'))]),
