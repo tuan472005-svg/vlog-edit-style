@@ -106,7 +106,13 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
           huy=False, bung=False, trieuphuc=False, thatsung=False, tay='chap', long=False, gia=False):
     g = []
     # thân áo thẳng (bụng bầu thì phình)
-    if bung:
+    if bung and tay == 'om':  # bụng bầu nhô nghiêng 3/4 sang phải, đổ bóng khối cầu cho máy thấy rõ khối bụng
+        g.append(f'<path d="M164 420 Q288 392 412 420 L438 {H} L138 {H} Z" fill="{ao}"/>')
+        sang = '#' + ''.join(f'{min(255, int(int(ao[i:i+2], 16) * .6 + 255 * .4)):02x}' for i in (1, 3, 5))
+        g.append(f'<defs><radialGradient id="gb" cx="40%" cy="36%" r="68%"><stop offset="0" stop-color="{sang}"/>'
+                 f'<stop offset=".5" stop-color="{ao}"/><stop offset="1" stop-color="{toi(ao, .5)}"/></radialGradient></defs>')
+        g.append('<path d="M206 500 Q180 640 226 790 Q330 850 430 796 Q506 700 478 596 Q446 510 372 494 Z" fill="url(#gb)"/>')
+    elif bung:
         g.append(f'<path d="M164 420 Q288 392 412 420 L438 {H} L138 {H} Z" fill="{ao}"/>')
         g.append(f'<ellipse cx="300" cy="680" rx="150" ry="140" fill="{toi(ao, .82)}"/>')
         g.append(f'<ellipse cx="290" cy="664" rx="128" ry="120" fill="{ao}"/>')
@@ -124,6 +130,14 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
         g.append(f'<path d="M248 412 Q288 432 328 412 M300 426 Q262 470 196 482 L182 {H}" stroke="{c}" stroke-width="{w}" fill="none"/>')
     # tay áo + bàn tay theo tư thế: 'chap' chắp trước bụng, 'xuoi' buông hai bên, 'bung' đặt lên bụng bầu
     for sx in (1, -1):
+        if tay == 'om':  # tay phải đặt cạnh bụng, tay trái đỡ dưới bụng
+            if sx == 1:
+                g.append(f'<path d="M400 420 L452 470 L494 612 L454 644 L430 602 L404 480 Z" fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                g.append('<path d="M494 612 L454 644 L462 660 L502 628 Z" fill="#f6f2ea"/>')
+            else:
+                g.append(f'<path d="M176 420 L124 470 L146 724 L246 804 L268 772 L188 690 L192 480 Z" fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                g.append('<path d="M246 804 L268 772 L284 784 L262 816 Z" fill="#f6f2ea"/>')
+            continue
         if tay == 'xuoi':
             g.append(f'<path d="M{288+sx*112} 420 L{288+sx*160} 470 L{288+sx*170} 700 L{288+sx*120} 706 L{288+sx*104} 480 Z" '
                      f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
@@ -139,7 +153,10 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
             if not thatsung:  # viền cổ tay ngắn, không chạm nhau giữa bụng (tránh máy vẽ thành đai)
                 g.append(f'<path d="M{288+sx*150} 590 L{288+sx*104} 616" stroke="{vien}" stroke-width="16"/>')
             g.append(f'<path d="M{288+sx*62} 644 L{288+sx*40} 606 L{288+sx*24} 640 L{288+sx*46} 668 Z" fill="#f6f2ea"/>')
-    if tay == 'bung':  # hai bàn tay xoè đặt trên đỉnh bụng
+    if tay == 'om':
+        g.append(f'<ellipse cx="470" cy="668" rx="22" ry="32" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(-25 470 668)"/>'
+                 f'<ellipse cx="314" cy="814" rx="40" ry="18" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(-8 314 814)"/>')
+    elif tay == 'bung':  # hai bàn tay xoè đặt trên đỉnh bụng
         g.append(f'<ellipse cx="236" cy="616" rx="30" ry="20" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(20 236 616)"/>'
                  f'<ellipse cx="344" cy="616" rx="30" ry="20" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(-20 344 616)"/>')
     elif tay == 'chap':
@@ -157,7 +174,7 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     # cổ + khăn cổ trắng (lĩnh cân) quấn cổ, một dải dài buông giữa ngực
     g.append(f'<rect x="268" y="356" width="40" height="60" fill="{DA}"/>')
     g.append('<path d="M246 386 Q288 410 330 386 L334 418 Q288 442 242 418 Z" fill="#fbfaf6"/>')
-    g.append(f'<path d="M274 408 L266 {H-40} L310 {H-40} L304 408 Z" fill="#fbfaf6"/>')
+    g.append(f'<path d="M274 408 L266 {520 if tay == "om" else H-40} L310 {520 if tay == "om" else H-40} L304 408 Z" fill="#fbfaf6"/>')
     if huy:
         for y in (480, 560, 640):
             g.append(f'<circle cx="288" cy="{y}" r="15" fill="{vang}"/>')
