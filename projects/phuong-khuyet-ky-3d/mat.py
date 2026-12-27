@@ -55,7 +55,10 @@ def lam_net(img, kps, tron=0.85):
 
 def ghep(goc, vao, ra):
     nap()
-    src = mat_lon(cv2.imread(goc))
+    g = cv2.imread(goc)
+    src = mat_lon(g)
+    if src is None:  # ảnh chân dung cận quá: thêm viền cho máy dò thấy mặt
+        src = mat_lon(cv2.copyMakeBorder(cv2.resize(g, (400, 400)), 120, 120, 120, 120, cv2.BORDER_REPLICATE))
     img = cv2.imread(vao)
     dst = mat_lon(img)
     if src is None or dst is None:
