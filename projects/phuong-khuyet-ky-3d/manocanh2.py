@@ -107,8 +107,10 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     g = []
     # thân áo thẳng (bụng bầu thì phình)
     if bung:
-        g.append(f'<path d="M168 420 Q288 392 408 420 L420 540 Q520 680 440 {H} L146 {H} Q120 700 156 560 Z" fill="{ao}"/>')
-        g.append(f'<path d="M300 560 Q470 600 450 760" stroke="{toi(ao, .6)}" stroke-width="8" fill="none"/>')
+        g.append(f'<path d="M164 420 Q288 392 412 420 L438 {H} L138 {H} Z" fill="{ao}"/>')
+        g.append(f'<ellipse cx="300" cy="680" rx="150" ry="140" fill="{toi(ao, .82)}"/>')
+        g.append(f'<ellipse cx="290" cy="664" rx="128" ry="120" fill="{ao}"/>')
+        g.append('<ellipse cx="258" cy="630" rx="60" ry="50" fill="#ffffff" opacity=".22"/>')
     else:
         g.append(f'<path d="M164 420 Q288 392 412 420 L438 {H} L138 {H} Z" fill="{ao}"/>')
     # hoa thêu rải trên áo
@@ -120,18 +122,28 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     # viền to nhiều tầng: cổ tròn -> vạt cong sang nách phải -> dọc xuống
     for w, c in ((46, vien), (30, vang), (14, vien)) if not thatsung else ((22, vien),):
         g.append(f'<path d="M248 412 Q288 432 328 412 M300 426 Q262 470 196 482 L182 {H}" stroke="{c}" stroke-width="{w}" fill="none"/>')
-    # tay áo: tối hơn thân, viền đường tối, khuỷu gập vào giữa; cổ tay móng ngựa trắng + viền màu
+    # tay áo + bàn tay theo tư thế: 'chap' chắp trước bụng, 'xuoi' buông hai bên, 'bung' đặt lên bụng bầu
     for sx in (1, -1):
-        g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
-                 f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
-        if not thatsung:
-            g.append(f'<path d="M{288+sx*150} 590 L{288+sx*58} 640" stroke="{vien}" stroke-width="20"/>')
-            g.append(f'<path d="M{288+sx*152} 610 L{288+sx*64} 656" stroke="{vang}" stroke-width="7"/>')
-        g.append(f'<path d="M{288+sx*62} 644 L{288+sx*40} 606 L{288+sx*24} 640 L{288+sx*46} 668 Z" fill="#f6f2ea"/>')
-    # hai bàn tay đan vào nhau trước bụng
-    if tay == 'bung' and bung:
-        g.append(f'<ellipse cx="300" cy="630" rx="54" ry="24" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
-    else:
+        if tay == 'xuoi':
+            g.append(f'<path d="M{288+sx*112} 420 L{288+sx*160} 470 L{288+sx*170} 700 L{288+sx*120} 706 L{288+sx*104} 480 Z" '
+                     f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+            g.append(f'<path d="M{288+sx*170} 696 L{288+sx*120} 702 L{288+sx*122} 720 L{288+sx*172} 714 Z" fill="#f6f2ea"/>')
+            g.append(f'<ellipse cx="{288+sx*146}" cy="738" rx="18" ry="28" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
+        elif tay == 'bung':
+            g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*156} 560 L{288+sx*80} 600 L{288+sx*70} 566 L{288+sx*112} 530 L{288+sx*100} 470 Z" '
+                     f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+            g.append(f'<path d="M{288+sx*82} 596 L{288+sx*70} 564 L{288+sx*56} 586 L{288+sx*66} 612 Z" fill="#f6f2ea"/>')
+        else:
+            g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
+                     f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+            if not thatsung:
+                g.append(f'<path d="M{288+sx*150} 590 L{288+sx*58} 640" stroke="{vien}" stroke-width="20"/>')
+                g.append(f'<path d="M{288+sx*152} 610 L{288+sx*64} 656" stroke="{vang}" stroke-width="7"/>')
+            g.append(f'<path d="M{288+sx*62} 644 L{288+sx*40} 606 L{288+sx*24} 640 L{288+sx*46} 668 Z" fill="#f6f2ea"/>')
+    if tay == 'bung':  # hai bàn tay xoè đặt trên đỉnh bụng
+        g.append(f'<ellipse cx="236" cy="616" rx="30" ry="20" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(20 236 616)"/>'
+                 f'<ellipse cx="344" cy="616" rx="30" ry="20" fill="{DA}" stroke="#b88a70" stroke-width="3" transform="rotate(-20 344 616)"/>')
+    elif tay == 'chap':
         g.append(f'<ellipse cx="276" cy="646" rx="34" ry="22" fill="{DA}" stroke="#b88a70" stroke-width="3"/>'
                  f'<ellipse cx="302" cy="652" rx="34" ry="22" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
     # triều phục: phi lĩnh nhọn trên vai + ba chuỗi triều châu

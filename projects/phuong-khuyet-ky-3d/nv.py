@@ -87,9 +87,10 @@ def bo_nu(ma, ten, cap, ai, m1, m2):
 
     def mk(hau, ten_anh, ghi, mota, k, seed):
         k = dict(k)
+        st = 0.66 if k.get('bung') else 0.58
         k.setdefault('gia', gia)
         n = k.get('nen', 'phong')
-        return dict(ma=f'{ma}_{hau}', ten=f'{ten} · {ten_anh}', ghi=ghi, seed=seed,
+        return dict(ma=f'{ma}_{hau}', ten=f'{ten} · {ten_anh}', ghi=ghi, seed=seed, s=st,
                     p=f"{ai}, {TOC[k['dau_kieu']]}, {mota}, {NEN[n]}", k=k)
 
     a1, v1, d1, h1 = m1
@@ -109,19 +110,19 @@ def bo_nu(ma, ten, cap, ai, m1, m2):
                     dict(ao='#c8283a', vien='#e1b443', hoa=('#f0c24b', '#ffffff'), dau_kieu=t_le, huy=True, nen='dien'), 303))
     if ma == 'thaihau':
         L.append(mk('tang', 'Để tang', 'Áo tang trắng, không trang sức.', "(white hemp mourning robe:1.3), no jewelry, white flowers in hair, sorrowful",
-                    dict(ao='#efece4', vien='#d8d2c4', hoa=('#ffffff',), dau_kieu='tron', thatsung=True), 404))
+                    dict(ao='#efece4', vien='#d8d2c4', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi'), 404))
         L.append(mk('benh', 'Lâm bệnh', 'Ốm nặng, khoác áo lông, sắc mặt nhợt.', "ill and frail, pale tired face, dark robe with a fur-collared cloak",
                     dict(ao='#4b2470', vien='#c79a2a', hoa=('#f3d36b',), dau_kieu='tron', long=True, nen='dem'), 505))
     elif ma == 'vuongphunhan':
         L.append(mk('chau', 'Vào cung chầu', 'Lễ phục cáo mệnh phu nhân khi vào cung thăm con.', "noblewoman's ceremonial robe, gold embroidery, respectful bow",
                     dict(ao='#7a3a5a', vien='#e1b443', hoa=('#f2d36b', '#ffffff'), dau_kieu='ban', huy=True, nen='dien'), 404))
         L.append(mk('nan', 'Gia tộc gặp nạn', 'Áo tối giản dị, lo âu, nước mắt.', "plain dark robe, distressed tearful face, no jewelry",
-                    dict(ao='#3a3440', vien='#5a5060', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, nen='dem'), 505))
+                    dict(ao='#3a3440', vien='#5a5060', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi', nen='dem'), 505))
     else:
-        L.append(mk('thai', 'Mang thai', 'Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.', f"(heavily pregnant woman with a large round pregnant belly:1.45), both hands cradling the belly, body turned slightly sideways, loose soft {d1.split(' robe')[0]} robe",
+        L.append(mk('thai', 'Mang thai', 'Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.', f"(heavily pregnant woman with a large round pregnant belly:1.45), both hands resting on top of the round belly, body turned slightly sideways, loose soft {d1.split(' robe')[0]} robe",
                     dict(ao=a1, vien=v1, hoa=h1, dau_kieu=dau_thai, bung=True, tay='bung'), 404))
         L.append(mk('thatsung', 'Thất sủng', 'Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.', "(disgraced:1.2), faded plain cotton robe, no jewelry, tearful",
-                    dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, nen='lanh'), 505))
+                    dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi', nen='lanh'), 505))
     return L
 
 
@@ -195,12 +196,12 @@ def bo_nam(ma, ten, ai, ds):
 # ---- Thêm cho Lục Tiểu Vân -------------------------------------------------------------------------
 VAN = "a fictional 17 year old consort, gentle delicate face"
 VAN_THEM = [
-    dict(ma='van_thai', ten='Lục Tiểu Vân · Mang thai', ghi='Áo rộng xanh ngọc, bụng bầu, tay đỡ bụng.', seed=404,
-         p=f"{VAN}, {TOC['canh']} with blue kingfisher hairpins, (heavily pregnant woman with a large round pregnant belly:1.45), both hands cradling the belly, body turned slightly sideways, loose soft aqua turquoise robe, {NEN['phong']}",
+    dict(ma='van_thai', ten='Lục Tiểu Vân · Mang thai', ghi='Áo rộng xanh ngọc, bụng bầu, tay đỡ bụng.', seed=414, s=0.66,
+         p=f"{VAN}, {TOC['canh']} with blue kingfisher hairpins, (heavily pregnant woman with a large round pregnant belly:1.45), both hands resting on top of the round belly, body turned slightly sideways, loose soft aqua turquoise robe, {NEN['phong']}",
          k=dict(ao='#6fc9cc', vien='#1f6f78', hoa=('#ffffff', '#f4c6d0'), dau_kieu='canh', bung=True, tay='bung')),
-    dict(ma='van_thatsung', ten='Lục Tiểu Vân · Thất sủng', ghi='Lãnh cung: áo vải bạc màu, tóc búi trơn.', seed=505,
+    dict(ma='van_thatsung', ten='Lục Tiểu Vân · Thất sủng', ghi='Lãnh cung: áo vải bạc màu, tóc búi trơn.', seed=515,
          p=f"{VAN}, {TOC['tron']}, (disgraced:1.2), faded plain cotton robe, no jewelry, tearful, {NEN['lanh']}",
-         k=dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, nen='lanh')),
+         k=dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi', nen='lanh')),
     dict(ma='van_dong', ten='Lục Tiểu Vân · Mùa đông', ghi='Áo choàng cổ lông trắng giữa tuyết.', seed=606,
          p=f"{VAN}, {TOC['canh']} with velvet flowers, aqua turquoise robe under a long winter cloak with a (thick fluffy white fur collar:1.45), {NEN['tuyet']}",
          k=dict(ao='#6fc9cc', vien='#1f6f78', hoa=('#ffffff', '#f4c6d0'), dau_kieu='canh', long=True, nen='tuyet')),
