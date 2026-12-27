@@ -107,7 +107,8 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     g = []
     # thân áo thẳng (bụng bầu thì phình)
     if bung:
-        g.append(f'<path d="M168 420 Q288 392 408 420 L420 600 Q470 720 430 {H} L146 {H} Q106 720 156 600 Z" fill="{ao}"/>')
+        g.append(f'<path d="M168 420 Q288 392 408 420 L420 540 Q520 680 440 {H} L146 {H} Q120 700 156 560 Z" fill="{ao}"/>')
+        g.append(f'<path d="M300 560 Q470 600 450 760" stroke="{toi(ao, .6)}" stroke-width="8" fill="none"/>')
     else:
         g.append(f'<path d="M164 420 Q288 392 412 420 L438 {H} L138 {H} Z" fill="{ao}"/>')
     # hoa thêu rải trên áo
@@ -141,7 +142,7 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
             g.append(f'<path d="M{248+dx} 420 Q{288+dx*1.6} {660 if dx == 0 else 600} {328+dx} 420" stroke="{c}" stroke-width="6" fill="none"/>')
     if long:  # áo choàng cổ lông trắng mùa đông
         g.append(f'<path d="M150 440 Q288 380 426 440 L450 {H} L126 {H} Z" fill="{toi(ao, .9)}" opacity=".95"/>')
-        g.append('<path d="M226 380 Q288 430 350 380 L360 440 Q288 480 216 440 Z" fill="#f4f2ee"/>')
+        g.append('<path d="M196 372 Q288 440 380 372 L400 470 Q288 520 176 470 Z" fill="#f4f2ee"/>')
     # cổ + khăn cổ trắng (lĩnh cân) quấn cổ, một dải dài buông giữa ngực
     g.append(f'<rect x="268" y="356" width="40" height="60" fill="{DA}"/>')
     g.append('<path d="M246 386 Q288 410 330 386 L334 418 Q288 442 242 418 Z" fill="#fbfaf6"/>')

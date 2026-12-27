@@ -13,7 +13,7 @@ CHUNG_NU = ("photo, Chinese Qing dynasty palace TV drama costume in the style of
 CHUNG_NAM = ("photo, Chinese Qing dynasty palace TV drama costume in the style of Empresses in the Palace and Ruyi's Royal Love, three-quarter shot, "
              "Manchu man with (shaved front of the head and a long braided queue:1.1), straight Manchu robe with horse-hoof cuffs, "
              "cinematic warm light, rich colors, highly detailed embroidery, 85mm photo, sharp focus")
-NEG = NEG_NU + ", (belt, waistband, girdle, belt buckle:1.4), (bird, birds, statue:1.3)"
+NEG = NEG_NU + ", (belt, waistband, girdle, belt buckle, sash, obi, cummerbund, waist tie:1.6), (bird, birds, statue:1.3)"
 NEG_NAM = NEG + ", woman, female, earrings, makeup"
 NEN = {'phong': "palace interior with carved lattice windows, hanging lanterns and silk curtains",
        'vuon': "imperial garden with red palace wall, yellow glazed tiles and plum blossoms",
@@ -118,7 +118,7 @@ def bo_nu(ma, ten, cap, ai, m1, m2):
         L.append(mk('nan', 'Gia tộc gặp nạn', 'Áo tối giản dị, lo âu, nước mắt.', "plain dark robe, distressed tearful face, no jewelry",
                     dict(ao='#3a3440', vien='#5a5060', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, nen='dem'), 505))
     else:
-        L.append(mk('thai', 'Mang thai', 'Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.', f"(visibly pregnant belly:1.3), one hand resting on the belly, loose soft {d1.split(' robe')[0]} robe",
+        L.append(mk('thai', 'Mang thai', 'Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.', f"(heavily pregnant woman with a large round pregnant belly:1.45), both hands cradling the belly, body turned slightly sideways, loose soft {d1.split(' robe')[0]} robe",
                     dict(ao=a1, vien=v1, hoa=h1, dau_kieu=dau_thai, bung=True, tay='bung'), 404))
         L.append(mk('thatsung', 'Thất sủng', 'Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.', "(disgraced:1.2), faded plain cotton robe, no jewelry, tearful",
                     dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, nen='lanh'), 505))
@@ -196,13 +196,13 @@ def bo_nam(ma, ten, ai, ds):
 VAN = "a fictional 17 year old consort, gentle delicate face"
 VAN_THEM = [
     dict(ma='van_thai', ten='Lục Tiểu Vân · Mang thai', ghi='Áo rộng xanh ngọc, bụng bầu, tay đỡ bụng.', seed=404,
-         p=f"{VAN}, {TOC['canh']} with blue kingfisher hairpins, (visibly pregnant belly:1.3), one hand resting on the belly, loose soft aqua turquoise robe, {NEN['phong']}",
+         p=f"{VAN}, {TOC['canh']} with blue kingfisher hairpins, (heavily pregnant woman with a large round pregnant belly:1.45), both hands cradling the belly, body turned slightly sideways, loose soft aqua turquoise robe, {NEN['phong']}",
          k=dict(ao='#6fc9cc', vien='#1f6f78', hoa=('#ffffff', '#f4c6d0'), dau_kieu='canh', bung=True, tay='bung')),
     dict(ma='van_thatsung', ten='Lục Tiểu Vân · Thất sủng', ghi='Lãnh cung: áo vải bạc màu, tóc búi trơn.', seed=505,
          p=f"{VAN}, {TOC['tron']}, (disgraced:1.2), faded plain cotton robe, no jewelry, tearful, {NEN['lanh']}",
          k=dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, nen='lanh')),
     dict(ma='van_dong', ten='Lục Tiểu Vân · Mùa đông', ghi='Áo choàng cổ lông trắng giữa tuyết.', seed=606,
-         p=f"{VAN}, {TOC['canh']} with velvet flowers, aqua turquoise robe under a (white fur collared winter cloak:1.3), {NEN['tuyet']}",
+         p=f"{VAN}, {TOC['canh']} with velvet flowers, aqua turquoise robe under a long winter cloak with a (thick fluffy white fur collar:1.45), {NEN['tuyet']}",
          k=dict(ao='#6fc9cc', vien='#1f6f78', hoa=('#ffffff', '#f4c6d0'), dau_kieu='canh', long=True, nen='tuyet')),
 ]
 
