@@ -108,7 +108,7 @@
   "ma": "thaihau_ngay2",
   "nhom": "Thái hậu",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -172,7 +172,7 @@
   "ma": "hh_ngay2",
   "nhom": "Hoàng hậu",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -196,7 +196,7 @@
   "ma": "hh_thatsung",
   "nhom": "Hoàng hậu",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -212,7 +212,7 @@
   "ma": "vqp_ngay2",
   "nhom": "Vương Quý phi",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai, khoác áo lông giữa tuyết.",
   "w": 576,
   "h": 864
  },
@@ -236,7 +236,7 @@
   "ma": "vqp_thatsung",
   "nhom": "Vương Quý phi",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -252,7 +252,7 @@
   "ma": "tqp_ngay2",
   "nhom": "Triệu Quý phi",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -276,7 +276,7 @@
   "ma": "tqp_thatsung",
   "nhom": "Triệu Quý phi",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -292,7 +292,7 @@
   "ma": "lan_ngay2",
   "nhom": "Lan phi",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -316,7 +316,7 @@
   "ma": "lan_thatsung",
   "nhom": "Lan phi",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -332,7 +332,7 @@
   "ma": "dao_ngay2",
   "nhom": "Dao tần",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai, khoác áo lông giữa tuyết.",
   "w": 576,
   "h": 864
  },
@@ -356,7 +356,7 @@
   "ma": "dao_thatsung",
   "nhom": "Dao tần",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -372,7 +372,7 @@
   "ma": "luu_ngay2",
   "nhom": "Lưu tần",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -396,7 +396,7 @@
   "ma": "luu_thatsung",
   "nhom": "Lưu tần",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -412,7 +412,7 @@
   "ma": "sat_ngay2",
   "nhom": "Hách Quý nhân",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -436,7 +436,7 @@
   "ma": "sat_thatsung",
   "nhom": "Hách Quý nhân",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -452,7 +452,7 @@
   "ma": "ma_ngay2",
   "nhom": "Mã Quý nhân",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -476,7 +476,7 @@
   "ma": "ma_thatsung",
   "nhom": "Mã Quý nhân",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -492,7 +492,7 @@
   "ma": "ham_ngay2",
   "nhom": "Tô Thường tại",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai, khoác áo lông giữa tuyết.",
   "w": 576,
   "h": 864
  },
@@ -516,7 +516,7 @@
   "ma": "ham_thatsung",
   "nhom": "Tô Thường tại",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -532,7 +532,7 @@
   "ma": "nguyet_ngay2",
   "nhom": "Quách Thường tại",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -556,7 +556,7 @@
   "ma": "nguyet_thatsung",
   "nhom": "Quách Thường tại",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -572,7 +572,7 @@
   "ma": "thuy_ngay2",
   "nhom": "Hà Đáp ứng",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },
@@ -596,7 +596,7 @@
   "ma": "thuy_thatsung",
   "nhom": "Hà Đáp ứng",
   "ten": "Thất sủng",
-  "ghi": "Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.",
+  "ghi": "Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.",
   "w": 576,
   "h": 864
  },
@@ -612,7 +612,7 @@
   "ma": "vuongphunhan_ngay2",
   "nhom": "Vương phu nhân",
   "ten": "Thường ngày 2",
-  "ghi": "Bộ thường ngày thứ hai, ngoài ngự hoa viên.",
+  "ghi": "Bộ thường ngày thứ hai.",
   "w": 576,
   "h": 864
  },

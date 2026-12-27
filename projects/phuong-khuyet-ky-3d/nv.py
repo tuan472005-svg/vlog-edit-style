@@ -80,6 +80,30 @@ NU = [
 ]
 
 
+# Biến thể riêng từng người để các bộ không trùng khung: (nền thường ngày 2, nền đại lễ, nền thất sủng, mô tả thất sủng)
+BIEN = {
+    'hh': ('vuon', 'dien', 'dem', "deposed empress alone at night in a dark empty hall, single candle, deep shadows, hollow stare"),
+    'vqp': ('tuyet', 'phong', 'tuyet', "standing in heavy snow in a thin faded robe, snowflakes on her hair, red palace wall behind, proud but broken"),
+    'tqp': ('vuon', 'vuon', 'lanh', "cold palace, bare grey walls, torn paper window, cold blue light, defiant glare"),
+    'lan': ('phong', 'dien', 'vuon', "withered late autumn garden, bare branches, fallen leaves, quiet resignation"),
+    'dao': ('tuyet', 'phong', 'dem', "dim locked chamber at night, single candle, tear streaks, frightened"),
+    'luu': ('vuon', 'dien', 'lanh', "cold palace, bare grey walls, torn paper window, lonely and silent"),
+    'sat': ('phong', 'dien', 'tuyet', "standing in falling snow outside a shut palace gate, thin robe, shivering, bitter"),
+    'ma': ('vuon', 'phong', 'phong', "plain empty room stripped of furniture, holding back tears"),
+    'ham': ('tuyet', 'vuon', 'lanh', "cold palace, bare grey walls, torn paper window, reading an old letter"),
+    'nguyet': ('vuon', 'phong', 'dem', "dark room at night, single candle, smeared rouge, bitter smile"),
+    'thuy': ('phong', 'vuon', 'tuyet', "kneeling-in-the-snow punishment, snow falling, red palace wall, crying"),
+}
+NEN.update({'vuon_tan': "withered late autumn imperial garden, bare branches, fallen leaves, red palace wall"})
+
+
+def mo(h, t=0.6, x='#8a8a86'):
+    """pha màu áo với xám: áo bạc màu nhưng còn nhận ra màu riêng"""
+    a = [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(x[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#' + ''.join(f'{round(p * (1 - t) + q * t):02x}' for p, q in zip(a, b))
+
+
 def bo_nu(ma, ten, cap, ai, m1, m2):
     t_ngay, t_le, trieuphuc = CAP[cap]
     gia = ma in ('thaihau', 'vuongphunhan')
@@ -91,23 +115,25 @@ def bo_nu(ma, ten, cap, ai, m1, m2):
         k.setdefault('gia', gia)
         n = k.get('nen', 'phong')
         return dict(ma=f'{ma}_{hau}', ten=f'{ten} · {ten_anh}', ghi=ghi, seed=seed + 7 * len(ma), s=st,
-                    p=f"{ai}, {TOC[k['dau_kieu']]}, {mota}, {NEN[n]}", k=k)
+                    p=f"{ai}, {TOC[k['dau_kieu']]}, {mota}, {NEN['vuon_tan'] if (hau == 'thatsung' and n == 'vuon') else NEN[n]}", k=k)
 
     a1, v1, d1, h1 = m1
     a2, v2, d2, h2 = m2
+    n2, nle, nts, dts = BIEN.get(ma, ('vuon', 'dien', 'lanh', "cold palace, bare grey walls, torn paper window, cold blue light"))
     L = [mk('ngay1', 'Thường ngày 1', 'Trang phục thường ngày, màu nhận diện.', d1 + ", hands clasped in front",
             dict(ao=a1, vien=v1, hoa=h1, dau_kieu=t_ngay), 101),
-         mk('ngay2', 'Thường ngày 2', 'Bộ thường ngày thứ hai, ngoài ngự hoa viên.', d2 + ", strolling",
-            dict(ao=a2, vien=v2, hoa=h2, dau_kieu=t_ngay, nen='vuon'), 202)]
+         mk('ngay2', 'Thường ngày 2', 'Bộ thường ngày thứ hai' + (', khoác áo lông giữa tuyết.' if n2 == 'tuyet' else '.'),
+            d2 + (", under a long winter cloak with a (thick fluffy white fur collar:1.4)" if n2 == 'tuyet' else (", strolling" if n2 == 'vuon' else ", standing gracefully")),
+            dict(ao=a2, vien=v2, hoa=h2, dau_kieu=t_ngay, nen=n2, long=(n2 == 'tuyet')), 202)]
     if trieuphuc:
         am, dm = TRIEU_MAU[cap]
         L.append(mk('daile', 'Đại lễ', 'Triều phục: mũ triều, phi lĩnh trên vai, ba chuỗi triều châu.',
                     f"(Qing court ceremonial dress:1.2), {dm} court robe with dragons, pointed embroidered cape collar over the shoulders, three thin strings of red coral and amber court beads",
-                    dict(ao=am, vien='#1b1b1b', hoa=('#d8344a', '#2a7fc4'), dau_kieu='trieu', trieuphuc=True, nen='dien'), 303))
+                    dict(ao=am, vien='#1b1b1b', hoa=('#d8344a', '#2a7fc4'), dau_kieu='trieu', trieuphuc=True, nen=nle), 303))
     else:
         L.append(mk('daile', 'Đại lễ', 'Lễ phục ngày hội: áo đỏ thêu kim tuyến, bản đầu cài nhiều trâm.',
                     "festive crimson red robe embroidered with gold thread, gold medallions on the white neck scarf, many jeweled hairpins",
-                    dict(ao='#c8283a', vien='#e1b443', hoa=('#f0c24b', '#ffffff'), dau_kieu=t_le, huy=True, nen='dien'), 303))
+                    dict(ao='#c8283a', vien='#e1b443', hoa=('#f0c24b', '#ffffff'), dau_kieu=t_le, huy=True, nen=nle), 303))
     if ma == 'thaihau':
         L.append(mk('tang', 'Để tang', 'Áo tang trắng, không trang sức.', "(white hemp mourning robe:1.3), no jewelry, white flowers in hair, sorrowful",
                     dict(ao='#efece4', vien='#d8d2c4', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi'), 404))
@@ -121,8 +147,9 @@ def bo_nu(ma, ten, cap, ai, m1, m2):
     else:
         L.append(mk('thai', 'Mang thai', 'Áo rộng, bụng bầu, tay đỡ bụng, ít trang sức.', f"(heavily pregnant woman with a large round pregnant belly:1.45), both hands resting on top of the round belly, body turned slightly sideways, loose soft {d1.split(' robe')[0]} robe",
                     dict(ao=a1, vien=v1, hoa=h1, dau_kieu=dau_thai, bung=True, tay='bung'), 404))
-        L.append(mk('thatsung', 'Thất sủng', 'Lãnh cung: áo vải bạc màu, tóc búi trơn, không trang sức.', "(disgraced:1.2), faded plain cotton robe, no jewelry, tearful",
-                    dict(ao='#9a9a94', vien='#7a7a74', hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi', nen='lanh'), 505))
+        L.append(mk('thatsung', 'Thất sủng', 'Thất sủng: áo vải bạc màu, tóc búi trơn, không trang sức.',
+                    f"(disgraced:1.2), faded plain cotton robe in washed-out {d1.split(' robe')[0]}, no jewelry, {dts}",
+                    dict(ao=mo(a1), vien=mo(v1, .7), hoa=('#ffffff',), dau_kieu='tron', thatsung=True, tay='xuoi', nen=nts), 505))
     return L
 
 
