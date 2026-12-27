@@ -77,7 +77,7 @@ const Grain: React.FC<{o: number}> = ({o}) => (
 );
 
 const BG: React.FC<{shot: Shot; look: number}> = ({shot, look}) => {
-  const filter = look === 1 ? 'contrast(1.04) saturate(1.02)' : look === 4 ? 'sepia(0.15) saturate(1.08) contrast(0.97) brightness(1.06)' : look === 2 ? 'sepia(0.16) saturate(1.06) contrast(0.94) brightness(1.04)' : 'contrast(1.12) saturate(0.84) brightness(0.93) sepia(0.06)';
+  const filter = look === 5 ? 'none' : look === 1 ? 'contrast(1.04) saturate(1.02)' : look === 4 ? 'sepia(0.15) saturate(1.08) contrast(0.97) brightness(1.06)' : look === 2 ? 'sepia(0.16) saturate(1.06) contrast(0.94) brightness(1.04)' : 'contrast(1.12) saturate(0.84) brightness(0.93) sepia(0.06)';
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
       <Img src={staticFile(`looks/${shot}.png`)} style={{width: '100%', height: '100%', objectFit: 'cover', filter,
@@ -305,10 +305,69 @@ const SubCine: React.FC<{text: string; k: string}> = ({text, k}) => {
   );
 };
 
+
+// ---------- 5. ĐIỆN ẢNH, MÀU GỐC (sửa theo góp ý): không filter màu, không nét vẽ tay;
+// sáng tạo bằng chiều sâu (chữ sau người), ô cận cảnh kiểu tài liệu, đường chú thích mảnh ----------
+const INK5 = '#1E1A17';
+const L5: React.FC<{shot: Shot}> = ({shot}) => {
+  const sub = SUB[shot];
+  const chap: Record<Shot, string> = {hook: 'Khởi động giọng', count: 'Chương II — Đếm', tip: 'Ghi chú'};
+  return (
+    <>
+      {shot === 'hook' && (
+        <>
+          <div style={{position: 'absolute', left: 128, top: 392, fontFamily: SERIF, fontWeight: 600, fontSize: 232, lineHeight: 1, color: INK5, letterSpacing: '-0.01em'}}>Ba phút.</div>
+          <Img src={staticFile('looks/hook_cut.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+          <div style={{position: 'absolute', left: 138, top: 380, ...caps, color: 'rgba(30,26,23,.72)'}}>Trước mỗi lần cầm mic</div>
+          <div style={{position: 'absolute', left: 138, top: 640, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 500, fontSize: 50, color: INK5}}>cho ba tiếng không khản.</div>
+        </>
+      )}
+      {shot === 'count' && (
+        <>
+          <div style={{position: 'absolute', left: 112, top: 196, width: 420, height: 262, overflow: 'hidden', border: '4px solid #fff', boxShadow: '0 14px 34px rgba(0,0,0,.28)'}}>
+            <Img src={staticFile('looks/count.png')} style={{position: 'absolute', width: 1680, height: 945, left: -648, top: -299}} />
+          </div>
+          <div style={{position: 'absolute', left: 116, top: 478, ...caps, fontSize: 17, color: 'rgba(30,26,23,.62)'}}>Cận cảnh · khẩu hình</div>
+          <div style={{position: 'absolute', left: 104, top: 520, fontFamily: SERIF, fontWeight: 300, fontSize: 210, lineHeight: 0.9, color: INK5}}>14<span style={{fontSize: 64, color: 'rgba(30,26,23,.5)'}}> / 30</span></div>
+          <div style={{position: 'absolute', left: 116, top: 728, width: 330, height: 1, background: 'rgba(30,26,23,.4)'}} />
+          <div style={{position: 'absolute', left: 116, top: 746, ...caps, color: 'rgba(30,26,23,.72)'}}>Một hơi · từ 1 đến 30</div>
+        </>
+      )}
+      {shot === 'tip' && (
+        <>
+          <div style={{position: 'absolute', left: 120, top: 440, color: INK5}}>
+            <div style={{...caps, color: 'rgba(30,26,23,.72)'}}>Mẹo nhỏ</div>
+            <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 94, lineHeight: 1.02, marginTop: 14}}>Nước nóng,</div>
+            <div style={{fontFamily: SERIF, fontWeight: 500, fontSize: 50, marginTop: 4, color: 'rgba(30,26,23,.78)'}}>không phải nước lạnh.</div>
+          </div>
+          <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+            <line x1={1352} y1={470} x2={1296} y2={688} stroke={INK5} strokeWidth={2} opacity={0.8} />
+            <circle cx={1294} cy={692} r={6} fill={INK5} opacity={0.85} />
+            <circle cx={1294} cy={692} r={14} fill="none" stroke={INK5} strokeWidth={1.5} opacity={0.5} />
+          </svg>
+          <div style={{position: 'absolute', left: 1290, top: 432, ...caps, fontSize: 18, color: 'rgba(30,26,23,.8)'}}>Bình nước ấm</div>
+        </>
+      )}
+      <div style={{position: 'absolute', top: 0, left: 0, right: 0, height: BAR_H, background: '#000'}} />
+      <div style={{position: 'absolute', bottom: 0, left: 0, right: 0, height: BAR_H, background: '#000'}} />
+      <div style={{position: 'absolute', top: BAR_H / 2 - 12, left: 90, ...caps, color: 'rgba(255,255,255,.55)'}}>{chap[shot]}</div>
+      <div style={{position: 'absolute', top: BAR_H / 2 - 12, right: 90, ...caps, color: 'rgba(255,255,255,.55)'}}>Anh Quân</div>
+      {sub && (() => {
+        const i = sub[0].indexOf(sub[1]);
+        return (
+          <div style={{position: 'absolute', bottom: BAR_H / 2 - 24, width: '100%', textAlign: 'center', fontFamily: VN, fontWeight: 400, fontSize: 36, color: 'rgba(255,255,255,.93)'}}>
+            {sub[0].slice(0, i)}<span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 45, color: '#fff'}}>{sub[1]}</span>{sub[0].slice(i + sub[1].length)}
+          </div>
+        );
+      })()}
+    </>
+  );
+};
+
 export const Look: React.FC<LookProps> = ({look, shot}) => (
   <AbsoluteFill>
     <BG shot={shot} look={look} />
     {(look === 2 || look === 4) && <AbsoluteFill style={{background: 'rgba(255,170,90,0.07)', mixBlendMode: 'multiply'}} />}{look === 2 && <Grain o={0.1} />}
-    {look === 1 ? <L1 shot={shot} /> : look === 2 ? <L2 shot={shot} /> : look === 4 ? <L4 shot={shot} /> : <L3 shot={shot} />}
+    {look === 1 ? <L1 shot={shot} /> : look === 2 ? <L2 shot={shot} /> : look === 4 ? <L4 shot={shot} /> : look === 5 ? <L5 shot={shot} /> : <L3 shot={shot} />}
   </AbsoluteFill>
 );

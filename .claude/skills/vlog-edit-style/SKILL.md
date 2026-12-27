@@ -1,6 +1,6 @@
 ---
 name: vlog-edit-style
-description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Mặc định hiện tại (27/12/2026) là "ĐIỆN ẢNH SÁNG": viền đen 2.39:1, phụ đề trong viền, chữ serif, màu sáng ấm có bloom, nét vẽ tay mực đỏ (khoanh tròn, mũi tên, gạch chân); tránh mọi thứ trông như template AI (chữ mono, thẻ terminal). Kèm bộ lọc làm đẹp mịn da + thon mặt. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
+description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Mặc định hiện tại (27/12/2026) là kiểu ĐIỆN ẢNH giữ màu gốc: viền đen 2.39:1, phụ đề trong viền, chữ serif, chữ tiêu đề nằm sau người, ô cận cảnh kiểu tài liệu, đường chú thích mảnh; KHÔNG đổi màu footage, KHÔNG chữ viết tay/nét vẽ tay (bị chê trẻ con), tránh mọi thứ trông như template AI (chữ mono, thẻ terminal). Kèm bộ lọc làm đẹp mịn da + thon mặt. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
 ---
 
 # Phong cách edit vlog ngắn của người dùng
@@ -14,6 +14,12 @@ Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Com
 ## Hướng đã chọn: "ĐIỆN ẢNH SÁNG" (lai cách 3 + cách 2) — MẶC ĐỊNH (27/12/2026)
 
 Người dùng chê kiểu tối giản/explainer bên dưới là **"vibe AI quá"** (thẻ kính tối, chữ mono gõ máy, ba chấm cửa sổ = ngôn ngữ template công nghệ). Đã cho chọn 3 hướng (`projects/khoi-dong-giong-mc/3-huong-edit/`): MC truyền hình / vlog tay làm / điện ảnh. Người dùng: *"thích cái cuối (điện ảnh), nhưng muốn sự sáng tạo, hình ảnh sáng của cái thứ hai"* → bản lai `Cach3cong2.jpg`, code `Looks.tsx` (look 4).
+
+> **Cập nhật cùng ngày (sau khi xem `Cach3cong2.jpg`)** — người dùng: *"màu kinh quá, nhợt nhạt quá… chỉ sửa cách edit thôi, còn màu, filter tôi thấy đẹp rồi"* và *"chữ kiểu hiệu ứng… nhìn hơi trẻ con"*. Bản đang chờ duyệt: `BanSua_DienAnh.jpg` (look 5 trong `Looks.tsx`). Các quy tắc dưới đây **thắng** các mục "Màu" và "Nét sáng tạo vẽ tay" bên dưới:
+> - **KHÔNG đổi màu footage** (không sepia, không bloom, không giảm bão hòa, không teal, không vignette, không hạt film). Giữ đúng màu sau ESRGAN + bộ lọc làm đẹp. Chỉ chỉnh màu khi người dùng yêu cầu.
+> - **KHÔNG chữ viết tay, khoanh tròn, mũi tên vẽ tay, chú thích "thật đó!"** → bị coi là trẻ con.
+> - Sáng tạo kiểu "người lớn": **chữ tiêu đề serif lớn nằm SAU người** (tách người bằng BiRefNet portrait, đè lại lên chữ; để chỉ ~10–15% chữ khuất sau tóc/má cho còn đọc được), **ô cận cảnh kiểu phim tài liệu** (cắt phóng chi tiết từ chính khung đó, viền trắng 4 px + bóng mềm, chú thích small caps), **đường chú thích mảnh thẳng 2 px + chấm tròn** (kiểu ảnh sản phẩm) thay mũi tên vẽ tay.
+> - Chữ trên tường sáng dùng mực tối `#1E1A17`; từ khóa trong phụ đề = serif nghiêng **trắng** (không màu).
 
 **Tuyệt đối tránh** (bị coi là "AI"): chữ monospace, thẻ kiểu terminal/cửa sổ, chấm đỏ-vàng-xanh, chữ gõ từng ký tự có con trỏ, thẻ kính mờ tối, ô màu sau từ khóa, sticker nhiều màu.
 
