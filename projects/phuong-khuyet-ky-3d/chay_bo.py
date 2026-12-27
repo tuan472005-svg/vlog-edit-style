@@ -28,8 +28,10 @@ for i, b in enumerate(mod.BAC):
     khung = ve(ma, b['k'])
     tho = f'{GOC3D}/{ma}.png'
     pr = f"{b['p']}, {mod.CHUNG}"
-    i2i(pr, mod.NEG, khung, 2000 + i * 13, tho, strength=b.get('s', 0.58), steps=12)
-    i2i(pr, mod.NEG, tho, 3000 + i * 13, tho, strength=0.3, steps=10)
+    neg = mod.NEG + (', ' + b['neg'] if b.get('neg') else '')
+    sd = b.get('seed', 2000 + i * 13)
+    i2i(pr, neg, khung, sd, tho, strength=b.get('s', 0.58), steps=12)
+    i2i(pr, neg, tho, sd + 1000, tho, strength=0.3, steps=10)
     ghep = f'{GOC3D}/{ma}_mat.png'
     ok = mat.ghep(goc, tho, ghep)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', ghep, '-q:v', '3', f'img/{ma}.jpg'], check=True)

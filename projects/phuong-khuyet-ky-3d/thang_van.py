@@ -23,10 +23,10 @@ BAC = [
     dict(ma='van_3_quynhan', ten='Quý nhân', ghi='Cánh tóc lớn hơn, có trâm điểm thuý, áo tím oải hương.',
          p=f"{TOC_CANH} with blue kingfisher hairpins and fresh flowers, a tassel on one side, lavender purple robe with wisteria embroidery, deep purple trim",
          k=dict(ao='#b58fd6', vien='#5a2d82', hoa=('#ffffff', '#e9c6f2', '#2a7fc4'), dau_kieu='canh')),
-    dict(ma='van_4_tan', ten='Tần', ghi='Chủ vị một cung. Bản đầu satin đen (đại lạp sí) có hoa và tua, áo xanh lam ngọc bích.',
+    dict(ma='van_4_tan', neg='(belt, waistband, girdle, belt buckle, waist sash, corset:1.5)', seed=4441, ten='Tần', ghi='Chủ vị một cung. Bản đầu satin đen (đại lạp sí) có hoa và tua, áo xanh lam ngọc bích.',
          p=f"{TOC_BAN}, sapphire blue robe with gold and pink peony embroidery, navy and gold layered trim",
          k=dict(ao='#2f6fc4', vien='#152f66', hoa=('#f4b6c8', '#ffffff', '#e8c45a'), dau_kieu='ban')),
-    dict(ma='van_5_phi', ten='Phi', ghi='Bản đầu dày điểm thuý, áo đỏ son thêu mẫu đơn vàng, khăn cổ đính huy vàng.',
+    dict(ma='van_5_phi', neg='(belt, waistband, girdle, belt buckle, waist sash, corset:1.5)', seed=5551, ten='Phi', ghi='Bản đầu dày điểm thuý, áo đỏ son thêu mẫu đơn vàng, khăn cổ đính huy vàng.',
          p=f"{TOC_BAN} densely covered with blue kingfisher ornaments and pearls, vermilion rose red robe with gold peony embroidery, "
            "purple and gold trim, gold medallions on the white neck scarf",
          k=dict(ao='#d8344a', vien='#4a2370', hoa=('#e8c45a', '#ffffff', '#2a7fc4'), dau_kieu='ban', huy=True)),
@@ -34,12 +34,12 @@ BAC = [
          p="(ornate blue kingfisher feather phoenix crown with dangling pearl tassels:1.3), golden apricot yellow robe with phoenix and peony embroidery, "
            "deep blue and gold trim, gold medallions on the white neck scarf",
          k=dict(ao='#e9a92a', vien='#1d3a86', hoa=('#d8344a', '#ffffff', '#2a7fc4'), dau_kieu='phuong', huy=True)),
-    dict(ma='van_7_hoangquyphi', ten='Hoàng quý phi', ghi='Dưới Hoàng hậu một bậc. Mũ phượng lớn, áo minh hoàng (vàng sáng).',
+    dict(ma='van_7_hoangquyphi', neg='(bird, birds, flying animal, statue:1.5), (belt, waistband:1.4)', seed=7771, ten='Hoàng quý phi', ghi='Dưới Hoàng hậu một bậc. Mũ phượng lớn, áo minh hoàng (vàng sáng).',
          p="(grand blue kingfisher phoenix crown with gold phoenixes and pearl tassels:1.3), bright imperial yellow robe with colorful phoenix embroidery, "
            "black and gold layered trim, gold medallions on the white neck scarf, three strings of court beads",
          k=dict(ao='#f4cf1f', vien='#1b1b1b', hoa=('#d8344a', '#2a7fc4', '#ffffff'), dau_kieu='phuong', huy=True)),
-    dict(ma='van_8_hoanghau', ten='Hoàng hậu', ghi='Triều phục lễ: mũ triều lông đỏ gắn phượng vàng, phi lĩnh trên vai, ba chuỗi triều châu, áo minh hoàng.',
+    dict(ma='van_8_hoanghau', neg='(black fur, fur trim, fur stole, feathers:1.5), (belt, waistband:1.4)', seed=8881, ten='Hoàng hậu', ghi='Triều phục lễ: mũ triều lông đỏ gắn phượng vàng, phi lĩnh trên vai, ba chuỗi triều châu, áo minh hoàng.',
          p="(Qing empress court ceremonial dress:1.2), (round red fur court crown topped with stacked gold phoenixes:1.3), pointed embroidered cape collar over the shoulders, "
-           "three long strings of court beads, bright imperial yellow dragon robe, grand throne hall with gold screen",
+           "three long thin strings of red coral and amber court beads hanging down the chest, bright imperial yellow robe embroidered with golden dragons, grand throne hall with gold screen",
          k=dict(ao='#f4cf1f', vien='#1b1b1b', hoa=('#d8344a', '#2a7fc4'), dau_kieu='trieu', trieuphuc=True, nen='dien')),
 ]

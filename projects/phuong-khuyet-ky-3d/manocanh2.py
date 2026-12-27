@@ -120,7 +120,7 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
         g.append(f'<path d="M150 430 Q288 520 426 430 L404 410 Q288 470 172 410 Z" fill="{vien}"/>')
         g.append(f'<path d="M150 430 Q288 520 426 430" stroke="{vang}" stroke-width="8" fill="none"/>')
         for dx, c in ((0, '#c9873a'), (-40, '#b8423a'), (40, '#b8423a')):
-            g.append(f'<path d="M{248+dx} 420 Q{288+dx*1.6} {660 if dx == 0 else 600} {328+dx} 420" stroke="{c}" stroke-width="9" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>')
+            g.append(f'<path d="M{248+dx} 420 Q{288+dx*1.6} {660 if dx == 0 else 600} {328+dx} 420" stroke="{c}" stroke-width="6" fill="none"/>')
     # cổ + khăn cổ trắng (lĩnh cân) quấn cổ, một dải dài buông giữa ngực
     g.append(f'<rect x="268" y="356" width="40" height="60" fill="{DA}"/>')
     g.append('<path d="M246 386 Q288 410 330 386 L334 418 Q288 442 242 418 Z" fill="#fbfaf6"/>')
