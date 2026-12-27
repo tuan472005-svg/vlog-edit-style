@@ -26,7 +26,7 @@ for ma, ten, tuoi, gioi, khi, nets in DAN:
     o = []
     for j in range(1, 5):
         png, jpg = f'mat_goc/ung_vien/{ma}_{j}.png', f'chon_mat/a/{ma}_{j}.jpg'
-        if os.path.exists(png):
+        if os.path.exists(png) and ma not in os.environ.get('BO_QUA', '').split(','):
             if not os.path.exists(jpg) or os.path.getmtime(jpg) < os.path.getmtime(png):
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', png, '-q:v', '3', jpg], check=True)
             o.append(f'<figure><a href="a/{ma}_{j}.jpg" target="_blank"><img src="a/{ma}_{j}.jpg" alt="{html.escape(ten)} mặt {j}" loading="lazy"></a>'

@@ -28,7 +28,7 @@ NAM = ('handsome close-up portrait photo of a fictional Chinese man, {tuoi}, {ne
 TRANG = 'light natural makeup, soft rosy lips'
 TRANG_GIA = ('very light natural makeup, (visible signs of age:1.3), fine wrinkles around the eyes and mouth, nasolabial folds, '
              '(salt-and-pepper hair with grey streaks:1.25)')
-TOC_MAN = 'wearing a simple black silk Qing dynasty skullcap with a small red knot on top, hairline hidden under the cap'
+TOC_MAN = '(extreme close-up of the face framed from the forehead to the chin, top of the head cropped out of the frame:1.3)'
 TOC_THAO = 'steppe hairstyle with long braids, a few beads in the braids'
 
 # ma, tên, tuổi, giới, khí chất chung, [4 nét mặt khác nhau]
@@ -165,6 +165,8 @@ if __name__ == '__main__':
             else:
                 p = NAM.format(tuoi=tu, net=f'{khi}, {net}', toc=TOC.get(ma, TOC_MAN), ao=AO.get(ma, 'white silk'))
                 neg += ', (modern hairstyle, slicked back hair, undercut:1.3)'
+                if ma not in TOC:
+                    neg += ', (hat, cap, tassel, headband, hair bun:1.3)'
                 if 'clean shaven' in net:
                     neg += ', (moustache, beard, goatee, stubble:1.4)'
             t = time.time()
