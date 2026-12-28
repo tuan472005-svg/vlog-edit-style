@@ -34,7 +34,7 @@ GOC = {
 }
 BIEU = {
     'vui': '(smiling happily:1.5), laughing, joyful, bright eyes, close-up of the face, ',
-    'buon': '(sad:1.6), sorrowful, downcast eyes, lips pressed together, close-up of the face, ',
+    'buon': '(sad:1.7), (teary eyes:1.2), sorrowful, frowning, downturned mouth, close-up of the face, ',
     'khoc': '(crying:1.6), (tears:1.5), sobbing, wet cheeks, red puffy eyes, open mouth, close-up of the face, ',
     'gian': '(angry:1.6), shouting, furious, frowning, furrowed brow, open mouth, close-up of the face, ',
     'so': '(scared:1.6), terrified, wide eyes, gasping, open mouth, close-up of the face, ',
@@ -67,6 +67,20 @@ def nen(ma):
     return s + ', Chinese historical costume drama still, cinematic light, plain grey background, photorealistic, real skin texture'
 
 
+def dem(im):
+    """Dò mặt; ảnh chụp quá cận thì thêm viền rồi dò lại. Trả (ảnh đã thêm viền, mặt, bề rộng viền)."""
+    f = mat.mat_lon(im)
+    if f is not None:
+        return im, f, 0
+    v = im.shape[0] // 2
+    to = cv2.copyMakeBorder(im, v, v, v, v, cv2.BORDER_REPLICATE)
+    return to, mat.mat_lon(to), v
+
+
+def cat(im, v, h, w):
+    return im[v:v + h, v:v + w] if v else im
+
+
 def mat_na(im, f):
     m = np.zeros(im.shape[:2], np.float32)
     x1, y1, x2, y2 = f.bbox
@@ -75,24 +89,35 @@ def mat_na(im, f):
 
 
 def giong(im, e0):
-    f = mat.mat_lon(im)
-    if f is None:
-        h, w = im.shape[:2]
-        f = mat.mat_lon(cv2.copyMakeBorder(im, h // 2, h // 2, w // 2, w // 2, cv2.BORDER_REPLICATE))
+    f = dem(im)[1]
     return None if f is None else round(float(f.normed_embedding @ e0), 2)
+
+
+def ghep_goc(src, tho, ra):
+    """Góc nghiêng: ghép hẳn mặt + GFPGAN."""
+    raw = cv2.imread(tho)
+    h, w = raw.shape[:2]
+    to, dst, v = dem(raw)
+    if dst is None:
+        cv2.imwrite(ra, raw)
+        return
+    out = mat._swap.get(to, dst, src, paste_back=True)
+    f2 = mat.mat_lon(out) or dst
+    cv2.imwrite(ra, cat(mat.lam_net(out, f2.kps), v, h, w))
 
 
 def ghep_bieu(src, e0, tho, ra):
     """Ghép mặt nhưng giữ biểu cảm: trộn ảnh thô nhiều nhất có thể mà vẫn giữ độ giống >= NGUONG."""
-    raw = cv2.imread(tho)
-    dst = mat.mat_lon(raw)
+    raw0 = cv2.imread(tho)
+    h, w = raw0.shape[:2]
+    raw, dst, v = dem(raw0)
     if dst is None:
-        cv2.imwrite(ra, raw)
+        cv2.imwrite(ra, raw0)
         return None, 0
     sw = mat._swap.get(raw, dst, src, paste_back=True)
     m = mat_na(raw, dst)
     for a in (0.6, 0.5, 0.4, 0.3, 0.2, 0.0):
-        b = (sw * (1 - a * m) + raw * (a * m)).astype(np.uint8)
+        b = cat((sw * (1 - a * m) + raw * (a * m)).astype(np.uint8), v, h, w)
         g = giong(b, e0)
         if g is not None and g >= NGUONG:
             break
@@ -105,7 +130,7 @@ def lam(ma):
     os.makedirs(d, exist_ok=True)
     goc = f'mat_goc/chon/{ma}.png'
     _, neg, seed, _ = lenh(ma, CHON[ma])
-    src = mat.mat_lon(cv2.imread(goc))
+    src = dem(cv2.imread(goc))[1]
     e0 = src.normed_embedding
     s0 = nen(ma)
     kq = {}
@@ -118,10 +143,16 @@ def lam(ma):
         elif not os.path.exists(ra):
             t = time.time()
             dau, n2 = (GOC[o], NEG_GOC) if o in GOC else (BIEU[o], NEG_BIEU + ('' if o in ('vui', 'miamai') else ', smile'))
-            if not os.path.exists(tho):
-                gen(dau + s0, neg + n2, 576, 720, seed + 700 + i * 31, tho, steps=8, cfg=2.5)
+            lan = 0
+            while not os.path.exists(tho) and lan < 3:  # biểu cảm mà mặt quá nhỏ trong khung thì vẽ lại hạt khác
+                gen(dau + s0, neg + n2, 576, 720, seed + 700 + i * 31 + lan * 977, tho, steps=8, cfg=2.5)
+                f = dem(cv2.imread(tho))[1]
+                if o not in GOC and lan < 2 and (f is None or f.bbox[2] - f.bbox[0] < 0.3 * 576):
+                    os.replace(tho, tho.replace('_tho', f'_xa{lan}'))
+                    print('ve lai', ma, o, 'mat nho', flush=True)
+                lan += 1
             if o in GOC:
-                mat.ghep(goc, tho, ra)
+                ghep_goc(src, tho, ra)
             else:
                 _, tron = ghep_bieu(src, e0, tho, ra)
             print('to', ma, o, round(time.time() - t), 'tron_tho', tron, flush=True)
