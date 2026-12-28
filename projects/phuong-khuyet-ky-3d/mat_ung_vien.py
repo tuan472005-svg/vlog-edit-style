@@ -181,7 +181,7 @@ AO = {'trieusu': 'dark felt', 'khahan': 'dark felt', 'tieuminh': 'deep blue felt
 
 # Đợt 2 (28/12): người dùng chê các mặt "quá giống nhau". Trừ 5 tú nữ mới nhập cung, ai cũng phải
 # già dặn hơn và hợp tính cách -> mỗi người có trang điểm + màu áo riêng, tuổi rõ hơn, seed mới.
-PHIEN = {'luudoc': 2, 'sat': 2, 'hh': 3, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 3, 'dao': 2}
+PHIEN = {'luudoc': 3, 'sat': 2, 'hh': 3, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 3, 'dao': 2}
 TRANG_RIENG = {
     'hh': 'minimal makeup, pale muted lips, faint tired lines under the eyes',
     'vqp': 'bold crimson red lips, sharp winged dark eyebrows, defined eyeliner, rouge on the cheeks',
@@ -201,6 +201,8 @@ AO_NU = {
 }
 THUONG = {'ma', 'luudoc', 'tiende'}
 RAU_SACH = {'luudoc'}  # thái giám: không râu
+CFG_RIENG = {'luudoc': 2.6}  # cfg cao hơn để lệnh chặn râu có tác dụng
+SEED_RIENG = {('hh', 1): 7919}  # hạt giống cũ của hh_1 cứ ra mũ, đổi hạt
 DAN_TOC = {'tqp': 'Mongolian', 'dao': 'Mongolian', 'tieuminh': 'Mongolian', 'khahan': 'Mongolian', 'trieusu': 'Mongolian'}  # không ép "đẹp" (mặt bình thường / thái giám / vua già)
 
 if __name__ == '__main__':
@@ -214,7 +216,9 @@ if __name__ == '__main__':
             if os.path.exists(out):
                 continue
             neg = NEG
-            if tuoi >= 45:
+            if tuoi >= 45 and ma in RAU_SACH:
+                tu = f'({tuoi} years old:1.2), middle-aged'
+            elif tuoi >= 45:
                 tu = f'({tuoi} year old elderly person:1.3)'
                 neg += ', (young, youthful, smooth young skin, jet black hair:1.3)'
             elif tuoi >= 24 and PHIEN.get(ma, 1) >= 2:
@@ -248,10 +252,11 @@ if __name__ == '__main__':
                 if 'clean shaven' in net or 'beardless' in khi:
                     neg += ', (moustache, beard, goatee, stubble:1.4)'
                 if ma in RAU_SACH:
-                    p = p.replace('fictional Chinese man, ', 'fictional Chinese man, (clean-shaven beardless face, smooth hairless chin and upper lip:1.5), ')
-                    neg += ', (beard, goatee, moustache, chin beard, facial hair, stubble:1.7), (skullcap, kufi, prayer cap:1.4)'
+                    p = p.replace('fictional Chinese man, ', 'fictional Chinese palace eunuch, (completely clean-shaven beardless face, smooth hairless chin and upper lip:1.6), ')
+                    neg += ', (beard, goatee, moustache, chin beard, facial hair, stubble, five o clock shadow:1.8), (skullcap, kufi, prayer cap, bald head:1.4)'
             t = time.time()
-            gen(p, neg, 576, 720, 3000 + si * 101 + j * 17 + (PHIEN.get(ma, 1) - 1) * 50000, out, steps=6)
+            gen(p, neg, 576, 720, 3000 + si * 101 + j * 17 + (PHIEN.get(ma, 1) - 1) * 50000 + SEED_RIENG.get((ma, j), 0), out, steps=6,
+                cfg=CFG_RIENG.get(ma, 2.0))
             print('uv', ma, j, round(time.time() - t), flush=True)
         print('XONG_UV', ma, flush=True)
     print('HET_UV', flush=True)
