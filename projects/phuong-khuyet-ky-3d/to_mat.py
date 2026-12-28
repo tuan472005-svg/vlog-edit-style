@@ -2,100 +2,146 @@
 
     python3 to_mat.py van,ht,vqp
 
-Mỗi người 9 ô:
-- 3 góc: chính diện (chính là mặt đã chọn), nghiêng 3/4, nghiêng hẳn.
-  Hai góc nghiêng vẽ mới bằng đúng lệnh của mặt đã chọn và cùng hạt giống, rồi ghép lại mặt đã chọn (inswapper + GFPGAN).
-- 6 biểu cảm: vui, buồn, khóc, giận, sợ, mỉa mai. Vẽ lại từ chính ảnh đã chọn (img2img, giữ tóc, áo, ánh sáng)
-  rồi ghép lại mặt đã chọn để khỏi trôi mặt.
-Mỗi ô in độ giống (ArcFace) so với mặt đã chọn: từ khoảng 0,5 trở lên là cùng một người.
-Ra: mat_goc/to/<ma>/<o>.png và mat_goc/to/<ma>/do_giong.json
+Mỗi người 9 ô: chính diện (là mặt đã chọn), nghiêng 3/4, nghiêng hẳn, và 6 biểu cảm: vui, buồn, khóc, giận, sợ, mỉa mai.
+
+Cách làm (đã thử 28/12, xem ghi chú cuối file):
+1. Vẽ ô bằng LỆNH NGẮN: góc/biểu cảm đặt đầu lệnh + tuổi, dân tộc, tóc, son phấn, màu áo, râu của nhân vật.
+   Lệnh mô tả mặt dài (như lúc vẽ ứng viên) làm loãng chữ góc quay và cảm xúc, ra toàn mặt nhìn thẳng vô cảm.
+2. Ghép mặt đã chọn vào (inswapper).
+   - Góc nghiêng: ghép hẳn + GFPGAN.
+   - Biểu cảm: inswapper làm phẳng nét mặt, nên trộn lại ảnh thô trong vùng mặt. Chọn tỉ lệ trộn ảnh thô
+     lớn nhất mà độ giống (ArcFace) với mặt đã chọn vẫn từ 0,62 trở lên (từ khoảng 0,5 là cùng một người).
+Ra: mat_goc/to/<ma>/<ô>.png, do_giong.json, to.jpg (lưới 3×3)
 """
-import base64
 import json
 import os
+import re
 import sys
 import time
-import urllib.request
 
 import cv2
 import numpy as np
 
 import mat
 from gen import gen
-from mat_ung_vien import DAN, lenh
+from mat_ung_vien import AO, AO_NU, DAN, DAN_TOC, RAU_SACH, TRANG, TRANG_GIA, TRANG_RIENG, lenh
 
 CHON = json.load(open('mat_goc/chon/da_chon.json'))
+O9 = ['chinh', '34', 'nghieng', 'vui', 'buon', 'khoc', 'gian', 'so', 'miamai']
 GOC = {
-    '34': '(three-quarter view portrait, head turned 45 degrees to the side:1.4), eyes looking slightly away from the camera',
-    'nghieng': '(side profile portrait, head turned 90 degrees to the side, facing left:1.5), looking ahead',
+    '34': '(three-quarter view:1.5), head turned 45 degrees, looking to the side, head and shoulders, ',
+    'nghieng': '(side view:1.5), (profile:1.6), facing left, looking to the left, head and shoulders, ',
 }
 BIEU = {
-    'vui': '(warm genuine smile, happy bright eyes, raised cheeks:1.4)',
-    'buon': '(sad sorrowful expression, downcast eyes, inner eyebrows raised, lips pressed together:1.4)',
-    'khoc': '(crying, tears streaming down the cheeks, red teary eyes, trembling lips:1.5)',
-    'gian': '(furious angry expression, furrowed brows, glaring eyes, clenched jaw:1.5)',
-    'so': '(frightened terrified expression, wide open eyes, raised eyebrows, mouth slightly open:1.5)',
-    'miamai': '(sarcastic mocking smirk, one corner of the mouth raised, contemptuous narrowed eyes:1.5)',
+    'vui': '(smiling happily:1.5), laughing, joyful, bright eyes, close-up of the face, ',
+    'buon': '(sad:1.6), sorrowful, downcast eyes, lips pressed together, close-up of the face, ',
+    'khoc': '(crying:1.6), (tears:1.5), sobbing, wet cheeks, red puffy eyes, open mouth, close-up of the face, ',
+    'gian': '(angry:1.6), shouting, furious, frowning, furrowed brow, open mouth, close-up of the face, ',
+    'so': '(scared:1.6), terrified, wide eyes, gasping, open mouth, close-up of the face, ',
+    'miamai': '(smirk:1.6), sarcastic mocking half smile, one eyebrow raised, contemptuous look, close-up of the face, ',
 }
-NEG_BIEU = {'vui': 'frown, sad', 'buon': 'smile, laughing', 'khoc': 'smile, laughing, dry eyes', 'gian': 'smile, calm',
-            'so': 'smile, calm, relaxed', 'miamai': 'wide smile, laughing, sad'}
+NEG_GOC = ', (front view, looking at viewer, facing viewer:1.5)'
+NEG_BIEU = ', (neutral expression, calm, expressionless:1.5)'
+RAU = re.compile(r'beard|moustache|mustache|goatee|stubble|clean shaven')
+NGUONG = 0.62
 
 
-def i2i(p, n, anh, seed, ra, strength, cfg):
-    h, w = anh.shape[:2]
-    body = dict(prompt=p, negative_prompt=n, init_images=[base64.b64encode(cv2.imencode('.png', anh)[1].tobytes()).decode()],
-                denoising_strength=strength, width=w, height=h, steps=8, cfg_scale=cfg, seed=seed,
-                sampler_name='dpm++2m', scheduler='karras', batch_size=1)
-    r = urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8368/sdapi/v1/img2img', json.dumps(body).encode(),
-                                                      {'Content-Type': 'application/json'}), timeout=3600)
-    open(ra, 'wb').write(base64.b64decode(json.load(r)['images'][0]))
+def nen(ma):
+    """Phần cố định của lệnh ngắn: ai, tóc, son phấn, áo, râu (lấy từ mô tả mặt đã chọn)."""
+    _, ten, tuoi, gioi, khi, nets = next(d for d in DAN if d[0] == ma)
+    net = nets[CHON[ma] - 1]
+    dt = DAN_TOC.get(ma, 'Chinese')
+    if gioi == 'nu':
+        ai = f'{tuoi} year old {dt} ' + ('girl' if tuoi < 20 else 'woman')
+        toc = 'grey-streaked hair in a simple low bun' if tuoi >= 45 else 'black hair in a simple low bun'
+        trang = TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG)
+        s = f'photo of a {ai}, {toc}, {trang}, {AO_NU.get(ma, "plain white silk")} Qing dynasty robe'
+    else:
+        ai = f'{tuoi} year old {dt} ' + ('palace eunuch' if ma in RAU_SACH else 'man')
+        rau = ', '.join(x.strip() for x in net.split(',') if RAU.search(x)) or 'clean shaven'
+        if ma in RAU_SACH:
+            rau = 'completely clean-shaven beardless face'
+        s = f'photo of a {ai}, {rau}, top of the head cropped out of the frame, plain {AO.get(ma, "white silk")} Qing dynasty robe'
+    if tuoi >= 45:
+        s += ', wrinkles, aged skin'
+    return s + ', Chinese historical costume drama still, cinematic light, plain grey background, photorealistic, real skin texture'
 
 
-def nhung(img):
-    fc = mat.mat_lon(img)
-    if fc is None:
-        h, w = img.shape[:2]
-        fc = mat.mat_lon(cv2.copyMakeBorder(img, h // 2, h // 2, w // 2, w // 2, cv2.BORDER_REPLICATE))
-    return None if fc is None else fc.normed_embedding
+def mat_na(im, f):
+    m = np.zeros(im.shape[:2], np.float32)
+    x1, y1, x2, y2 = f.bbox
+    cv2.ellipse(m, (int((x1 + x2) / 2), int((y1 + y2) / 2)), (int((x2 - x1) * 0.5), int((y2 - y1) * 0.6)), 0, 0, 360, 1, -1)
+    return cv2.GaussianBlur(m, (0, 0), 12)[..., None]
+
+
+def giong(im, e0):
+    f = mat.mat_lon(im)
+    if f is None:
+        h, w = im.shape[:2]
+        f = mat.mat_lon(cv2.copyMakeBorder(im, h // 2, h // 2, w // 2, w // 2, cv2.BORDER_REPLICATE))
+    return None if f is None else round(float(f.normed_embedding @ e0), 2)
+
+
+def ghep_bieu(src, e0, tho, ra):
+    """Ghép mặt nhưng giữ biểu cảm: trộn ảnh thô nhiều nhất có thể mà vẫn giữ độ giống >= NGUONG."""
+    raw = cv2.imread(tho)
+    dst = mat.mat_lon(raw)
+    if dst is None:
+        cv2.imwrite(ra, raw)
+        return None, 0
+    sw = mat._swap.get(raw, dst, src, paste_back=True)
+    m = mat_na(raw, dst)
+    for a in (0.6, 0.5, 0.4, 0.3, 0.2, 0.0):
+        b = (sw * (1 - a * m) + raw * (a * m)).astype(np.uint8)
+        g = giong(b, e0)
+        if g is not None and g >= NGUONG:
+            break
+    cv2.imwrite(ra, b)
+    return g, a
 
 
 def lam(ma):
-    j = CHON[ma]
-    goc = f'mat_goc/chon/{ma}.png'
     d = f'mat_goc/to/{ma}'
     os.makedirs(d, exist_ok=True)
-    p, neg, seed, cfg = lenh(ma, j)
-    e0 = nhung(cv2.imread(goc))
-    giong = {}
-    viec = [('chinh', None, None)] + [(k, 'goc', v) for k, v in GOC.items()] + [(k, 'bieu', v) for k, v in BIEU.items()]
-    for o, loai, them in viec:
+    goc = f'mat_goc/chon/{ma}.png'
+    _, neg, seed, _ = lenh(ma, CHON[ma])
+    src = mat.mat_lon(cv2.imread(goc))
+    e0 = src.normed_embedding
+    s0 = nen(ma)
+    kq = {}
+    for i, o in enumerate(O9):
         ra, tho = f'{d}/{o}.png', f'{d}/{o}_tho.png'
+        tron = None
         if o == 'chinh':
             if not os.path.exists(ra):
                 cv2.imwrite(ra, cv2.imread(goc))
         elif not os.path.exists(ra):
             t = time.time()
-            if loai == 'goc':
-                gen(p.replace('looking at the camera', them), neg + ', (looking at the camera, front view:1.3)',
-                    576, 720, seed, tho, steps=6, cfg=cfg)
+            dau, n2 = (GOC[o], NEG_GOC) if o in GOC else (BIEU[o], NEG_BIEU + ('' if o in ('vui', 'miamai') else ', smile'))
+            if not os.path.exists(tho):
+                gen(dau + s0, neg + n2, 576, 720, seed + 700 + i * 31, tho, steps=8, cfg=2.5)
+            if o in GOC:
+                mat.ghep(goc, tho, ra)
             else:
-                pb = p.replace('looking at the camera', f'{them}, looking at the camera')
-                i2i(pb, neg + ', ' + NEG_BIEU[o], cv2.imread(goc), seed + 11, tho, 0.6, max(cfg, 2.4))
-            mat.ghep(goc, tho, ra)
-            print('to', ma, o, round(time.time() - t), flush=True)
-        e = nhung(cv2.imread(ra))
-        giong[o] = None if e is None or e0 is None else round(float(e @ e0), 2)
-        print('giong', ma, o, giong[o], flush=True)
-    json.dump(giong, open(f'{d}/do_giong.json', 'w'), indent=1)
-    o9 = ['chinh', '34', 'nghieng', 'vui', 'buon', 'khoc', 'gian', 'so', 'miamai']
-    hang = [np.hstack([cv2.resize(cv2.imread(f'{d}/{o}.png'), (384, 480)) for o in o9[i:i + 3]]) for i in (0, 3, 6)]
+                _, tron = ghep_bieu(src, e0, tho, ra)
+            print('to', ma, o, round(time.time() - t), 'tron_tho', tron, flush=True)
+        kq[o] = giong(cv2.imread(ra), e0)
+        print('giong', ma, o, kq[o], flush=True)
+    json.dump(kq, open(f'{d}/do_giong.json', 'w'), indent=1)
+    hang = [np.hstack([cv2.resize(cv2.imread(f'{d}/{o}.png'), (384, 480)) for o in O9[i:i + 3]]) for i in (0, 3, 6)]
     cv2.imwrite(f'{d}/to.jpg', np.vstack(hang), [cv2.IMWRITE_JPEG_QUALITY, 90])
 
 
 if __name__ == '__main__':
     mat.nap()
     for ma in sys.argv[1].split(','):
-        assert ma in {x[0] for x in DAN}, ma
+        assert ma in CHON, ma
         lam(ma)
         print('XONG_TO', ma, flush=True)
     print('HET_TO', flush=True)
+
+# Ghi chú thử nghiệm 28/12 (Vân):
+# - Lệnh dài + img2img 0,6 từ mặt đã chọn: cả 9 ô nhìn thẳng, vô cảm (độ giống 0,92 vì không đổi gì).
+# - Lệnh dài, góc/biểu cảm đặt đầu, cfg 2,8: chỉ quay nhẹ, khóc/giận rất nhạt, ảnh bắt đầu cháy màu.
+# - Lệnh ngắn, cfg 2,5, 8 bước: nghiêng hẳn thật, khóc có nước mắt, giận nhíu mày, sợ mở to mắt.
+# - inswapper thuần: giữ góc nghiêng (0,76) nhưng xóa biểu cảm; trộn 50% ảnh thô: còn biểu cảm, độ giống 0,68–0,71.
