@@ -137,7 +137,13 @@ const Gram = {
   get(lv, no) { return this.c[lv]?.['g' + no] || null; },
   async save(lv, no, pack) {
     (this.c[lv] ||= {})['g' + no] = pack;
-    try { await Store.mergeDoc('gram' + lv, {['g' + no]: pack}, this.ex[lv]); this.ex[lv] = true; } catch (e) { console.warn('gram save', e); }
+    try { await Store.mergeDoc('gram' + lv, {['g' + no]: pack}, this.ex[lv]); this.ex[lv] = true; }
+    catch (e) {
+      /* dự phòng: đọc lại tài liệu, gộp, ghi đè cả tài liệu — để gói giải thích không phải soạn lại mỗi lần */
+      console.warn('gram save', e);
+      try { const ref = Cap.db.doc(Store.path('gram' + lv)), sn = await ref.get(); await ref.set({...(sn.data() || {}), ...this.c[lv], ['g' + no]: pack}); this.ex[lv] = true; }
+      catch (e2) { console.warn('gram save (set)', e2); }
+    }
   },
   /* câu hỏi điền chỗ trống làm từ ví dụ chính thức — dùng khi chưa có AI */
   local(g) {
@@ -162,13 +168,51 @@ const Gram = {
 };
 
 /* chuẩn hoá câu hỏi do AI trả về thành dạng app hiển thị */
+/* ---------------- câu sắp xếp: đáp án phải ghép được đúng từ các mảnh ----------------
+   AI có lúc ghi "ans" là số thứ tự (kiểu trắc nghiệm) thay vì cả câu → nếu tin thẳng, mọi cách xếp đều bị chấm sai.
+   Vì vậy: chỉ nhận đáp án nào ghép được từ ĐÚNG toàn bộ các mảnh; không có đáp án như vậy thì bỏ câu. */
+const ordNorm = s => String(s ?? '').replace(/[\s，。！？、,.!?；;：:"“”'‘’（）()…—·\-]/g, '');
+function ordFits(s, tiles) {
+  s = ordNorm(s); const t = (tiles || []).map(ordNorm).filter(Boolean);
+  if (!s || !isZH(s) || s.length !== t.join('').length) return false;
+  const used = t.map(() => false);
+  const go = i => {
+    if (i === s.length) return true;
+    const tried = new Set();
+    for (let k = 0; k < t.length; k++) {
+      if (used[k] || tried.has(t[k]) || !s.startsWith(t[k], i)) continue;
+      tried.add(t[k]); used[k] = true;
+      if (go(i + t[k].length)) return true;
+      used[k] = false;
+    }
+    return false;
+  };
+  return go(0);
+}
+/* các đáp án ĐÃ KIỂM CHỨNG của 1 câu sắp xếp (dùng cả cho câu cũ đã lưu trong thẻ ôn) */
+function ordKeys(it) { return [...new Set((Array.isArray(it?.ans) ? it.ans : [it?.ans]).map(ordNorm).filter(a => ordFits(a, it?.words)))]; }
 function normItem(x) {
   if (!x || typeof x !== 'object') return null;
   const lines = Array.isArray(x.audio) ? x.audio.filter(l => l && l.t).map(l => ({s: String(l.s || 'A'), t: String(l.t)})) : (x.audio ? [{s: 'A', t: String(x.audio)}] : []);
   if (x.type === 'order') {
-    const words = (x.words || []).map(String).filter(Boolean), ans = String(x.ans || words.join(''));
+    const words = (x.words || []).map(w => String(w).trim()).filter(w => ordNorm(w));
     if (words.length < 2) return null;
-    return {t: 'order', words: shuffle(words), ans: [ans, ...(x.alt || []).map(String)], vi: String(x.vi || ''), py: String(x.py || ''), exp: String(x.why || '')};
+    const cand = [], opts = Array.isArray(x.opts) ? x.opts.map(String) : [];
+    const add = v => {
+      if (typeof v === 'number' || (typeof v === 'string' && /^\s*\d+\s*$/.test(v))) { const o = opts[Number(v)]; if (o) cand.push(o); return; }
+      if (typeof v === 'string') { cand.push(v); return; }
+      if (Array.isArray(v) && v.length) {
+        if (v.every(n => Number.isInteger(n) && n >= 0 && n < words.length)) cand.push(v.map(n => words[n]).join(''));
+        else if (v.every(w => typeof w === 'string')) cand.push(v.join(''));
+      }
+    };
+    for (const v of [x.ans, x.answer, x.sentence, x.correct]) if (v != null) add(v);
+    for (const a of Array.isArray(x.alt) ? x.alt : []) add(a);
+    const keys = [...new Set(cand.map(ordNorm).filter(a => ordFits(a, words)))];
+    if (!keys.length) return null;
+    let w = shuffle(words);
+    for (let i = 0; i < 6 && keys.includes(ordNorm(w.join(''))); i++) w = shuffle(words);
+    return {t: 'order', words: w, ans: keys, vi: String(x.vi || ''), py: String(x.py || ''), exp: String(x.why || '')};
   }
   if (x.type === 'open') return {t: 'open', prompt: String(x.prompt || ''), lines, model: String(x.model || ''), py: String(x.py || ''), vi: String(x.vi || ''), need: x.need ? String(x.need) : ''};
   const opts = (x.opts || []).map(String); const ans = Number(x.ans);
@@ -206,9 +250,9 @@ Yêu cầu:
 - "vi": giải thích bằng tiếng Việt ≤ 110 từ: dùng khi nào, nghĩa, vị trí trong câu, lỗi người Việt hay mắc (nếu có).
 - "form": công thức ngắn, ví dụ "Chủ ngữ + 会 + Động từ".
 - "ex": dịch đúng các ví dụ chính thức ở trên (giữ nguyên câu tiếng Trung): [{"zh","py","vi"}].
-- "q": đúng 3 câu luyện, chỉ dùng từ đã biết: 2 câu "mcq" (điền chỗ trống, 3–4 phương án, ghi "why" giải thích ngắn tiếng Việt) và 1 câu "order" (sắp xếp các từ thành câu đúng, "words" là các mảnh từ, "ans" là câu đúng không dấu câu cuối, "alt" là các cách xếp khác cũng đúng nếu có).
+- "q": đúng 3 câu luyện, chỉ dùng từ đã biết: 2 câu "mcq" (điền chỗ trống, 3–4 phương án, ghi "why" giải thích ngắn tiếng Việt) và 1 câu "order" (sắp xếp các từ thành câu đúng, "words" là các mảnh từ, "ans" là CẢ CÂU đúng viết bằng chữ Hán, ghép từ đúng toàn bộ các mảnh "words", không dấu câu — TUYỆT ĐỐI không ghi số thứ tự; "alt" liệt kê mọi cách xếp khác cũng đúng và tự nhiên (không có thì []). Chọn câu có 1 cách xếp tự nhiên rõ ràng, "why" giải thích ngắn).
 ${this.rules}
-Chỉ trả về JSON: {"vi":"","form":"","ex":[{"zh":"","py":"","vi":""}],"q":[{"type":"mcq","q":"câu có ＿＿","opts":["","",""],"ans":0,"why":""},{"type":"order","words":["",""],"ans":"","alt":[],"vi":""}]}`;
+Chỉ trả về JSON: {"vi":"","form":"","ex":[{"zh":"","py":"","vi":""}],"q":[{"type":"mcq","q":"câu có ＿＿","opts":["","",""],"ans":0,"why":""},{"type":"order","words":["我","是","学生"],"ans":"我是学生","alt":[],"vi":"","why":""}]}`;
     const r = await AI.json(p, {modelTier: 'default', cache: false});
     if (!r || !r.vi) throw {code: 'invalid_json'};
     return {vi: String(r.vi), form: String(r.form || ''), ex: (r.ex || []).filter(e => e?.zh).map(e => ({zh: String(e.zh), py: String(e.py || ''), vi: String(e.vi || '')})).slice(0, 4), q: (r.q || []).slice(0, 4)};
@@ -217,8 +261,8 @@ Chỉ trả về JSON: {"vi":"","form":"","ex":[{"zh":"","py":"","vi":""}],"q":[
     if (sk === 'L') return `${n} câu NGHE: mỗi câu "type":"mcq" có "audio" là mảng lượt nói [{"s":"A","t":"…"},{"s":"B","t":"…"}] (1–${lv <= 2 ? 2 : 4} lượt, mỗi lượt ≤ ${lv <= 2 ? 12 : 30} chữ), "q" là câu hỏi bằng tiếng Việt, "opts" 3 phương án (chữ Hán ngắn hoặc tiếng Việt), "py" và "vi" của phần nghe.`;
     if (sk === 'R') return `${n} câu ĐỌC: mỗi câu "type":"mcq" có "text" là câu/đoạn tiếng Trung (${lv <= 2 ? '1–2 câu ngắn' : lv <= 3 ? '2–4 câu' : '1 đoạn 60–150 chữ'}), "q" là câu hỏi tiếng Việt, "opts" 3–4 phương án, "py" và "vi" của đoạn đọc.`;
     if (sk === 'W') return lv >= 3
-      ? `${n} câu VIẾT: ${n - 2} câu "order" (sắp xếp từ thành câu: "words" mảnh từ, "ans" câu đúng không dấu câu cuối, "alt" cách xếp khác đúng, "vi") và 2 câu "open": "prompt" tiếng Việt yêu cầu đặt 1 câu tiếng Trung dùng từ cho sẵn (ghi rõ từ, "need" là từ bắt buộc), "model" câu mẫu, "py", "vi".`
-      : `${n} câu VIẾT dạng "order" (sắp xếp từ thành câu đúng: "words" là các mảnh từ, "ans" là câu đúng không dấu câu cuối, "alt" là các cách xếp khác cũng đúng, "vi" nghĩa tiếng Việt).`;
+      ? `${n} câu VIẾT: ${n - 2} câu "order" (sắp xếp từ thành câu: "words" mảnh từ, "ans" là CẢ CÂU đúng viết bằng chữ Hán, ghép từ đúng toàn bộ các mảnh "words", không dấu câu — TUYỆT ĐỐI không ghi số thứ tự; "alt" liệt kê mọi cách xếp khác cũng đúng và tự nhiên (không có thì []). Chọn câu có 1 cách xếp tự nhiên rõ ràng, "vi") và 2 câu "open": "prompt" tiếng Việt yêu cầu đặt 1 câu tiếng Trung dùng từ cho sẵn (ghi rõ từ, "need" là từ bắt buộc), "model" câu mẫu, "py", "vi".`
+      : `${n} câu VIẾT dạng "order" (sắp xếp từ thành câu đúng: "words" là các mảnh từ, "ans" là CẢ CÂU đúng viết bằng chữ Hán, ghép từ đúng toàn bộ các mảnh "words", không dấu câu — TUYỆT ĐỐI không ghi số thứ tự; "alt" liệt kê mọi cách xếp khác cũng đúng và tự nhiên (không có thì []). Chọn câu có 1 cách xếp tự nhiên rõ ràng, "vi" nghĩa tiếng Việt). Ví dụ: {"type":"order","words":["是","我","学生"],"ans":"我是学生","alt":[],"vi":"Tôi là học sinh.","why":"…"}`;
     return `${n} câu NÓI dạng "open": "audio" là 1 câu hỏi tiếng Trung ngắn (mảng [{"s":"A","t":"…"}]), "prompt" là hướng dẫn tiếng Việt (vd: "Nghe câu hỏi và trả lời bằng 1 câu tiếng Trung"), "model" là câu trả lời mẫu, "py", "vi".`;
   },
   async skill(lv, sk, focus = [], n = 5) {
@@ -226,7 +270,7 @@ Chỉ trả về JSON: {"vi":"","form":"","ex":[{"zh":"","py":"","vi":""}],"q":[
 Soạn ${this.skillSpec(lv, sk, n)}
 CHỈ dùng các từ trong danh sách người học đã biết (có thể thêm số, tên 小王/小李/王老师): ${this.vocab(lv, focus)}
 ${focus.length ? 'Ưu tiên dùng các từ vừa học/hay sai: ' + focus.join('、') : ''}
-Đáp án phải duy nhất và chắc chắn đúng; phương án nhiễu hợp lý. "ans" là chỉ số (0-based) của phương án đúng; "why" giải thích ngắn bằng tiếng Việt.
+Đáp án phải duy nhất và chắc chắn đúng; phương án nhiễu hợp lý. Câu "mcq": "ans" là chỉ số (0-based) của phương án đúng. Câu "order": "ans" là CẢ CÂU chữ Hán, KHÔNG phải số. "why" giải thích ngắn bằng tiếng Việt.
 ${this.rules}
 Chỉ trả về JSON: {"items":[ … ]}`;
     const r = await AI.json(p, {modelTier: 'default', cache: false});
@@ -240,13 +284,25 @@ Chỉ trả về JSON: {"items":[ … ]}`;
     const p = `Bạn ra một ĐỀ THI THỬ RÚT GỌN HSK${lv} (đề cương HSK 3.0, độ khó đúng cấp ${lv}) cho người Việt.
 Gồm các phần: ${secs.map(s => `"${s}": ${this.skillSpec(lv, s, parts[s])}`).join('\n')}
 Từ vựng: dùng từ của HSK1–HSK${lv}; ví dụ các từ cấp ${lv}: ${sample}
-Đáp án duy nhất, chắc chắn đúng; "ans" là chỉ số (0-based); "why" giải thích ngắn bằng tiếng Việt.
+Đáp án duy nhất, chắc chắn đúng; câu "mcq": "ans" là chỉ số (0-based); câu "order": "ans" là CẢ CÂU chữ Hán, KHÔNG phải số; "why" giải thích ngắn bằng tiếng Việt.
 ${this.rules}
 Chỉ trả về JSON: {${secs.map(s => `"${s}":[ … ]`).join(',')}}`;
     const r = await AI.json(p, {modelTier: 'default', cache: false, signal});
     const out = {};
     for (const s of secs) { out[s] = (r?.[s] || []).map(normItem).filter(Boolean).slice(0, parts[s]); if (out[s].length < 3) throw {code: 'invalid_json'}; }
     return out;
+  },
+  /* câu xếp khác đáp án mẫu (hoặc đề thiếu đáp án): giáo viên AI kiểm tra lại, để không chấm sai oan cách xếp khác cũng đúng */
+  async orderCheck(it, got, keys, lv) {
+    const p = `Bạn là giáo viên tiếng Trung, kiểm tra bài "sắp xếp các mảnh từ thành câu" của người Việt đang học HSK${lv}.
+Các mảnh từ: ${(it.words || []).join(' | ')}
+Nghĩa câu cần xếp: ${it.vi || '(không ghi)'}
+Đáp án mẫu: ${keys.length ? keys.join(' / ') : '(đề bị thiếu đáp án — hãy tự xác định)'}
+Người học xếp thành: ${got}
+Câu của người học có ĐÚNG không? ĐÚNG khi: đúng ngữ pháp tiếng Trung chuẩn, tự nhiên như người bản ngữ nói, dùng đủ các mảnh, đúng nghĩa đã cho. Khác đáp án mẫu nhưng vẫn đúng và tự nhiên thì vẫn ĐÚNG. Sai trật tự (vd: 不 đặt sau động từ, 吗 không ở cuối câu, từ để hỏi sai chỗ) thì SAI. Chấm chặt như giáo viên, không nể.
+Chỉ trả về JSON: {"ok": true/false, "right": "câu đúng tự nhiên nhất, chữ Hán, ghép từ đúng các mảnh", "reason": "≤ 25 từ tiếng Việt"}`;
+    const r = await AI.json(p, {modelTier: 'default', cache: false});
+    return {ok: r?.ok === true, right: ordFits(r?.right, it.words) ? ordNorm(r.right) : '', reason: String(r?.reason || '')};
   },
   async judge(it, answer, lv) {
     const p = `Bạn là giám khảo HSK${lv}, chấm NGHIÊM câu trả lời của người Việt mới học tiếng Trung.

@@ -19,5 +19,14 @@
     if (/"W":/.test(p)) o.W = Array.from({length: 5}, (_, i) => ordW(i));
     return o;
   };
+  /* giáo viên AI kiểm tra câu xếp khác đáp án: đúng khi là 1 câu tự nhiên trong danh sách */
+  C.hordchk = p => {
+    const got = (p.match(/Người học xếp thành: (\S+)/) || [])[1] || '';
+    const words = ((p.match(/Các mảnh từ: (.+)/) || [])[1] || '').split(' | ');
+    const good = ['你叫什么名字', '你名字叫什么', '我不是中国人', '他是王老师吗', '我是学生', '他不叫小王'];
+    const sig = x => [...x].sort().join('');
+    const right = good.find(g => sig(g) === sig(words.join(''))) || '';
+    return {ok: good.includes(got), right, reason: good.includes(got) ? 'Đúng ngữ pháp, tự nhiên.' : 'Sai trật tự từ.'};
+  };
   C.hjudge = {pass: true, score: 85, reason: 'Đúng ý, đúng ngữ pháp', better: '', py: ''};
 })();

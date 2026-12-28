@@ -55,8 +55,8 @@ function qHtml(q, head = '') {
     const used = new Set(q.pick);
     body = `<p class="mute">Sắp xếp thành câu đúng${it.vi && a ? '' : ''}</p>
       <div class="ordline zh" aria-live="polite">${q.pick.length ? q.pick.map((k, j) => `<button class="tile on" data-act="qUnpick" data-j="${j}" ${a ? 'disabled' : ''}>${esc(it.words[k])}</button>`).join('') : '<span class="mute">Chạm các mảnh từ bên dưới theo thứ tự</span>'}</div>
-      <div class="tiles zh">${it.words.map((w, k) => `<button class="tile" data-act="qTile" data-k="${k}" ${used.has(k) || a ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>
-      ${a ? '' : `<div class="row"><button class="btn ghost sm" data-act="qClear">Xoá</button><button class="btn" data-act="qOrder" ${q.pick.length ? '' : 'disabled'}>Kiểm tra</button></div>`}`;
+      <div class="tiles zh">${it.words.map((w, k) => `<button class="tile" data-act="qTile" data-k="${k}" ${used.has(k) || a || q.busy ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>
+      ${a ? '' : `<div class="row"><button class="btn ghost sm" data-act="qClear" ${q.busy ? 'disabled' : ''}>Xoá</button><button class="btn" data-act="qOrder" ${q.pick.length === it.words.length && !q.busy ? '' : 'disabled'}>${q.busy ? 'Đang kiểm tra…' : 'Kiểm tra'}</button></div>`}`;
   } else if (it.t === 'open') {
     body = `<p><b>${esc(it.prompt)}</b></p>${listen}
       <div class="ansbox"><textarea id="qOpen" class="zh" rows="3" placeholder="Gõ chữ Hán hoặc pinyin…" ${a || q.busy ? 'disabled' : ''}>${esc(q.draft || '')}</textarea>${micBtn('qOpen', 'zh')}</div><p class="hint mute"></p>
@@ -73,7 +73,12 @@ function qHtml(q, head = '') {
   if (a) {
     const det = [];
     if (it.w) det.push(wordInfo(it.w));
-    if (it.t === 'order') det.push(`<div>Đáp án: <b class="zh">${esc(it.ans[0])}</b>${it.py ? ` <span class="mute">${esc(it.py)}</span>` : ''}</div>`);
+    if (it.t === 'order') {
+      const ks = ordKeys(it), key = a.key || ks[0] || '';
+      if (a.ok && a.alt && ks[0] && ks[0] !== key) det.push(`<div>Đáp án mẫu: <b class="zh">${esc(ks[0])}</b></div>`);
+      else if (key) det.push(`<div>Đáp án: <b class="zh">${esc(key)}</b>${it.py ? ` <span class="mute">${esc(it.py)}</span>` : ''}</div>`);
+      if (a.reason) det.push(`<div>${esc(a.reason)}</div>`);
+    }
     if (it.t === 'open') {
       if (a.reason) det.push(`<div>${esc(a.reason)}</div>`);
       if (a.better) det.push(`<div>Sửa: <b class="zh">${esc(a.better)}</b> ${a.py ? `<span class="mute">${esc(a.py)}</span>` : ''}</div>`);
@@ -108,11 +113,31 @@ ACT.qPick = b => {
 ACT.qTile = b => { const q = curQ(); if (!q || q.ans) return; q.pick.push(Number(b.dataset.k)); UI.render(true); };
 ACT.qUnpick = b => { const q = curQ(); if (!q || q.ans) return; q.pick.splice(Number(b.dataset.j), 1); UI.render(true); };
 ACT.qClear = () => { const q = curQ(); if (q) { q.pick = []; UI.render(true); } };
-ACT.qOrder = () => {
-  const q = curQ(); if (!q || q.ans) return;
-  const it = Q.cur(q), norm = s => String(s).replace(/[\s，。！？、,.!?；;：:"“”'‘’]/g, '');
-  const got = norm(q.pick.map(k => it.words[k]).join(''));
-  Q.record(q, it.ans.some(a => norm(a) === got)); UI.render(true);
+/* chấm câu sắp xếp — 3 lớp bảo vệ để không bao giờ chấm sai oan:
+   1) chỉ so với đáp án đã kiểm chứng (ghép được từ đúng các mảnh);
+   2) xếp khác đáp án mẫu → giáo viên AI kiểm tra lại (có thể là cách xếp khác cũng đúng);
+   3) đề lỗi đáp án mà không kiểm tra được → không tính sai cho người học. */
+const ORD_BROKEN = 'Câu này bị lỗi đáp án nên không tính sai cho bạn.';
+ACT.qOrder = async () => {
+  const q = curQ(); if (!q || q.ans || q.busy) return;
+  const it = Q.cur(q);
+  if (q.pick.length < it.words.length) { toast('Hãy dùng hết các mảnh từ rồi mới bấm Kiểm tra.'); return; }
+  const got = ordNorm(q.pick.map(k => it.words[k]).join('')), keys = ordKeys(it);
+  if (keys.includes(got)) { Q.record(q, true, {key: got}); UI.render(true); return; }
+  if (AI.ok()) {
+    q.busy = true; UI.render(true);
+    let res;
+    try {
+      const r = await Gen.orderCheck(it, got, keys, clamp(UI.state.run?.lv || Plan.ph() || 1, 1, 5));
+      if (r.ok) { it.ans = [...keys, got]; res = [true, {key: got, alt: !!keys.length, reason: keys.length ? 'Cách xếp này cũng đúng (khác đáp án mẫu). ' + r.reason : r.reason}]; }
+      else res = [false, {key: keys[0] || r.right, reason: r.reason}];
+    } catch (e) { res = keys.length ? [false, {key: keys[0], reason: 'Chưa kiểm tra lại được bằng AI — so với đáp án mẫu.'}] : [true, {reason: ORD_BROKEN}]; }
+    q.busy = false;
+    if (curQ() === q && !q.ans) { Q.record(q, res[0], res[1]); UI.render(true); }
+    return;
+  }
+  if (!keys.length) Q.record(q, true, {reason: ORD_BROKEN}); else Q.record(q, false, {key: keys[0]});
+  UI.render(true);
 };
 ACT.qOpenSubmit = async () => {
   const q = curQ(); if (!q || q.ans || q.busy) return;
@@ -508,7 +533,8 @@ const Run = {
     for (const it of wrong) {
       if (out.length >= max) break;
       if (it.w || it.t === 'open' || it.t === 'pin') continue;
-      const x = it.t === 'order' ? it.ans[0] : (it.text || it.lines?.map(l => l.t).join(' ') || '').slice(0, 80);
+      /* câu sắp xếp chỉ thành thẻ ôn khi có đáp án đã kiểm chứng */
+      const x = it.t === 'order' ? ordKeys(it)[0] : (it.text || it.lines?.map(l => l.t).join(' ') || '').slice(0, 80);
       if (!x) continue;
       const keep = {...it}; delete keep.id;
       out.push(newCard({id: nid('e'), k: 'e', lv, x, v: it.vi || it.exp || '', it: JSON.stringify(keep).slice(0, 3000)}));
@@ -723,7 +749,7 @@ function reviewWrong(s) {
   const wrong = s.k === 'mock' ? (s.secs || []).flatMap(x => Q.wrongItems(s.qs[x])) : ['lesson', 'ltest', 'unit'].includes(s.k) ? (s.q ? Q.wrongItems(s.q) : []) : s.wrong ? s.wrong : s.q ? Q.wrongItems(s.q) : [];
   if (!wrong.length || ['consol', 'drill'].includes(s.k)) return '';
   return `<details class="card flat"><summary><b>Xem lại ${wrong.length} câu sai</b></summary>${wrong.slice(0, 20).map(it => {
-    const right = it.t === 'order' ? it.ans[0] : it.t === 'open' ? it.model : it.opts?.[it.ans];
+    const right = it.t === 'order' ? ordKeys(it)[0] || '' : it.t === 'open' ? it.model : it.opts?.[it.ans];
     const src = it.text || it.lines?.map(l => l.t).join(' / ') || (it.w ? Words.get(it.w)?.x : '') || '';
     return `<div class="wrongrow"><div class="zh">${esc(src)}</div><div>Đáp án: <b class="${isZH(right) ? 'zh' : ''}">${esc(right || '')}</b></div>${it.exp ? `<div class="mute">${esc(it.exp)}</div>` : ''}${it.vi ? `<div class="mute">${esc(it.vi)}</div>` : ''}</div>`;
   }).join('')}</details>`;

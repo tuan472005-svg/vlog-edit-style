@@ -432,6 +432,79 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const v = await ev(() => Store.get(Words.list(1).find(w => w.x === '你好').id).v); if (v !== 'xin chào (sửa)') throw new Error(v);
   });
 
+  await step('ordering questions: an AI index key ("1"/"2") can never mark a correct answer wrong', async () => {
+    /* 1) chuẩn hoá câu AI soạn: chỉ nhận đáp án ghép được từ đúng các mảnh */
+    const r = await ev(() => {
+      const o = {};
+      o.idxNoOpts = normItem({type: 'order', words: ['叫', '你', '名字', '什么'], ans: 1, why: 'x'});
+      o.idxOpts = normItem({type: 'order', words: ['叫', '你', '名字', '什么'], ans: 1, opts: ['你名字叫什么', '你叫什么名字']})?.ans;
+      o.idxStr = normItem({type: 'order', words: ['叫', '你', '名字', '什么'], ans: '2'});
+      o.punct = normItem({type: 'order', words: ['我', '不', '是', '中国', '人'], ans: '我不是中国人。'})?.ans;
+      o.perm = normItem({type: 'order', words: ['你', '叫', '什么', '名字'], ans: [0, 1, 2, 3]})?.ans;
+      o.badFit = normItem({type: 'order', words: ['你', '叫', '什么', '名字'], ans: '你叫什么'});
+      o.altOnly = normItem({type: 'order', words: ['你', '叫', '什么', '名字'], ans: '2', alt: ['你叫什么名字', '你名字叫什么']})?.ans;
+      let same = 0; for (let i = 0; i < 60; i++) if (normItem({type: 'order', words: ['我', '是', '学生'], ans: '我是学生'}).words.join('') === '我是学生') same++;
+      o.same = same;
+      o.oldKey = ordKeys({t: 'order', words: ['我', '是', '不', '人', '中国'], ans: ['2']});
+      return JSON.stringify(o);
+    });
+    const want = JSON.stringify({idxNoOpts: null, idxOpts: ['你叫什么名字'], idxStr: null, punct: ['我不是中国人'], perm: ['你叫什么名字'], badFit: null, altOnly: ['你叫什么名字', '你名字叫什么'], same: 0, oldKey: []});
+    if (r !== want) throw new Error(r);
+    /* 2) đúng thẻ ôn lỗi như trong dữ liệu thật (đáp án "2"), cùng 2 thẻ có đáp án đúng */
+    await ev(async () => {
+      for (const c of Store.live()) Store.patch(c.id, {due: addDays(today(), 9), rd: 0});
+      const mk = (id, it) => newCard({id, k: 'e', lv: 1, x: id, v: it.vi, it: JSON.stringify(it)});
+      Store.add([
+        mk('eBroken', {t: 'order', ans: ['2'], words: ['我', '是', '不', '人', '中国'], vi: 'Tôi không phải là người Trung Quốc.', exp: 'Phủ định đặt 不 ngay trước 是.', py: ''}),
+        mk('eAlt', {t: 'order', ans: ['你叫什么名字'], words: ['叫', '你', '名字', '什么'], vi: 'Bạn tên là gì?', exp: '', py: ''}),
+        mk('eWrong', {t: 'order', ans: ['我是学生'], words: ['学生', '我', '是'], vi: 'Tôi là học sinh.', exp: '', py: ''}),
+      ]);
+      for (const id of ['eBroken', 'eAlt', 'eWrong']) Store.patch(id, {due: today()});
+    });
+    await page.waitForTimeout(300);
+    const arrange = async target => {
+      const words = await ev(() => Q.cur(curQ()).words);
+      let rest = target; const used = new Set(), seq = [];
+      while (rest) { const k = words.findIndex((w, j) => !used.has(j) && rest.startsWith(w)); if (k < 0) throw new Error('cannot build ' + target + ' from ' + words); used.add(k); seq.push(k); rest = rest.slice(words[k].length); }
+      for (const k of seq) await click(`[data-act=qTile][data-k="${k}"]`);
+      await click('[data-act=qOrder]');
+      await waitFor(() => !!curQ()?.ans);
+      return ev(() => ({ok: curQ().ans.ok, fb: document.querySelector('.fb')?.innerText || ''}));
+    };
+    const want2 = {eBroken: ['我不是中国人', true, /Đáp án: 我不是中国人/], eAlt: ['你名字叫什么', true, /Cách xếp này cũng đúng/], eWrong: ['学生是我', false, /Đáp án: 我是学生/]};
+    await go('on-tap');
+    await click('[data-act=rvStart]');
+    const seen = [];
+    for (let g = 0; g < 10 && await ev(() => UI.state.rv?.phase === 'run'); g++) {
+      if (await ev(() => !!document.querySelector('[data-act=rvInfoOk]'))) { await click('[data-act=rvInfoOk]'); continue; }
+      const id = await ev(() => Review.card().id), w = want2[id]; if (!w) throw new Error('unexpected card ' + id);
+      const res = await arrange(w[0]);
+      if (res.ok !== w[1] || !w[2].test(res.fb) || /Đáp án: [0-9]/.test(res.fb)) throw new Error(id + ' ' + JSON.stringify(res));
+      if (id === 'eBroken') await shot('27-order-fixed');
+      if (id === 'eAlt') await shot('27b-order-alt');
+      seen.push(id); await click('#qNextBtn');
+      /* thẻ trả lời sai được hỏi lại đến khi đúng: lần sau xếp đúng */
+      if (id === 'eWrong') want2.eWrong = ['我是学生', true, /Đáp án: 我是学生/];
+    }
+    if ([...new Set(seen)].sort().join() !== 'eAlt,eBroken,eWrong' || seen.filter(x => x === 'eWrong').length !== 2) throw new Error('seen ' + seen.join());
+    /* 3) không có AI: đề lỗi đáp án → không tính sai; đề đúng → vẫn chấm chặt theo đáp án */
+    await go('so-tay');
+    const noai = await ev(async () => {
+      const old = AI.ok; AI.ok = () => false;
+      const q = Q.make([{t: 'order', ans: ['1'], words: ['叫', '你', '名字', '什么']}, {t: 'order', ans: ['我是学生'], words: ['学生', '我', '是']}], 'test');
+      UI.state.run = {k: 'drill', lv: 1, step: 'quiz', q};
+      const pickSeq = (it, target) => { let rest = target; const used = new Set(), seq = []; while (rest) { const k = it.words.findIndex((w, j) => !used.has(j) && rest.startsWith(w)); used.add(k); seq.push(k); rest = rest.slice(it.words[k].length); } return seq; };
+      const out = [];
+      q.pick = pickSeq(Q.cur(q), '你叫什么名字'); await ACT.qOrder(); out.push(q.ans.ok); Q.next(q);
+      q.pick = pickSeq(Q.cur(q), '学生是我'); await ACT.qOrder(); out.push(q.ans.ok);
+      AI.ok = old; UI.state.run = null;
+      return out.join();
+    });
+    if (noai !== 'true,false') throw new Error('no-AI grading ' + noai);
+    /* 4) đề AI mới: lời nhắc nói rõ "ans" là cả câu, không phải số */
+    const pr = await ev(() => Gen.skillSpec(1, 'W', 3)); if (!/TUYỆT ĐỐI không ghi số thứ tự/.test(pr)) throw new Error(pr);
+  });
+
   await step('settings save + backup', async () => {
     await go('cai-dat');
     await page.selectOption('#sNew', '10');
