@@ -11,4 +11,4 @@ chay_nv.log
 mat_gia.log
 mat_goc/ung_vien/
 mat_goc/ung_vien_cu/
-mat_goc/to/*/*_tho.png
+mat_goc/to/   # tờ mặt gốc đang làm; tờ đã duyệt thêm bằng git add -f
