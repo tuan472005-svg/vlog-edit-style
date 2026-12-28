@@ -55,7 +55,7 @@ def nen(ma):
         ai = f'{tuoi} year old {dt} ' + ('girl' if tuoi < 20 else 'woman')
         toc = 'grey-streaked hair in a simple low bun' if tuoi >= 45 else 'black hair in a simple low bun'
         trang = TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG).split(',')[0]  # một ý, khỏi lấn chữ cảm xúc
-        s = f'photo of a {ai}, {toc}, {trang}, {AO_NU.get(ma, "plain white silk")} Qing dynasty robe'
+        s = f'photo of a {ai}, {toc}, {trang}, {AO_NU.get(ma, "plain white silk")} Manchu Qing dynasty robe with a round collar and side fastening'
     else:
         ai = f'{tuoi} year old {dt} ' + ('palace eunuch' if ma in RAU_SACH else 'man')
         dep = ', '.join(x.strip() for x in khi.split(',') if re.search(r'handsome|skin', x))  # giữ "đẹp trai, da trắng mịn"
@@ -65,7 +65,7 @@ def nen(ma):
         if 'clean' in rau:
             rau = f'({rau}:1.4)'
         s = (f'photo of a {ai}, {dep + ", " if dep else ""}{rau}, (close-up of the face, top of the head cropped out of the frame:1.3), '
-             f'plain {AO.get(ma, "white silk")} Qing dynasty robe')
+             f'plain {AO.get(ma, "white silk")} Manchu Qing dynasty robe with a round collar and side fastening')
     if tuoi >= 45:
         s += ', wrinkles, aged skin'
     return s + ', Chinese historical costume drama still, cinematic light, plain grey background, photorealistic, real skin texture'
@@ -137,6 +137,9 @@ def lam(ma):
     _, _, tuoi, gioi, _, nets = next(x for x in DAN if x[0] == ma)
     if tuoi < 35 and ma != 'ma':  # tuổi trẻ: không để ô biểu cảm già đi, nổi nốt ruồi, tàn nhang
         neg += ', (old, wrinkles, aged skin, moles, freckles, blemishes:1.3)'
+    # tờ mặt chỉ duyệt khuôn mặt; chặn kiểu áo/tóc Hàn, Nhật (người dùng: "đang giống Hàn Quốc")
+    neg += (', (hanbok, korean dress, jeogori, korean hairstyle, kimono, japanese, cross collar, v-neck wrap collar:1.5), '
+            '(red ribbon, tassel, hair ornaments, hairpin, earrings:1.4)')
     if gioi == 'nam':
         neg += ', (white cap, skullcap, hat, hair bun, undercut, modern short hairstyle:1.4)'
         if 'clean' in nen(ma):
