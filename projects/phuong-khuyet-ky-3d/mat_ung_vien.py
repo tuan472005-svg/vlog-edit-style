@@ -205,6 +205,54 @@ CFG_RIENG = {'luudoc': 2.6}  # cfg cao hơn để lệnh chặn râu có tác d�
 SEED_RIENG = {('hh', 1): 7919}  # hạt giống cũ của hh_1 cứ ra mũ, đổi hạt
 DAN_TOC = {'tqp': 'Mongolian', 'dao': 'Mongolian', 'tieuminh': 'Mongolian', 'khahan': 'Mongolian', 'trieusu': 'Mongolian'}  # không ép "đẹp" (mặt bình thường / thái giám / vua già)
 
+def lenh(ma, j):
+    """Lệnh vẽ của mặt ứng viên <ma>_<j>: (prompt, negative, seed, cfg). Dùng chung cho tờ mặt gốc."""
+    si = [d[0] for d in DAN].index(ma)
+    _, ten, tuoi, gioi, khi, nets = DAN[si]
+    net = nets[j - 1]
+    neg = NEG
+    if tuoi >= 45 and ma in RAU_SACH:
+        tu = f'({tuoi} years old:1.2), middle-aged'
+    elif tuoi >= 45:
+        tu = f'({tuoi} year old elderly person:1.3)'
+        neg += ', (young, youthful, smooth young skin, jet black hair:1.3)'
+    elif tuoi >= 24 and PHIEN.get(ma, 1) >= 2:
+        tu = f'(mature {"woman" if gioi == "nu" else "man"}, {tuoi} years old:1.25)'
+        if tuoi >= 28:
+            tu += ', (subtle signs of maturity:1.2), faint nasolabial folds, fuller mature facial structure'
+        neg += ', (teenager, young girl, baby face, childlike:1.3)'
+    else:
+        tu = f'{tuoi} years old'
+    if ma in TRANG_RIENG:
+        neg = neg.replace('heavy makeup, ', '') if 'bold' in TRANG_RIENG[ma] else neg
+    if gioi == 'nu':
+        p = NU.format(tuoi=tu, net=f'{khi}, {net}',
+                      trang=TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG))
+        p = p.replace('plain white silk', AO_NU.get(ma, 'plain white silk'))
+        if ma in DAN_TOC:
+            p = p.replace('fictional Chinese woman', f'fictional {DAN_TOC[ma]} woman')
+        if ma in THUONG:
+            p = p.replace('beautiful close-up', 'close-up').replace('refined elegant features, ', '')
+            neg += ', (beautiful, glamorous, model, flawless skin:1.2)'
+        neg += ', hat'
+    else:
+        p = NAM.format(tuoi=tu, net=f'{khi}, {net}', toc=TOC.get(ma, TOC_MAN), ao=AO.get(ma, 'white silk'))
+        if ma in DAN_TOC:
+            p = p.replace('fictional Chinese man', f'fictional {DAN_TOC[ma]} man')
+        if ma in THUONG:
+            p = p.replace('handsome close-up', 'close-up')
+        neg += ', (modern hairstyle, slicked back hair, undercut:1.3)'
+        if ma not in TOC:
+            neg += ', (hat, cap, tassel, headband, hair bun:1.3)'
+        if 'clean shaven' in net or 'beardless' in khi:
+            neg += ', (moustache, beard, goatee, stubble:1.4)'
+        if ma in RAU_SACH:
+            p = p.replace('fictional Chinese man, ', 'fictional Chinese palace eunuch, (completely clean-shaven beardless face, smooth hairless chin and upper lip:1.6), ')
+            neg += ', (beard, goatee, moustache, chin beard, facial hair, stubble, five o clock shadow:1.8), (skullcap, kufi, prayer cap, bald head:1.4)'
+    seed = 3000 + si * 101 + j * 17 + (PHIEN.get(ma, 1) - 1) * 50000 + SEED_RIENG.get((ma, j), 0)
+    return p, neg, seed, CFG_RIENG.get(ma, 2.0)
+
+
 if __name__ == '__main__':
     chi = sys.argv[1].split(',') if len(sys.argv) > 1 else None
     os.makedirs('mat_goc/ung_vien', exist_ok=True)
@@ -215,48 +263,9 @@ if __name__ == '__main__':
             out = f'mat_goc/ung_vien/{ma}_{j}.png'
             if os.path.exists(out):
                 continue
-            neg = NEG
-            if tuoi >= 45 and ma in RAU_SACH:
-                tu = f'({tuoi} years old:1.2), middle-aged'
-            elif tuoi >= 45:
-                tu = f'({tuoi} year old elderly person:1.3)'
-                neg += ', (young, youthful, smooth young skin, jet black hair:1.3)'
-            elif tuoi >= 24 and PHIEN.get(ma, 1) >= 2:
-                tu = f'(mature {"woman" if gioi == "nu" else "man"}, {tuoi} years old:1.25)'
-                if tuoi >= 28:
-                    tu += ', (subtle signs of maturity:1.2), faint nasolabial folds, fuller mature facial structure'
-                neg += ', (teenager, young girl, baby face, childlike:1.3)'
-            else:
-                tu = f'{tuoi} years old'
-            if ma in TRANG_RIENG:
-                neg = neg.replace('heavy makeup, ', '') if 'bold' in TRANG_RIENG[ma] else neg
-            if gioi == 'nu':
-                p = NU.format(tuoi=tu, net=f'{khi}, {net}',
-                              trang=TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG))
-                p = p.replace('plain white silk', AO_NU.get(ma, 'plain white silk'))
-                if ma in DAN_TOC:
-                    p = p.replace('fictional Chinese woman', f'fictional {DAN_TOC[ma]} woman')
-                if ma in THUONG:
-                    p = p.replace('beautiful close-up', 'close-up').replace('refined elegant features, ', '')
-                    neg += ', (beautiful, glamorous, model, flawless skin:1.2)'
-                neg += ', hat'
-            else:
-                p = NAM.format(tuoi=tu, net=f'{khi}, {net}', toc=TOC.get(ma, TOC_MAN), ao=AO.get(ma, 'white silk'))
-                if ma in DAN_TOC:
-                    p = p.replace('fictional Chinese man', f'fictional {DAN_TOC[ma]} man')
-                if ma in THUONG:
-                    p = p.replace('handsome close-up', 'close-up')
-                neg += ', (modern hairstyle, slicked back hair, undercut:1.3)'
-                if ma not in TOC:
-                    neg += ', (hat, cap, tassel, headband, hair bun:1.3)'
-                if 'clean shaven' in net or 'beardless' in khi:
-                    neg += ', (moustache, beard, goatee, stubble:1.4)'
-                if ma in RAU_SACH:
-                    p = p.replace('fictional Chinese man, ', 'fictional Chinese palace eunuch, (completely clean-shaven beardless face, smooth hairless chin and upper lip:1.6), ')
-                    neg += ', (beard, goatee, moustache, chin beard, facial hair, stubble, five o clock shadow:1.8), (skullcap, kufi, prayer cap, bald head:1.4)'
+            p, neg, seed, cfg = lenh(ma, j)
             t = time.time()
-            gen(p, neg, 576, 720, 3000 + si * 101 + j * 17 + (PHIEN.get(ma, 1) - 1) * 50000 + SEED_RIENG.get((ma, j), 0), out, steps=6,
-                cfg=CFG_RIENG.get(ma, 2.0))
+            gen(p, neg, 576, 720, seed, out, steps=6, cfg=cfg)
             print('uv', ma, j, round(time.time() - t), flush=True)
         print('XONG_UV', ma, flush=True)
     print('HET_UV', flush=True)
