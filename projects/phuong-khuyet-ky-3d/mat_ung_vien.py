@@ -14,7 +14,7 @@ from gen import gen
 
 NEG = ('cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, doll, airbrushed, blurry, lowres, text, '
        'watermark, western, caucasian, celebrity, famous person, heavy makeup, (pale white powdered skin:1.2), '
-       'jewelry, earrings, (hair ornaments, hairpin, flowers in hair:1.3), (headscarf, turban, head covering, hood, veil:1.4), headdress, crown, deformed, asymmetrical eyes, '
+       'jewelry, earrings, (hair ornaments, hairpin, flowers in hair:1.3), (headscarf, turban, head covering, hood, veil:1.4), (japanese, geisha, kimono, obi belt, kanzashi:1.4), (earrings, hair ornaments, hair flowers, headband, tiara:1.3), headdress, crown, deformed, asymmetrical eyes, '
        'cross-eyed, bad teeth, double chin, standing collar, qipao, (blue eyes, grey eyes, light eyes, colored contacts:1.4), '
        '(messy hair, flyaway hair, loose strands, wet hair, slicked back gel hair:1.3), tank top, t-shirt, modern clothes, bare shoulders')
 NU = ('beautiful close-up portrait photo of a fictional Chinese woman, {tuoi}, {net}, refined elegant features, '
@@ -48,7 +48,7 @@ DAN = [
         'chiseled angular face, sharp upturned eyes, thick straight eyebrows, firm lips, clean shaven, aloof cold gaze',
         'oval face, deep calm eyes with double eyelids, high nose bridge, gentle full lips, clean shaven, warm but guarded gaze',
         'broad forehead, intense hooded eyes, prominent cheekbones, square chin, thin neat moustache, stern unreadable gaze']),
-    ('hh', 'Hoàng hậu Qua Nhĩ Giai Nghi', 32, 'nu', 'mature dignified noblewoman, outwardly gentle and patient, secretly ruthless, bare head with neatly combed black hair', [
+    ('hh', 'Hoàng hậu Qua Nhĩ Giai Nghi', 34, 'nu', 'mature dignified noblewoman, outwardly gentle and patient, secretly ruthless, bare head with neatly combed black hair', [
         'long oval face, calm slightly hooded eyes, thin straight eyebrows, thin pale lips, a small mole under the left eye, gentle smile that does not reach the eyes',
         'refined long face, high forehead, narrow serene eyes, flat high cheekbones, small closed mouth, soft polite expression with cold eyes',
         'slightly square face with a firm jaw, deep-set patient eyes, straight brows, straight nose, composed motherly smile, faint laugh lines',
@@ -181,7 +181,7 @@ AO = {'trieusu': 'dark felt', 'khahan': 'dark felt', 'tieuminh': 'deep blue felt
 
 # Đợt 2 (28/12): người dùng chê các mặt "quá giống nhau". Trừ 5 tú nữ mới nhập cung, ai cũng phải
 # già dặn hơn và hợp tính cách -> mỗi người có trang điểm + màu áo riêng, tuổi rõ hơn, seed mới.
-PHIEN = {'sat': 2, 'hh': 2, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 2, 'dao': 2}
+PHIEN = {'sat': 2, 'hh': 3, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 2, 'dao': 2}
 TRANG_RIENG = {
     'hh': 'minimal makeup, pale muted lips, faint tired lines under the eyes',
     'vqp': 'bold crimson red lips, sharp winged dark eyebrows, defined eyeliner, rouge on the cheeks',
@@ -218,6 +218,8 @@ if __name__ == '__main__':
                 neg += ', (young, youthful, smooth young skin, jet black hair:1.3)'
             elif tuoi >= 24 and PHIEN.get(ma, 1) >= 2:
                 tu = f'(mature {"woman" if gioi == "nu" else "man"}, {tuoi} years old:1.25)'
+                if tuoi >= 28:
+                    tu += ', (subtle signs of maturity:1.2), faint nasolabial folds, fuller mature facial structure'
                 neg += ', (teenager, young girl, baby face, childlike:1.3)'
             else:
                 tu = f'{tuoi} years old'
