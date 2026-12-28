@@ -48,7 +48,7 @@ DAN = [
         'chiseled angular face, sharp upturned eyes, thick straight eyebrows, firm lips, clean shaven, aloof cold gaze',
         'oval face, deep calm eyes with double eyelids, high nose bridge, gentle full lips, clean shaven, warm but guarded gaze',
         'broad forehead, intense hooded eyes, prominent cheekbones, square chin, thin neat moustache, stern unreadable gaze']),
-    ('hh', 'Lục Nghi Hoàng hậu', 32, 'nu', 'mature dignified matron, outwardly gentle and patient, secretly ruthless', [
+    ('hh', 'Hoàng hậu Qua Nhĩ Giai Nghi', 32, 'nu', 'mature dignified noblewoman, outwardly gentle and patient, secretly ruthless, bare head with neatly combed black hair', [
         'long oval face, calm slightly hooded eyes, thin straight eyebrows, thin pale lips, a small mole under the left eye, gentle smile that does not reach the eyes',
         'refined long face, high forehead, narrow serene eyes, flat high cheekbones, small closed mouth, soft polite expression with cold eyes',
         'slightly square face with a firm jaw, deep-set patient eyes, straight brows, straight nose, composed motherly smile, faint laugh lines',
@@ -63,7 +63,7 @@ DAN = [
         'broad face, strong jaw, bold hooded eyes, strong straight nose, full lips, contemptuous stare',
         'angular face, golden tan skin, sharp narrow eyes, high cheekbones, wild thick brows, scornful smirk',
         'oval face with strong cheekbones, light tan skin, large dark eyes under heavy brows, rosy wind-burnt cheeks, chin lifted in pride']),
-    ('lan', 'Lan phi (Lan Ý)', 29, 'nu', 'fragile graceful noblewoman, wronged and grieving, hiding deep resentment', [
+    ('lan', 'Lan phi (Qua Nhĩ Giai Lan Ý)', 29, 'nu', 'fragile graceful noblewoman, wronged and grieving, hiding deep resentment', [
         'delicate slim face, sorrowful downturned eyes, thin willow eyebrows, small pale lips, slightly gaunt cheeks, melancholy look',
         'soft oval face, misty sad eyes, gently furrowed brows, faint bitter smile, weary graceful look',
         'long narrow face, large dark mournful eyes, straight thin nose, thin lips, quiet resentful gaze',
