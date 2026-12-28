@@ -14,7 +14,8 @@ import insightface
 from insightface.app import FaceAnalysis
 
 M = os.environ.get('MODELS', '/tmp/claude-0/s/510861199362/scratchpad/models')
-_app = _swap = _gfp = None
+_app = _swap = _gfp = _cx = None
+NHAN_CX = ['Anger', 'Disgust', 'Fear', 'Happiness', 'Neutral', 'Sadness', 'Surprise']
 MAU = np.array([[192.98138, 239.94708], [318.90277, 240.1936], [256.63416, 314.01935],
                 [201.26117, 371.41043], [313.08905, 371.15118]], np.float32)
 
@@ -33,6 +34,28 @@ def nap():
 def mat_lon(img):
     fs = _app.get(img)
     return max(fs, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1])) if fs else None
+
+
+def cam_xuc(img):
+    """Xác suất 7 cảm xúc của mặt lớn nhất (ViT nhận diện cảm xúc, bản ONNX của onnx-community trên Hugging Face)."""
+    global _cx
+    if _cx is None:
+        _cx = ort.InferenceSession(f'{M}/vit_emo_int8.onnx', providers=['CPUExecutionProvider'])
+    f = mat_lon(img)
+    if f is None:
+        v = img.shape[0] // 2
+        img = cv2.copyMakeBorder(img, v, v, v, v, cv2.BORDER_REPLICATE)
+        f = mat_lon(img)
+    if f is None:
+        return None
+    x1, y1, x2, y2 = [int(t) for t in f.bbox]
+    w, h = x2 - x1, y2 - y1
+    x1, y1, x2, y2 = max(0, x1 - w // 8), max(0, y1 - h // 8), x2 + w // 8, y2 + h // 8
+    mt = cv2.cvtColor(cv2.resize(img[y1:y2, x1:x2], (224, 224), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2RGB)
+    x = ((mt / 255.0 - 0.5) / 0.5).transpose(2, 0, 1)[None].astype(np.float32)
+    lg = _cx.run(None, {_cx.get_inputs()[0].name: x})[0][0]
+    p = np.exp(lg - lg.max())
+    return dict(zip(NHAN_CX, (p / p.sum()).tolist()))
 
 
 def lam_net(img, kps, tron=0.85):

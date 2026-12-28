@@ -16,6 +16,7 @@ Ra: mat_goc/to/<ma>/<ô>.png, do_giong.json, to.jpg (lưới 3×3)
 import json
 import os
 import re
+import shutil
 import sys
 import time
 
@@ -44,6 +45,22 @@ NEG_GOC = ', (front view, looking at viewer, facing viewer:1.5)'
 NEG_BIEU = ', (neutral expression, calm, expressionless:1.5)'
 RAU = re.compile(r'beard|moustache|mustache|goatee|stubble|clean shaven')
 NGUONG = 0.62
+# Ô biểu cảm: vẽ tối đa SO_BAN ảnh thô, chấm bằng máy nhận diện cảm xúc, lấy bản rõ nhất (đạt DU thì dừng sớm).
+# Lý do: cùng một lệnh, có hạt giống ra mặt vô cảm (Vương phi "khóc" ra mặt khinh, Hoàng thượng "sợ" ra mặt bình thản).
+DICH = {'vui': ('Happiness',), 'buon': ('Sadness',), 'khoc': ('Sadness',), 'gian': ('Anger',), 'so': ('Fear', 'Surprise'),
+        'miamai': None}
+SO_BAN = int(os.environ.get('SO_BAN', 4))
+K0 = int(os.environ.get('K0', 0))  # vẽ lại ô đã hỏng: K0=2 để không lặp hạt giống cũ
+DU = 0.5
+
+
+def diem_cx(im, o):
+    p = mat.cam_xuc(im)
+    if p is None:
+        return 0.0
+    if DICH[o] is None:  # mỉa mai: máy không có lớp "khinh", lấy "có biểu cảm, không buồn, không sợ"
+        return round(1 - p['Neutral'] - p['Sadness'] - p['Fear'], 2)
+    return round(sum(p[k] for k in DICH[o]), 2)
 
 
 def nen(ma):
@@ -151,7 +168,7 @@ def lam(ma):
     src = dem(cv2.imread(goc))[1]
     e0 = src.normed_embedding
     s0 = nen(ma)
-    kq = {}
+    kq, cx = {}, {}
     for i, o in enumerate(O9):
         ra, tho = f'{d}/{o}.png', f'{d}/{o}_tho.png'
         tron = None
@@ -161,22 +178,38 @@ def lam(ma):
         elif not os.path.exists(ra):
             t = time.time()
             dau, n2 = (GOC[o], NEG_GOC) if o in GOC else (BIEU[o], NEG_BIEU + ('' if o in ('vui', 'miamai') else ', smile'))
-            lan = 0
-            while not os.path.exists(tho) and lan < 3:  # biểu cảm mà mặt quá nhỏ trong khung thì vẽ lại hạt khác
-                gen(dau + s0, neg + n2, 576, 720, seed + 700 + i * 31 + lan * 977, tho, steps=8, cfg=2.5)
-                f = dem(cv2.imread(tho))[1]
-                if o not in GOC and lan < 2 and (f is None or f.bbox[2] - f.bbox[0] < 0.3 * 576):
-                    os.replace(tho, tho.replace('_tho', f'_xa{lan}'))
-                    print('ve lai', ma, o, 'mat nho', flush=True)
-                lan += 1
+            if o in GOC:
+                if not os.path.exists(tho):
+                    gen(dau + s0, neg + n2, 576, 720, seed + 700 + i * 31, tho, steps=8, cfg=2.5)
+            else:
+                tot = (-1.0, None)
+                for k in range(K0, K0 + SO_BAN):
+                    if os.path.exists(tho):
+                        break
+                    ub = f'{d}/{o}_ub{k}.png'
+                    if not os.path.exists(ub):
+                        gen(dau + s0, neg + n2, 576, 720, seed + 700 + i * 31 + k * 977, ub, steps=8, cfg=2.5)
+                    im = cv2.imread(ub)
+                    f = dem(im)[1]
+                    dd = -1.0 if f is None or f.bbox[2] - f.bbox[0] < 0.3 * 576 else diem_cx(im, o)  # mặt quá nhỏ: loại
+                    print('ung', ma, o, k, dd, flush=True)
+                    if dd > tot[0]:
+                        tot = (dd, ub)
+                    if dd >= DU:
+                        break
+                if not os.path.exists(tho):
+                    shutil.copy(tot[1], tho)
             if o in GOC:
                 ghep_goc(src, tho, ra)
             else:
                 _, tron = ghep_bieu(src, e0, tho, ra)
             print('to', ma, o, round(time.time() - t), 'tron_tho', tron, flush=True)
         kq[o] = giong(cv2.imread(ra), e0)
-        print('giong', ma, o, kq[o], flush=True)
+        if o in DICH:
+            cx[o] = diem_cx(cv2.imread(ra), o)
+        print('giong', ma, o, kq[o], 'cam_xuc', cx.get(o), flush=True)
     json.dump(kq, open(f'{d}/do_giong.json', 'w'), indent=1)
+    json.dump(cx, open(f'{d}/cam_xuc.json', 'w'), indent=1)
     hang = [np.hstack([cv2.resize(cv2.imread(f'{d}/{o}.png'), (384, 480)) for o in O9[i:i + 3]]) for i in (0, 3, 6)]
     cv2.imwrite(f'{d}/to.jpg', np.vstack(hang), [cv2.IMWRITE_JPEG_QUALITY, 90])
 
