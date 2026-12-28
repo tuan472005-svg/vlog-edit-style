@@ -22,6 +22,20 @@ VN = {  # vai theo tuyến truyện 28/12 (bằng tiếng Việt cho trang chọ
     'aini': 'Cung nữ hầu Tô thị, về sau phản chủ, lên Tần', 'tiende': 'Vua đời trước, đa nghi',
 }
 
+CU = 'đề xuất từ đợt trước'
+DE_XUAT = {  # mặt Claude đề xuất: cả bộ đã so, cặp giống nhau nhất 0,41 (dưới ngưỡng ~0,5 dễ nhầm người)
+    'van': (4, 'trong trẻo, mặt mộc, ánh mắt thẳng'), 'thaihau': (3, 'uy nghiêm, khắc khổ, mắt sâu'), 'ht': (1, CU), 'ham': (3, CU), 'nguyet': (1, CU), 'vuongphunhan': (2, CU),
+    'quocsu': (1, CU), 'vuongtuong': (2, CU), 'dongngac': (1, CU), 'luulangtrung': (1, CU), 'thive': (3, CU),
+    'trieusu': (4, CU), 'khahan': (1, CU),
+    'hh': (2, 'lạnh, cười mà mắt không cười'), 'vqp': (4, 'kiêu, khác mọi người nhất'),
+    'tqp': (1, 'ánh mắt dữ, chất thảo nguyên'), 'lan': (4, 'nghiêm, oán hận ngầm'),
+    'dao': (3, 'mắt sắc, quyến rũ, có toan tính'), 'luu': (1, 'cứng rắn, môi mím'), 'sat': (3, 'ranh mãnh'),
+    'ma': (3, 'mặt mộc, hiền, cam chịu'), 'thuy': (1, 'mắt liếc, môi trề, kênh kiệu'),
+    'thanhieutrang': (1, 'đoan trang, lạnh'), 'luudoc': (1, 'già, ranh, mặt nhẵn (mũ sẽ thay ở bước trang phục)'),
+    'thanvuong': (3, 'kiêu, ít giống Hoàng thượng nhất'), 'tieuminh': (3, 'ấm áp, tự tin'),
+    'aini': (4, 'ngoan bên ngoài, có toan tính'), 'tiende': (1, 'già yếu, cuối đời'),
+}
+
 os.makedirs('chon_mat/a', exist_ok=True)
 khoi = []
 xong = 0
@@ -32,12 +46,14 @@ for ma, ten, tuoi, gioi, khi, nets in DAN:
         if os.path.exists(png) and ma not in os.environ.get('BO_QUA', '').split(','):
             if not os.path.exists(jpg) or os.path.getmtime(jpg) < os.path.getmtime(png):
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', png, '-q:v', '3', jpg], check=True)
-            o.append(f'<figure><a href="a/{ma}_{j}.jpg" target="_blank"><img src="a/{ma}_{j}.jpg" alt="{html.escape(ten)} mặt {j}" loading="lazy"></a>'
-                     f'<figcaption>{j}</figcaption></figure>')
+            dx = DE_XUAT.get(ma, (0, ''))[0] == j
+            o.append(f'<figure{" class=dx" if dx else ""}><a href="a/{ma}_{j}.jpg" target="_blank"><img src="a/{ma}_{j}.jpg" alt="{html.escape(ten)} mặt {j}" loading="lazy"></a>'
+                     f'<figcaption>{j}</figcaption>{"<mark>⭐ Đề xuất</mark>" if dx else ""}</figure>')
             xong += 1
         else:
             o.append(f'<figure class="cho"><div>đang vẽ…</div><figcaption>{j}</figcaption></figure>')
-    khoi.append(f'<section><h2>{html.escape(ten)} <span>{tuoi} tuổi · {html.escape(VN.get(ma, ""))}</span></h2>'
+    khoi.append(f'<section><h2>{html.escape(ten)} <span>{tuoi} tuổi · {html.escape(VN.get(ma, ""))}</span>'
+                f'{"<em>⭐ " + str(DE_XUAT[ma][0]) + ": " + html.escape(DE_XUAT[ma][1]) + "</em>" if ma in DE_XUAT else ""}</h2>'
                 f'<div class="luoi">{"".join(o)}</div></section>')
 
 tong = len(DAN) * 4
@@ -62,6 +78,9 @@ figure {{ margin:0; position:relative; background:var(--the); border-radius:10px
 figure img {{ width:100%; height:100%; object-fit:cover; display:block; }}
 figcaption {{ position:absolute; top:8px; left:8px; width:34px; height:34px; border-radius:50%; background:var(--vang); color:#1a1410;
   font-weight:800; font-size:18px; display:grid; place-items:center; box-shadow:0 2px 6px rgba(0,0,0,.5); }}
+figure.dx {{ outline:3px solid var(--vang); outline-offset:-3px; }}
+mark {{ position:absolute; bottom:8px; left:8px; background:var(--vang); color:#1a1410; font-weight:800; font-size:13px; padding:3px 8px; border-radius:6px; }}
+h2 em {{ display:block; font-size:14px; font-style:normal; font-weight:600; color:var(--vang); margin-top:2px; }}
 .cho div {{ height:100%; display:grid; place-items:center; color:var(--mo); }}
 </style></head><body>
 <header>
@@ -69,6 +88,8 @@ figcaption {{ position:absolute; top:8px; left:8px; width:34px; height:34px; bor
 <p>Mỗi nhân vật có 4 khuôn mặt (đều là mặt hư cấu). <b>Hãy chọn 1 mặt cho mỗi người</b> và trả lời trong chat, ví dụ: <b>Vân 2, Hoàng thượng 3</b>.
 Có thể chọn "không mặt nào", mình sẽ vẽ thêm.</p>
 <p>Mặt đã chọn sẽ được làm thành tờ mặt gốc: 3 góc (chính diện, nghiêng 3/4, nghiêng hẳn) và 6 biểu cảm, sau đó mới tới tuổi, trang điểm theo hoàn cảnh và trang phục.</p>
+<p>Ô viền vàng <b>⭐ Đề xuất</b> là mặt Claude gợi ý. Cả bộ đề xuất đã được máy so từng cặp: cặp giống nhau nhất chỉ 0,41 (từ khoảng 0,5 trở lên mới dễ nhầm là một người).
+Chỉ cần nói "đồng ý bộ đề xuất" hoặc nêu những người muốn đổi.</p>
 <p>Đã xong <b>{xong}/{tong}</b> mặt. Bấm vào ảnh để xem to.</p>
 </header>
 <main>{''.join(khoi)}</main>
