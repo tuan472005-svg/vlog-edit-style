@@ -30,14 +30,14 @@ CHON = json.load(open('mat_goc/chon/da_chon.json'))
 O9 = ['chinh', '34', 'nghieng', 'vui', 'buon', 'khoc', 'gian', 'so', 'miamai']
 GOC = {
     '34': '(three-quarter view:1.5), head turned 45 degrees, looking to the side, head and shoulders, ',
-    'nghieng': '(side view:1.5), (profile:1.6), facing left, looking to the left, head and shoulders, ',
+    'nghieng': '(side view:1.6), (profile:1.8), facing left, looking to the left, head and shoulders, ',
 }
 BIEU = {
     'vui': '(smiling happily:1.5), laughing, joyful, bright eyes, close-up of the face, ',
-    'buon': '(sad:1.7), (teary eyes:1.2), sorrowful, frowning, downturned mouth, close-up of the face, ',
-    'khoc': '(crying:1.6), (tears:1.5), sobbing, wet cheeks, red puffy eyes, open mouth, close-up of the face, ',
+    'buon': '(sad:1.8), (teary eyes:1.3), (downturned mouth:1.3), sorrowful, frowning, close-up of the face, ',
+    'khoc': '(crying:1.8), (tears streaming down the cheeks:1.6), sobbing, wet cheeks, red puffy eyes, open mouth, close-up of the face, ',
     'gian': '(angry:1.6), shouting, furious, frowning, furrowed brow, open mouth, close-up of the face, ',
-    'so': '(scared:1.6), terrified, wide eyes, gasping, open mouth, close-up of the face, ',
+    'so': '(terrified:1.7), (scared:1.6), wide eyes, gasping, open mouth, close-up of the face, ',
     'miamai': '(smirk:1.6), sarcastic mocking half smile, one eyebrow raised, contemptuous look, close-up of the face, ',
 }
 NEG_GOC = ', (front view, looking at viewer, facing viewer:1.5)'
@@ -54,7 +54,7 @@ def nen(ma):
     if gioi == 'nu':
         ai = f'{tuoi} year old {dt} ' + ('girl' if tuoi < 20 else 'woman')
         toc = 'grey-streaked hair in a simple low bun' if tuoi >= 45 else 'black hair in a simple low bun'
-        trang = TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG)
+        trang = TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG).split(',')[0]  # một ý, khỏi lấn chữ cảm xúc
         s = f'photo of a {ai}, {toc}, {trang}, {AO_NU.get(ma, "plain white silk")} Qing dynasty robe'
     else:
         ai = f'{tuoi} year old {dt} ' + ('palace eunuch' if ma in RAU_SACH else 'man')
