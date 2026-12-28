@@ -23,6 +23,7 @@ khoi = []
 for ma in dsach:
     d = f'mat_goc/to/{ma}'
     gi = json.load(open(f'{d}/do_giong.json')) if os.path.exists(f'{d}/do_giong.json') else {}
+    cx = json.load(open(f'{d}/cam_xuc.json')) if os.path.exists(f'{d}/cam_xuc.json') else {}
     o = []
     for k, nhan in O9:
         png, jpg = f'{d}/{k}.png', f'to_mat_trang/a/{ma}_{k}.jpg'
@@ -32,6 +33,8 @@ for ma in dsach:
             g = gi.get(k)
             so = '' if k == 'chinh' else (f'<b class="{"tot" if (g or 0) >= 0.6 else "vua" if (g or 0) >= 0.5 else "xau"}">'
                                           f'{str(g).replace(".", ",") if g is not None else "?"}</b>')
+            if cx.get(k) is not None:
+                so += f'<i title="độ rõ cảm xúc do máy chấm">cảm xúc {round(cx[k] * 100)}%</i>'
             o.append(f'<figure><a href="a/{ma}_{k}.jpg" target="_blank"><img src="a/{ma}_{k}.jpg" alt="{html.escape(TEN[ma])}, {nhan}" '
                      f'loading="lazy"></a><figcaption>{nhan}{so}</figcaption></figure>')
         else:
@@ -57,6 +60,7 @@ h2 {{ font-size:22px; margin:0 0 6px; border-bottom:1px solid #3a302a; padding-b
 .luoi {{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }}
 figure {{ margin:0; position:relative; background:var(--the); border-radius:10px; overflow:hidden; aspect-ratio:4/5; }}
 figure img {{ width:100%; height:100%; object-fit:cover; display:block; }}
+figcaption i {{ font-style:normal; font-weight:500; color:var(--mo); margin-left:8px; font-size:13px; }}
 figcaption {{ position:absolute; left:8px; bottom:8px; background:rgba(20,16,14,.82); padding:4px 10px; border-radius:8px; font-weight:700;
   display:flex; gap:8px; align-items:center; }}
 figcaption b {{ font-size:13px; padding:1px 7px; border-radius:6px; color:#1a1410; }}
