@@ -181,7 +181,7 @@ AO = {'trieusu': 'dark felt', 'khahan': 'dark felt', 'tieuminh': 'deep blue felt
 
 # Đợt 2 (28/12): người dùng chê các mặt "quá giống nhau". Trừ 5 tú nữ mới nhập cung, ai cũng phải
 # già dặn hơn và hợp tính cách -> mỗi người có trang điểm + màu áo riêng, tuổi rõ hơn, seed mới.
-PHIEN = {'sat': 2, 'hh': 3, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 3, 'dao': 2}
+PHIEN = {'luudoc': 2, 'sat': 2, 'hh': 3, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 3, 'dao': 2}
 TRANG_RIENG = {
     'hh': 'minimal makeup, pale muted lips, faint tired lines under the eyes',
     'vqp': 'bold crimson red lips, sharp winged dark eyebrows, defined eyeliner, rouge on the cheeks',
@@ -200,6 +200,7 @@ AO_NU = {
     'aini': 'plain light blue cotton maid', 'sat': 'deep green silk', 'tqp': 'royal purple silk', 'dao': 'peach pink silk',
 }
 THUONG = {'ma', 'luudoc', 'tiende'}
+RAU_SACH = {'luudoc'}  # thái giám: không râu
 DAN_TOC = {'tqp': 'Mongolian', 'dao': 'Mongolian', 'tieuminh': 'Mongolian', 'khahan': 'Mongolian', 'trieusu': 'Mongolian'}  # không ép "đẹp" (mặt bình thường / thái giám / vua già)
 
 if __name__ == '__main__':
@@ -246,6 +247,9 @@ if __name__ == '__main__':
                     neg += ', (hat, cap, tassel, headband, hair bun:1.3)'
                 if 'clean shaven' in net or 'beardless' in khi:
                     neg += ', (moustache, beard, goatee, stubble:1.4)'
+                if ma in RAU_SACH:
+                    p = p.replace('fictional Chinese man, ', 'fictional Chinese man, (clean-shaven beardless face, smooth hairless chin and upper lip:1.5), ')
+                    neg += ', (beard, goatee, moustache, chin beard, facial hair, stubble:1.7), (skullcap, kufi, prayer cap:1.4)'
             t = time.time()
             gen(p, neg, 576, 720, 3000 + si * 101 + j * 17 + (PHIEN.get(ma, 1) - 1) * 50000, out, steps=6)
             print('uv', ma, j, round(time.time() - t), flush=True)
