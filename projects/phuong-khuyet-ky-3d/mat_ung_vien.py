@@ -14,7 +14,7 @@ from gen import gen
 
 NEG = ('cartoon, anime, illustration, painting, 3d render, cgi, plastic skin, doll, airbrushed, blurry, lowres, text, '
        'watermark, western, caucasian, celebrity, famous person, heavy makeup, (pale white powdered skin:1.2), '
-       'jewelry, earrings, (hair ornaments, hairpin, flowers in hair:1.3), headdress, crown, deformed, asymmetrical eyes, '
+       'jewelry, earrings, (hair ornaments, hairpin, flowers in hair:1.3), (headscarf, turban, head covering, hood, veil:1.4), headdress, crown, deformed, asymmetrical eyes, '
        'cross-eyed, bad teeth, double chin, standing collar, qipao, (blue eyes, grey eyes, light eyes, colored contacts:1.4), '
        '(messy hair, flyaway hair, loose strands, wet hair, slicked back gel hair:1.3), tank top, t-shirt, modern clothes, bare shoulders')
 NU = ('beautiful close-up portrait photo of a fictional Chinese woman, {tuoi}, {net}, refined elegant features, '
@@ -48,46 +48,46 @@ DAN = [
         'chiseled angular face, sharp upturned eyes, thick straight eyebrows, firm lips, clean shaven, aloof cold gaze',
         'oval face, deep calm eyes with double eyelids, high nose bridge, gentle full lips, clean shaven, warm but guarded gaze',
         'broad forehead, intense hooded eyes, prominent cheekbones, square chin, thin neat moustache, stern unreadable gaze']),
-    ('hh', 'Hoàng hậu', 28, 'nu', 'elegant composed and cold', [
-        'long oval face, narrow phoenix eyes, thin straight eyebrows, thin lips, a small mole under the left eye, cold reserved look',
-        'refined long face, calm almond eyes, high flat cheekbones, perfectly straight posture, gentle polite smile that hides coldness',
-        'oval face, elegant upturned eyes, delicate arched brows, small firm mouth, dignified distant look',
-        'slender face, serene heavy-lidded eyes, straight nose, pale pink lips, quiet controlled look']),
-    ('vqp', 'Vương Quý phi', 24, 'nu', 'strikingly beautiful proud and commanding', [
-        'heart-shaped face with a pointed chin, large bright double-lidded almond eyes, sharply arched dark eyebrows, full red lips, proud half smile',
-        'striking oval face, long upswept fox eyes, high cheekbones, bold brows, full lips, confident piercing gaze',
-        'glamorous face, wide bright eyes with long lashes, straight high nose, defined lips, radiant self-assured look',
-        'sharp V-shaped face, intense dark eyes, elegant brows, a beauty mark above the lip, regal challenging look']),
-    ('tqp', 'Triệu Quý phi', 27, 'nu', 'exotic northern steppe beauty, fierce', [
-        'wide face, very high prominent cheekbones, slightly tanned skin, strong jaw, fierce upturned monolid eyes, thick straight eyebrows',
-        'broad face, sun-kissed skin, bold hooded eyes, strong straight nose, full lips, defiant gaze',
-        'angular face, golden tan skin, sharp narrow eyes, high cheekbones, wild thick brows, proud smirk',
-        'oval face with strong cheekbones, light tan skin, large dark eyes, rosy wind-touched cheeks, bold open look']),
-    ('lan', 'Lan phi', 30, 'nu', 'gentle serene and graceful', [
-        'soft long face, gentle downturned eyes, soft rounded eyebrows, small calm smile, slightly plump cheeks',
-        'oval face, kind almond eyes, gentle arched brows, soft lips, serene motherly look',
-        'graceful slender face, calm hooded eyes, straight nose, soft faint smile, peaceful look',
-        'soft heart-shaped face, warm smiling eyes, light dimples, gentle tender look']),
-    ('dao', 'Dao tần', 26, 'nu', 'lively charming, of southwestern tribal origin', [
-        'small diamond-shaped face, sun-kissed skin, big lively round eyes, light freckles on the nose, playful grin',
-        'round face, warm golden skin, bright sparkling eyes, wide joyful smile, cheeky look',
-        'small oval face, tan skin, upturned mischievous eyes, button nose, teasing smile',
-        'heart-shaped face, honey skin, big expressive eyes, full lips, flirtatious lively look']),
-    ('luu', 'Lưu tần', 25, 'nu', 'soft gentle and modest', [
-        'round soft face, small nose, small gentle eyes, faint eyebrows, shy closed-mouth smile',
-        'oval face, gentle drooping eyes, soft straight brows, small mouth, modest downcast look',
-        'soft face, calm quiet eyes, rounded chin, faint smile, humble look',
-        'small face, tender almond eyes, delicate nose, pale lips, timid polite look']),
-    ('sat', 'Hách Quý nhân', 18, 'nu', 'pretty proud and haughty Manchu noble girl', [
-        'angular face, thin high-bridged nose, sharp upturned cat eyes, thick dark sharp eyebrows, haughty pout',
-        'oval face, sharp almond eyes, high arched brows, small proud mouth, disdainful look',
-        'heart-shaped face, bold bright eyes, arched brows, upturned nose, spoiled arrogant look',
-        'slender face, narrow cold eyes, straight sharp brows, thin lips, superior look']),
-    ('ma', 'Mã Quý nhân', 22, 'nu', 'plain kind young mother', [
-        'plain round face, chubby cheeks, wide nose, kind small eyes, warm motherly smile',
-        'soft round face, gentle eyes, small mouth, rosy cheeks, homely sweet look',
-        'full face, kind crescent eyes, soft brows, simple warm smile',
-        'round face, calm tired eyes, soft features, gentle patient look']),
+    ('hh', 'Lục Nghi Hoàng hậu', 32, 'nu', 'mature dignified matron, outwardly gentle and patient, secretly ruthless', [
+        'long oval face, calm slightly hooded eyes, thin straight eyebrows, thin pale lips, a small mole under the left eye, gentle smile that does not reach the eyes',
+        'refined long face, high forehead, narrow serene eyes, flat high cheekbones, small closed mouth, soft polite expression with cold eyes',
+        'slightly square face with a firm jaw, deep-set patient eyes, straight brows, straight nose, composed motherly smile, faint laugh lines',
+        'slender face with hollow cheeks, heavy-lidded watchful eyes, thin arched brows, thin lips pressed together, quiet controlled look']),
+    ('vqp', 'Vương phi', 27, 'nu', 'arrogant glamorous noblewoman of the most powerful family, domineering', [
+        'sharp V-shaped face, long upswept phoenix eyes, high cheekbones, pointed chin, chin lifted, disdainful half smile',
+        'striking heart-shaped face, large bright double-lidded eyes, straight high nose, full lips, proud piercing gaze',
+        'oval face with strong cheekbones, narrow fox eyes, thin high-arched brows, a beauty mark above the lip, mocking smirk',
+        'angular glamorous face, intense dark eyes under heavy brows, wide full mouth, cold imperious stare']),
+    ('tqp', 'Triệu phi', 26, 'nu', 'arrogant hot-tempered steppe noblewoman, spoiled daughter of a powerful father', [
+        'wide face, very high prominent cheekbones, wind-touched tanned skin, fierce upturned monolid eyes, thick straight eyebrows, haughty pout',
+        'broad face, strong jaw, bold hooded eyes, strong straight nose, full lips, contemptuous stare',
+        'angular face, golden tan skin, sharp narrow eyes, high cheekbones, wild thick brows, scornful smirk',
+        'oval face with strong cheekbones, light tan skin, large dark eyes under heavy brows, rosy wind-burnt cheeks, chin lifted in pride']),
+    ('lan', 'Lan phi (Lan Ý)', 29, 'nu', 'fragile graceful noblewoman, wronged and grieving, hiding deep resentment', [
+        'delicate slim face, sorrowful downturned eyes, thin willow eyebrows, small pale lips, slightly gaunt cheeks, melancholy look',
+        'soft oval face, misty sad eyes, gently furrowed brows, faint bitter smile, weary graceful look',
+        'long narrow face, large dark mournful eyes, straight thin nose, thin lips, quiet resentful gaze',
+        'small pointed face, hooded tired eyes, faint frown lines between the brows, pale thin lips, cold lonely look']),
+    ('dao', 'Dao thị', 22, 'nu', 'ambitious sensual young steppe woman, sweet on the surface and scheming underneath, younger sister of a proud consort', [
+        'heart-shaped face with high cheekbones, light tan skin, large sparkling upturned eyes, full lips, sweet knowing smile',
+        'small round face, honey skin, narrow sly eyes, soft round cheeks, coy closed-mouth smile',
+        'oval face, sun-kissed skin, long-lashed almond eyes, small nose, playful calculating look',
+        'soft wide face, high cheekbones, dimples, bright eager eyes, flattering smile with cold eyes']),
+    ('luu', 'Lưu tần', 27, 'nu', 'quiet enduring consort with hidden steel, bears grudges', [
+        'squarish face with a firm jaw, deep-set dark eyes, strong straight eyebrows, thin lips, serious guarded look',
+        'long face, low heavy brows, narrow watchful eyes, straight nose, lips pressed in a thin line, stoic look',
+        'oval face with prominent cheekbones, calm cold eyes, thick natural brows, unreadable expression',
+        'broad forehead, almond eyes with a steady stare, flat brows, wide mouth, patient but resentful look']),
+    ('sat', 'Hách thị', 23, 'nu', 'proud cunning Manchu noblewoman, loyal henchwoman who will betray her mistress to save her child', [
+        'angular face, thin high-bridged nose, sharp upturned cat eyes, thick dark sharp eyebrows, sly half smile',
+        'long face, narrow watchful eyes, high arched brows, small tight mouth, calculating look',
+        'square-jawed face, bold dark eyes, straight heavy brows, thin lips, defiant look',
+        'slender face, heavy-lidded cold eyes, straight sharp brows, beauty mark on the cheek, superior look']),
+    ('ma', 'Mã Quý nhân', 25, 'nu', '(plain ordinary-looking humble woman, not a beauty:1.3), simple and earnest, anxious young mother', [
+        'round full face, small single-lidded eyes, broad flat nose, chubby cheeks, small mole on the chin, shy anxious smile',
+        'wide square face, small kind eyes, thick short eyebrows, plain thick lips, worried earnest look',
+        'plump round face, puffy eyelids, low nose bridge, timid uncertain expression',
+        'flat broad face, narrow eyes, sparse eyebrows, small mouth, tired patient look']),
     ('ham', 'Tô Thường tại', 18, 'nu', 'quiet intelligent scholar\'s daughter', [
         'slender long face, thoughtful eyes, straight soft eyebrows, thin lips, quiet intelligent expression',
         'oval face, clear calm eyes, delicate brows, small nose, reserved scholarly look',
@@ -98,11 +98,11 @@ DAN = [
         'heart-shaped face, bright calculating eyes, arched brows, playful smile',
         'oval face, upturned seductive eyes, full lips, coy sideways look',
         'small face, sparkling sharp eyes, small nose, knowing smile']),
-    ('thuy', 'Hà Đáp ứng', 17, 'nu', 'timid shy and innocent', [
-        'small round face, big timid eyes, downcast gaze, tiny mouth, nervous expression',
-        'soft oval face, gentle frightened eyes, faint brows, small lips, shy look',
-        'small heart-shaped face, wide innocent eyes, button nose, hesitant look',
-        'round face, soft sad eyes, small chin, quiet anxious look']),
+    ('thuy', 'Hà Đáp ứng', 17, 'nu', 'spoiled arrogant young girl, petty and loud', [
+        'round face with chubby cheeks, small upturned nose, narrow sly eyes, pouting lips, chin raised in contempt',
+        'small heart-shaped face, sharp thin arched brows, upturned eyes, small mouth twisted in a sneer',
+        'plump oval face, big bold eyes, high arched brows, full pouty lips, smug look',
+        'small triangular face, pointed chin, narrow eyes, thin lips, haughty condescending stare']),
     ('vuongphunhan', 'Vương phu nhân', 50, 'nu', 'dignified kind noble lady, mother of a consort', [
         'oval face, kind wise eyes, gentle wrinkles, soft smile, graceful aged beauty',
         'round face, warm calm eyes, laugh lines, firm dignified mouth',
@@ -133,19 +133,74 @@ DAN = [
         'angular face, bright clear eyes, high nose, firm lips, loyal earnest look',
         'oval face, gentle deep eyes, straight brows, clean shaven, warm steady look',
         'chiseled face, alert hawk eyes, strong brows, serious composed look']),
-    ('trieusu', 'Triệu sứ thần', 35, 'nam', 'bold steppe envoy', [
+    ('trieusu', 'Sứ thần Đa Cát Nhĩ Mộc', 35, 'nam', 'bold steppe envoy', [
         'broad weathered face, wind-burnt cheeks, thick moustache and chin beard, bold smirk',
         'angular tan face, sharp eyes, braided moustache, sly confident look',
         'wide face, high cheekbones, short beard, shrewd smile',
         'rugged face, deep-set eyes, full black beard, proud look']),
-    ('khahan', 'Đồ Lỗ Khả hãn', 45, 'nam', 'fierce steppe khan', [
+    ('khahan', 'Đồ Lỗ Khả hãn (cha Tiểu Minh)', 45, 'nam', 'fierce steppe khan', [
         'broad fierce face, scar across the cheek, thick black beard, burning eyes',
         'square weathered face, heavy brows, long moustache, menacing glare',
         'wide face, high cheekbones, grey-streaked beard, cruel smile',
         'rugged scarred face, deep-set eyes, thick braided beard, commanding look']),
+    # --- nhân vật mới theo tuyến truyện 28/12 (thêm vào cuối để giữ nguyên seed của dàn cũ) ---
+    ('thanhieutrang', 'Thân Hiếu Trang Hoàng hậu', 56, 'nu', 'proud fallen empress of the previous emperor, ambitious, bitter after years of house arrest', [
+        'long gaunt face, sharp hawk-like eyes, deep frown lines, thin downturned lips, bitter proud look',
+        'square face, heavy-lidded cold eyes, prominent cheekbones, stern mouth, imperious look',
+        'oval face, sunken tired eyes, sagging cheeks, faint cruel smile',
+        'narrow face, high thin arched brows, piercing eyes, deep wrinkles, contemptuous look']),
+    ('luudoc', 'Lưu Đốc thái giám', 50, 'nam', 'cunning powerful chief palace eunuch, (completely beardless smooth face, no facial hair:1.3)', [
+        'soft puffy round face, small narrow scheming eyes, thin high eyebrows, faint oily smile',
+        'long pale face, drooping eyelids, thin pursed lips, sly look',
+        'plump face with heavy jowls, sharp little eyes, ingratiating smile',
+        'gaunt face, hollow cheeks, cold calculating eyes, thin smile']),
+    ('thanvuong', 'Thân vương', 34, 'nam', 'ambitious arrogant prince, resentful rival for the throne', [
+        'long face, heavy-lidded arrogant eyes, thin moustache, sneering mouth',
+        'square face, thick brows, tired bloodshot eyes, short beard, bitter look',
+        'handsome but dissipated face, puffy eyes, faint stubble, cynical smile',
+        'angular face, sharp eyes, thin lips, clean shaven, cold ambitious stare']),
+    ('tieuminh', 'Tiểu Minh (thái tử Đa Cát Nhĩ Mộc)', 21, 'nam', 'warm bold handsome young steppe prince, sun-tanned skin, handsome Chinese costume drama young hero', [
+        'lean tanned face, bright warm eyes, thick straight brows, frank wide smile, clean shaven',
+        'angular face with high cheekbones, sharp hawk eyes softened with tenderness, clean shaven',
+        'broad open face, wind-burnt cheeks, deep-set honest eyes, light stubble, easy smile',
+        'chiseled face, narrow bold eyes, straight nose, clean shaven, faint confident smile']),
+    ('aini', 'Ái Nhi (cung nữ của Tô thị)', 17, 'nu', 'meek-looking young palace maid hiding envy and ambition', [
+        'small round face, downcast eyes, timid smile, a flicker of envy in the eyes',
+        'narrow face, small watchful eyes, thin lips, obedient but calculating look',
+        'soft oval face, big innocent-looking eyes, small mouth, sweet but sly look',
+        'thin face, pointed chin, quick darting eyes, tight polite smile']),
+    ('tiende', 'Tiên đế', 60, 'nam', 'old weary emperor, suspicious and cold', [
+        'long lined face, tired suspicious eyes, thin grey moustache, downturned mouth',
+        'square face, heavy brows, deep wrinkles, grey goatee, stern cold look',
+        'gaunt face, sunken eyes, sparse grey beard, sickly pale skin, wary look',
+        'broad face, hooded eyes, thick grey moustache, unreadable imperial gaze']),
 ]
-TOC = {'trieusu': TOC_THAO, 'khahan': TOC_THAO}
-AO = {'trieusu': 'dark felt', 'khahan': 'dark felt'}
+TOC = {'trieusu': TOC_THAO, 'khahan': TOC_THAO, 'tieuminh': TOC_THAO}
+AO = {'trieusu': 'dark felt', 'khahan': 'dark felt', 'tieuminh': 'deep blue felt', 'luudoc': 'dark grey silk',
+      'tiende': 'plain golden yellow silk', 'thanvuong': 'plain dark blue silk'}
+
+# Đợt 2 (28/12): người dùng chê các mặt "quá giống nhau". Trừ 5 tú nữ mới nhập cung, ai cũng phải
+# già dặn hơn và hợp tính cách -> mỗi người có trang điểm + màu áo riêng, tuổi rõ hơn, seed mới.
+PHIEN = {'sat': 2, 'hh': 2, 'vqp': 2, 'lan': 2, 'luu': 2, 'ma': 2, 'thuy': 2, 'tqp': 2, 'dao': 2}
+TRANG_RIENG = {
+    'hh': 'minimal makeup, pale muted lips, faint tired lines under the eyes',
+    'vqp': 'bold crimson red lips, sharp winged dark eyebrows, defined eyeliner, rouge on the cheeks',
+    'lan': 'no makeup, pale lips, pale wan complexion, faint dark circles under the eyes',
+    'luu': 'light makeup, muted rose lips',
+    'ma': 'bare face with no makeup, slightly sun-tanned skin, a few freckles',
+    'thuy': 'light makeup, glossy pink lips',
+    'aini': 'bare face with no makeup',
+    'tqp': 'vivid makeup, deep berry red lips, bold dark brows',
+    'dao': 'soft peach blush, glossy coral lips',
+    'sat': 'light makeup, dark red lips',
+}
+AO_NU = {
+    'hh': 'plain stone blue silk', 'vqp': 'rich crimson red silk', 'lan': 'pale lavender silk', 'luu': 'dark teal silk',
+    'ma': 'plain dull olive-brown cotton', 'thuy': 'pale pink silk', 'thanhieutrang': 'faded dark brown silk',
+    'aini': 'plain light blue cotton maid', 'sat': 'deep green silk', 'tqp': 'royal purple silk', 'dao': 'peach pink silk',
+}
+THUONG = {'ma', 'luudoc', 'tiende'}
+DAN_TOC = {'tqp': 'Mongolian', 'dao': 'Mongolian', 'tieuminh': 'Mongolian', 'khahan': 'Mongolian', 'trieusu': 'Mongolian'}  # không ép "đẹp" (mặt bình thường / thái giám / vua già)
 
 if __name__ == '__main__':
     chi = sys.argv[1].split(',') if len(sys.argv) > 1 else None
@@ -157,20 +212,40 @@ if __name__ == '__main__':
             out = f'mat_goc/ung_vien/{ma}_{j}.png'
             if os.path.exists(out):
                 continue
-            tu = f'({tuoi} year old elderly person:1.3)' if tuoi >= 45 else f'{tuoi} years old'
-            neg = NEG + (', (young, youthful, smooth young skin, jet black hair:1.3)' if tuoi >= 45 else '')
+            neg = NEG
+            if tuoi >= 45:
+                tu = f'({tuoi} year old elderly person:1.3)'
+                neg += ', (young, youthful, smooth young skin, jet black hair:1.3)'
+            elif tuoi >= 24 and PHIEN.get(ma, 1) >= 2:
+                tu = f'(mature {"woman" if gioi == "nu" else "man"}, {tuoi} years old:1.25)'
+                neg += ', (teenager, young girl, baby face, childlike:1.3)'
+            else:
+                tu = f'{tuoi} years old'
+            if ma in TRANG_RIENG:
+                neg = neg.replace('heavy makeup, ', '') if 'bold' in TRANG_RIENG[ma] else neg
             if gioi == 'nu':
-                p = NU.format(tuoi=tu, net=f'{khi}, {net}', trang=TRANG_GIA if tuoi >= 45 else TRANG)
+                p = NU.format(tuoi=tu, net=f'{khi}, {net}',
+                              trang=TRANG_RIENG.get(ma, TRANG_GIA if tuoi >= 45 else TRANG))
+                p = p.replace('plain white silk', AO_NU.get(ma, 'plain white silk'))
+                if ma in DAN_TOC:
+                    p = p.replace('fictional Chinese woman', f'fictional {DAN_TOC[ma]} woman')
+                if ma in THUONG:
+                    p = p.replace('beautiful close-up', 'close-up').replace('refined elegant features, ', '')
+                    neg += ', (beautiful, glamorous, model, flawless skin:1.2)'
                 neg += ', hat'
             else:
                 p = NAM.format(tuoi=tu, net=f'{khi}, {net}', toc=TOC.get(ma, TOC_MAN), ao=AO.get(ma, 'white silk'))
+                if ma in DAN_TOC:
+                    p = p.replace('fictional Chinese man', f'fictional {DAN_TOC[ma]} man')
+                if ma in THUONG:
+                    p = p.replace('handsome close-up', 'close-up')
                 neg += ', (modern hairstyle, slicked back hair, undercut:1.3)'
                 if ma not in TOC:
                     neg += ', (hat, cap, tassel, headband, hair bun:1.3)'
-                if 'clean shaven' in net:
+                if 'clean shaven' in net or 'beardless' in khi:
                     neg += ', (moustache, beard, goatee, stubble:1.4)'
             t = time.time()
-            gen(p, neg, 576, 720, 3000 + si * 101 + j * 17, out, steps=6)
+            gen(p, neg, 576, 720, 3000 + si * 101 + j * 17 + (PHIEN.get(ma, 1) - 1) * 50000, out, steps=6)
             print('uv', ma, j, round(time.time() - t), flush=True)
         print('XONG_UV', ma, flush=True)
     print('HET_UV', flush=True)

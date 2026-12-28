@@ -5,18 +5,21 @@ import subprocess
 
 from mat_ung_vien import DAN
 
-VN = {  # khí chất bằng tiếng Việt cho trang chọn
-    'van': 'Nữ chính · ngây thơ nhưng kiên cường', 'thaihau': 'Uy nghiêm, sâu sắc, nghiêm khắc',
-    'ht': 'Đế vương, uy quyền', 'hh': 'Đoan trang, điềm tĩnh, lạnh lùng',
-    'vqp': 'Quý phi quyền khuynh · đẹp sắc sảo, kiêu hãnh', 'tqp': 'Mỹ nhân thảo nguyên phương Bắc, dữ dội',
-    'lan': 'Dịu dàng, thanh nhã', 'dao': 'Lanh lợi, duyên dáng, gốc bộ tộc Tây Nam',
-    'luu': 'Hiền lành, nhún nhường', 'sat': 'Tiểu thư Mãn Châu kiêu kỳ',
-    'ma': 'Mẹ trẻ, chất phác, hiền hậu', 'ham': 'Con nhà nho, trầm lặng, thông minh',
-    'nguyet': 'Tham vọng, quyến rũ, cười ranh mãnh', 'thuy': 'Rụt rè, nhút nhát, ngây thơ',
-    'vuongphunhan': 'Mẫu thân Quý phi · phúc hậu, đài các', 'quocsu': 'Lão thần sắc sảo, nghiêm nghị',
-    'vuongtuong': 'Đại tướng dũng mãnh', 'dongngac': 'Thượng thư dè dặt, tính toán',
+VN = {  # vai theo tuyến truyện 28/12 (bằng tiếng Việt cho trang chọn)
+    'van': 'Nữ chính · tú nữ mới nhập cung, thầm thương Tiểu Minh', 'thaihau': 'Tĩnh Thái hậu · mẹ Hoàng thượng, mưu sâu',
+    'ht': 'Bị mẹ ép lên ngôi, nhẫn nhịn, về sau tàn nhẫn', 'hh': 'Ngoài hiền hòa nhẫn nhịn, trong tàn độc',
+    'vqp': 'Nhà quyền thế nhất, kiêu căng, át cả Hoàng hậu', 'tqp': 'Người thảo nguyên, cách cách kiêu căng, cha quyền thế',
+    'lan': 'Bị cướp ngôi Đích phúc tấn, cả nhà bị hại, ôm hận', 'dao': 'Em gái Triệu phi (thảo nguyên), tham vọng, về sau làm Hoàng Quý phi',
+    'luu': 'Bị Quách thị chèn ép, nhà bị Thái hậu diệt, trả thù', 'sat': 'Tay chân của Vương phi, về sau trở cờ vì con',
+    'ma': 'Chất phác, sinh con nhưng bị Hoàng hậu giành nuôi', 'ham': 'Tú nữ mới · tỷ muội tốt của nữ chính',
+    'nguyet': 'Tú nữ mới · người Thái hậu cài vào cung', 'thuy': 'Tú nữ mới · hống hách, tay sai của Dao thị',
+    'vuongphunhan': 'Mẹ Vương phi · phúc hậu, đài các', 'quocsu': 'Cha Vương phi · lão thần quyền thế',
+    'vuongtuong': 'Anh trai Vương phi · đại tướng lập công lớn', 'dongngac': 'Thượng thư dè dặt, tính toán',
     'luulangtrung': 'Quan nhỏ liêm chính, mệt mỏi', 'thive': 'Thị vệ trung thành, khôi ngô',
-    'trieusu': 'Sứ thần thảo nguyên, ngang tàng', 'khahan': 'Khả hãn thảo nguyên, dữ tợn',
+    'trieusu': 'Sứ thần Đa Cát Nhĩ Mộc, ngang tàng', 'khahan': 'Thủ lĩnh Đa Cát Nhĩ Mộc, cha Tiểu Minh',
+    'thanhieutrang': 'Hoàng hậu của Tiên đế, bị giam lỏng, sau là Thái Hoàng Thái hậu', 'luudoc': 'Thái giám quyền lực, hai mặt',
+    'thanvuong': 'Con Thân Hiếu Trang, mưu đoạt ngôi', 'tieuminh': 'Thái tử Đa Cát Nhĩ Mộc, người nữ chính thương',
+    'aini': 'Cung nữ hầu Tô thị, về sau phản chủ, lên Tần', 'tiende': 'Vua đời trước, đa nghi',
 }
 
 os.makedirs('chon_mat/a', exist_ok=True)
