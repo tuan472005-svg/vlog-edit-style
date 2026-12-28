@@ -18,7 +18,7 @@ import numpy as np
 import mat
 
 KIEU = {
-    'gian': ('decorated with two small pale pink silk flowers', [(225, 225, 245), (215, 200, 240)], False),
+    'gian': ('decorated with a few small pale pink and white silk flowers along it', [(225, 225, 245), (215, 200, 240), (235, 235, 240)], False),
     'hoa': ('decorated with large red silk peonies and gold hairpins', [(40, 40, 200), (50, 50, 215), (30, 30, 170)], False),
     'phuong': ('decorated with gold phoenix hairpins, pearls, dark red silk flowers and a long pearl tassel hanging on one side',
                [(40, 40, 150), (60, 170, 215)], True),
@@ -59,7 +59,7 @@ def phac(im, kieu):
     a[:] = (soi * k + a * (1 - k)).astype(np.uint8)
     for s_ in (-1, 1):  # hai đầu trâm dẹt
         cv2.rectangle(a, (int(cx + s_ * 0.84 * w), int(cy - 0.02 * h)), (int(cx + s_ * 0.96 * w), int(cy + 0.02 * h)), (60, 170, 215), -1)
-    for i, (dx, dy) in enumerate(((0.42, -0.08), (0.58, -0.01), (0.3, 0.02))):  # hoa cài lệch một bên
+    for i, (dx, dy) in enumerate(((0.55, -0.06), (-0.5, -0.04), (0.05, -0.08))):  # hoa cài lệch một bên
         if i >= len(mau):
             break
         cv2.circle(a, (int(cx + dx * w), int(cy + dy * h)), int(0.1 * w), mau[i], -1)
