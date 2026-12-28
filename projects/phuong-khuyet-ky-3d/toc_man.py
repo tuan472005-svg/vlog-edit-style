@@ -45,10 +45,20 @@ def phac(im, kieu):
     dinh = y1 - 0.38 * h
     cy = dinh + 0.05 * h
     cv2.ellipse(a, (int(cx), int(cy + 0.05 * h)), (int(0.3 * w), int(0.12 * h)), 0, 180, 360, toc, -1)  # chân búi
-    cv2.ellipse(a, (int(cx), int(cy)), (int(0.78 * w), int(0.12 * h)), 0, 0, 360, toc, -1)  # hai cánh
-    cv2.ellipse(a, (int(cx), int(cy - 0.04 * h)), (int(0.65 * w), int(0.03 * h)), 0, 0, 360, (58, 54, 56), -1)  # bóng tóc
+    # hai cánh dẹt, đầu vuông bo tròn, vẽ thành từng sợi ngang (khối tròn đặc thì máy biến thành hai búi tròn)
+    rw, rh = 0.85 * w, 0.09 * h
+    canh = np.zeros(im.shape[:2], np.uint8)
+    cv2.rectangle(canh, (int(cx - rw), int(cy - rh)), (int(cx + rw), int(cy + rh)), 255, -1)
+    canh = cv2.GaussianBlur(canh, (0, 0), 2)
+    soi = np.full(im.shape, toc, np.uint8)
+    rng = np.random.default_rng(7)
+    for yy in range(int(cy - rh), int(cy + rh) + 1, 2):
+        sang = int(30 + 40 * (1 - abs(yy - (cy - 0.3 * rh)) / (2 * rh)) + rng.integers(0, 12))
+        cv2.line(soi, (int(cx - rw), yy), (int(cx + rw), yy), (sang, sang - 2, sang), 1)
+    k = (canh.astype(np.float32) / 255)[..., None]
+    a[:] = (soi * k + a * (1 - k)).astype(np.uint8)
     for s_ in (-1, 1):  # hai đầu trâm dẹt
-        cv2.rectangle(a, (int(cx + s_ * 0.76 * w), int(cy - 0.025 * h)), (int(cx + s_ * 0.88 * w), int(cy + 0.025 * h)), (60, 170, 215), -1)
+        cv2.rectangle(a, (int(cx + s_ * 0.84 * w), int(cy - 0.02 * h)), (int(cx + s_ * 0.96 * w), int(cy + 0.02 * h)), (60, 170, 215), -1)
     for i, (dx, dy) in enumerate(((0.42, -0.08), (0.58, -0.01), (0.3, 0.02))):  # hoa cài lệch một bên
         if i >= len(mau):
             break
@@ -58,7 +68,7 @@ def phac(im, kieu):
             xx = int(cx + (0.85 + k * 0.03) * w)
             cv2.line(a, (xx, int(cy)), (xx, int(cy + 0.9 * h)), (200, 215, 225), 2)
     m = np.zeros(im.shape[:2], np.uint8)
-    cv2.ellipse(m, (int(cx), int(cy)), (int(1.15 * w), int(0.3 * h)), 0, 0, 360, 255, -1)
+    cv2.ellipse(m, (int(cx), int(cy)), (int(1.15 * w), int(0.28 * h)), 0, 0, 360, 255, -1)
     cv2.ellipse(m, (int(cx), int(y1 - 0.02 * h)), (int(0.85 * w), int(0.5 * h)), 0, 180, 360, 255, -1)
     if tua:
         cv2.rectangle(m, (int(cx + 0.75 * w), int(cy)), (int(cx + 1.15 * w), int(cy + 1.0 * h)), 255, -1)
