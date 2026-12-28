@@ -58,10 +58,14 @@ def nen(ma):
         s = f'photo of a {ai}, {toc}, {trang}, {AO_NU.get(ma, "plain white silk")} Qing dynasty robe'
     else:
         ai = f'{tuoi} year old {dt} ' + ('palace eunuch' if ma in RAU_SACH else 'man')
+        dep = ', '.join(x.strip() for x in khi.split(',') if re.search(r'handsome|skin', x))  # giữ "đẹp trai, da trắng mịn"
         rau = ', '.join(x.strip() for x in net.split(',') if RAU.search(x)) or 'clean shaven'
         if ma in RAU_SACH:
             rau = 'completely clean-shaven beardless face'
-        s = f'photo of a {ai}, {rau}, top of the head cropped out of the frame, plain {AO.get(ma, "white silk")} Qing dynasty robe'
+        if 'clean' in rau:
+            rau = f'({rau}:1.4)'
+        s = (f'photo of a {ai}, {dep + ", " if dep else ""}{rau}, (close-up of the face, top of the head cropped out of the frame:1.3), '
+             f'plain {AO.get(ma, "white silk")} Qing dynasty robe')
     if tuoi >= 45:
         s += ', wrinkles, aged skin'
     return s + ', Chinese historical costume drama still, cinematic light, plain grey background, photorealistic, real skin texture'
@@ -130,6 +134,13 @@ def lam(ma):
     os.makedirs(d, exist_ok=True)
     goc = f'mat_goc/chon/{ma}.png'
     _, neg, seed, _ = lenh(ma, CHON[ma])
+    _, _, tuoi, gioi, _, nets = next(x for x in DAN if x[0] == ma)
+    if tuoi < 35 and ma != 'ma':  # tuổi trẻ: không để ô biểu cảm già đi, nổi nốt ruồi, tàn nhang
+        neg += ', (old, wrinkles, aged skin, moles, freckles, blemishes:1.3)'
+    if gioi == 'nam':
+        neg += ', (white cap, skullcap, hat, hair bun, undercut, modern short hairstyle:1.4)'
+        if 'clean' in nen(ma):
+            neg += ', (stubble, beard, moustache, goatee:1.5)'
     src = dem(cv2.imread(goc))[1]
     e0 = src.normed_embedding
     s0 = nen(ma)
