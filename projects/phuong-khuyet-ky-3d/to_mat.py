@@ -64,11 +64,14 @@ def nen(ma):
             rau = 'completely clean-shaven beardless face'
         if 'clean' in rau:
             rau = f'({rau}:1.4)'
-        s = (f'photo of a {ai}, {dep + ", " if dep else ""}{rau}, (close-up of the face, top of the head cropped out of the frame:1.3), '
-             f'plain {AO.get(ma, "white silk")} Manchu Qing dynasty robe with a round collar and side fastening')
+        # nam: bỏ chữ "Qing/cổ trang" (máy kéo theo mũ trắng, chỏm tóc, cổ chéo kiểu Hàn); tóc, áo thật làm ở bước trang phục
+        s = (f'photo of a {ai}, {dep + ", " if dep else ""}{rau}, short neat black hair combed back, '
+             f'(close-up of the face, top of the head cropped out of the frame:1.3), '
+             f'plain dark navy silk robe with a high round collar')
     if tuoi >= 45:
         s += ', wrinkles, aged skin'
-    return s + ', Chinese historical costume drama still, cinematic light, plain grey background, photorealistic, real skin texture'
+    return s + (', Chinese historical costume drama still' if gioi == 'nu' else ', cinematic portrait') + \
+        ', cinematic light, plain grey background, photorealistic, real skin texture'
 
 
 def dem(im):
@@ -141,7 +144,8 @@ def lam(ma):
     neg += (', (hanbok, korean dress, jeogori, korean hairstyle, kimono, japanese, cross collar, v-neck wrap collar:1.5), '
             '(red ribbon, tassel, hair ornaments, hairpin, earrings:1.4)')
     if gioi == 'nam':
-        neg += ', (white cap, skullcap, hat, hair bun, undercut, modern short hairstyle:1.4)'
+        neg += (', (white cap, black cap, skullcap, hat, headband, hair bun, ponytail, topknot, hair tie, undercut:1.6), '
+                '(white robe, cross collar, v-neck:1.4)')
         if 'clean' in nen(ma):
             neg += ', (stubble, beard, moustache, goatee:1.5)'
     src = dem(cv2.imread(goc))[1]
