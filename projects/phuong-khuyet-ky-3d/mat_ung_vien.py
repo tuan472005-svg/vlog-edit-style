@@ -49,7 +49,7 @@ DAN = [
         'oval face, deep calm eyes with double eyelids, high nose bridge, gentle full lips, clean shaven, warm but guarded gaze',
         'broad forehead, intense hooded eyes, prominent cheekbones, square chin, thin neat moustache, stern unreadable gaze']),
     ('hh', 'Hoàng hậu Qua Nhĩ Giai Nghi', 34, 'nu', 'mature dignified noblewoman, outwardly gentle and patient, secretly ruthless, bare head with neatly combed black hair', [
-        'long oval face, calm slightly hooded eyes, thin straight eyebrows, thin pale lips, a small mole under the left eye, gentle smile that does not reach the eyes',
+        'long oval face, calm slightly heavy-lidded eyes, thin straight eyebrows, thin pale lips, a small mole under the left eye, gentle smile that does not reach the eyes',
         'refined long face, high forehead, narrow serene eyes, flat high cheekbones, small closed mouth, soft polite expression with cold eyes',
         'slightly square face with a firm jaw, deep-set patient eyes, straight brows, straight nose, composed motherly smile, faint laugh lines',
         'slender face with hollow cheeks, heavy-lidded watchful eyes, thin arched brows, thin lips pressed together, quiet controlled look']),
