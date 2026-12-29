@@ -87,7 +87,8 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
         # canhden:<so_hoa>:<tua>  tua 0 = không, 1 = tua một bên (phúc tấn/phi), 2 = phượng vàng giữa + tua hai bên (quý phi trở lên)
         _, so, tua = (kieu.split(':') + ['5', '1'])[:3]
         so, tua = int(so), int(tua)
-        g.append('<path d="M138 150 Q140 138 158 140 L418 140 Q436 138 438 150 L424 206 Q288 200 152 206 Z" fill="#141016"/>')
+        g.append('<path d="M138 160 Q140 150 158 152 L418 152 Q436 150 438 160 L426 204 Q288 198 150 204 Z" fill="#141016"/>')
+        g.append(f'<path d="M154 197 Q288 191 422 197" stroke="{vang}" stroke-width="4" fill="none"/>')  # dải chỉ vàng mép dưới: cho thấy là bản dẹt
         g.append(f'<path d="M226 272 Q220 214 252 202 L324 202 Q356 214 350 272 Q340 238 288 234 Q236 238 226 272 Z" fill="{toc}"/>')  # khối tóc chải ngược nối liền bản
         xs = [288, 236, 340, 192, 384, 262, 314][:so]
         for i, x in enumerate(xs):
@@ -177,24 +178,24 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     for sx in (1, -1):
         if tay == 'om':  # tay phải đặt cạnh bụng, tay trái đỡ dưới bụng
             if sx == 1:
-                g.append(f'<path d="M400 420 L452 470 L494 612 L454 644 L430 602 L404 480 Z" fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                g.append(f'<path d="M400 420 L452 470 L494 612 L454 644 L430 602 L404 480 Z" fill="{toi(ao)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
                 g.append('<path d="M494 612 L454 644 L462 660 L502 628 Z" fill="#f6f2ea"/>')
             else:
-                g.append(f'<path d="M176 420 L124 470 L146 724 L246 804 L268 772 L188 690 L192 480 Z" fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                g.append(f'<path d="M176 420 L124 470 L146 724 L246 804 L268 772 L188 690 L192 480 Z" fill="{toi(ao)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
                 g.append('<path d="M246 804 L268 772 L284 784 L262 816 Z" fill="#f6f2ea"/>')
             continue
         if tay == 'xuoi':
             g.append(f'<path d="M{288+sx*112} 420 L{288+sx*160} 470 L{288+sx*170} 700 L{288+sx*120} 706 L{288+sx*104} 480 Z" '
-                     f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                     f'fill="{toi(ao)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
             g.append(f'<path d="M{288+sx*170} 696 L{288+sx*120} 702 L{288+sx*122} 720 L{288+sx*172} 714 Z" fill="#f6f2ea"/>')
             g.append(f'<ellipse cx="{288+sx*146}" cy="738" rx="18" ry="28" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
         elif tay == 'bung':
             g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*156} 560 L{288+sx*80} 600 L{288+sx*70} 566 L{288+sx*112} 530 L{288+sx*100} 470 Z" '
-                     f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                     f'fill="{toi(ao)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
             g.append(f'<path d="M{288+sx*82} 596 L{288+sx*70} 564 L{288+sx*56} 586 L{288+sx*66} 612 Z" fill="#f6f2ea"/>')
         else:
             g.append(f'<path d="M{288+sx*112} 420 L{288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
-                     f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                     f'fill="{toi(ao)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
             if not thatsung:  # viền cổ tay ngắn, không chạm nhau giữa bụng (tránh máy vẽ thành đai)
                 g.append(f'<path d="M{288+sx*150} 590 L{288+sx*104} 616" stroke="{vien}" stroke-width="16"/>')
             g.append(f'<path d="M{288+sx*62} 644 L{288+sx*40} 606 L{288+sx*24} 640 L{288+sx*46} 668 Z" fill="#f6f2ea"/>')
