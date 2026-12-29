@@ -36,3 +36,31 @@ def ve_khoa(p, n, khung_nhieu, khung_sach, seed, out, strength=0.85, cn=0.65, st
     if r.returncode or not os.path.exists(out):
         raise RuntimeError(r.stderr[-800:] + r.stdout[-800:])
     return time.time() - t
+
+
+def sua_vung(p, n, anh, vung, seed, out, strength=0.9, steps=10, cfg=2.5, mo=12):
+    """Vẽ lại riêng một vùng (danh sách hình chữ nhật/elip [(loai, x, y, a, b)]) của ảnh, phần còn lại giữ nguyên.
+    loai 'r' = chữ nhật (x, y, rộng, cao), 'e' = elip (tâm x, y, bán trục a, b)."""
+    im = cv2.imread(anh)
+    h, w = im.shape[:2]
+    m = np.zeros((h, w), np.uint8)
+    for loai, x, y, a, b in vung:
+        if loai == 'r':
+            cv2.rectangle(m, (x, y), (x + a, y + b), 255, -1)
+        else:
+            cv2.ellipse(m, (x, y), (a, b), 0, 0, 360, 255, -1)
+    mp = out.replace('.png', '_mask.png')
+    cv2.imwrite(mp, cv2.dilate(m, np.ones((mo, mo), np.uint8)))
+    tam = out.replace('.png', '_tho.png')
+    cmd = [f'{SDCPP}/sd-cli', '-m', f'{MODELS}/realvis.safetensors', '--vae', f'{MODELS}/sdxl_vae_fp16.safetensors',
+           '--type', 'q8_0', '-t', '4', '-M', 'img_gen', '-p', p, '-n', n, '-i', anh, '--mask', mp,
+           '--strength', str(strength), '--steps', str(steps), '--cfg-scale', str(cfg), '-W', str(w), '-H', str(h),
+           '--sampling-method', 'dpm++2m', '--scheduler', 'karras', '-s', str(seed), '-o', tam]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode or not os.path.exists(tam):
+        raise RuntimeError(r.stderr[-800:] + r.stdout[-800:])
+    # chỉ lấy vùng đã vẽ lại, mép hoà mềm
+    mm = cv2.GaussianBlur(cv2.imread(mp, 0), (0, 0), mo / 2).astype(float)[..., None] / 255
+    ra = cv2.imread(tam).astype(float) * mm + im.astype(float) * (1 - mm)
+    cv2.imwrite(out, ra.clip(0, 255).astype(np.uint8))
+    return out

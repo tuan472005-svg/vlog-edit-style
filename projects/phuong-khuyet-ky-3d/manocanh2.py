@@ -54,7 +54,6 @@ def nen(k):
     s = [f'<rect width="{W}" height="{H}" fill="#2b1a14"/>']
     if k == 'binhphong':  # bình phong lụa sáng sau lưng: làm nổi bản đen, mũ và vai áo
         s.append(f'<rect x="96" y="30" width="384" height="600" fill="#eadfc8" stroke="#5a3220" stroke-width="12"/>')
-        s.append('<path d="M120 520 Q200 470 260 520 M330 500 Q400 450 460 500" stroke="#9aa88a" stroke-width="5" fill="none"/>')
         s.append(f'<path d="M0 0 Q70 160 30 {H} L0 {H} Z" fill="#c45a78" opacity=".55"/>'
                  f'<path d="M{W} 0 Q{W-70} 160 {W-30} {H} L{W} {H} Z" fill="#c45a78" opacity=".55"/>')
         return ''.join(s)
@@ -85,12 +84,10 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
             g.append(f'<circle cx="{x}" cy="{188 - (i in (1, 2)) * 8}" r="15" fill="{hoa[i % len(hoa)]}"/>')
         return ''.join(g)
     if kieu.startswith('canhden'):  # bản đen cánh rộng kiểu Như Ý/Chân Hoàn: bè ngang, thấp, hai đầu vểnh
-        # canhden:<so_hoa>:<tua 0/1>  (tú nữ ít hoa, phúc tấn/phi nhiều hoa + điểm thuý + tua một bên)
+        # canhden:<so_hoa>:<tua>  tua 0 = không, 1 = tua một bên (phúc tấn/phi), 2 = phượng vàng giữa + tua hai bên (quý phi trở lên)
         _, so, tua = (kieu.split(':') + ['5', '1'])[:3]
-        so, tua = int(so), tua == '1'
+        so, tua = int(so), int(tua)
         g.append('<path d="M138 150 Q140 138 158 140 L418 140 Q436 138 438 150 L424 206 Q288 200 152 206 Z" fill="#141016"/>')
-        for y in (152, 166, 180, 194):  # vân sa tanh ngang
-            g.append(f'<path d="M{150 + (y - 140) // 5} {y} L{426 - (y - 140) // 5} {y}" stroke="#2a2530" stroke-width="3"/>')
         g.append(f'<path d="M226 272 Q220 214 252 202 L324 202 Q356 214 350 272 Q340 238 288 234 Q236 238 226 272 Z" fill="{toc}"/>')  # khối tóc chải ngược nối liền bản
         xs = [288, 236, 340, 192, 384, 262, 314][:so]
         for i, x in enumerate(xs):
@@ -98,8 +95,10 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
         if so >= 3:
             for x in (214, 362):
                 g.append(f'<path d="M{x-14} 172 L{x} 160 L{x+14} 172 L{x} 184 Z" fill="{thuy}"/>')
-        if tua:
-            g.append(f'<path d="M402 200 L402 330" stroke="{vang}" stroke-width="5"/><circle cx="402" cy="334" r="7" fill="#f4efe6"/>')
+        if tua >= 2:  # phượng vàng dang cánh giữa bản
+            g.append(f'<path d="M288 150 Q262 132 244 150 Q266 152 276 166 L288 190 L300 166 Q310 152 332 150 Q314 132 288 150 Z" fill="{vang}"/>')
+        for x in ((402,) if tua == 1 else (174, 402) if tua >= 2 else ()):
+            g.append(f'<path d="M{x} 200 L{x} 330" stroke="{vang}" stroke-width="5"/><circle cx="{x}" cy="334" r="7" fill="#f4efe6"/>')
         return ''.join(g)
     if kieu == 'mongco':  # quý nữ thảo nguyên: mũ lông đen, khung tóc bọc bạc, chuỗi san hô–ngọc lam rủ hai bên, hai bím
         g.append('<path d="M214 236 Q206 160 288 150 Q370 160 362 236 Z" fill="#1c1614"/>')
@@ -170,10 +169,10 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     if not thatsung:  # hạt thêu nhiều màu chạy dọc nẹp
         for y in range(500, H, 26):
             g.append(f'<circle cx="{190 - (y - 500) * 0.03:.0f}" cy="{y}" r="5" fill="{hoa[(y // 26) % len(hoa)]}"/>')
-    if gile:  # áo gile không tay khoác ngoài, viền thêu, dài tới hông
-        g.append(f'<path d="M176 420 Q288 398 400 420 L410 760 L166 760 Z" fill="{gile}"/>')
-        g.append(f'<path d="M176 420 Q288 398 400 420 L410 760 L166 760 Z" stroke="{vien}" stroke-width="14" fill="none"/>')
-        g.append(f'<path d="M300 426 Q262 470 196 482 L190 760" stroke="{vien}" stroke-width="12" fill="none"/>')
+    if gile:  # áo gile không tay: cùng tông áo, chỉ hiện nẹp thêu quanh nách và vạt trước (không vẽ đường gấu để máy khỏi hiểu thành khung)
+        g.append(f'<path d="M184 424 Q288 404 392 424 L398 700 Q288 716 178 700 Z" fill="{gile}"/>')
+        g.append(f'<path d="M300 426 Q262 470 200 482 L196 700" stroke="{vien}" stroke-width="12" fill="none"/>')
+        g.append(f'<path d="M184 424 L178 700 M392 424 L398 700" stroke="{vien}" stroke-width="10" fill="none"/>')
     # tay áo + bàn tay theo tư thế: 'chap' chắp trước bụng, 'xuoi' buông hai bên, 'bung' đặt lên bụng bầu
     for sx in (1, -1):
         if tay == 'om':  # tay phải đặt cạnh bụng, tay trái đỡ dưới bụng
