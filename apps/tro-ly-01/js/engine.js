@@ -6,7 +6,7 @@ export const CATS = {
   quay: ['Quay video', '#c2410c'], edit: ['Dựng video', '#3557a6'], gym: ['Gym', '#3d3633'], study: ['Học / ôn', '#7d6400'],
   school: ['Lịch học', '#56636d'], meet: ['Họp', '#7a4a5a'], personal: ['Cá nhân', '#86695f'], other: ['Khác', '#80766f'],
   en16: ['SD · 16 mục EN', '#0b4f8a'], mcp: ['SD · Luyện MC', '#b4235a'], tourp: ['SD · Luyện tour', '#b45309'], ielts: ['SD · IELTS', '#6d5a00'], hsk: ['SD · HSK', '#9f1239'],
-  prep: ['Chuẩn bị job', '#5b21b6'], onq: ['Ôn trước quay', '#9a3412'], dang: ['Đăng video', '#7c3aed']
+  prep: ['Chuẩn bị job', '#5b21b6'], onq: ['Ôn kịch bản', '#9a3412'], dang: ['Đăng video', '#7c3aed']
 };
 export const FIXED = new Set(['fro', 'school', 'meet', 'mc', 'tour']);   // cam kết bên ngoài (mc/tour = JOB thật, không phải buổi luyện)
 export const SD_CATS = new Set(['en16', 'mcp', 'tourp', 'ielts', 'hsk']);  // SD = self-study hằng ngày
@@ -234,11 +234,12 @@ const baseKey = key => key.startsWith('bu-') ? key.split('-').pop() : key.starts
 const plainTitle = s => String(s || '').replace(/\s*\((rút gọn|còn) \d+′\)/g, '').replace(/\s*· tại quán$/, '');
 export const prepItem = (job, profile = {}) => ({ key: 'prep-' + job.id, title: `Chuẩn bị ${job.cat === 'mc' ? 'job MC' : 'job tour'}: ${String(job.title).replace(/^job\s*(mc|tour)?\s*[·:-]?\s*/i, '')}`, cat: 'prep', dur: job.cat === 'mc' ? (profile.prepMC ?? 90) : (profile.prepTour ?? 60), min: 45, core: true, shop: 'ok', rank: -1, prepFor: job.id });
 
+const light0 = () => false;
 export const isVideo = t => !t.allDay && t.start != null && (t.cat === 'quay' || (t.cat === 'content' && /tiktok|quay/.test(norm(t.title))));
 // Nợ bù: khối bị đẩy khỏi lịch (đổi ca, job) hoặc em báo "không làm" lúc check-in — app tự xếp bù trong `makeupDays` ngày
 export const isDebt = o => !!o.owed && !o.waived && ((o.sdDropped && o.status === 'cancelled') || o.status === 'missed');
 // Xếp nhịp cho 1 ngày quanh ca làm / lịch học / job. Không đụng khối đã xong, đang làm, bạn tự dời (ghim) hoặc khối của hôm nay.
-export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {}) {
+export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [], noNext = false } = {}) {
   const commute = profile.commuteMin ?? 30, meal = profile.mealMin ?? 30;
   const padOf = t => isFixed(t) && !(t.cat === 'school' && isOnline(t)) ? commute : 10;
   let [from, to] = windowOf(profile, date);
@@ -269,17 +270,28 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {
   if (dangIt && date >= (profile.sdStart || '')) {
     const lag = profile.postLag ?? 1, mine = ownOf('dang');
     const taken = new Set(tasks.filter(t => t.sdKey === 'dang' && t.videoOf && t.id !== mine?.id && ['todo', 'doing', 'done'].includes(t.status)).map(t => t.videoOf));
-    const vids = tasks.filter(t => isVideo(t) && t.date < date && diffDays(t.date, date) >= lag && diffDays(t.date, date) <= lag + 4 && !t.postedAt && !taken.has(t.id)
+    const vids = tasks.filter(t => isVideo(t) && t.date < date && diffDays(t.date, date) >= lag && diffDays(t.date, date) <= lag + 4 && !t.postedAt && !t.discarded && !taken.has(t.id)
       && (t.status === 'done' || ((t.status === 'todo' || t.status === 'doing') && t.date >= now.date)))
       .sort((a, b) => a.date.localeCompare(b.date) || (a.start ?? 0) - (b.start ?? 0));
     const keep = mine?.videoOf && vids.find(v => v.id === mine.videoOf), v = keep || vids[0];
     if (v) { const tp = v.topic || topicOf(v.date); items.push({ ...dangIt, videoOf: v.id, title: `Đăng video ${tp ? '«' + tp + '»' : 'quay ' + dLabel(v.date)} + trả lời bình luận` }); }
   }
-  // ÔN: chỉ khi hôm nay có buổi quay (của app hoặc em tự đặt) — xếp ngay trước giờ quay
+  // ÔN = đọc trước kịch bản, cách giờ quay 2–3 tiếng (em chốt 29/12). Quay sáng sớm (không kịp ôn sau khi dậy) → ôn TỐI HÔM TRƯỚC.
   if (onqIt && (items.some(i => baseKey(i.key) === 'quay') || day.some(t => isVideo(t) && ['todo', 'doing'].includes(t.status)))) {
     const tp = topicOf(date);
-    items.push({ ...onqIt, title: tp ? `Ôn kịch bản: ${tp}` : onqIt.title });
+    items.push({ ...onqIt, title: tp ? `Ôn kịch bản: ${tp}` : 'Ôn kịch bản (2–3 tiếng trước quay)' });
   }
+  const preMiss = [], onqnOwn = ownOf('onqn');
+  let wantN = false;
+  if (onqIt && !noNext && date >= (profile.sdStart || '') && !light0(date)) {
+    const nd = addDays(date, 1), np = sdPlan(nd, tasks, profile, { now, noNext: true });
+    const nq = [...np.blocks.filter(b => baseKey(b.key) === 'quay').map(b => b.start), ...tasks.filter(t => t.date === nd && isVideo(t) && ['todo', 'doing'].includes(t.status) && LIVE(t)).map(t => t.start)];
+    if (nq.length && Math.min(...nq) - 120 < np.from) {
+      const tp = topicOf(nd);
+      items.push({ ...onqIt, key: 'onqn', rank: (onqIt.rank ?? 2) + 0.2, forDate: nd, title: tp ? `Ôn kịch bản cho video mai: ${tp}` : 'Ôn kịch bản cho video sáng mai' }); wantN = true;
+    }
+  }
+  if (!wantN && !noNext && onqnOwn && onqnOwn.status === 'todo') preMiss.push({ ...(onqIt || {}), key: 'onqn', cat: 'onq', noDebt: true, id: onqnOwn.id, quiet: true, why: 'video mai không quay sớm — ôn trong ngày quay' });
   items.sort((a, b) => (a.rank ?? 9) - (b.rank ?? 9));
   const own = new Map(items.map(it => [it.key, ownOf(it.key)]).filter(([, t]) => t));
   // chỉ xếp lại khối của chính app, chưa bắt đầu, chưa bị bạn dời tay, và không phải hôm nay
@@ -312,7 +324,7 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {
     else todo.push(it);
   }
   const lo = it => it.cmin ?? it.min;
-  const order = profile.sdShrink || ['onq', 'tourp', 'mcp', 'hsk', 'dang', 'en16', 'gym', 'quay'];   // thứ tự rút gọn khi thiếu chỗ (cắt từ cuối danh sách ưu tiên)
+  const order = profile.sdShrink || ['onq', 'onqn', 'tourp', 'mcp', 'hsk', 'dang', 'en16', 'gym', 'quay'];   // thứ tự rút gọn khi thiếu chỗ (cắt từ cuối danh sách ưu tiên)
   const variants = light ? [it => lo(it)] : [it => it.dur, ...order.map((_, k) => it => order.slice(0, k + 1).includes(baseKey(it.key)) ? it.min : it.dur), it => it.min, it => lo(it)];
   const quayEnd = toMin(profile.quayLatest || '23:00'), postT = toMin(profile.postTime || '20:00');
   const extQuay = others.filter(t => isVideo(t) && !inShift(t)).map(t => t.start);
@@ -323,23 +335,24 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {
       const d = dOf(it);
       const free = () => {
         if (it.cat === 'gym') { for (const p of gymPrefs(date, tasks)) { const s = fitIn(bA, from, to, d, p); if (s != null) return s; } return fitIn(bA, Math.max(from, 540), Math.min(to, 1320 + d), d); }
-        if (it.cat === 'quay') {   // chừa chỗ ôn ngay trước giờ quay (nếu có bước ôn)
-          const oq = todo.find(x => x.key === 'onq'), r = oq ? Math.min(oq.dur, dOf(oq)) + 10 : 0;   // khối chiếm thêm 10′ đệm mỗi bên
-          const s0 = fitIn(bA, from, Math.min(to, quayEnd), d), s1 = r ? fitIn(bA, from + r, Math.min(to, quayEnd), d) : null;
-          return s1 != null && (s0 == null || s1 - s0 <= 120) ? s1 : s0;   // không đẩy buổi quay muộn hơn 2 tiếng chỉ để có chỗ ôn
-        }
+        if (it.cat === 'quay') return fitIn(bA, from, Math.min(to, quayEnd), d);
         return fitIn(bA, from, to, d, it.pref) ?? (it.pref ? fitIn(bA, from, to, d) : null);
       };
       const shop = (lo = 0, hi = 1e4) => { for (const [a, b] of shifts) { const s = fitIn(bS, Math.max(a + 20, nowFrom, lo), Math.min(b - 20, hi), d); if (s != null) return s; } return null; };
       let s = null, atShop = false;
-      if (it.key === 'onq') {   // ôn: trong 90′ trước giờ quay, ưu tiên làm trong ca nếu ca rơi vào khoảng đó
-        const qs = [...blocks.filter(b => baseKey(b.key) === 'quay').map(b => b.start), ...extQuay].filter(x => x - d - 5 >= from);
+      if (it.key === 'onq') {   // ôn: bắt đầu 2–3 tiếng trước giờ quay (đang ca thì đọc ở quán); quay sớm quá thì đã ôn tối hôm trước
+        const qs = [...blocks.filter(b => baseKey(b.key) === 'quay').map(b => b.start), ...extQuay];
         if (!qs.length) { miss.push({ ...it, id: own.get(it.key)?.id || null, quiet: true, why: 'hôm nay không xếp được buổi quay' }); continue; }
-        const Q = Math.min(...qs) - 5, near = [Q - 90, Q];
-        s = shop(near[0], near[1]); atShop = s != null;
-        if (s == null) { s = fitIn(bA, Math.max(from, near[0]), Q, d); atShop = false; }
-        if (s == null) { s = shop(0, Q); atShop = s != null; }
-        if (s == null) { s = fitIn(bA, from, Q, d); atShop = false; }
+        const Q = Math.min(...qs);
+        if (Q - 120 < from) { miss.push({ ...it, id: own.get(it.key)?.id || null, quiet: true, why: 'quay sớm — ôn tối hôm trước' }); continue; }
+        const win = (lo, hi) => { let x = fitIn(bA, Math.max(from, lo), hi, d); if (x != null) return [x, false]; x = shop(lo, hi); return x != null ? [x, true] : [null, false]; };
+        for (const [lo, hi] of [[Q - 180, Q - 120 + d], [Q - 240, Q - 60], [from, Q - 30]]) { [s, atShop] = win(lo, hi); if (s != null) break; }
+      } else if (it.key === 'onqn') {   // ôn cho video sáng mai: buổi tối, đang ca thì đọc ở quán
+        const lo = Math.max(from, 1140);
+        [s, atShop] = [fitIn(bA, lo, to, d), false];
+        if (s == null) { s = shop(lo, 1e4); atShop = s != null; }
+        if (s == null) { s = fitIn(bA, from, to, d); atShop = false; }
+        if (s == null) { s = shop(); atShop = s != null; }
       } else if (it.key === 'dang') {   // đăng: quanh giờ đăng (mặc định 20:00), đang ca thì đăng ở quán
         const lo = postT - 60, hi = postT + 90;
         s = fitIn(bA, Math.max(from, lo), Math.min(to, hi), d); atShop = false;
@@ -356,14 +369,14 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [] } = {
       const short = d < (it.partial ? it.dur : (items.find(i => i.key === it.key)?.dur ?? it.dur));
       const tp = it.key === 'quay' ? topicOf(date) : '';
       const title = (tp ? `Quay TikTok · ${tp}` : plainTitle(it.title)) + (it.partial ? ` (còn ${d}′)` : short ? ` (rút gọn ${d}′)` : '') + (atShop ? ' · tại quán' : '');
-      blocks.push({ key: it.key, title, cat: it.cat, date, start: s, end: s + d, short, atShop, id: own.get(it.key)?.id || null, makeupOf: it.makeupOf || null, prepFor: it.prepFor || null, videoOf: it.videoOf || null, ...(tp ? { topic: tp } : {}) });
+      blocks.push({ key: it.key, title, cat: it.cat, date, start: s, end: s + d, short, atShop, id: own.get(it.key)?.id || null, makeupOf: it.makeupOf || null, prepFor: it.prepFor || null, videoOf: it.videoOf || null, ...(it.forDate ? { forDate: it.forDate } : {}), ...(tp ? { topic: tp } : {}) });
     }
     const total = sum(blocks.map(x => x.end - x.start)), score = blocks.filter(x => todo.find(i => i.key === x.key)?.core).length * 1e4 + blocks.length * 1e3 + total;
     if (!best || score > best.score) best = { score, blocks, missing: miss, total };
   }
   const { blocks, total } = best || { blocks: [], total: 0 };
   blocks.sort((a, b) => a.start - b.start);
-  return { date, from, to, heavy, light, kind: dayKind(date, tasks), meals, blocks, missing: [...missing, ...(best?.missing || [])], containers, total, gym: gw };   // quiet = không báo lên màn hình (vd. ôn khi không có buổi quay)
+  return { date, from, to, heavy, light, kind: dayKind(date, tasks), meals, blocks, missing: [...preMiss, ...missing, ...(best?.missing || [])], containers, total, gym: gw };   // quiet = không báo lên màn hình (vd. ôn khi không có buổi quay)
 }
 // SD đã làm trong khoảng ngày (để đo mục tiêu). Khối bị đẩy đi mà đã bù = tính là xong; khối nợ chưa bù = tính là trượt.
 export const ROUTINE_CATS = new Set([...SD_CATS, ...VIDEO_CATS]);

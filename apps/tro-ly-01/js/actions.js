@@ -209,7 +209,7 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false, fo
       for (const c of plan.containers) { await patchTask(c.id, { status: 'merged', mergedInto: 'sd-' + d, prevStatus: c.status, reason: 'Thay bằng các khối chi tiết' }); res.merged++; }
       for (const b of plan.blocks) {
         const id = b.id || `sd-${d}-${b.key}`, prev = S.tasks.get(id);
-        const meta = { short: b.short, title: b.title, atShop: !!b.atShop, makeupOf: b.makeupOf || null, prepFor: b.prepFor || null, videoOf: b.videoOf || null, ...(b.topic ? { topic: b.topic } : {}) };
+        const meta = { short: b.short, title: b.title, atShop: !!b.atShop, makeupOf: b.makeupOf || null, prepFor: b.prepFor || null, videoOf: b.videoOf || null, ...(b.forDate ? { forDate: b.forDate } : {}), ...(b.topic ? { topic: b.topic } : {}) };
         const back = prev && prev.status === 'cancelled' && prev.sdDropped;   // ngày rảnh lại → khối đã gỡ được xếp lại
         if (prev && (prev.status === 'todo' || back)) {
           if (!back && prev.start === b.start && prev.end === b.end && prev.title === b.title) continue;
@@ -547,8 +547,11 @@ export async function setTopic(date, topic) {
   const q = S.tasks.get(`sd-${date}-quay`);
   const upd = async (t, title, extra = {}) => { if (!t || !['todo', 'doing'].includes(t.status)) return; await patchTask(t.id, { title, ...extra }); if (t.calId && ok(CAL)) { try { await calMove(t.calId, { ...t, title }); } catch {} } };
   if (q) await upd(q, (topic ? 'Quay TikTok · ' + topic : 'Quay TikTok · MC/Tour (1 video)') + ((q.title.match(/\s*\((rút gọn|còn) \d+′\)/) || [''])[0]), { topic });
+  const sfx = t => ((t.title.match(/\s*\((rút gọn|còn) \d+′\)/) || [''])[0]) + (t.atShop ? ' · tại quán' : '');
   const o = S.tasks.get(`sd-${date}-onq`);
-  if (o) await upd(o, (topic ? 'Ôn kịch bản: ' + topic : 'Ôn kịch bản trước quay') + ((o.title.match(/\s*\((rút gọn|còn) \d+′\)/) || [''])[0]) + (o.atShop ? ' · tại quán' : ''));
+  if (o) await upd(o, (topic ? 'Ôn kịch bản: ' + topic : 'Ôn kịch bản (2–3 tiếng trước quay)') + sfx(o));
+  const on = S.tasks.get(`sd-${addDays(date, -1)}-onqn`);
+  if (on) await upd(on, (topic ? 'Ôn kịch bản cho video mai: ' + topic : 'Ôn kịch bản cho video sáng mai') + sfx(on));
   if (q) for (const t of all().filter(t => t.cat === 'dang' && t.videoOf === q.id)) await upd(t, `Đăng video ${topic ? '«' + topic + '»' : 'quay ' + dm(date)} + trả lời bình luận` + (t.atShop ? ' · tại quán' : ''));
   return topic;
 }
