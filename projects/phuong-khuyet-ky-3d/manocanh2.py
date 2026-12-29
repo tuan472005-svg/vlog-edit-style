@@ -245,7 +245,8 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
     g = [f'<path d="M150 424 Q288 396 426 424 L446 {H} L130 {H} Z" fill="{ao}"/>']
     if rong:  # rồng tròn thêu
         for x, y in ((288, 560), (210, 700), (366, 700), (288, 800)):
-            g.append(f'<circle cx="{x}" cy="{y}" r="34" fill="{vang}" opacity=".85"/><circle cx="{x}" cy="{y}" r="18" fill="{vien}"/>')
+            g.append(f'<circle cx="{x}" cy="{y}" r="34" fill="{vang}" opacity=".9"/>'
+                     f'<path d="M{x-18} {y} Q{x-8} {y-20} {x+6} {y-10} Q{x+20} {y} {x+8} {y+14} Q{x-4} {y+22} {x-10} {y+8}" stroke="{toi(vang, .6)}" stroke-width="5" fill="none"/>')
     if rong1:  # một bổ tử rồng tròn lớn trước ngực (hoàng tử, thân vương)
         g.append(f'<circle cx="288" cy="520" r="62" fill="{vang}" opacity=".9"/><circle cx="288" cy="520" r="44" fill="{vien}"/>'
                  f'<path d="M256 520 Q272 492 296 506 Q318 520 300 540 Q282 552 270 536" stroke="{vang}" stroke-width="8" fill="none"/>')
@@ -284,10 +285,19 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
     if rau:
         g.append(f'<path d="M258 330 Q288 350 318 330 M270 352 Q288 400 306 352" stroke="{"#d8d4cc" if gia else "#1a1412"}" stroke-width="7" fill="none"/>')
     # mũ
-    if mu == 'he':  # mũ hè hình nón, tua đỏ
-        g.append(f'<path d="M206 252 Q288 150 370 252 Z" fill="#c22a22"/><ellipse cx="288" cy="252" rx="86" ry="14" fill="#e8dcc0"/><circle cx="288" cy="160" r="12" fill="{vang}"/>')
-    elif mu == 'dong':  # mũ đông vành lật đen/lông, chóp tua đỏ
-        g.append(f'<path d="M222 250 Q228 200 288 194 Q348 200 354 250 Z" fill="#c22a22"/><rect x="214" y="236" width="148" height="30" rx="12" fill="#1a1614"/><circle cx="288" cy="186" r="12" fill="{vang}"/>')
+    if mu == 'he':  # mũ hè (lương mạo): nón tre rộng, dẹt, phủ tua đỏ toả từ hạt chóp xuống, mép vành trắng ngà
+        g.append('<path d="M190 262 Q288 168 386 262 Q288 250 190 262 Z" fill="#d8c49a" stroke="#6a4a2a" stroke-width="4"/>')
+        g.append('<path d="M206 256 Q288 176 370 256 Q288 246 206 256 Z" fill="#c22a22"/>')
+        for i in range(-7, 8):
+            g.append(f'<path d="M288 186 Q{288 + i * 9} 214 {288 + i * 12} {254 - abs(i)}" stroke="#8a1a16" stroke-width="2.5" fill="none"/>')
+        g.append(f'<circle cx="288" cy="182" r="11" fill="{vang}"/>')
+    elif mu == 'dong':  # mũ đông (noãn mạo): vành lật dày đen, chóp phủ tua đỏ toả từ hạt chóp, hạt chóp vàng
+        g.append('<path d="M224 236 Q230 186 288 180 Q346 186 352 236 Z" fill="#c22a22"/>')
+        for i in range(-6, 7):
+            g.append(f'<path d="M288 184 Q{288 + i * 8} 204 {288 + i * 10} 236" stroke="#8a1a16" stroke-width="2.5" fill="none"/>')
+        g.append('<path d="M208 236 Q288 222 368 236 L362 272 Q288 262 214 272 Z" fill="#1a1614"/>')
+        g.append('<path d="M214 244 Q288 232 362 244" stroke="#3a3430" stroke-width="3" fill="none"/>')
+        g.append(f'<circle cx="288" cy="176" r="11" fill="{vang}"/>')
     elif mu == 'trieu':  # mũ triều hoàng đế: tua đỏ, đỉnh vàng cao nhiều tầng
         g.append(f'<path d="M214 250 Q288 166 362 250 Z" fill="#c22a22"/><rect x="210" y="238" width="156" height="22" rx="10" fill="#2a1e14"/>'
                  f'<path d="M280 120 L296 120 L300 190 L276 190 Z" fill="{vang}"/><circle cx="288" cy="140" r="10" fill="#f4efe6"/><circle cx="288" cy="166" r="10" fill="#f4efe6"/><circle cx="288" cy="110" r="12" fill="{vang}"/>')
