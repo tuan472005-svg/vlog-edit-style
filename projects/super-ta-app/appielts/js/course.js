@@ -493,13 +493,16 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     else if (p === 'tgram') { const m = fixes('t', X.td.gram), ok = m.filter(x => x.ok).length; X.res.tgram = {marks: m, ok, n: m.length, pass: ok >= Math.ceil(m.length * COPASS)}; }
     else if (p === 'rem') {
       const out = {};
-      const L = tkList(this.pack), W = this.W();
+      const L = tkList(this.pack), W = this.W(), same = (a, b) => toks(a).join(' ') === toks(b).join(' ');
+      X.tries ||= {};
       for (const it of this.remItems()) {
-        const a = X.ans[it.key] || '';
+        const a = X.ans[it.key] ?? (it.g ? it.g.wrong : '');
         out[it.key] = it.g ? fixOk(it.g, a) : it.chk.kind === 'tk' ? tkHit(it.tk, a) && wordsEN(a) >= 8 : it.chk.kind === 'wtk' ? wordsEN(a) >= W.minW && L.filter(t => tkHit(t, a)).length >= 2 : chkOk(it.chk, a);
+        if (!out[it.key] && (!it.g || !same(a, it.g.wrong))) X.tries[it.key] = (X.tries[it.key] || 0) + 1;
       }
       X.res.remMarks = out;
       if (Object.values(out).every(Boolean)) X.res.rem = {all: true};
+      else X.jump = 'rm_' + Object.keys(out).find(k => !out[k]);
     }
     else if (p === 'guided') return this.judge('guided', this.guidedPrompt(), r => this.parseGuided(r));
     else if (p === 'wpara') {
@@ -543,6 +546,7 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
       X.view = 'run';
     }
     X.res.edrill = {fix, prod, all: Object.values(fix).every(Boolean) && X.ed.every((g, gi) => [0, 1].every(i => prod[`p${gi}_${i}`]?.ok))};
+    if (!X.res.edrill.all) { const k = Object.keys(fix).find(k => !fix[k]) || X.ed.flatMap((g, gi) => [0, 1].map(i => `p${gi}_${i}`)).find(k => !prod[k]?.ok); if (k) X.jump = 'rm_' + k; }
     if (UI.route === 'ielts') UI.render(true);
   },
   async judge(key, prompt, parse) {
@@ -706,7 +710,8 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     X.eb = await Errbook.log(allErr, 'test');
     try { await this.save(C2); } catch (e) {}
     Store.saveSession({kind: 'unit', d: today(), ts: Date.now(), dur: this.dur(), u: C.u, step: 3, topic: C.topic, rung: C.rung, req: 1, pass, tries, score: s.ok, wscore: w.ok, gq: [g.ok, g.n], tool: [s.tool.n, w.tool.n], bonus,
-      ans: {g: X.td.gram.map((_, i) => str(X.ans['t' + i]).slice(0, 200))}, ...(ek.length ? {rep: ek} : {}), ...(s.band != null ? {band: s.band} : {}), ...(w.band != null ? {wband: w.band} : {})});
+      ans: {g: X.td.gram.map((_, i) => str(X.ans['t' + i]).slice(0, 200)), s: X.td.qs.map((_, i) => str(X.ans['a' + i]).slice(0, 800)), w: str(X.ans.tw).slice(0, 2000)},
+      used: {s: s.tool.used.map(u => u.id + (u.ok ? '' : '✗')), w: w.tool.used.map(u => u.id + (u.ok ? '' : '✗'))}, ...(ek.length ? {rep: ek} : {}), ...(s.band != null ? {band: s.band} : {}), ...(w.band != null ? {wband: w.band} : {})});
     X.view = 'done'; X.pass = pass;
     UI.render(true); Cal.sync();
   },
@@ -912,11 +917,11 @@ ${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}${r ? this.judgeHtml(r, true) 
       const K = ERRK[g.k], e = E[g.k] || {};
       const fix = g.items.map((it, i) => {
         const key = `e${gi}_${i}`, ok = r?.fix?.[key], tries = X.tries?.[key] || 0;
-        return `<div class="q ${ok === true ? 'right' : ok === false ? 'wrong' : ''}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.wrong)}</span>${it.own ? ' <small class="chip">câu của bạn</small>' : ''}</div><input data-co="${key}" value="${esc(X.ans[key] ?? it.wrong)}" aria-label="Câu ${i + 1} đã sửa" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.right)}</p>` : ok === false ? `<p class="bad">✗ Chưa đúng${tries >= 2 ? ` — câu đúng: <b>${esc(it.right)}</b>. Gõ lại cho đúng để ghi nhớ.` : it.why ? ' — gợi ý: ' + esc(it.why) : ' — đọc lại quy tắc ở trên.'}</p>` : ''}</div>`;
+        return `<div class="q ${ok === true ? 'right' : ok === false ? 'wrong' : ''}" id="rm_${key}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.wrong)}</span>${it.own ? ' <small class="chip">câu của bạn</small>' : ''}</div><input data-co="${key}" value="${esc(X.ans[key] ?? it.wrong)}" aria-label="Câu ${i + 1} đã sửa" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.right)}</p>` : ok === false ? `<p class="bad">✗ Chưa đúng${tries >= 2 ? ` — câu đúng: <b>${esc(it.right)}</b>. Gõ lại cho đúng để ghi nhớ.` : it.why ? ' — gợi ý: ' + esc(it.why) : ' — đọc lại quy tắc ở trên.'}</p>` : ''}</div>`;
       }).join('');
       const prod = [0, 1].map(i => {
         const key = `p${gi}_${i}`, m = r?.prod?.[key];
-        return `<div class="q ${m ? (m.ok ? 'right' : 'wrong') : ''}"><div class="ansbox">${m?.ok ? '' : micBtn('coE' + key, 'en')}<textarea id="coE${key}" data-co="${key}" placeholder="Câu mới của bạn ${i + 1}…" aria-label="Câu tự đặt ${i + 1}" spellcheck="false" ${m?.ok ? 'readonly' : ''}>${esc(X.ans[key] || '')}</textarea></div>${m ? `<p class="${m.ok ? 'ok' : 'bad'}">${m.ok ? '✓ Đúng' : '✗ Chưa đạt'}${m.why ? ' — ' + esc(m.why) : ''}</p>${!m.ok && m.right ? `<p>→ <b>${esc(m.right)}</b></p>` : ''}` : ''}</div>`;
+        return `<div class="q ${m ? (m.ok ? 'right' : 'wrong') : ''}" id="rm_${key}"><div class="ansbox">${m?.ok ? '' : micBtn('coE' + key, 'en')}<textarea id="coE${key}" data-co="${key}" placeholder="Câu mới của bạn ${i + 1}…" aria-label="Câu tự đặt ${i + 1}" spellcheck="false" ${m?.ok ? 'readonly' : ''}>${esc(X.ans[key] || '')}</textarea></div>${m ? `<p class="${m.ok ? 'ok' : 'bad'}">${m.ok ? '✓ Đúng' : '✗ Chưa đạt'}${m.why ? ' — ' + esc(m.why) : ''}</p>${!m.ok && m.right ? `<p>→ <b>${esc(m.right)}</b></p>` : ''}` : ''}</div>`;
       }).join('');
       return `<div class="card sec eb"><div class="row"><h3 style="flex:1;margin:0">${esc(K.n)}</h3><span class="chip bad">mắc ${e.n || 0} lỗi ở ${e.ss || 0} bài</span></div>
 <p><b>Quy tắc:</b> ${esc(K.r)}</p>${K.ex.filter(x => !g.items.some(it => it.wrong === x[0])).slice(0, 2).map(x => `<p><span class="bad">✗ ${esc(x[0])}</span> → <b class="ok">${esc(x[1])}</b></p>`).join('')}
@@ -930,27 +935,57 @@ ${r?.all ? '<p class="ok sec"><b>✓ Đã đạt hết phần luyện sửa lỗ
   pRem() {
     const C = this.c(), R = this.R(C), G = this.G(C), X = coState(), m = X.res.remMarks || {}, P = this.pack;
     const items = this.remItems();
-    const box = (it, big) => { const ok = m[it.key]; return `<div class="ansbox" style="margin-top:8px">${ok ? '' : micBtn('coR' + it.key, 'en')}<textarea id="coR${it.key}" data-co="${it.key}" aria-label="Luyện bù" ${big ? 'style="min-height:170px"' : ''} ${ok ? 'readonly' : ''}>${esc(X.ans[it.key] || '')}</textarea></div>${ok === true ? '<p class="ok">✓ Đạt</p>' : ok === false ? '<p class="bad">✗ Chưa đạt — xem lại yêu cầu ở trên, sửa rồi bấm Kiểm tra.</p>' : ''}`; };
+    const box = (it, big) => { const ok = m[it.key]; return `<div class="ansbox" style="margin-top:8px">${ok ? '' : micBtn('coR' + it.key, 'en')}<textarea id="coR${it.key}" data-co="${it.key}" aria-label="Luyện bù" ${big ? 'style="min-height:170px"' : ''} ${ok ? 'readonly' : ''}>${esc(X.ans[it.key] || '')}</textarea></div>${ok === true ? '<p class="ok">✓ Đạt</p>' : ok === false ? `<p class="bad">✗ Chưa đạt — ${esc(this.remWhy(it, X.ans[it.key] || ''))}</p>` : ''}`; };
+    const st = it => m[it.key] === true ? 'right' : m[it.key] === false ? 'wrong' : '';
     const crit = items.filter(it => !it.g && !it.tk && !it.w).map(it => {
       const cr = it.ci >= 0 ? R.crit[it.ci] : {t: 'Đủ độ dài: ' + R.len, fix: `Câu trả lời quá ngắn thì giám khảo không có gì để chấm. Đi đủ từng phần của khung ${R.keys.join('-')}: mỗi phần ít nhất 1 câu, nói chậm cũng được.`};
       const key = it.ci >= 0 ? R.keys[it.ci] : null, ex = key ? [...new Map(P.models.flatMap(md => md.sents.filter(s => s.k === key)).map(s => [s.t, s])).values()].slice(0, 2) : [];
       return `<div class="card sec"><h3>Phần còn thiếu: ${esc(cr.t)}</h3><p>${esc(cr.fix)}</p>${ex.length ? `<p class="mute">Trong bài mẫu:</p>${ex.map(s => `<p>${this.tag(R, s.k)}${esc(s.t)}</p>`).join('')}` : ''}
-<div class="q">${this.qHead(it.q)}<p class="note">${esc(it.task)}</p>${box(it)}</div></div>`;
+<div class="q ${st(it)}" id="rm_${it.key}">${this.qHead(it.q)}<p class="note">${esc(it.task)}</p>${box(it)}</div></div>`;
     }).join('');
     const tki = items.filter(it => it.tk);
-    const tk = tki.length ? `<div class="card sec"><h3>Vận dụng bộ công cụ</h3><p>Bài Nói chưa dùng đủ bộ công cụ (cần ≥ ${TK_NEED} mục đúng, có ≥ ${TK_SNEED} cấu trúc). Học lại từng mục rồi trả lời câu hỏi có dùng mục đó.</p>${tki.map(it => `${this.tkCard(it.tk)}<div class="q">${this.qHead(it.q)}<p class="note">${esc(it.task)}</p>${box(it)}</div>`).join('')}</div>` : '';
+    const tk = tki.length ? `<div class="card sec"><h3>Vận dụng bộ công cụ</h3><p>Bài Nói chưa dùng đủ bộ công cụ (cần ≥ ${TK_NEED} mục đúng, có ≥ ${TK_SNEED} cấu trúc). Học lại từng mục rồi trả lời câu hỏi có dùng mục đó.</p>${tki.map(it => `${this.tkCard(it.tk)}<div class="q ${st(it)}" id="rm_${it.key}">${this.qHead(it.q)}<p class="note">${esc(it.task)}</p>${box(it)}</div>`).join('')}</div>` : '';
     const wi = items.find(it => it.w), W = this.W(C), wr = C.test.rem?.w;
     const wsec = wi ? `<div class="card sec"><h3>Viết: ${esc(W.n)}</h3>${wr?.crit?.length ? `<p class="bad">Tiêu chí format còn thiếu:</p>${wr.crit.map(i => `<p>• ${esc(W.checks[i] || '')}</p>`).join('')}` : ''}${wr?.tk ? '<p class="bad">Chưa vận dụng đủ bộ công cụ.</p>' : ''}${wr?.len ? `<p class="bad">Chưa đủ ${W.minW} từ.</p>` : ''}<p class="mute">Khung: ${W.frame.map(esc).join(' → ')}</p>
 <details><summary>Bộ công cụ (xem để dùng)</summary>${tkList(P).map(t => `<p><span class="chip">${TKT[t.t]}</span> <b>${esc(t.x)}</b>${t.f ? ' — ' + esc(t.f) : ''}</p>`).join('')}</details>
-<div class="q"><p style="white-space:pre-wrap">${esc(wi.q.q)}</p><p class="note">${esc(wi.task)}</p>${box(wi, true)}</div></div>` : '';
+<div class="q ${st(wi)}" id="rm_${wi.key}"><p style="white-space:pre-wrap">${esc(wi.q.q)}</p><p class="note">${esc(wi.task)}</p>${box(wi, true)}</div></div>` : '';
     const ei = items.filter(it => it.g && it.ek), eks = [...new Set(ei.map(it => it.ek))];
-    const fixRow = (it, i) => { const ok = m[it.key]; return `<div class="q ${ok === true ? 'right' : ok === false ? 'wrong' : ''}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.g.wrong)}</span></div><input data-co="${it.key}" value="${esc(X.ans[it.key] ?? it.g.wrong)}" aria-label="Câu đã sửa" autocomplete="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.g.right)}</p>` : ok === false ? `<p class="bad">✗ Chưa đúng — gợi ý: ${esc(it.g.why || 'xem lại quy tắc ở trên')}</p>` : ''}</div>`; };
+    const fixRow = (it, i) => { const ok = m[it.key], n = X.tries?.[it.key] || 0; return `<div class="q ${st(it)}" id="rm_${it.key}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.g.wrong)}</span></div><input data-co="${it.key}" value="${esc(X.ans[it.key] ?? it.g.wrong)}" aria-label="Câu đã sửa" autocomplete="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.g.right)}</p>` : ok === false ? (n >= 2 ? `<p class="bad">✗ Chưa đúng — câu đúng: <b>${esc(it.g.right)}</b>${it.g.why ? ' (' + esc(it.g.why) + ')' : ''}. Gõ lại đúng câu này để ghi nhớ.</p>` : `<p class="bad">✗ Chưa đúng — gợi ý: ${esc(it.g.why || 'xem lại quy tắc ở trên')}${n ? ' · sai thêm 1 lần nữa app sẽ hiện câu đúng' : ''}</p>`) : ''}</div>`; };
     const esec = eks.map(k => `<div class="card sec eb"><h3>Lỗi lặp trong bài: ${esc(ERRK[k].n)}</h3><p>${esc(ERRK[k].r)}</p>${ei.filter(it => it.ek === k).map(fixRow).join('')}</div>`).join('');
     const gi = items.filter(it => it.g && !it.ek);
     const gram = gi.length ? `<div class="card sec"><h3>Ngữ pháp: ${esc(G.n)}</h3><p>${esc(G.rule)}</p>${G.ex.slice(0, 2).map(e => `<p><span class="bad">✗ ${esc(e[0])}</span> → <b class="ok">${esc(e[1])}</b></p>`).join('')}
 ${gi.map(fixRow).join('')}</div>` : '';
-    return `<div class="card"><h3>Học bù ~5 phút · lần kiểm tra ${C.test.tries}</h3><p class="mute">Chỉ học lại đúng phần còn thiếu ở lần kiểm tra vừa rồi. Làm đạt các câu luyện dưới đây (sửa và kiểm tra bao nhiêu lần cũng được), rồi làm bài kiểm tra mới.</p></div>${crit}${tk}${wsec}${esec}${gram}
-${X.res.rem ? '<p class="ok sec"><b>✓ Đã đạt hết phần học bù.</b></p>' : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Kiểm tra</button></div>'}`;
+    const checked = Object.keys(m).length > 0, okN = items.filter(it => m[it.key] === true).length, left = items.filter(it => m[it.key] !== true);
+    const mins = Math.max(5, Math.round(items.reduce((a, it) => a + (it.w ? 6 : it.g ? 0.5 : 1.5), 0)));
+    const prog = `<div class="remprog"><div class="hb"><span>Tiến độ</span><span class="tr"><i style="width:${Math.round(okN / items.length * 100)}%;background:var(--ok)"></i></span><span>${okN}/${items.length}</span></div>`;
+    const leftList = (title) => `${prog}<p><b>${title}</b></p><div class="remleft">${left.map(it => `<button class="chip ${m[it.key] === false ? 'bad' : ''}" data-act="coJump" data-k="rm_${it.key}">${m[it.key] === false ? '✗ ' : '○ '}${esc(this.remLabel(it))}</button>`).join('')}</div></div>`;
+    return `<div class="card"><h3>Học bù · ${items.length} mục (~${mins} phút) · sau lần kiểm tra ${C.test.tries}</h3><p class="mute">Chỉ học lại đúng phần còn thiếu ở lần kiểm tra vừa rồi. Phải đạt <b>tất cả ${items.length} mục</b> dưới đây (sửa và kiểm tra bao nhiêu lần cũng được) thì mới mở bài kiểm tra mới.</p>${X.res.rem ? '' : leftList(checked ? `Còn ${left.length} mục chưa đạt (bấm để nhảy tới):` : 'Các mục cần làm (bấm để nhảy tới):')}</div>${crit}${tk}${wsec}${esec}${gram}
+${X.res.rem ? '<p class="ok sec"><b>✓ Đã đạt hết phần học bù.</b> Bấm "Xong học bù" để mở bài kiểm tra mới.</p>' : `<div class="card sec">${checked ? leftList(`Còn ${left.length}/${items.length} mục chưa đạt — kéo lên làm tiếp rồi bấm Kiểm tra:`) : ''}<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Kiểm tra</button></div></div>`}`;
+  },
+  remLabel(it) {
+    if (it.g && it.ek) return `Lỗi lặp (${ERRK[it.ek]?.n || it.ek}): ${it.g.wrong}`;
+    if (it.g) return 'Ngữ pháp: ' + it.g.wrong;
+    if (it.tk) return 'Bộ công cụ: ' + it.tk.x;
+    if (it.w) return 'Viết lại 1 đoạn';
+    const R = this.R(); return 'Nói: ' + (it.ci >= 0 ? R.crit[it.ci]?.t : 'đủ độ dài');
+  },
+  /* lý do cụ thể khi 1 mục học bù chưa đạt (kiểm tra tại máy) */
+  remWhy(it, a) {
+    const n = wordsEN(a), W = this.W();
+    if (it.tk) {
+      if (n < 8) return `mới ${n} từ, cần ít nhất 8 từ.`;
+      if (it.tk.t === 's') return `chưa thấy cấu trúc "${it.tk.x}" — câu cần có: ${arr(it.tk.kw).map(k => '"' + k + '"').join(' + ')}.`;
+      return `chưa thấy "${it.tk.x}" trong câu — dùng đúng như công thức ở trên.`;
+    }
+    if (it.w) {
+      const hit = tkList(this.pack).filter(t => tkHit(t, a));
+      if (n < W.minW) return `mới ${n}/${W.minW} từ.`;
+      return `mới dùng ${hit.length} mục của bộ công cụ${hit.length ? ' (' + hit.map(t => t.x).join(', ') + ')' : ''}, cần ít nhất 2 — mở "Bộ công cụ" ở trên để chọn.`;
+    }
+    const c = it.chk || {};
+    if (c.kind === 'len' || (c.min && n < c.min)) return `mới ${n}/${c.min} từ.`;
+    if (c.kind === 'short') return 'câu cần 3–15 từ.';
+    return 'chưa thấy phần này trong câu trả lời — làm theo hướng dẫn in đậm ở trên của mục này.';
   },
   pReview() {
     const C = this.c(), R = this.R(C), X = coState(), prev = C.hist[C.hist.length - 1], f = C.f || [];
@@ -1064,6 +1099,7 @@ ${bonus ? `<p class="ok">⭐ Cách diễn đạt hay bạn tự thêm (đã lưu
       if (el.id === 'coW') { const c = $('#coWc'), W = this.W(), n = wordsEN(el.value); if (c) { c.textContent = `${n} / ≥ ${W.minW} từ`; c.className = n >= W.minW ? 'ok' : 'mute'; } }
     };
     main.onchange = e => { const el = e.target; if (el.dataset?.co && (el.type === 'radio' || el.tagName === 'SELECT')) X.ans[el.dataset.co] = el.value; };
+    if (X.jump) { const id = X.jump; X.jump = null; setTimeout(() => document.getElementById(id)?.scrollIntoView({block: 'center', behavior: 'smooth'}), 60); }
   },
 
   /* ---------------- trang Lộ trình ---------------- */
@@ -1146,6 +1182,7 @@ ACT.coLesson = () => Course.start(0, {lesson: true});
 ACT.coRegen = () => { const X = coState(); X.genWhat === 'retest' ? Course.genRetest() : Course.genPack(); };
 ACT.coQretry = () => { const X = coState(); Course.genQset(X.step === 1 ? 'L' : 'R'); UI.render(true); };
 ACT.coCheck = () => Course.check();
+ACT.coJump = b => document.getElementById(b.dataset.k)?.scrollIntoView({block: 'center', behavior: 'smooth'});
 ACT.coSkip = () => { const X = coState(); X.skip[X.parts[X.pi]] = true; ACT.coNext(); };
 ACT.coPrev = () => { const X = coState(); if (X.fr) return; Course.collect(); Voice.stop(); Mic.stop(); X.pi = Math.max(0, X.pi - 1); X.err = null; UI.render(true); };
 ACT.coNext = () => {
