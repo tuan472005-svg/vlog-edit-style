@@ -351,6 +351,6 @@ const Pin = {
     for (const t of shuffle([1, 2, 3, 4])) { if (set.size >= 3) break; set.add(mk(t)); }
     const opts = shuffle([...set]);
     const why = real === 2 && s[i].t === 3 && s[i + 1].t === 3 ? `Hai thanh 3 liền nhau: âm đầu đọc thành thanh 2 (pinyin viết: ${PY.show(s)}).` : `${w.x[i]} đọc theo thanh của âm sau: ${ans}.`;
-    return {t: 'pin', zh: w.x, say: w.x, auto: true, q: `<div class="big zh">${esc(w.x)}</div><p class="mute">Thực tế đọc thế nào?</p>`, opts, ans: opts.indexOf(ans), exp: why, w: w.no};
+    return {t: 'pin', zh: w.x, say: w.x, auto: true, q: `<div class="big zh nopy">${esc(w.x)}</div><p class="mute">Thực tế đọc thế nào?</p>`, opts, ans: opts.indexOf(ans), exp: why, w: w.no};
   },
 };

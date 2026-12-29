@@ -139,7 +139,7 @@ function distract(w, pool, k, mode) {
 function wordItem(w, mode, pool) {
   if (mode === 'py') {
     const o = PY.toneOpts(w); if (!o) return wordItem(w, 'mean', pool);
-    return {t: 'py', w: w.no, zh: w.x, q: `<div class="big zh">${esc(w.x)}</div><p class="mute">Chọn pinyin đúng (chú ý thanh điệu)</p>`, opts: o.opts, ans: o.opts.indexOf(o.ans), say: w.x};
+    return {t: 'py', w: w.no, zh: w.x, q: `<div class="big zh nopy">${esc(w.x)}</div><p class="mute">Chọn pinyin đúng (chú ý thanh điệu)</p>`, opts: o.opts, ans: o.opts.indexOf(o.ans), say: w.x};
   }
   const n = mode === 'recall' ? 5 : 3, ds = distract(w, pool, n, mode);
   const all = shuffle([w, ...ds]);

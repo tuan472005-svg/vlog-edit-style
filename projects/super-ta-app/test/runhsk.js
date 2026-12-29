@@ -14,10 +14,27 @@ fs.mkdirSync(SHOTS, {recursive: true});
   page.on('pageerror', e => errors.push('PAGEERROR ' + e.message));
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ' ' + m.text()); });
   let fails = 0;
-  const shot = async n => page.screenshot({path: path.join(SHOTS, n + '.png'), fullPage: false});
-  const step = async (name, fn) => { try { await fn(); console.log('OK  ', name); } catch (e) { fails++; console.log('FAIL', name, '-', e.message.split('\n')[0]); await shot('FAIL-' + name.replace(/\W+/g, '_')); } };
+  const pyCheck = () => page.evaluate(() => {
+    const HAN = /[\u3400-\u9fff]/, bad = [];
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) {
+      const n = tw.currentNode, el = n.parentElement;
+      if (!HAN.test(n.nodeValue) || !el || el.closest('.nopy,textarea,input,select,option,script,style,rt,[hidden]')) continue;
+      if (el.closest('ruby') && el.closest('ruby').querySelector('rt')?.textContent) continue;
+      bad.push(n.nodeValue.trim().slice(0, 30));
+    }
+    const leak = document.querySelectorAll('.nopy ruby').length;
+    return {bad: bad.slice(0, 5), leak};
+  });
+  const shot = async (n, noCheck) => {
+    await page.waitForTimeout(30);
+    if (!noCheck) { const c = await pyCheck(); if (c.bad.length || c.leak) throw new Error(`pinyin ${n}: thiếu ${JSON.stringify(c.bad)} · lộ trong nopy ${c.leak}`); }
+    return page.screenshot({path: path.join(SHOTS, n + '.png'), fullPage: false});
+  };
+  const plain = sel => page.evaluate(sel => { const h = document.documentElement, had = h.classList.contains('pyoff'); h.classList.add('pyoff'); const t = document.querySelector(sel)?.innerText || ''; if (!had) h.classList.remove('pyoff'); return t; }, sel);
+  const step = async (name, fn) => { try { await fn(); console.log('OK  ', name); } catch (e) { fails++; console.log('FAIL', name, '-', e.message.split('\n')[0]); await shot('FAIL-' + name.replace(/\W+/g, '_'), true); } };
   const click = async sel => { await page.click(sel, {timeout: 4000}); await page.waitForTimeout(150); };
-  const text = async () => page.innerText('#main');
+  const text = async () => plain('#main');
   const go = async r => { await page.evaluate(r => { location.hash = '#' + r; }, r); await page.waitForTimeout(350); };
   const confirmYes = async () => { await page.waitForSelector('[data-act=cfYes]', {timeout: 3000}); await click('[data-act=cfYes]'); };
   const ev = (f, a) => page.evaluate(f, a);
@@ -58,7 +75,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const t = await text();
     if (!/Giai đoạn phát âm/.test(t) || !/Phát âm · Bài 1\/8/.test(t)) throw new Error(t.slice(0, 300));
     const r = await ev(() => [document.querySelectorAll('#nav a').length, typeof Plan, typeof Ready, typeof Words]);
-    if (r.join() !== '6,object,object,object') throw new Error(JSON.stringify(r));
+    if (r.join() !== '7,object,object,object') throw new Error(JSON.stringify(r));
     if (!(await page.isVisible('.hero [data-act=calLink]'))) throw new Error('no calendar link button');
     await shot('01-home-fresh');
   });
@@ -412,7 +429,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await go('on-tap');
     await click('[data-act=rvStart]');
     await waitFor(() => UI.state.rv?.phase === 'run' && Review.card()?.k === 'h');
-    const hint = await page.innerText('.rv .card p.mute');
+    const hint = await plain('.rv .card p.mute');
     if (hint.includes(hs[0][0]) || !hint.includes('＿')) throw new Error(hint);
     await shot('22b-handwriting-hsk2');
     await click('[data-act=rvShow]'); await click('[data-act=rvSelf][data-v="1"]');
@@ -469,7 +486,8 @@ fs.mkdirSync(SHOTS, {recursive: true});
       for (const k of seq) await click(`[data-act=qTile][data-k="${k}"]`);
       await click('[data-act=qOrder]');
       await waitFor(() => !!curQ()?.ans);
-      return ev(() => ({ok: curQ().ans.ok, fb: document.querySelector('.fb')?.innerText || ''}));
+      const fb = await plain('.fb');
+      return ev(fb => ({ok: curQ().ans.ok, fb}), fb);
     };
     const want2 = {eBroken: ['我不是中国人', true, /Đáp án: 我不是中国人/], eAlt: ['你名字叫什么', true, /Cách xếp này cũng đúng/], eWrong: ['学生是我', false, /Đáp án: 我是学生/]};
     await go('on-tap');
@@ -505,6 +523,100 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const pr = await ev(() => Gen.skillSpec(1, 'W', 3)); if (!/TUYỆT ĐỐI không ghi số thứ tự/.test(pr)) throw new Error(pr);
   });
 
+  await step('pinyin: engine reads particles/erhua right; tiles use sentence context; quick toggle', async () => {
+    const r = await ev(() => [ZhPy.line('他长得很高。'), ZhPy.line('你在哪儿？'), ZhPy.line('你得去医院。'), ZhPy.line('谢谢你，不客气。'), ZhPy.line('他高兴地说'), ZhPy.line('我不是中国人'), ZhPy.line('他还我书。', 'Tā huán wǒ shū.'), ZhPy.tiles(['得', '他', '很高', '长'], '他长得很高').join('|')]);
+    const want = ['tā zhǎng de hěn gāo', 'nǐ zài nǎ r', 'nǐ děi qù yī yuàn', 'xiè xie nǐ bú kè qi', 'tā gāo xìng de shuō', 'wǒ bú shì zhōng guó rén', 'tā huán wǒ shū', 'de|tā|hěn gāo|zhǎng'];
+    if (JSON.stringify(r) !== JSON.stringify(want)) throw new Error(JSON.stringify(r));
+    /* câu hỏi "chọn pinyin" không được lộ pinyin; câu thường thì có */
+    await go('so-tay');
+    const q = await ev(() => { const w = Words.list(1)[3]; const box = document.createElement('div'); box.id = 'pyprobe'; box.innerHTML = wordItem(w, 'py', Words.list(1)).q + wordItem(w, 'mean', Words.list(1)).q; document.querySelector('#main').appendChild(box); return w.x; });
+    await page.waitForTimeout(50);
+    const c = await ev(() => [document.querySelectorAll('#pyprobe .nopy ruby').length, document.querySelectorAll('#pyprobe ruby').length]);
+    if (c[0] !== 0 || c[1] < 1) throw new Error('py question ruby ' + c);
+    await ev(() => document.querySelector('#pyprobe').remove());
+    await click('#pyBtn');
+    const off = await ev(() => [document.documentElement.classList.contains('pyoff'), Store.settings.py, $('#pyBtn').textContent]);
+    if (off[0] !== true || off[1] !== false || !/tắt/.test(off[2])) throw new Error(JSON.stringify(off));
+    await click('#pyBtn');
+    const on = await ev(() => [document.documentElement.classList.contains('pyoff'), Store.settings.py]);
+    if (on[0] !== false || on[1] !== true) throw new Error(JSON.stringify(on));
+  });
+
+  await step('học mặt chữ: sets, flashcards (no pinyin on the character), learn to mastery', async () => {
+    await go('mat-chu');
+    const t = await text();
+    if (!/Học mặt chữ/.test(t) || !/HSK1 · nhóm 1/.test(t) || !/bài tiếp theo \(xem trước\)/.test(t)) throw new Error(t.slice(0, 400));
+    await shot('30-chars-home');
+    const key = await ev(() => MC.sets().find(x => x.label === 'HSK1 · nhóm 1').key);
+    await click(`[data-act=mcGo][data-ph=flash][data-k="${key}"]`);
+    if (await ev(() => document.querySelectorAll('.mc ruby').length)) throw new Error('ruby in chars module');
+    await shot('31-chars-flash-front');
+    await click('[data-act=mcFlip]');
+    const back = await text(); if (!/Hán Việt/.test(back)) throw new Error(back.slice(0, 200));
+    await shot('32-chars-flash-back');
+    const n = await ev(() => UI.state.mc.order.length);
+    for (let i = 0; i < n; i++) { if (i) await click('[data-act=mcFlip]'); await click(`[data-act=mcGrade][data-v="${i % 3 ? 1 : 0}"]`); }
+    const fs = await text(); if (!/Xong \d+ thẻ/.test(fs) || !/Chưa nhớ: \d/.test(fs)) throw new Error(fs.slice(0, 200));
+    /* Học: 1 câu sai → lùi mức & hỏi lại; còn lại đúng → đủ 3 mức là thành thạo */
+    await click(`[data-act=mcGo][data-ph=learn][data-k="${key}"]`);
+    await shot('33-chars-learn');
+    let asked = 0, wrongOnce = false;
+    while (await ev(() => UI.state.mc?.ph === 'learn') && asked < 200) {
+      const it = await ev(() => { const x = Q.cur(curQ()); return {ans: x.ans, n: x.opts.length}; });
+      const good = wrongOnce || asked !== 2; if (!good) wrongOnce = true;
+      await click(`[data-act=qPick][data-k="${good ? it.ans : (it.ans + 1) % it.n}"]`);
+      if (asked === 4) { if (await ev(() => document.querySelectorAll('.mc ruby').length)) throw new Error('ruby in learn'); }
+      await click('#qNextBtn'); asked++;
+    }
+    const done = await ev(k => ({ph: UI.state.mc.ph, n: UI.state.mc.n, m: MC.set(k).nos.map(no => MC.m(no))}), key);
+    if (done.ph !== 'ldone' || !done.m.every(m => m === 3) || asked !== done.n * 3 + 1) throw new Error(JSON.stringify({...done, asked}));
+    await shot('34-chars-learn-done');
+    await page.waitForTimeout(1100);
+    const saved = await ev(async () => { const d = (await Cap.db.doc(Store.path('chars')).get()).data(); return Object.values(d?.w || {}).filter(r => r[0] === 3).length; });
+    if (saved < done.n) throw new Error('saved mastery ' + saved);
+  });
+
+  await step('học mặt chữ: match game (penalty, record) and test (pass / fail → relearn wrong words)', async () => {
+    const key = await ev(() => MC.sets().find(x => x.label === 'HSK1 · nhóm 1').key);
+    await click(`[data-act=mcGo][data-ph=match][data-k="${key}"]`);
+    await shot('35-chars-match');
+    const pairs = await ev(() => { const s = UI.state.mc, out = []; s.tiles.forEach((t, i) => { if (t.side === 'z') out.push([i, s.tiles.findIndex((u, j) => j !== i && u.no === t.no)]); }); return out; });
+    /* ghép sai 1 lần */
+    await click(`[data-act=mcTile][data-i="${pairs[0][0]}"]`); await click(`[data-act=mcTile][data-i="${pairs[1][1]}"]`);
+    for (const [a, b] of pairs) { await click(`[data-act=mcTile][data-i="${a}"]`); await click(`[data-act=mcTile][data-i="${b}"]`); }
+    const m = await ev(k => ({ph: UI.state.mc.ph, miss: UI.state.mc.miss, best: MC.st.best[k + ':vi']}), key);
+    if (m.ph !== 'mdone' || m.miss !== 1 || !(m.best >= 1)) throw new Error(JSON.stringify(m));
+    await shot('36-chars-match-done');
+    /* kiểm tra: đúng hết → ĐẠT */
+    const answerAll = async good => { let k = 0; while (await ev(() => UI.state.mc?.ph === 'test') && k < 60) { const it = await ev(() => { const x = Q.cur(curQ()); return {ans: x.ans, n: x.opts.length}; }); await click(`[data-act=qPick][data-k="${good ? it.ans : (it.ans + 1) % it.n}"]`); if (!k) await shot(good ? '37-chars-test' : '37b-chars-test-wrong'); await click('#qNextBtn'); k++; } return k; };
+    await click(`[data-act=mcGo][data-ph=test][data-k="${key}"]`);
+    const nq = await answerAll(true);
+    let r = await ev(() => ({ph: UI.state.mc.ph, pct: UI.state.mc.pct, pass: UI.state.mc.pass}));
+    if (r.ph !== 'tdone' || r.pct !== 100 || !r.pass || nq < 8) throw new Error(JSON.stringify({...r, nq}));
+    if (!/ĐẠT/.test(await text())) throw new Error('no verdict');
+    /* sai hết → CHƯA ĐẠT, từ sai lùi mức, có bộ "Từ hay nhầm", nút học lại đúng các từ sai */
+    await click(`[data-act=mcGo][data-ph=test][data-k="${key}"]`);
+    await answerAll(false);
+    r = await ev(k => ({ph: UI.state.mc.ph, pct: UI.state.mc.pct, pass: UI.state.mc.pass, wrong: UI.state.mc.wrong.length, ms: UI.state.mc.wrong.map(no => MC.m(no)), weak: !!MC.sets().find(x => x.weak)}), key);
+    if (r.ph !== 'tdone' || r.pass || r.pct !== 0 || !r.wrong || !r.ms.every(m => m <= 1) || !r.weak) throw new Error(JSON.stringify(r));
+    const tt = await text(); if (!/CHƯA ĐẠT/.test(tt) || !/Phương hướng/.test(tt) || !/Học lại \d+ từ sai/.test(tt)) throw new Error(tt.slice(0, 300));
+    await shot('38-chars-test-fail');
+    await click('[data-act=mcRelearn]');
+    const rl = await ev(() => ({ph: UI.state.mc.ph, n: UI.state.mc.n, z: Object.values(UI.state.mc.stage).every(x => x === 0)}));
+    if (rl.ph !== 'learn' || rl.n !== r.wrong || !rl.z) throw new Error(JSON.stringify(rl));
+    /* thời gian học mặt chữ được tính vào phút học trong ngày */
+    /* (buổi < 5 giây không ghi — tránh rác) */
+    const ses = await ev(() => Sessions.list.filter(x => x.kind === 'chars').map(x => [x.mode, x.sec]));
+    if (!['learn', 'test'].every(m => ses.some(x => x[0] === m)) || !ses.every(x => x[1] >= 5)) throw new Error(JSON.stringify(ses));
+    /* mở từ kết quả bài học: bộ thẻ gồm đúng các từ vừa học */
+    await go('hom-nay');
+    await ev(() => { const b = document.createElement('button'); b.dataset.nos = Words.list(1).slice(0, 4).map(w => w.no).join(','); b.dataset.label = 'Từ vừa học'; ACT.mcOpen(b); });
+    await page.waitForTimeout(400);
+    const op = await ev(() => ({route: UI.route, ph: UI.state.mc?.ph, n: UI.state.mc?.set?.nos.length}));
+    if (op.route !== 'mat-chu' || op.ph !== 'learn' || op.n !== 4) throw new Error(JSON.stringify(op));
+    await go('hom-nay');
+  });
+
   await step('settings save + backup', async () => {
     await go('cai-dat');
     await page.selectOption('#sNew', '10');
@@ -517,12 +629,21 @@ fs.mkdirSync(SHOTS, {recursive: true});
 
   await step('mobile layout: no horizontal overflow', async () => {
     await page.setViewportSize({width: 390, height: 844});
-    for (const r of ['hom-nay', 'lo-trinh', 'danh-gia', 'on-tap', 'so-tay', 'cai-dat']) {
+    for (const r of ['hom-nay', 'lo-trinh', 'danh-gia', 'on-tap', 'mat-chu', 'so-tay', 'cai-dat']) {
       await go(r);
       const w = await ev(() => document.documentElement.scrollWidth); if (w > 392) throw new Error(r + ' width ' + w);
     }
     await go('hom-nay'); await shot('25-mobile-home');
     await go('danh-gia'); await shot('26-mobile-ready');
+    await go('mat-chu');
+    const k1 = await ev(() => MC.sets().find(x => x.label === 'HSK1 · nhóm 1').key);
+    await click(`[data-act=mcGo][data-ph=flash][data-k="${k1}"]`); await click('[data-act=mcFlip]');
+    let w = await ev(() => document.documentElement.scrollWidth); if (w > 392) throw new Error('flash width ' + w);
+    await shot('28-mobile-chars-flash');
+    await click('[data-act=mcHome]'); await click(`[data-act=mcGo][data-ph=match][data-k="${k1}"]`);
+    w = await ev(() => document.documentElement.scrollWidth); if (w > 392) throw new Error('match width ' + w);
+    await shot('29-mobile-chars-match');
+    await click('[data-act=mcHome]');
   });
 
   const bad = errors.filter(e => !/favicon/.test(e));

@@ -18,6 +18,8 @@
   });
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') { if (UI._cf) ACT.cfNo(); else UI.close(); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) { if (UI._cf) ACT.cfNo(); else UI.close(); } });
+  /* pinyin trên mọi chữ Hán (kể cả nội dung AI soạn hiện ra sau) */
+  try { ZhPy.watch(); ZhPy.show(Store.settings.py !== false); App.on('meta', () => ZhPy.show(Store.settings.py !== false)); } catch (e) { console.warn('pinyin', e); }
   window.addEventListener('hashchange', () => UI.show(UI.cur()));
   window.addEventListener('beforeunload', e => { if (Store.pendingCount()) { e.preventDefault(); e.returnValue = ''; } });
   let day = today();

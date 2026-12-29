@@ -42,27 +42,28 @@ function audioOf(it) {
 }
 function wordInfo(no) {
   const w = Words.get(no); if (!w) return '';
-  return `<div class="winfo"><span class="zh big3">${esc(w.x)}</span> <b>${esc(w.p)}</b> <span class="mute">· ${esc(w.hv)}</span> ${playBtn(w.x, 'zh', 'Nghe')}<div>${esc(w.v)}</div></div>`;
+  return `<div class="winfo"><span class="zh big3 nopy">${esc(w.x)}</span> <b>${esc(w.p)}</b> <span class="mute">· ${esc(w.hv)}</span> ${playBtn(w.x, 'zh', 'Nghe')}<div>${esc(w.v)}</div></div>`;
 }
 function qHtml(q, head = '') {
   if (q.done) return '';
   const it = Q.cur(q), n = Q.total(q), a = q.ans;
-  const pos = q.mode === 'master' ? `Câu ${Math.min(q.i + 1, q.order.length)}/${q.order.length}${it.again ? ' · làm lại' : ''}` : `Câu ${q.i + 1}/${n}`;
+  const pos = q.label || (q.mode === 'master' ? `Câu ${Math.min(q.i + 1, q.order.length)}/${q.order.length}${it.again ? ' · làm lại' : ''}` : `Câu ${q.i + 1}/${n}`);
   let body = '';
   const hasAudio = !!audioOf(it);
-  const listen = hasAudio ? `<button class="btn ghost sm" data-act="qSay">${ICON.play}${it.lines?.length > 1 ? 'Nghe đoạn hội thoại' : 'Nghe'}</button>` : '';
+  /* it.quiet: câu nhận mặt chữ — không cho nghe trước khi trả lời (nghe là lộ cách đọc) */
+  const listen = hasAudio && !(it.quiet && !a) ? `<button class="btn ghost sm" data-act="qSay">${ICON.play}${it.lines?.length > 1 ? 'Nghe đoạn hội thoại' : 'Nghe'}</button>` : '';
   if (it.t === 'order') {
-    const used = new Set(q.pick);
+    const used = new Set(q.pick), tp = ZhPy.tiles(it.words, ordKeys(it)[0], it.py);
     body = `<p class="mute">Sắp xếp thành câu đúng${it.vi && a ? '' : ''}</p>
-      <div class="ordline zh" aria-live="polite">${q.pick.length ? q.pick.map((k, j) => `<button class="tile on" data-act="qUnpick" data-j="${j}" ${a ? 'disabled' : ''}>${esc(it.words[k])}</button>`).join('') : '<span class="mute">Chạm các mảnh từ bên dưới theo thứ tự</span>'}</div>
-      <div class="tiles zh">${it.words.map((w, k) => `<button class="tile" data-act="qTile" data-k="${k}" ${used.has(k) || a || q.busy ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>
+      <div class="ordline zh" aria-live="polite">${q.pick.length ? q.pick.map((k, j) => `<button class="tile on" data-act="qUnpick" data-j="${j}" data-pys="${esc(tp[k])}" ${a ? 'disabled' : ''}>${esc(it.words[k])}</button>`).join('') : '<span class="mute">Chạm các mảnh từ bên dưới theo thứ tự</span>'}</div>
+      <div class="tiles zh">${it.words.map((w, k) => `<button class="tile" data-act="qTile" data-k="${k}" data-pys="${esc(tp[k])}" ${used.has(k) || a || q.busy ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>
       ${a ? '' : `<div class="row"><button class="btn ghost sm" data-act="qClear" ${q.busy ? 'disabled' : ''}>Xoá</button><button class="btn" data-act="qOrder" ${q.pick.length === it.words.length && !q.busy ? '' : 'disabled'}>${q.busy ? 'Đang kiểm tra…' : 'Kiểm tra'}</button></div>`}`;
   } else if (it.t === 'open') {
     body = `<p><b>${esc(it.prompt)}</b></p>${listen}
       <div class="ansbox"><textarea id="qOpen" class="zh" rows="3" placeholder="Gõ chữ Hán hoặc pinyin…" ${a || q.busy ? 'disabled' : ''}>${esc(q.draft || '')}</textarea>${micBtn('qOpen', 'zh')}</div><p class="hint mute"></p>
       ${a ? '' : `<div class="row"><button class="btn" data-act="qOpenSubmit" ${q.busy ? 'disabled' : ''}>${q.busy ? 'Đang chấm…' : 'Nộp câu trả lời'}</button></div>`}`;
   } else {
-    const showText = it.text ? `<div class="read zh">${esc(it.text)}</div>` : '';
+    const showText = it.text ? `<div class="read zh" data-py="${esc(it.py || '')}">${esc(it.text)}</div>` : '';
     body = `${listen}${showText}${it.q || ''}
       <div class="opts ${it.zhOpts ? 'zh' : ''}">${it.opts.map((o, k) => {
         const cls = a ? (k === it.ans ? 'good' : (a.k === k ? 'bad' : '')) : '';
@@ -76,15 +77,16 @@ function qHtml(q, head = '') {
     if (it.t === 'order') {
       const ks = ordKeys(it), key = a.key || ks[0] || '';
       if (a.ok && a.alt && ks[0] && ks[0] !== key) det.push(`<div>Đáp án mẫu: <b class="zh">${esc(ks[0])}</b></div>`);
-      else if (key) det.push(`<div>Đáp án: <b class="zh">${esc(key)}</b>${it.py ? ` <span class="mute">${esc(it.py)}</span>` : ''}</div>`);
+      else if (key) det.push(`<div>Đáp án: <b class="zh" data-py="${esc(it.py || '')}">${esc(key)}</b></div>`);
       if (a.reason) det.push(`<div>${esc(a.reason)}</div>`);
     }
     if (it.t === 'open') {
       if (a.reason) det.push(`<div>${esc(a.reason)}</div>`);
-      if (a.better) det.push(`<div>Sửa: <b class="zh">${esc(a.better)}</b> ${a.py ? `<span class="mute">${esc(a.py)}</span>` : ''}</div>`);
-      det.push(`<div class="mute">Câu mẫu: <span class="zh">${esc(it.model)}</span> ${esc(it.py)}</div>`);
+      if (a.better) det.push(`<div>Sửa: <b class="zh" data-py="${esc(a.py || '')}">${esc(a.better)}</b></div>`);
+      det.push(`<div class="mute">Câu mẫu: <span class="zh" data-py="${esc(it.py || '')}">${esc(it.model)}</span></div>`);
     }
-    if ((it.lines?.length || it.text) && (it.py || it.vi)) det.push(`<div class="mute">${it.lines?.length ? `<span class="zh">${esc(it.lines.map(l => l.t).join(' / '))}</span><br>` : ''}${esc(it.py)}${it.vi ? '<br>' + esc(it.vi) : ''}</div>`);
+    if (it.lines?.length) det.push(`<div class="mute"><span class="zh" data-py="${esc(it.py || '')}">${esc(it.lines.map(l => l.t).join(' / '))}</span>${it.vi ? '<br>' + esc(it.vi) : ''}</div>`);
+    else if (it.text && it.vi) det.push(`<div class="mute">${esc(it.vi)}</div>`);
     else if (it.vi && it.t !== 'order') det.push(`<div class="mute">${esc(it.vi)}</div>`);
     if (it.t === 'order' && it.vi) det.push(`<div class="mute">${esc(it.vi)}</div>`);
     if (it.exp) det.push(`<div class="mute">${esc(it.exp)}</div>`);
@@ -101,7 +103,7 @@ function qAfter(q) {
   const ta = $('#qOpen'); if (ta) ta.oninput = () => { q.draft = ta.value; };
   if (q.ans) $('#qNextBtn')?.focus();
 }
-const curQ = () => { if (UI.route === 'on-tap') return UI.state.rv?.q; const s = UI.state.run; return s?.k === 'mock' ? s.qs?.[s.part] : s?.q; };
+const curQ = () => { if (UI.route === 'on-tap') return UI.state.rv?.q; if (UI.route === 'mat-chu') return UI.state.mc?.q; const s = UI.state.run; return s?.k === 'mock' ? s.qs?.[s.part] : s?.q; };
 ACT.qSay = () => { const q = curQ(); const f = q && audioOf(Q.cur(q)); f && f(); };
 ACT.qPick = b => {
   const q = curQ(); if (!q || q.ans) return;
@@ -152,6 +154,7 @@ ACT.qOpenSubmit = async () => {
 };
 ACT.qNext = () => {
   const q = curQ(); if (!q || !q.ans) return;
+  if (UI.route === 'mat-chu') { MC.answered(q); return; }
   Q.next(q);
   if (UI.route === 'on-tap') { if (q.done) Review.cardDone(q); else UI.render(true); return; }
   if (q.done) Run.stepDone(); else UI.render(true);
@@ -552,7 +555,7 @@ UI.views.hoc = {
     if (!s) return `<h2>Không có bài nào đang làm</h2><p><a href="#hom-nay" class="btn">Về Hôm nay</a></p>`;
     const head = `<div class="row"><a href="#hom-nay" class="btn ghost sm">‹ Hôm nay</a><span class="sp"></span>${s.step !== 'res' ? '<button class="btn ghost sm" data-act="runQuit">Dừng bài</button>' : ''}</div>
       <h2 style="margin-top:12px">${esc(RUN_TITLE(s))}${runChip(s)}</h2>`;
-    return head + this.body(s);
+    return head + (s.k === 'pin' || s.k === 'pintest' ? `<div class="nopy">${this.body(s)}</div>` : this.body(s));
   },
   body(s) {
     if (s.step === 'res') return resHtml(s);
@@ -603,11 +606,11 @@ function lessonHtml(s) {
     const w = Words.get(s.words[s.li]), ex = s.ex[w.x];
     return bar + `<div class="card learn">
       <div class="mute">Từ ${s.li + 1}/${s.words.length} · nhóm ${(s.bi || 0) + 1}/${B.length} · HSK${s.lv}</div>
-      <div class="big zh">${esc(w.x)}</div>
+      <div class="big zh nopy">${esc(w.x)}</div>
       <div class="pyl">${esc(w.p)} ${playBtn(w.x, 'zh', 'Nghe')}</div>
       <div>Hán Việt: <b>${esc(w.hv)}</b>${w.pos ? ` · <span class="mute">${esc(w.pos)}</span>` : ''}</div>
       <div class="mean">${esc(w.v)}</div>
-      ${ex ? `<div class="exbox"><span class="zh">${esc(ex[0])}</span> ${playBtn(ex[0], 'zh', '')}<div class="mute">${esc(ex[1])}</div><div>${esc(ex[2])}</div></div>` : (AI.ok() ? '<p class="mute skel">AI đang viết câu ví dụ…</p>' : '')}
+      ${ex ? `<div class="exbox"><span class="zh" data-py="${esc(ex[1])}">${esc(ex[0])}</span> ${playBtn(ex[0], 'zh', '')}<div>${esc(ex[2])}</div></div>` : (AI.ok() ? '<p class="mute skel">AI đang viết câu ví dụ…</p>' : '')}
       <p class="mute">Đọc to theo 2–3 lần, nhìn chữ và nhớ âm Hán Việt để liên tưởng nghĩa.</p>
       <div class="row end">${s.li > (B[s.bi || 0]?.[0] || 0) ? '<button class="btn ghost" data-act="learnPrev">‹ Trước</button>' : ''}<button class="btn" data-act="learnNext">${s.li < (B[s.bi || 0]?.[1] || s.words.length) - 1 ? 'Từ tiếp ›' : `Luyện nhóm ${(s.bi || 0) + 1} ›`}</button></div>
     </div>`;
@@ -621,7 +624,7 @@ function lessonHtml(s) {
     const exs = p?.ex?.length ? p.ex : g.ex.map(zh => ({zh}));
     return bar + `<div class="card">${head}
       ${p ? `<p><b>${esc(p.form)}</b></p><p>${esc(p.vi)}</p>` : `<div class="note">${esc(s.gerr || 'Chưa có AI để giải thích bằng tiếng Việt.')} Đọc kỹ các câu ví dụ chính thức bên dưới.</div>`}
-      <h4>Ví dụ</h4>${exs.map(e => `<div class="exbox"><span class="zh">${esc(e.zh)}</span> ${playBtn(e.zh, 'zh', '')}${e.py ? `<div class="mute">${esc(e.py)}</div>` : ''}${e.vi ? `<div>${esc(e.vi)}</div>` : ''}</div>`).join('')}
+      <h4>Ví dụ</h4>${exs.map(e => `<div class="exbox"><span class="zh" data-py="${esc(e.py || '')}">${esc(e.zh)}</span> ${playBtn(e.zh, 'zh', '')}${e.vi ? `<div>${esc(e.vi)}</div>` : ''}</div>`).join('')}
       <div class="row end">${!p && AI.ok() ? '<button class="btn ghost" data-act="gramRetry">Thử lại AI</button>' : ''}<button class="btn" data-act="gramQuiz">Luyện ›</button></div></div>`;
   }
   if (s.step === 'skgen') return bar + `<div class="card"><p class="skel">AI đang soạn ${s.sks.length} bài nhỏ (${esc(s.sks.map(k => SKILL[k].split(' ')[1]).join(', '))}, mỗi bài ${s.n} câu) chỉ dùng các từ bạn đã học…</p></div>`;
@@ -656,7 +659,7 @@ function remHtml(s) {
     <div class="row end"><a href="#hom-nay" class="btn ghost">Để sau</a><button class="btn" data-act="runStart">Kiểm tra lại ›</button></div></div>`;
   const ws = s.miss.map(no => Words.get(no)).filter(Boolean), lv = s.lv;
   const gs = s.gmiss.map(no => Words.gram(lv).find(g => g.no === no)).filter(Boolean);
-  const exb = e => `<div class="exbox"><span class="zh">${esc(e.zh)}</span> ${playBtn(e.zh, 'zh', '')}${e.py ? `<div class="mute">${esc(e.py)}</div>` : ''}${e.vi ? `<div>${esc(e.vi)}</div>` : ''}</div>`;
+  const exb = e => `<div class="exbox"><span class="zh" data-py="${esc(e.py || '')}">${esc(e.zh)}</span> ${playBtn(e.zh, 'zh', '')}${e.vi ? `<div>${esc(e.vi)}</div>` : ''}</div>`;
   const TONE = {1: 'ngang, cao đều', 2: 'đi lên', 3: 'xuống rồi lên', 4: 'đi xuống mạnh', 5: 'nhẹ, ngắn'};
   const toneTip = w => { const y = PY.syls(w.n); return y.length ? 'Thanh điệu: ' + y.map(x => `${PY.mark(x.b, x.t)} — thanh ${x.t === 5 ? 'nhẹ' : x.t} (${TONE[x.t] || ''})`).join(' · ') + '.' : ''; };
   return bar + `<div class="card"><p>Lần ${s.tries}: <b>${s.v}%</b> (cần ${need}%). Không cần học lại cả bài — chỉ ${[ws.length ? `${ws.length} từ` : '', gs.length ? `${gs.length} điểm ngữ pháp` : ''].filter(Boolean).join(' và ')} dưới đây. Bấm Nghe, đọc to theo 2–3 lần, nhìn chữ và nhớ âm Hán Việt.</p></div>
@@ -681,7 +684,7 @@ function testLines(s, r) {
   const part = (n, b) => b.t ? `<div class="vchip ${b.r / b.t * 100 >= r.need ? 'ok' : 'bad'}">${n}: <b>${b.r}/${b.t}</b></div>` : '';
   const miss = (s.tmiss || []).map(no => Words.get(no)).filter(Boolean), gm = (s.tgmiss || []).map(no => Words.gram(s.lv).find(g => g.no === no)).filter(Boolean);
   return `<p>${s.k === 'unit' ? 'Kiểm tra chặng' : s.tries > 1 ? `Kiểm tra lại (lần ${s.tries})` : 'Kiểm tra nhỏ'}: <b>${r.pct}%</b> (cần ${r.need}%)</p><div class="checks" style="display:flex;flex-wrap:wrap;gap:8px">${part('Từ vựng', tb.w)}${part('Ngữ pháp', tb.g)}</div>
-    ${!r.pass && miss.length ? `<p style="margin:10px 0 4px">Từ sai (${miss.length}):</p><ul class="missw">${miss.map(w => `<li><span class="zh">${esc(w.x)}</span> <b>${esc(w.p)}</b> <span class="mute">${esc(w.v)}</span></li>`).join('')}</ul>` : ''}
+    ${!r.pass && miss.length ? `<p style="margin:10px 0 4px">Từ sai (${miss.length}):</p><ul class="missw">${miss.map(w => `<li><span class="zh nopy">${esc(w.x)}</span> <b>${esc(w.p)}</b> <span class="mute">${esc(w.v)}</span></li>`).join('')}</ul>` : ''}
     ${!r.pass && gm.length ? `<p style="margin:10px 0 4px">Ngữ pháp sai (${gm.length}):</p><ul class="missw">${gm.map(g => `<li><span class="zh">${esc(g.x)}</span> <span class="mute">${esc(g.cat)}</span></li>`).join('')}</ul>` : ''}`;
 }
 function resHtml(s) {
@@ -700,7 +703,7 @@ function resHtml(s) {
   const dir = directionFor(s, r);
   const show = !['consol', 'drill', 'skill'].includes(s.k);
   return `<div class="card">${show ? verdict : ''}${lines.join('')}${dir ? `<div class="dir"><h4>Phương hướng</h4>${dir}</div>` : ''}
-    <div class="row end">${s.k === 'pin' && !r.pass ? '<button class="btn ghost" data-act="pinAgain">Làm lại ngay (câu mới)</button>' : ''}<a href="#hom-nay" class="btn ghost">Về Hôm nay</a>${nextBtn(s, r)}</div>${minsLine()}</div>
+    <div class="row end">${s.k === 'pin' && !r.pass ? '<button class="btn ghost" data-act="pinAgain">Làm lại ngay (câu mới)</button>' : ''}<a href="#hom-nay" class="btn ghost">Về Hôm nay</a>${s.k === 'lesson' && s.words?.length >= 3 ? `<button class="btn ghost" data-act="mcOpen" data-nos="${s.words.join(',')}" data-label="Từ vừa học (HSK${s.lv})">Học mặt chữ ${s.words.length} từ vừa học</button>` : ''}${nextBtn(s, r)}</div>${minsLine()}</div>
     ${reviewWrong(s)}`;
 }
 /* nút đi tiếp ngay sau khi xong bài: học bù / kiểm tra lại (chưa đạt) hoặc bài kế tiếp (đã đạt) */

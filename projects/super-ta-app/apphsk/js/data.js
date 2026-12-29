@@ -20,7 +20,7 @@ const PASS = {lesson: 100, skill: 80, ltest: 80, unit: 80, mock: 80, mockPart: 7
 /* 8 bài phát âm cho người bắt đầu từ 0 — so sánh với âm tiếng Việt chỉ là gần đúng, luôn nghe mẫu để bắt chước */
 const PIN = [
   {t: 'Thanh điệu (声调)', drill: [['tone', 10], ['tone2', 4]], html: `
-<p>Tiếng Trung có <b>4 thanh + 1 thanh nhẹ</b>. Cùng một âm, đổi thanh là đổi nghĩa: <span class="zh">妈 mā (mẹ) · 麻 má (cây gai) · 马 mǎ (ngựa) · 骂 mà (mắng)</span>.</p>
+<p>Tiếng Trung có <b>4 thanh + 1 thanh nhẹ</b>. Cùng một âm, đổi thanh là đổi nghĩa: <span class="zh nopy">妈 mā (mẹ) · 麻 má (cây gai) · 马 mǎ (ngựa) · 骂 mà (mắng)</span>.</p>
 <table class="tbl"><tr><th>Thanh</th><th>Dấu</th><th>Cách đọc</th><th>Gần giống tiếng Việt</th></tr>
 <tr><td>1</td><td>ā</td><td>Cao, bằng, kéo dài</td><td>Không dấu nhưng giọng cao hơn ("aaa")</td></tr>
 <tr><td>2</td><td>á</td><td>Từ giữa lên cao</td><td>Dấu sắc, kéo dài như hỏi lại "hả?"</td></tr>
@@ -38,20 +38,20 @@ const PIN = [
 <p><b>m</b> = m · <b>f</b> = ph · <b>n</b> = n · <b>l</b> = l (đừng lẫn n/l) · <b>h</b> ≈ "kh/h" phát từ cuống họng.</p>`},
   {t: 'Thanh mẫu 2: j q x · z c s', drill: [['ini', 12, [['j', 'q', 'x'], ['z', 'c', 's'], ['j', 'z'], ['q', 'c'], ['x', 's']]]], html: `
 <table class="tbl"><tr><th>Âm</th><th>Gần giống</th><th>Ví dụ</th></tr>
-<tr><td><b>j</b></td><td>"ch" (chi), mặt lưỡi áp vòm, không bật hơi</td><td class="zh">鸡 jī · 家 jiā</td></tr>
-<tr><td><b>q</b></td><td>"ch" + bật hơi mạnh</td><td class="zh">七 qī · 去 qù</td></tr>
-<tr><td><b>x</b></td><td>"x" tiếng Việt, môi dẹt</td><td class="zh">西 xī · 小 xiǎo</td></tr>
-<tr><td><b>z</b></td><td>"ch" đầu lưỡi, như "ts" không bật hơi</td><td class="zh">字 zì · 在 zài</td></tr>
-<tr><td><b>c</b></td><td>"ts" + bật hơi (xư có hơi)</td><td class="zh">菜 cài · 次 cì</td></tr>
-<tr><td><b>s</b></td><td>"x" tiếng Việt, đầu lưỡi</td><td class="zh">三 sān · 四 sì</td></tr></table>
+<tr><td><b>j</b></td><td>"ch" (chi), mặt lưỡi áp vòm, không bật hơi</td><td class="zh nopy">鸡 jī · 家 jiā</td></tr>
+<tr><td><b>q</b></td><td>"ch" + bật hơi mạnh</td><td class="zh nopy">七 qī · 去 qù</td></tr>
+<tr><td><b>x</b></td><td>"x" tiếng Việt, môi dẹt</td><td class="zh nopy">西 xī · 小 xiǎo</td></tr>
+<tr><td><b>z</b></td><td>"ch" đầu lưỡi, như "ts" không bật hơi</td><td class="zh nopy">字 zì · 在 zài</td></tr>
+<tr><td><b>c</b></td><td>"ts" + bật hơi (xư có hơi)</td><td class="zh nopy">菜 cài · 次 cì</td></tr>
+<tr><td><b>s</b></td><td>"x" tiếng Việt, đầu lưỡi</td><td class="zh nopy">三 sān · 四 sì</td></tr></table>
 <p><b>j q x</b> chỉ đi với <b>i</b> và <b>ü</b>; <b>z c s</b> không bao giờ đi với i/ü. Trong <i>zi ci si</i>, chữ <b>i</b> đọc là <b>"ư"</b> (zì ≈ "chư").</p>`},
   {t: 'Thanh mẫu 3: zh ch sh r (uốn lưỡi)', drill: [['ini', 12, [['zh', 'z', 'j'], ['ch', 'c', 'q'], ['sh', 's', 'x'], ['r', 'l']]]], html: `
 <p>Đầu lưỡi <b>cong lên</b> chạm phía sau lợi trên.</p>
 <table class="tbl"><tr><th>Âm</th><th>Gần giống</th><th>Ví dụ</th></tr>
-<tr><td><b>zh</b></td><td>"tr" uốn lưỡi, không bật hơi</td><td class="zh">中 zhōng · 这 zhè</td></tr>
-<tr><td><b>ch</b></td><td>"tr" uốn lưỡi + bật hơi</td><td class="zh">吃 chī · 茶 chá</td></tr>
-<tr><td><b>sh</b></td><td>"s" uốn lưỡi (s miền Nam)</td><td class="zh">是 shì · 书 shū</td></tr>
-<tr><td><b>r</b></td><td>"r" uốn lưỡi nhẹ, không rung</td><td class="zh">人 rén · 热 rè</td></tr></table>
+<tr><td><b>zh</b></td><td>"tr" uốn lưỡi, không bật hơi</td><td class="zh nopy">中 zhōng · 这 zhè</td></tr>
+<tr><td><b>ch</b></td><td>"tr" uốn lưỡi + bật hơi</td><td class="zh nopy">吃 chī · 茶 chá</td></tr>
+<tr><td><b>sh</b></td><td>"s" uốn lưỡi (s miền Nam)</td><td class="zh nopy">是 shì · 书 shū</td></tr>
+<tr><td><b>r</b></td><td>"r" uốn lưỡi nhẹ, không rung</td><td class="zh nopy">人 rén · 热 rè</td></tr></table>
 <p>Trong <i>zhi chi shi ri</i>, chữ <b>i</b> đọc là <b>"ư" uốn lưỡi</b> (shì ≈ "sư"). Cặp dễ nhầm: <b>zh/z/j</b>, <b>ch/c/q</b>, <b>sh/s/x</b>.</p>`},
   {t: 'Vận mẫu đơn và kép: a o e i u ü · ai ei ao ou · er', drill: [['fin', 12, [['ai', 'ei'], ['ao', 'ou'], ['e', 'o'], ['i', 'ü'], ['u', 'ü'], ['e', 'a']]]], html: `
 <table class="tbl"><tr><th>Vần</th><th>Gần giống</th><th>Vần</th><th>Gần giống</th></tr>
@@ -81,10 +81,10 @@ const PIN = [
 <tr><td><b>üan</b></td><td>"uyen" tròn môi</td><td><b>ün</b></td><td>"uyn"</td></tr></table>
 <p><b>Quy tắc viết:</b> i đứng đầu viết thành <b>y</b> (yī, yě, yào, yǒu); u đứng đầu viết thành <b>w</b> (wǔ, wǒ); ü đứng đầu viết <b>yu</b> (yú, yuè). Sau <b>j q x</b> chữ <b>ü</b> viết thành <b>u</b> nhưng vẫn đọc ü (<i>qù, xué, jú</i>); sau n, l giữ nguyên ü (<i>nǚ, lǜ</i>).</p>`},
   {t: 'Biến điệu: 3 + 3, 不 và 一', drill: [['sandhi', 10], ['tone2', 4]], html: `
-<p><b>1. Hai thanh 3 đứng liền:</b> thanh 3 đầu đọc thành thanh 2. <span class="zh">你好 nǐ hǎo</span> đọc là <b>ní hǎo</b>; <span class="zh">可以 kěyǐ</span> đọc là <b>kéyǐ</b>. Pinyin vẫn viết dấu gốc.</p>
-<p><b>2. 不 bù</b> đứng trước thanh 4 đọc thành <b>bú</b>: <span class="zh">不是 búshì, 不客气 bú kèqi</span>. Trước thanh khác vẫn là bù: <span class="zh">不好 bù hǎo</span>.</p>
-<p><b>3. 一 yī</b>: trước thanh 4 đọc <b>yí</b> (<span class="zh">一个 yí gè, 一样 yíyàng</span>); trước thanh 1, 2, 3 đọc <b>yì</b> (<span class="zh">一天 yì tiān, 一起 yìqǐ</span>); khi đếm số, đọc số thứ tự hoặc đứng cuối thì giữ <b>yī</b> (<span class="zh">第一 dì-yī</span>).</p>
-<p><b>4. Thanh nhẹ</b> thường ở âm tiết thứ hai: <span class="zh">爸爸 bàba, 谢谢 xièxie, 东西 dōngxi</span>.</p>`},
+<p><b>1. Hai thanh 3 đứng liền:</b> thanh 3 đầu đọc thành thanh 2. <span class="zh nopy">你好 nǐ hǎo</span> đọc là <b>ní hǎo</b>; <span class="zh nopy">可以 kěyǐ</span> đọc là <b>kéyǐ</b>. Pinyin vẫn viết dấu gốc.</p>
+<p><b>2. 不 bù</b> đứng trước thanh 4 đọc thành <b>bú</b>: <span class="zh nopy">不是 búshì, 不客气 bú kèqi</span>. Trước thanh khác vẫn là bù: <span class="zh nopy">不好 bù hǎo</span>.</p>
+<p><b>3. 一 yī</b>: trước thanh 4 đọc <b>yí</b> (<span class="zh nopy">一个 yí gè, 一样 yíyàng</span>); trước thanh 1, 2, 3 đọc <b>yì</b> (<span class="zh nopy">一天 yì tiān, 一起 yìqǐ</span>); khi đếm số, đọc số thứ tự hoặc đứng cuối thì giữ <b>yī</b> (<span class="zh nopy">第一 dì-yī</span>).</p>
+<p><b>4. Thanh nhẹ</b> thường ở âm tiết thứ hai: <span class="zh nopy">爸爸 bàba, 谢谢 xièxie, 东西 dōngxi</span>.</p>`},
 ];
 const PIN_TEST = {t: 'Kiểm tra phát âm', drill: [['tone', 6], ['tone2', 4], ['ini', 5, [['b', 'p'], ['d', 't'], ['g', 'k'], ['j', 'q', 'x'], ['z', 'c', 's'], ['zh', 'ch', 'sh', 'r'], ['n', 'l']]], ['fin', 3, [['an', 'ang'], ['en', 'eng'], ['in', 'ing'], ['u', 'ü'], ['ian', 'in']]], ['sandhi', 2]]};
 
@@ -102,4 +102,5 @@ const SOURCES = [
   ['Âm Hán Việt theo pinyin', 'https://github.com/ph0ngp/hanviet-pinyin-wordlist'],
   ['Dạng phồn thể của từ HSK 3.0 (CC BY-SA 4.0)', 'https://github.com/bezlant/hsk-3-vocabulary'],
   ['Thứ tự thông dụng của từ', 'https://github.com/drkameleon/complete-hsk-vocabulary'],
+  ['Phiên âm câu: thư viện pinyin-pro (MIT)', 'https://github.com/zh-lx/pinyin-pro'],
 ];

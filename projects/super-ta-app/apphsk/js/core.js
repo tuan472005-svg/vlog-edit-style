@@ -51,7 +51,7 @@ async function initCaps() {
 
 /* ---------------- storage ---------------- */
 const DEFAULTS = {failMode: 'back1', calOn: true, calLinked: '', calTime: '21:00', calDur: 15, calId: '', tz: '',
-  rate: 1, appUrl: '', hskTarget: 5, newPerDay: 8, handOn: true, maxLes: 2, dayMin: 20};
+  rate: 1, appUrl: '', hskTarget: 5, newPerDay: 8, handOn: true, maxLes: 2, dayMin: 20, py: true};
 const CHUNK_MAX = 100;
 const Store = {
   uid: null, base: null, chunks: {}, pend: {}, fly: {}, known: new Set(), cards: new Map(),

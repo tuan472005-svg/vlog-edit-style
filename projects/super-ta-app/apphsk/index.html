@@ -211,17 +211,53 @@ h4{font:600 15px/1.2 "Space Grotesk",Inter,sans-serif}
 div.dir{padding-left:0;margin-top:14px}.dir h4{margin:0}
 .prose table{margin:8px 0}.prose td,.prose th{font-size:15px}
 ol li.ok{color:var(--ok)}
+/* pinyin trên chữ Hán */
+ruby{ruby-position:over;ruby-align:center;margin-inline:.04em}
+rt{font:400 max(11px,.5em)/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;color:light-dark(#3d5566,#a9bfcc);letter-spacing:0;padding-inline:.18em;user-select:none;-webkit-user-select:none}
+.pyoff ruby{margin-inline:0}
+.big rt,.big2 rt,.big3 rt{font-size:max(12px,.3em)}
+.zr{line-height:1.9}.big .zr,.mc-front .zr{line-height:1.25}
+.tile rt{font-size:12px}.opt rt{font-size:12px}
+.pyoff rt{display:none}.pyoff .zr{line-height:inherit}
+.pybtn{margin-left:auto;font:600 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer}
+.pybtn[aria-pressed="false"]{opacity:.65;text-decoration:line-through}
+.top .status{margin-left:0}.pybtn,.brand{white-space:nowrap}
+@media (max-width:560px){.top{gap:8px;padding:8px 10px}.pybtn{padding:6px 8px;font-size:11px}.top .status{font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* Học mặt chữ */
+.mcbar{display:flex;height:10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
+.mcbar span{display:block;height:100%}.mcbar .b3,.mclg .b3{background:var(--ok)}.mcbar .b1,.mclg .b1{background:#f0b400}.mclg .b0{background:var(--panel2);border:1px solid var(--line)}
+.mclg{font-size:13px;display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}.mclg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mcset{margin-top:12px}.mcset.weak{border-color:var(--bad)}.mcpeek{font-size:22px;letter-spacing:2px;margin:6px 0;word-break:break-all}
+.mcmodes{margin-top:10px;gap:6px}.mcsteps{margin:6px 0 0;padding-left:20px}.mcsteps li{margin:3px 0}
+.mctop{gap:6px;margin:10px 0}.mctop .chip.ok{color:var(--ok)}.mctop .chip.bad{color:var(--bad)}
+.mc-card{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:22px;border-radius:18px;border:2px solid var(--line);background:var(--panel);cursor:pointer;user-select:none;transition:transform .15s,border-color .15s;outline-offset:3px}
+.mc-card:hover{border-color:var(--ink)}.mc-card.flip{background:var(--panel2)}
+.mc-front{font:500 clamp(64px,16vw,120px)/1.1 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.mc-card.flip .mc-front{font-size:clamp(44px,10vw,72px)}
+.mc-py{font-size:26px;font-weight:700}.mc-mean{font-size:24px;font-weight:600}
+.mcparts{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:8px;font-size:14px}.mcparts>span{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}.mcparts .zh{font-size:22px}
+.mctip{margin-top:10px;text-align:left;font-size:14px;max-width:520px}.mctip p{margin:4px 0}.mctip .zh{font-size:18px}
+.mcgrade{margin-top:12px;align-items:center}.mckeys{font-size:12px;text-align:center}
+.mcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.mctile{min-height:84px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:inherit;cursor:pointer;font-size:15px;line-height:1.3}
+.mctile.zh{font-size:30px}.mctile.sel{border-color:var(--ink);background:var(--panel2);box-shadow:0 0 0 2px var(--ink) inset}
+.mctile.bad{border-color:var(--bad);background:light-dark(#ffe1e6,#4a1822);animation:mcshake .3s}.mctile.gone{visibility:hidden}
+@keyframes mcshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.mclist{display:grid;gap:6px;margin-top:8px}.mcrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.mcz{font-size:30px;min-width:64px}.chip.m3{color:var(--ok)}.chip.m1,.chip.m2{color:#b07d00}
+.mctag{margin-bottom:4px}
+@media (max-width:560px){.mcrow{grid-template-columns:auto 1fr auto}.mcrow .chip{grid-column:2}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><div class="brand">Super <b>TA</b> · HSK</div><div id="status" class="status"><span class="dot"></span>Đang kết nối…</div></header>
+<header class="top"><div class="brand">Super <b>TA</b> · HSK</div><button id="pyBtn" class="pybtn" data-act="pyToggle" aria-pressed="true" title="Bật/tắt pinyin trên chữ Hán">Pinyin: bật</button><div id="status" class="status"><span class="dot"></span>Đang kết nối…</div></header>
 <div class="shell">
 <nav id="nav" class="nav" aria-label="Mục chính">
 <a href="#hom-nay" data-r="hom-nay">Hôm nay</a>
 <a href="#lo-trinh" data-r="lo-trinh">Lộ trình HSK</a>
 <a href="#danh-gia" data-r="danh-gia">Đủ thi chưa?</a>
 <a href="#on-tap" data-r="on-tap">Ôn thẻ L1–L4<span class="n" id="navDue" hidden></span></a>
+<a href="#mat-chu" data-r="mat-chu">Học mặt chữ</a>
 <a href="#so-tay" data-r="so-tay">Sổ từ</a>
 <a href="#cai-dat" data-r="cai-dat">Cài đặt</a>
 </nav>
@@ -229,14 +265,18 @@ ol li.ok{color:var(--ok)}
 </div>
 <div id="modal" class="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Hộp thoại"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/vendor/pinyin-pro.js"></script>
+<script src="js/pydict.js"></script>
 <script src="js/data.js"></script>
 <script src="js/core.js"></script>
 <script src="js/syl.js"></script>
+<script src="js/zhpy.js"></script>
 <script src="js/words.js"></script>
 <script src="js/hsk.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/run.js"></script>
 <script src="js/ready.js"></script>
+<script src="js/chars.js"></script>
 <script src="js/boot.js"></script>
 <script>
 /* opened outside claude.ai (a downloaded copy: file:// or content://), or the app's own files failed to load */

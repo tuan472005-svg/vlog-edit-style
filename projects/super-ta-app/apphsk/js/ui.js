@@ -1,6 +1,6 @@
 /* ui.js — router + Hôm nay, Lộ trình, Ôn thẻ L1–L4, Sổ tay, Cài đặt (bài đang làm: run.js · Đủ thi chưa?: ready.js) */
 'use strict';
-const ROUTES = ['hom-nay', 'lo-trinh', 'danh-gia', 'on-tap', 'so-tay', 'cai-dat', 'hoc'];
+const ROUTES = ['hom-nay', 'lo-trinh', 'danh-gia', 'on-tap', 'mat-chu', 'so-tay', 'cai-dat', 'hoc'];
 const ACT = {};
 const UI = {
   route: 'hom-nay', state: {}, views: {}, dirty: false,
@@ -18,6 +18,7 @@ const UI = {
     if (!force) {
       if (this.route === 'hoc' && Run.active()) return;
       if (this.route === 'on-tap' && UI.state.rv?.phase === 'run') return;
+      if (this.route === 'mat-chu' && typeof MC !== 'undefined' && MC.busy()) return;
       if (this.typing() || !$('#modal').hidden) { this.dirty = true; return; }
     }
     const main = $('#main');
@@ -164,6 +165,7 @@ function moreHtml() {
 <p class="mute">Các bài nhỏ, ít câu, làm bao nhiêu lần cũng được. Thứ tự khuyên dùng: ôn chủ động từ vừa học → luyện kỹ năng yếu → bài mới tiếp theo.</p>
 <div class="more">
 ${item('Ôn chủ động 10 từ vừa học', '~4 phút · nhớ lại từ trí nhớ, không đổi lịch ôn L1–L4', `<button class="btn sm" data-act="runDrill" ${nw >= 4 ? '' : 'disabled'}>Bắt đầu</button>`)}
+${item('Học mặt chữ (kiểu Quizlet)', `${(() => { const all = MC.sets().filter(x => !x.pre && !x.weak && x.key !== 'all').flatMap(x => x.nos), t = MC.stats({nos: all}); return all.length ? `thành thạo ${t.m3}/${t.n} từ · ` : ''; })()}chữ không kèm pinyin · thẻ ghi nhớ, học, ghép thẻ, kiểm tra`, `<a class="btn sm" href="#mat-chu">Mở</a>`)}
 ${item('Chuỗi 4 kỹ năng', '~8 phút · Nghe, Đọc, Viết, Nói — mỗi kỹ năng 3 câu', `<button class="btn sm" data-act="runExtra" data-sk="all" ${!ai ? 'disabled' : ''}>Bắt đầu</button>`)}
 ${item('Luyện riêng 1 kỹ năng', '~3 phút · 5 câu', `<div class="row">${Object.entries(SKILL).map(([k, n]) => `<button class="btn ghost sm" data-act="runExtra" data-sk="${k}" ${!ai ? 'disabled' : ''}>${esc(n.split(' ')[1])}</button>`).join('')}</div>`)}
 ${item('Bài mới tiếp theo', nextOk ? esc(Plan.taskName(t)) : esc(Plan.block(t) || 'Chưa mở'), `<button class="btn sm" data-act="runStart" ${nextOk ? '' : 'disabled'}>Học tiếp</button>`)}
@@ -328,7 +330,7 @@ UI.views['on-tap'] = {
   runHtml(s) {
     const c = Review.card(); if (!c) return '<p class="skel">…</p>';
     const head = `<div class="row"><span class="chip">${s.i + 1}/${s.ids.length}</span>${lvChip(c)}<span class="chip">${esc(KIND[c.k])}${c.lv ? ' · HSK' + c.lv : ''}</span><span class="sp"></span><button class="btn ghost sm" data-act="rvStop">Dừng</button></div>`;
-    const relearn = s.relearn && c.k === 'w' && !s.q?.i && !s.q?.ans && !s.seenInfo ? `<div class="card learn"><div class="mute">Học lại (thẻ trượt)</div><div class="big zh">${esc(c.x)}</div><div class="pyl">${esc(c.p)} ${playBtn(c.x, 'zh', 'Nghe')}</div><div>Hán Việt: <b>${esc(c.hv || '')}</b></div><div class="mean">${esc(c.v)}</div>${c.ex ? `<div class="exbox"><span class="zh">${esc(c.ex[0])}</span><div class="mute">${esc(c.ex[1])}</div><div>${esc(c.ex[2])}</div></div>` : ''}<div class="row end"><button class="btn" data-act="rvInfoOk">Đã nhớ, kiểm tra ›</button></div></div>` : '';
+    const relearn = s.relearn && c.k === 'w' && !s.q?.i && !s.q?.ans && !s.seenInfo ? `<div class="card learn"><div class="mute">Học lại (thẻ trượt)</div><div class="big zh nopy">${esc(c.x)}</div><div class="pyl">${esc(c.p)} ${playBtn(c.x, 'zh', 'Nghe')}</div><div>Hán Việt: <b>${esc(c.hv || '')}</b></div><div class="mean">${esc(c.v)}</div>${c.ex ? `<div class="exbox"><span class="zh" data-py="${esc(c.ex[1])}">${esc(c.ex[0])}</span><div>${esc(c.ex[2])}</div></div>` : ''}<div class="row end"><button class="btn" data-act="rvInfoOk">Đã nhớ, kiểm tra ›</button></div></div>` : '';
     if (relearn) return `<div class="rv">${head}${relearn}</div>`;
     if (c.k === 'h') return `<div class="rv">${head}${hwHtml(c, s)}</div>`;
     if (s.self) return `<div class="rv">${head}<div class="card"><h3 class="zh">${esc(c.x)}</h3><p class="mute">Nhớ lại: dùng khi nào, công thức, đặt 1 câu ví dụ trong đầu.</p>${s.show ? `<p><b>${esc(c.v || '')}</b></p><div class="row"><button class="btn ghost" data-act="rvSelf" data-v="0">Chưa nhớ</button><button class="btn" data-act="rvSelf" data-v="1">Nhớ rõ</button></div>` : '<button class="btn" data-act="rvShow">Xem gợi ý</button>'}</div></div>`;
@@ -345,7 +347,7 @@ UI.views['on-tap'] = {
 function hwHtml(c, s) {
   /* không để lộ chữ cần viết: che chữ đó trong từ gợi ý */
   const hint = c.w ? `Từ: <span class="zh big2">${esc([...c.w].map(ch => ch === c.x ? '＿' : ch).join(''))}</span> <b>${esc(c.wp || '')}</b> — ${esc(String(c.v || '').replace(/^trong [^:]*:\s*/, ''))}` : esc(String(c.v || '').split(c.x).join('＿'));
-  return `<div class="card"><p>Viết chữ có âm <b>${esc(c.p || '')}</b> ${playBtn(c.x, 'zh', 'Nghe')}</p><p class="mute">${hint}</p>
+  return `<div class="card nopy"><p>Viết chữ có âm <b>${esc(c.p || '')}</b> ${playBtn(c.x, 'zh', 'Nghe')}</p><p class="mute">${hint}</p>
     <canvas id="hwc" class="hwc" width="600" height="600" aria-label="Ô viết chữ"></canvas>
     <div class="row"><button class="btn ghost sm" data-act="hwClear">Xoá</button><span class="sp"></span>${s.show ? '' : '<button class="btn" data-act="rvShow">Xem đáp án</button>'}</div>
     ${s.show ? `<div class="row" style="align-items:center;margin-top:10px"><span class="big zh">${esc(c.x)}</span><span class="mute">So từng nét: thiếu/thừa nét hoặc sai bộ là chưa đúng.</span></div><div class="row end"><button class="btn ghost" data-act="rvSelf" data-v="0">Viết sai</button><button class="btn" data-act="rvSelf" data-v="1">Viết đúng</button></div>` : ''}</div>`;
@@ -402,7 +404,7 @@ UI.views['so-tay'] = {
     if (s.k !== 'e' && !Words.has(s.lv)) return '<p class="skel">Đang tải danh sách…</p>';
     const rows = this.rows(s);
     if (!rows.length) return `<p class="mute">${s.k === 'h' && s.lv < 2 ? 'Chữ viết tay bắt đầu từ HSK2.' : 'Không có mục nào.'}</p>`;
-    return rows.slice(0, s.lim).map(r => `<button class="item" data-act="stOpen" data-id="${esc(r.id)}" data-lv="${s.lv}"><span><span class="t zh">${esc(r.x)}</span> ${r.p ? `<b>${esc(r.p)}</b>` : ''} ${r.hv ? `<span class="mute">· ${esc(r.hv)}</span>` : ''}<span class="v" style="display:block">${esc(r.v || '')}</span></span><span class="meta">${r.c ? lvChip(r.c) : '<span class="chip">Chưa học</span>'}</span></button>`).join('')
+    return rows.slice(0, s.lim).map(r => `<button class="item" data-act="stOpen" data-id="${esc(r.id)}" data-lv="${s.lv}"><span><span class="t zh nopy">${esc(r.x)}</span> ${r.p ? `<b>${esc(r.p)}</b>` : ''} ${r.hv ? `<span class="mute">· ${esc(r.hv)}</span>` : ''}<span class="v" style="display:block">${esc(r.v || '')}</span></span><span class="meta">${r.c ? lvChip(r.c) : '<span class="chip">Chưa học</span>'}</span></button>`).join('')
       + (rows.length > s.lim ? `<button class="btn ghost" data-act="stMore">Xem thêm (${rows.length - s.lim})</button>` : '') + `<p class="mute">${rows.length} mục</p>`;
   },
   after() {
@@ -420,13 +422,13 @@ ACT.stOpen = async b => {
   let html = '';
   if (id.startsWith('w')) {
     const w = Words.get(Number(id.slice(1))) || c;
-    html = `<div class="big zh">${esc(w.x)}</div><p><b>${esc(w.p)}</b> ${playBtn(w.x, 'zh', 'Nghe')}</p><p>Hán Việt: <b>${esc(w.hv)}</b>${w.pos ? ' · ' + esc(w.pos) : ''}</p><p>${esc(c?.v || w.v)}</p>${c?.ex ? `<div class="exbox"><span class="zh">${esc(c.ex[0])}</span> ${playBtn(c.ex[0], 'zh', '')}<div class="mute">${esc(c.ex[1])}</div><div>${esc(c.ex[2])}</div></div>` : ''}`;
+    html = `<div class="big zh nopy">${esc(w.x)}</div><p><b>${esc(w.p)}</b> ${playBtn(w.x, 'zh', 'Nghe')}</p><p>Hán Việt: <b>${esc(w.hv)}</b>${w.pos ? ' · ' + esc(w.pos) : ''}</p><p>${esc(c?.v || w.v)}</p>${c?.ex ? `<div class="exbox"><span class="zh" data-py="${esc(c.ex[1])}">${esc(c.ex[0])}</span> ${playBtn(c.ex[0], 'zh', '')}<div>${esc(c.ex[2])}</div></div>` : ''}`;
     if (c) html += `<label for="eV">Sửa nghĩa (nếu từ điển dịch chưa sát)</label><input id="eV" value="${esc(c.v)}">`;
   } else if (id.startsWith('g')) {
     const g = Words.gram(lv).find(x => x.id === id); await Gram.load(lv); const p = Gram.get(lv, g.no);
     html = `<p class="mute">${esc(g.cat)}</p><h2 class="zh">${esc(g.x)}</h2>${p ? `<p><b>${esc(p.form)}</b></p><p>${esc(p.vi)}</p>` : '<p class="mute">Giải thích tiếng Việt sẽ có khi bạn học điểm này trong bài.</p>'}${(p?.ex?.length ? p.ex : g.ex.map(zh => ({zh}))).map(e => `<div class="exbox"><span class="zh">${esc(e.zh)}</span> ${playBtn(e.zh, 'zh', '')}${e.py ? `<div class="mute">${esc(e.py)}</div>` : ''}${e.vi ? `<div>${esc(e.vi)}</div>` : ''}</div>`).join('')}`;
   } else if (id.startsWith('h')) {
-    html = `<div class="big zh">${esc(id.slice(1))}</div>${c ? `<p>${esc(c.p)} · ${esc(c.v)}</p>` : '<p class="mute">Chữ này sẽ vào lịch luyện viết khi bạn đã học một từ có chứa nó.</p>'}`;
+    html = `<div class="big zh nopy">${esc(id.slice(1))}</div>${c ? `<p>${esc(c.p)} · ${esc(c.v)}</p>` : '<p class="mute">Chữ này sẽ vào lịch luyện viết khi bạn đã học một từ có chứa nó.</p>'}`;
   } else if (c) html = `<p class="zh">${esc(c.x)}</p><p>${esc(c.v)}</p>`;
   if (c) html += `<p class="mute">Trạng thái: ${esc(SRS.label(c))}${c.due ? ' · ôn ngày ' + fmtD(c.due) : ''}${c.lp ? ` · đã quên ${c.lp} lần` : ''}</p>`;
   html += `<div class="row end" style="margin-top:12px">${c ? `<button class="btn ghost" data-act="cardReset" data-id="${esc(id)}">Học lại từ L1</button>${c.k === 'e' ? `<button class="btn ghost" data-act="cardDel" data-id="${esc(id)}">Xoá</button>` : ''}${c.k === 'w' ? `<button class="btn" data-act="cardSave" data-id="${esc(id)}">Lưu</button>` : ''}` : ''}<button class="btn ghost" data-act="close">Đóng</button></div>`;
@@ -453,6 +455,8 @@ UI.views['cai-dat'] = {
 <label for="sTarget">Mục tiêu</label><select id="sTarget">${[1, 2, 3, 4, 5].map(n => opt(n, S.hskTarget, `HSK${n} (${LEVELS[n].cum} từ)`)).join('')}</select>
 <label for="sNew">Số từ mới mỗi bài</label><select id="sNew">${[5, 6, 8, 10, 12, 15].map(n => opt(n, S.newPerDay, n + ' từ' + (n === 8 ? ' (khuyên dùng, ~25 phút/ngày)' : ''))).join('')}</select>
 <label for="sMin">Thời gian học tối thiểu mỗi ngày</label><select id="sMin">${[15, 20, 25, 30, 45, 60].map(n => opt(n, S.dayMin, n + ' phút' + (n === 20 ? ' (khuyên dùng)' : ''))).join('')}</select><p class="mute">Chỉ là mức tối thiểu: học thêm không giới hạn. Bài chưa đạt làm lại được ngay trong ngày.</p>
+<label class="row" style="font-weight:600"><input id="sPy" type="checkbox" style="width:auto" ${S.py !== false ? 'checked' : ''}> Hiện phiên âm (pinyin) trên mọi chữ Hán</label>
+<p class="mute">Bật sẵn — đề thi thật HSK1–2 cũng in pinyin. Từ HSK3 đề thi không còn pinyin: nên tắt dần (nút "Pinyin" trên thanh trên cùng bật/tắt nhanh để tự kiểm tra). Mặt chữ luyện riêng ở mục <a href="#mat-chu">Học mặt chữ</a>.</p>
 <label class="row" style="font-weight:600"><input id="sHand" type="checkbox" style="width:auto" ${S.handOn ? 'checked' : ''}> Luyện viết tay chữ Hán (từ HSK2, mỗi bài thêm tối đa 3 chữ)</label>
 <p class="mute">Ước tính với cài đặt hiện tại: ${Plan.forecast().filter(x => x.d).map(x => `HSK${x.lv} ~${fmtMonth(x.d)}`).join(' · ') || '—'}.</p>
 ${Plan.ph() === 0 ? '<div class="row"><button type="button" class="btn ghost sm" data-act="skipPin">Bỏ qua phần phát âm (chỉ khi đã đọc pinyin thành thạo)</button></div>' : ''}</div>
@@ -479,9 +483,10 @@ ${Plan.ph() === 0 ? '<div class="row"><button type="button" class="btn ghost sm"
 };
 App.on('submit:settings', () => {
   const num = (id, a, b, d) => { const v = Number($('#' + id).value); return Number.isFinite(v) ? clamp(v, a, b) : d; };
-  Store.saveSettings({hskTarget: num('sTarget', 1, 5, 5), newPerDay: num('sNew', 3, 20, 8), dayMin: num('sMin', 10, 120, 20), handOn: $('#sHand').checked, failMode: $('#sFail').value, rate: num('sRate', 0.7, 1.5, 1),
+  Store.saveSettings({hskTarget: num('sTarget', 1, 5, 5), newPerDay: num('sNew', 3, 20, 8), dayMin: num('sMin', 10, 120, 20), handOn: $('#sHand').checked, py: $('#sPy').checked, failMode: $('#sFail').value, rate: num('sRate', 0.7, 1.5, 1),
     calOn: $('#sCal').checked, calTime: $('#sTime').value || '21:00', calDur: num('sDur', 5, 120, 15), tz: $('#sTz').value.trim(), calId: $('#sCid').value.trim(), appUrl: /^https:\/\//.test($('#sUrl').value.trim()) ? $('#sUrl').value.trim() : ''}).then(() => { toast('Đã lưu cài đặt.'); if (Store.settings.calOn) Cal.sync(); });
 });
+ACT.pyToggle = () => { const on = Store.settings.py === false; ZhPy.show(on); Store.saveSettings({py: on}).catch(() => {}); toast(on ? 'Đã bật pinyin.' : 'Đã tắt pinyin — đọc bằng mặt chữ. Bấm lại để bật.'); };
 ACT.skipPin = async () => {
   if (!(await UI.confirm('Bỏ qua 8 bài phát âm và vào thẳng HSK1? Chỉ nên làm khi bạn đã đọc đúng thanh điệu và pinyin.', 'Bỏ qua'))) return;
   await Store.saveHsk({ph: 1, start: Store.hsk.start || today(), pin: {skip: today()}}).catch(() => {});
