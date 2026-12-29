@@ -33,7 +33,7 @@
     if (!started && Cap.tried) { started = true; Store.init(); }
   });
   /* lộ trình theo unit: tạo Unit 1 khi dữ liệu bài thi đã tải (lần đầu mở bản này, hoặc vừa xong đầu vào) */
-  App.on('meta', p => { if (p === 'exam' && Store.examExists != null) Course.ensure(); });
+  App.on('meta', p => { if (p === 'exam' && Store.examExists != null) Course.ensure(); if ((p === 'errbook' || p === 'exam') && Store.ebExists === false) setTimeout(() => Errbook.migrate(), 0); });
   App.on('data', () => {
     if (!Store.loaded || warmed) return;
     warmed = true; Sessions.load();

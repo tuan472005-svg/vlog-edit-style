@@ -385,14 +385,16 @@ Yêu cầu ≥ ${R.min} từ.${R.note ? ' ' + R.note + ' Chấm 4 tiêu chí nh�
 Bài làm:
 """${text.slice(0, 6000)}"""
 Cho điểm nguyên 0–9 cho từng tiêu chí: ${t1 ? 'TA (Task Achievement)' : 'TR (Task Response)'}, CC (Coherence & Cohesion), LR (Lexical Resource), GRA (Grammatical Range & Accuracy). Thiếu số từ thì trừ ở ${t1 ? 'TA' : 'TR'} theo descriptor; lạc đề/chép đề thì xử lý như giám khảo thật.
-Chỉ trả JSON: {"crit":{"${t1 ? 'TA' : 'TR'}":6,"CC":6,"LR":6,"GRA":5},"summary":"nhận xét tổng 2–3 câu tiếng Việt, nói rõ vì sao chưa lên được band cao hơn","good":["điểm mạnh"],"errors":[{"wrong":"trích nguyên văn chỗ sai trong bài","right":"cách sửa","why":"giải thích ≤ 15 từ tiếng Việt"}],"improve":["3 việc cụ thể để tăng band ở bài sau, tiếng Việt"],"model":"viết lại 1 đoạn tiêu biểu của chính bài này ở band ${(Math.max(T || 6.5, 6.5) + 0.5).toFixed(1)}","vocab":[{"x":"cụm nâng cấp","v":"nghĩa + dùng thay cho cụm nào trong bài"}]}`;
+${Errbook.note()}
+Chỉ trả JSON: {"crit":{"${t1 ? 'TA' : 'TR'}":6,"CC":6,"LR":6,"GRA":5},"summary":"nhận xét tổng 2–3 câu tiếng Việt, nói rõ vì sao chưa lên được band cao hơn","good":["điểm mạnh"],"errors":[${Errbook.spec}],"improve":["3 việc cụ thể để tăng band ở bài sau, tiếng Việt"],"model":"viết lại 1 đoạn tiêu biểu của chính bài này ở band ${(Math.max(T || 6.5, 6.5) + 0.5).toFixed(1)}","vocab":[{"x":"cụm nâng cấp","v":"nghĩa + dùng thay cho cụm nào trong bài"}]}`;
     }
     {
       const qa = d.steps.map((s, i) => `${s.part} · Câu hỏi: ${s.q}${s.bullets?.length ? ' (' + s.bullets.join('; ') + '; ' + s.end + ')' : ''}\nTrả lời (${Math.round((X.tm[i] || 0))} giây): ${X.ans['s' + i] || '(bỏ trống)'}`).join('\n\n');
       return `Bạn là giám khảo IELTS Speaking, chấm theo band descriptors công khai. Chấm NGHIÊM trên bản chép lời (do nhận dạng giọng nói tạo ra hoặc người học gõ, có thể sai vài từ đồng âm — không trừ điểm vì lỗi chính tả/dấu câu). KHÔNG chấm Phát âm vì không có âm thanh.
 ${qa}
 Cho điểm nguyên 0–9: FC (Fluency & Coherence: độ dài, phát triển ý, mạch lạc), LR, GRA. Câu trả lời quá ngắn (Part 1 dưới 2 câu, Part 2 dưới 1 phút / dưới ~120 từ, Part 3 không giải thích lý do) phải bị trừ FC.
-Chỉ trả JSON: {"crit":{"FC":6,"LR":6,"GRA":6},"summary":"nhận xét 2–3 câu tiếng Việt","good":["..."],"errors":[{"wrong":"trích chỗ sai","right":"sửa","why":"≤ 15 từ tiếng Việt"}],"improve":["3 việc cụ thể, tiếng Việt"],"model":"câu trả lời mẫu band ${(Math.max(T || 6.5, 6.5) + 0.5).toFixed(1)} cho ${X.task === 'S' ? 'Part 2' : X.task === 'S1' ? '1 câu Part 1, khoảng 50–70 từ thay vì 120–160' : 'câu Part 3 khó nhất'}, khoảng 120–160 từ, giọng nói tự nhiên","vocab":[{"x":"cụm nói tự nhiên","v":"nghĩa + dùng khi nào"}]}`;
+${Errbook.note()}
+Chỉ trả JSON: {"crit":{"FC":6,"LR":6,"GRA":6},"summary":"nhận xét 2–3 câu tiếng Việt","good":["..."],"errors":[${Errbook.spec}],"improve":["3 việc cụ thể, tiếng Việt"],"model":"câu trả lời mẫu band ${(Math.max(T || 6.5, 6.5) + 0.5).toFixed(1)} cho ${X.task === 'S' ? 'Part 2' : X.task === 'S1' ? '1 câu Part 1, khoảng 50–70 từ thay vì 120–160' : 'câu Part 3 khó nhất'}, khoảng 120–160 từ, giọng nói tự nhiên","vocab":[{"x":"cụm nói tự nhiên","v":"nghĩa + dùng khi nào"}]}`;
     }
   },
   parse(k, X, r) {
@@ -403,7 +405,7 @@ Chỉ trả JSON: {"crit":{"FC":6,"LR":6,"GRA":6},"summary":"nhận xét 2–3 c
     let v = halfDown(vals.reduce((a, b) => a + b, 0) / vals.length);
     const text = X.task.startsWith('W') ? (X.ans.w || '') : X.data.steps.map((s, i) => X.ans['s' + i] || '').join(' ');
     if (wordsEN(text) < 30) v = Math.min(v, 3);
-    return {v, crit, summary: str(r.summary), good: arr(r.good).map(str).filter(Boolean), errors: arr(r.errors).filter(e => e && str(e.right)).map(e => ({wrong: str(e.wrong), right: str(e.right), why: str(e.why)})).slice(0, 14),
+    return {v, crit, summary: str(r.summary), good: arr(r.good).map(str).filter(Boolean), errors: arr(r.errors).filter(e => e && str(e.right)).map(e => ({wrong: str(e.wrong), right: str(e.right), why: str(e.why), k: str(e.k)})).slice(0, 14),
       improve: arr(r.improve).map(str).filter(Boolean).slice(0, 5), model: str(r.model), vocab: arr(r.vocab).filter(x => x && str(x.x)).map(x => ({x: str(x.x), p: str(x.p), v: str(x.v)})).slice(0, 10)};
   },
 };
@@ -631,6 +633,7 @@ ${d.plan.length || d.ideas.length ? `<details><summary>Dàn ý gợi ý (nên t�
       const g = Judge.parse(k, X, r);
       if (!g) throw {code: 'invalid_json'};
       X.res = g;
+      if (/^[WS]/.test(X.task)) X.res.eb = await Errbook.log(g.errors, 'exam');
       X.res.rec = await Exam.record(k, X, g.v, {focus: g.improve, crit: g.crit, summary: g.summary});
       X.cands = null; X.saved = {}; this.autoCards(k);
       X.view = 'done'; Cal.sync();

@@ -1,18 +1,24 @@
 /* course.js — lộ trình theo unit (1 unit ≈ 1 tuần, 1 chủ đề), 5 bước:
-   1 Học (bài giảng + bài mẫu + cụm từ) → 2 Luyện có hướng dẫn → 3 Luyện tự do (nói 4/3/2, viết 1 đoạn, nghe/đọc ngắn)
-   → 4 Kiểm tra nhỏ (chỉ hỏi phần đã học, cần ≥ 80%; trượt thì học bù ~5 phút rồi kiểm tra lại, không giới hạn số lần)
-   → 5 Đánh giá (so với unit trước, chọn chủ đề tiếp). Chỉ bước 4 chặn tiến độ; bước 1–3 không chấm đạt/trượt.
+   1 Học (khung trả lời + BỘ CÔNG CỤ: cụm từ, collocation, cấu trúc câu đúng công thức + bài mẫu)
+   → 2 Luyện có hướng dẫn (dùng thử bộ công cụ, sửa câu, nói có gợi ý) → 3 Luyện tự do (nói 4/3/2, viết 1 đoạn, nghe/đọc ngắn)
+   → 4 Kiểm tra (Ngữ pháp + Nói + Viết). Mỗi phần Nói/Viết đạt khi: đúng FORMAT (≥ 4/5 tiêu chí) + VẬN DỤNG đúng ≥ 3 mục
+     của bộ công cụ (≥ 1 cấu trúc) + không lặp lỗi đang sửa ≥ 2 lần. Cách diễn đạt hay ngoài bộ công cụ → điểm cộng
+     (không bù được phần thiếu). Trượt thì học bù đúng phần thiếu rồi kiểm tra lại, không giới hạn số lần.
+   → 5 Đánh giá. Lỗi lặp (Sổ lỗi, errbook.js) bắt buộc luyện sửa trước bài mới.
    Mỗi 2 unit có 1 bài đo định kỳ (đề như thi thật) để đo band và tính cổng giai đoạn — không tạo bài nợ. */
 'use strict';
 const CSTEPS = [
-  {n: 'Học', d: 'bài giảng ngắn, bài mẫu, cụm từ', min: 18},
-  {n: 'Luyện có hướng dẫn', d: 'có khung gợi ý, phản hồi ngay', min: 20},
+  {n: 'Học', d: 'khung trả lời, bộ công cụ (cụm từ, collocation, cấu trúc câu đúng công thức), bài mẫu', min: 20},
+  {n: 'Luyện có hướng dẫn', d: 'dùng thử bộ công cụ, sửa câu, nói có gợi ý, phản hồi ngay', min: 20},
   {n: 'Luyện tự do', d: 'nói 4/3/2, viết 1 đoạn, nghe/đọc ngắn', min: 20},
-  {n: 'Kiểm tra nhỏ', d: 'chỉ hỏi phần đã học, cần ≥ 80%', min: 12},
+  {n: 'Kiểm tra', d: 'Ngữ pháp + Nói + Viết: đúng format, vận dụng đúng bộ công cụ, không lặp lỗi đang sửa', min: 22},
   {n: 'Đánh giá', d: 'so với unit trước, chọn chủ đề tiếp', min: 5},
 ];
-const CPARTS = [['khung', 'phrases', 'gram', 'write', 'check'], ['label', 'gfix', 'guided', 'qset'], ['f432', 'wpara', 'qset'], ['tgram', 'tspeak'], ['review']];
-const PART_N = {khung: 'Khung trả lời', phrases: 'Cụm từ', gram: 'Ngữ pháp', write: 'Viết', check: 'Kiểm tra hiểu', label: 'Gắn nhãn câu', gfix: 'Sửa câu', guided: 'Nói có gợi ý', qset: 'Nghe/Đọc', f432: 'Nói 4/3/2', wpara: 'Viết 1 đoạn', tgram: 'Ngữ pháp', tspeak: 'Nói', review: 'Đánh giá', rem: 'Học bù'};
+const CPARTS = [['khung', 'phrases', 'colloc', 'gram', 'write', 'check'], ['label', 'gfix', 'tkuse', 'guided', 'qset'], ['f432', 'wpara', 'qset'], ['tgram', 'tspeak', 'twrite'], ['review']];
+const PART_N = {khung: 'Khung trả lời', phrases: 'Cụm từ', colloc: 'Collocation', gram: 'Ngữ pháp & cấu trúc', write: 'Viết', check: 'Kiểm tra hiểu', label: 'Gắn nhãn câu', gfix: 'Sửa câu', tkuse: 'Dùng bộ công cụ', guided: 'Nói có gợi ý', qset: 'Nghe/Đọc', f432: 'Nói 4/3/2', wpara: 'Viết 1 đoạn', tgram: 'Ngữ pháp', tspeak: 'Nói', twrite: 'Viết', review: 'Đánh giá', rem: 'Học bù', edrill: 'Sửa lỗi lặp'};
+const TK_NEED = 3, TK_SNEED = 1, BONUS_MAX = 5;
+const TKT = {p: 'cụm từ', c: 'collocation', s: 'cấu trúc'};
+const CHART_J = ',"chart":{"kind":"bar|line|pie|table","title":"...","unit":"...","labels":["3–6 nhãn"],"series":[{"name":"...","values":[số, đúng bằng số nhãn]}]}';
 const F432 = [120, 90, 60];
 const COPASS = 0.8;
 const FILL_RE = /\b(um+|uh+|erm|er|ah+|hmm+|you know|i mean)\b/gi;
@@ -20,8 +26,36 @@ function coState() { return (UI.state.co ||= {view: null}); }
 const coBusy = () => ['gen', 'run', 'grading'].includes(coState().view);
 const qOf = x => typeof x === 'string' ? {q: str(x), bullets: [], end: '', hint: ''} : {q: str(x?.q), bullets: arr(x?.bullets).map(str).filter(Boolean).slice(0, 5), end: str(x?.end), hint: str(x?.hint)};
 const gramOf = g => ({wrong: str(g?.wrong), right: str(g?.right), alt: arr(g?.alt).map(str).filter(Boolean).slice(0, 3), why: str(g?.why)});
-const errOf = e => ({wrong: str(e?.wrong).slice(0, 160), right: str(e?.right).slice(0, 160), why: str(e?.why).slice(0, 120)});
+const errOf = e => ({wrong: str(e?.wrong).slice(0, 160), right: str(e?.right).slice(0, 160), why: str(e?.why).slice(0, 120), k: ERRK[str(e?.k)] ? str(e.k) : 'other'});
 const toks = s => Grade.en(s).flat();
+/* ---- bộ công cụ của unit: cụm từ (p), collocation (c), cấu trúc câu (s) ---- */
+const TKPH = new Set(['sb', 'sth', 'someone', 'something', 'somebody', 'v', 'ving', 'n', 'adj', 'adv', 'noun', 'verb', 'clause', 'o', 's', 'x', 'be']);
+function tkList(P) {
+  if (!P) return [];
+  return [...arr(P.phrases).map((p, i) => ({id: 'p' + i, t: 'p', x: p.x, f: p.f, sk: p.sk, ex: p.ex})),
+    ...arr(P.colloc).map((c, i) => ({id: 'c' + i, t: 'c', x: c.x, f: '', ex: c.ex})),
+    ...arr(P.structs).map((s, i) => ({id: 's' + i, t: 's', x: s.n, f: s.f, kw: s.kw, ex: s.ex}))];
+}
+function normTxt(s) { return ' ' + String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+/* trích dẫn AI đưa ra có thật trong bài không (chống "bịa" chỗ dùng) */
+function inText(q, text) {
+  const T = normTxt(text), parts = String(q || '').split(/…|\.\.\./).map(x => normTxt(x).trim()).filter(x => x.split(' ').length >= 2);
+  return parts.length > 0 && parts.every(x => T.includes(' ' + x + ' '));
+}
+/* kiểm tra tại máy (cho phần học bù): câu có chứa mục của bộ công cụ không */
+function tkHit(it, text) {
+  const T = normTxt(text);
+  if (it.t === 's') { const kw = arr(it.kw).map(k => normTxt(k).trim()).filter(Boolean); return kw.length > 0 && kw.every(k => T.includes(' ' + k + ' ')); }
+  const words = normTxt(it.x).trim().split(' ').filter(w => w && !TKPH.has(w)), have = T.trim().split(' ');
+  if (!words.length) return false;
+  const hit = words.filter(w => have.some(h => h === w || (w.length > 3 && h.startsWith(w.slice(0, Math.max(3, w.length - 2)))))).length;
+  return hit >= (words.length >= 3 ? words.length - 1 : words.length);
+}
+function kwOf(s) {
+  const kw = arr(s?.kw).map(k => normTxt(k).trim()).filter(Boolean).slice(0, 3);
+  if (kw.length) return kw;
+  return normTxt(String(s?.f || '').replace(/\+/g, ' ')).trim().split(' ').filter(w => w.length > 1 && !TKPH.has(w)).slice(0, 2);
+}
 function chartOf(c) {
   if (!c || typeof c !== 'object') return null;
   const labels = arr(c.labels).map(str).slice(0, 8);
@@ -66,7 +100,7 @@ const Course = {
   /* mọi object con có bộ khoá cố định → ghi đè cả course là thay thế đúng (lưu trữ gộp sâu theo khoá) */
   fresh(u, topic, rung, rp, hist, cp = null, cpl = null) {
     return {v: 1, u, topic, rung, rp, g: (u - 1) % GRAM.length, w: (u - 1) % WSK.length, step: 0, done: [null, null, null, null, null],
-      test: {tries: 0, pass: false, rem: null, crit: null, miss: [], gq: null}, cp, cpl, hist, f: null, errs: [], started: today()};
+      test: {tries: 0, pass: false, rem: null, crit: null, wcrit: null, miss: [], gq: null, tool: null, bonus: 0, ek: []}, cp, cpl, hist, f: null, errs: [], tk: null, started: today()};
   },
   /* lần đầu mở bản này: tạo Unit 1, bỏ bài nợ kiểu cũ (bài đo band trượt / phần chuỗi) */
   async ensure() {
@@ -95,7 +129,7 @@ const Course = {
     this.packLoading = false; this.packTried = true;
     App.emit('meta', 'unit');
   },
-  packOk(C = this.c()) { const P = this.pack; return !!(P && C && P.u === C.u && P.topic === C.topic && P.rung === C.rung); },
+  packOk(C = this.c()) { const P = this.pack; return !!(P && C && P.pv === 2 && P.u === C.u && P.topic === C.topic && P.rung === C.rung); },
   async savePack(p) {
     this.pack = p;
     try { await Cap.db.doc(Store.path('unit')).set(p); } catch (e) { toast('Chưa lưu được bài học: ' + (e?.code || e)); }
@@ -127,17 +161,19 @@ const Course = {
   /* việc bắt buộc tiếp theo */
   next(C = this.c()) {
     if (!C) return null;
-    const ph = Exam.phase('ielts');
+    const ph = Exam.phase('ielts'), due = Errbook.due();
+    if (due.length) return {kind: 'err', keys: due, step: -1, n: 'Sửa lỗi lặp · ' + due.map(k => ERRK[k].n).join(' + '), why: 'Lỗi này đã lặp ở ≥ 2 bài nói/viết. Bắt buộc luyện sửa (~3 phút/nhóm) trước khi học tiếp. Tính là đã sửa khi luyện đạt ở 2 ngày khác nhau và 2 bài sau đó không mắc lại.', mins: 3 * due.length};
     if (C.cp) {
       const i = C.cp.got.findIndex(g => g == null);
       if (i >= 0) { const t = C.cp.parts[i]; return {kind: 'cp', task: t, n: 'Bài đo định kỳ · ' + Exam.taskName('ielts', t), why: `Sau mỗi 2 unit: đo band như thi thật (phần ${i + 1}/${C.cp.parts.length}). Chỉ để đo tiến bộ và tính cổng giai đoạn, không tạo bài nợ.`, mins: Gen.minutes('ielts', t, {ph})}; }
     }
+    if (C.step >= 1 && C.step <= 3 && !C.tk) return {kind: 'tk', step: 0, n: `Unit ${C.u} · Học bộ công cụ (bổ sung)`, why: 'Bản mới: trước khi kiểm tra, học cụm từ + collocation + cấu trúc câu đúng công thức rồi dùng thử. Bài kiểm tra chấm cả việc vận dụng các mục này.', mins: 14};
     const T = C.test;
     if (C.step === 3 && T.rem && !T.rem.done) return {kind: 'rem', step: 3, n: `Học bù · Unit ${C.u}`, why: 'Kiểm tra nhỏ chưa đạt: học lại đúng phần còn thiếu (~5 phút), luyện vài câu, rồi kiểm tra lại. Không giới hạn số lần.', mins: 6};
     if (C.step === 3 && T.tries) return {kind: 'retest', step: 3, n: `Kiểm tra lại · Unit ${C.u}`, why: `Đã học bù xong — bài kiểm tra mới, câu hỏi khác (lần ${T.tries + 1}).`, mins: CSTEPS[3].min};
     return {kind: 'step', step: C.step, n: `Unit ${C.u} · Bước ${C.step + 1}: ${CSTEPS[C.step].n}`, why: `${this.topic(C.topic).n} · ${this.R(C).n} · ${CSTEPS[C.step].d}`, mins: CSTEPS[C.step].min};
   },
-  doneToday() { const t = today(); return Sessions.list.some(s => s.d === t && (s.kind === 'unit' && s.req || s.kind === 'exam' && s.cp)); },
+  doneToday() { const t = today(); if (Errbook.due().length) return false; return Sessions.list.some(s => s.d === t && (s.kind === 'unit' && s.req || s.kind === 'exam' && s.cp)); },
   /* thẻ "Bài hôm nay" cho trang Hôm nay */
   today() {
     const k = 'ielts';
@@ -152,8 +188,10 @@ const Course = {
     const seq = [], ph = Exam.phase('ielts'), nx = this.next(C);
     const cpItems = parts => parts.forEach(t => seq.push({n: 'Bài đo định kỳ · ' + Exam.taskName('ielts', t), mins: Gen.minutes('ielts', t, {ph}), why: 'Đo band như thi thật (2 unit/lần), tính cổng giai đoạn'}));
     const steps = (u, from, topic) => { for (let s = from; s < 5; s++) seq.push({n: `Unit ${u} · ${CSTEPS[s].n}`, mins: CSTEPS[s].min, why: (s === 0 ? this.topic(topic).n + ' · ' : '') + CSTEPS[s].d}); };
+    if (nx.kind === 'err') seq.push({n: nx.n, mins: nx.mins, why: 'Bắt buộc, làm trước bài mới'});
     if (C.cp) cpItems(C.cp.parts.filter((p, i) => C.cp.got[i] == null));
-    if (nx.kind === 'rem' || nx.kind === 'retest') { seq.push({n: nx.kind === 'rem' ? `Unit ${C.u} · Học bù + kiểm tra lại` : nx.n, mins: nx.mins + (nx.kind === 'rem' ? CSTEPS[3].min : 0), why: nx.why}); steps(C.u, 4, C.topic); }
+    if (C.step >= 1 && C.step <= 3 && !C.tk) seq.push({n: `Unit ${C.u} · Học bộ công cụ (bổ sung)`, mins: 14, why: 'cụm từ + collocation + cấu trúc câu, dùng thử'});
+    if (C.step === 3 && C.test.tries && !C.test.pass) { const rem = C.test.rem && !C.test.rem.done; seq.push({n: rem ? `Unit ${C.u} · Học bù + kiểm tra lại` : `Kiểm tra lại · Unit ${C.u}`, mins: CSTEPS[3].min + (rem ? 6 : 0), why: 'Bắt buộc đến khi đạt'}); steps(C.u, 4, C.topic); }
     else steps(C.u, C.step, C.topic);
     if (C.u % 2 === 0) cpItems(this.cpPlan(C).parts);
     steps(C.u + 1, 0, this.nextTopic(C));
@@ -164,20 +202,32 @@ const Course = {
   },
 
   /* ---------------- bắt đầu một bước ---------------- */
-  async start(step, {lesson = false} = {}) {
+  async start(step, {lesson = false, tk = false} = {}) {
     if (!this.packTried) await this.loadPack();
     const C = this.c(); if (!C) return;
     if (coBusy()) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc bấm "Dừng" trước.'); }
     if (['gen', 'run', 'grading'].includes(exState('ielts').view) || ['gen', 'run', 'grading'].includes(cxState().view)) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc dừng bài đó trước.'); }
     if (!AI.ok()) return toast('Cần quyền dùng Claude để soạn bài học và chấm (mở app trên claude.ai và bấm cho phép).');
     if (lesson && !this.packOk(C)) return toast('Chưa có bài giảng của unit này — làm bước Học trước.');
-    const rem = !lesson && step === 3 && !!C.test.rem && !C.test.rem.done;
-    UI.state.co = {view: 'run', step, parts: lesson ? ['khung', 'phrases', 'gram', 'write'] : rem ? ['rem'] : CPARTS[step].slice(), pi: 0, lesson, rem, u: C.u,
+    const rem = !lesson && !tk && step === 3 && !!C.test.rem && !C.test.rem.done;
+    UI.state.co = {view: 'run', step, parts: lesson ? ['khung', 'phrases', 'colloc', 'gram', 'write'] : tk ? ['phrases', 'colloc', 'gram', 'tkuse'] : rem ? ['rem'] : CPARTS[step].slice(), pi: 0, lesson, tk, rem, u: C.u,
       ans: {}, res: {}, skip: {}, t0: Date.now(), f: [], fr: null, ffb: null, qs: null, qerr: null, td: null, err: null, hdr: this.hdr(C)};
     UI.state.cx = {view: null}; exState('ielts').view = 'home';
     if (UI.route !== 'ielts') location.hash = '#ielts';
     if (step !== 4 && !this.packOk(C)) return this.genPack();
     this.prepare();
+  },
+  /* luyện sửa lỗi lặp (bắt buộc hoặc luyện thêm), dùng chung khung các phần của unit */
+  startDrill(keys, {extra = false} = {}) {
+    const C = this.c();
+    if (!C) return toast('Làm xong 4 bài đầu vào trước.');
+    if (coBusy()) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc bấm "Dừng" trước.'); }
+    if (['gen', 'run', 'grading'].includes(exState('ielts').view) || ['gen', 'run', 'grading'].includes(cxState().view)) { location.hash = '#ielts'; return toast('Đang có bài dở — làm xong hoặc dừng bài đó trước.'); }
+    if (!AI.ok()) return toast('Cần quyền dùng Claude để chấm câu luyện.');
+    keys = keys.filter(k => ERRK[k] && k !== 'other'); if (!keys.length) return;
+    UI.state.co = {view: 'run', step: -1, ebk: keys, extra, ed: keys.map(k => ({k, items: Errbook.items(k)})), parts: ['edrill'], pi: 0, u: C.u, ans: {}, res: {}, skip: {}, t0: Date.now(), f: [], fr: null, err: null, tries: {}, hdr: 'Sổ lỗi · ' + keys.map(k => ERRK[k].n).join(' + ')};
+    UI.state.cx = {view: null}; exState('ielts').view = 'home';
+    if (UI.route !== 'ielts') location.hash = '#ielts'; else UI.render(true);
   },
   prepare() {
     const X = coState(), C = this.c();
@@ -202,7 +252,11 @@ const Course = {
   },
   genPack() {
     const C = this.c();
-    this.ai('pack', this.packPrompt(C), 'default', async j => { const p = this.packShape(j, C); if (!p) throw {code: 'bad_shape'}; await this.savePack(p); this.prepare(); });
+    this.ai('pack', this.packPrompt(C), 'default', async j => {
+      const p = this.packShape(j, C); if (!p) throw {code: 'bad_shape'};
+      if (C.test?.tries) { p.rt = p.test; p.rtN = C.test.tries; }
+      await this.savePack(p); this.prepare();
+    });
   },
   genRetest() {
     const C = this.c();
@@ -227,21 +281,23 @@ const Course = {
   packPrompt(C) {
     const R = this.R(C), G = this.G(C), W = this.W(C), T = this.topic(C.topic), qs = this.qShape(R);
     const errs = C.hist.slice(-2).flatMap(h => h.e || []).slice(0, 4);
-    const chart = ',"chart":{"kind":"bar|line|pie|table","title":"...","unit":"...","labels":["3–6 nhãn"],"series":[{"name":"...","values":[số, đúng bằng số nhãn]}]}';
+    const chart = CHART_J;
     return `Bạn là giáo viên IELTS giỏi. Soạn 1 UNIT HỌC (bài giảng + luyện tập) cho người Việt đang ở band Speaking khoảng ${this.level()}, mục tiêu trước mắt ${Exam.fmt('ielts', Exam.target('ielts') || 5.5)}.
 Chủ đề unit: ${T.en} (${T.n}). Trọng tâm nói: ${R.part}, khung ${R.keys.join('-')} (${R.keys.map(k => k + ' = ' + R.fw[k].n).join('; ')}). Ngữ pháp trọng tâm: ${G.n} — ${G.rule} Kỹ năng viết nhỏ: ${W.n}.
 Tiếng Anh mức band 5.5–6: câu rõ ràng, từ thông dụng, kết hợp từ tự nhiên, không dùng từ quá học thuật. Giải thích bằng tiếng Việt, nội dung luyện bằng tiếng Anh.${errs.length ? ' Lỗi người học hay mắc gần đây: ' + errs.join('; ') + '.' : ''}
 Trả về:
 "models": ${R.short === 'Part 2' ? 1 : 2} câu trả lời mẫu band 6 cho câu hỏi ${R.short} về chủ đề, tách thành từng câu nói có nhãn khung: {"q":${qs},"sents":[{"t":"một câu nói","k":"${R.keys[0]}"}]} — nhãn k thuộc ${R.keys.join('/')}, theo đúng thứ tự khung, độ dài ${R.len};
 "label": 1 câu trả lời mẫu KHÁC, cùng dạng "models", để người học tự gắn nhãn;
-"phrases": 8 cụm từ nói tự nhiên của chủ đề [{"x":"cụm từ","v":"nghĩa tiếng Việt","ex":"câu ví dụ ngắn dùng cụm đó"}];
+"phrases": 8 cụm từ áp dụng cao, dùng nhiều trong đời sống, kèm CÔNG THỨC dùng đúng: 5 cụm cho NÓI ${R.short} ("sk":"S") và 3 cụm cho VIẾT "${W.n}" ("sk":"W") [{"x":"cụm từ","f":"công thức dùng đúng, ví dụ: What I like most about + N + is that + mệnh đề","v":"nghĩa tiếng Việt","ex":"câu ví dụ đầy đủ về chủ đề","sk":"S","use":"dùng ở phần nào, ví dụ: Part 1 – câu R / mở bài – câu 2"}];
+"colloc": 8 collocation (kết hợp từ) thông dụng trong đời sống của chủ đề, mức band 6–7 [{"x":"heavy traffic","v":"nghĩa tiếng Việt","ex":"câu ví dụ về chủ đề","bad":"cách nói sai người Việt hay dùng do dịch từng chữ, ví dụ: big traffic"}];
+"structs": 3 cấu trúc câu áp dụng cao cho band 6–7, gắn với ngữ pháp "${G.n}", dùng được khi nói và khi viết [{"n":"tên ngắn","f":"công thức, ví dụ: It + is + adj + for sb + to V","v":"khi nào dùng, tiếng Việt","ex":"câu ví dụ về chủ đề","kw":["1–3 từ cố định luôn xuất hiện khi dùng cấu trúc, viết thường"],"use":"nên dùng ở Part/Task nào"}];
 "gram": 7 câu sai điển hình của người Việt về điểm "${G.n}", nội dung theo chủ đề, mỗi câu đúng 1 lỗi, sửa tối thiểu [{"wrong":"...","right":"...","alt":["cách sửa đúng khác nếu có"],"why":"≤ 12 từ tiếng Việt"}];
 "guided": ${R.nGuided} câu hỏi ${R.short} để luyện có gợi ý, mỗi câu thêm "hint": gợi ý ý ngắn bằng tiếng Việt cho từng phần khung;
 "f432": 1 đề nói khoảng 2 phút về một khía cạnh quen thuộc của chủ đề: {"q":"Talk about ...","notes":["3–4 gợi ý ý bằng tiếng Việt"]};
 "wmodel": bài mẫu cho kỹ năng viết "${W.n}": {"prompt":"đề tiếng Anh","text":"bài mẫu band 6","notes":["giải thích tiếng Việt từng phần của bài mẫu theo khung: ${W.frame.join(' / ')}"]${W.chart ? chart : ''}};
 "wpara": đề luyện KHÁC cho cùng kỹ năng viết: {"prompt":"...","point":"nội dung phụ của đề nếu cần, hoặc chuỗi rỗng"${W.chart ? chart : ''}} — ${W.ask};
-"test": bài kiểm tra nhỏ, câu hỏi KHÁC các câu trên: {"qs":[${R.nTest} câu ${qs}],"gram":[5 câu sai về "${G.n}" như "gram"],"spare":[3 câu hỏi ${R.short} dùng để luyện bù],"gram2":[3 câu sai khác như "gram"]}.
-Chỉ trả JSON: {"models":[...],"label":{...},"phrases":[...],"gram":[...],"guided":[...],"f432":{...},"wmodel":{...},"wpara":{...},"test":{...}}`;
+"test": bài kiểm tra, câu hỏi KHÁC các câu trên: {"qs":[${R.nTest} câu ${qs}],"gram":[5 câu sai về "${G.n}" như "gram"],"spare":[3 câu hỏi ${R.short} dùng để luyện bù],"gram2":[3 câu sai khác như "gram"],"w":{"prompt":"đề viết KHÁC cho kỹ năng ${W.n}","point":"nội dung phụ hoặc chuỗi rỗng"${W.chart ? chart : ''}}} — đề viết: ${W.ask}
+Chỉ trả JSON: {"models":[...],"label":{...},"phrases":[...],"colloc":[...],"structs":[...],"gram":[...],"guided":[...],"f432":{...},"wmodel":{...},"wpara":{...},"test":{...}}`;
   },
   modelOf(m, R) {
     const q = qOf(m);
@@ -249,26 +305,29 @@ Chỉ trả JSON: {"models":[...],"label":{...},"phrases":[...],"gram":[...],"gu
     return q.q && sents.length >= 3 ? {...q, sents} : null;
   },
   testShape(j, C) {
-    const R = this.R(C);
+    const R = this.R(C), W = this.W(C), wj = j?.w || {};
+    const w = {prompt: str(wj.prompt), point: str(wj.point), chart: W.chart ? chartOf(wj.chart) : null};
     const qs = arr(j?.qs).map(qOf).filter(q => q.q).slice(0, R.nTest);
     const gram = arr(j?.gram).map(gramOf).filter(g => g.wrong && g.right && g.wrong !== g.right).slice(0, 5);
     const spare = arr(j?.spare).map(qOf).filter(q => q.q).slice(0, 3);
     const gram2 = arr(j?.gram2).map(gramOf).filter(g => g.wrong && g.right && g.wrong !== g.right).slice(0, 3);
-    if (!qs.length || gram.length < 4) return null;
-    return {qs, gram, spare: spare.length ? spare : qs, gram2: gram2.length ? gram2 : gram.slice(-2)};
+    if (!qs.length || gram.length < 4 || !w.prompt || (W.chart && !w.chart)) return null;
+    return {qs, gram, spare: spare.length ? spare : qs, gram2: gram2.length ? gram2 : gram.slice(-2), w};
   },
   packShape(j, C) {
     if (!j || typeof j !== 'object') return null;
     const R = this.R(C), W = this.W(C), T = this.topic(C.topic);
     const models = arr(j.models).map(m => this.modelOf(m, R)).filter(Boolean).slice(0, 2);
     const label = this.modelOf(j.label, R) || models[models.length - 1];
-    const phrases = arr(j.phrases).map(p => ({x: str(p?.x), v: str(p?.v), ex: str(p?.ex)})).filter(p => p.x).slice(0, 8);
+    const phrases = arr(j.phrases).map(p => ({x: str(p?.x), f: str(p?.f), v: str(p?.v), ex: str(p?.ex), sk: str(p?.sk).toUpperCase() === 'W' ? 'W' : 'S', use: str(p?.use)})).filter(p => p.x).slice(0, 8);
+    const colloc = arr(j.colloc).map(c => ({x: str(c?.x), v: str(c?.v), ex: str(c?.ex), bad: str(c?.bad)})).filter(c => c.x).slice(0, 8);
+    const structs = arr(j.structs).map(x => ({n: str(x?.n), f: str(x?.f), v: str(x?.v), ex: str(x?.ex), use: str(x?.use), kw: kwOf(x)})).filter(x => x.n && x.f && x.kw.length).slice(0, 3);
     const gram = arr(j.gram).map(gramOf).filter(g => g.wrong && g.right && g.wrong !== g.right).slice(0, 7);
     const guided = arr(j.guided).map(qOf).filter(q => q.q).slice(0, R.nGuided);
     const f = j.f432 || {}, wm = j.wmodel || {}, wp = j.wpara || {};
     const test = this.testShape(j.test, C);
-    if (!models.length || phrases.length < 4 || gram.length < 5 || !guided.length || !test || !str(wm.prompt) || !str(wm.text) || !str(wp.prompt)) return null;
-    const p = {u: C.u, topic: C.topic, rung: C.rung, g: C.g, w: C.w, models, label, phrases, gram, guided, test,
+    if (!models.length || phrases.length < 4 || colloc.length < 5 || structs.length < 2 || gram.length < 5 || !guided.length || !test || !str(wm.prompt) || !str(wm.text) || !str(wp.prompt)) return null;
+    const p = {pv: 2, u: C.u, topic: C.topic, rung: C.rung, g: C.g, w: C.w, models, label, phrases, colloc, structs, gram, guided, test,
       f432: {q: str(f.q) || `Talk about ${T.en.toLowerCase()} in your life.`, notes: arr(f.notes).map(str).filter(Boolean).slice(0, 4)},
       wmodel: {prompt: str(wm.prompt), text: str(wm.text), notes: arr(wm.notes).map(str).filter(Boolean).slice(0, 6), chart: null},
       wpara: {prompt: str(wp.prompt), point: str(wp.point), chart: null}, rt: null, rtN: 0, made: today()};
@@ -276,11 +335,11 @@ Chỉ trả JSON: {"models":[...],"label":{...},"phrases":[...],"gram":[...],"gu
     return p;
   },
   retestPrompt(C) {
-    const R = this.R(C), G = this.G(C), T = this.topic(C.topic), qs = this.qShape(R);
+    const R = this.R(C), G = this.G(C), W = this.W(C), T = this.topic(C.topic), qs = this.qShape(R);
     const miss = (C.test.miss || []).map(i => R.crit[i]?.t).filter(Boolean);
     const old = [this.pack?.test, this.pack?.rt].filter(Boolean).flatMap(t => t.qs.map(q => q.q)).slice(0, 8);
     return `Bạn là giáo viên IELTS. Soạn BÀI KIỂM TRA LẠI cho unit: ${R.part} (khung ${R.keys.join('-')}), ngữ pháp "${G.n}", chủ đề ${T.en}. Người học ở band khoảng ${this.level()}.${miss.length ? ' Lần trước chưa đạt ở: ' + miss.join('; ') + '.' : ''} Câu hỏi phải KHÁC các câu đã dùng: ${old.join(' | ')}.
-Chỉ trả JSON: {"qs":[${R.nTest} câu ${qs}],"gram":[5 câu sai về "${G.n}" {"wrong":"...","right":"...","alt":["..."],"why":"≤ 12 từ tiếng Việt"}],"spare":[3 câu hỏi ${R.short} để luyện bù],"gram2":[3 câu sai khác cùng dạng]}`;
+Chỉ trả JSON: {"qs":[${R.nTest} câu ${qs}],"gram":[5 câu sai về "${G.n}" {"wrong":"...","right":"...","alt":["..."],"why":"≤ 12 từ tiếng Việt"}],"spare":[3 câu hỏi ${R.short} để luyện bù],"gram2":[3 câu sai khác cùng dạng],"w":{"prompt":"đề viết mới cho kỹ năng ${W.n}: ${W.ask}","point":"nội dung phụ hoặc chuỗi rỗng"${W.chart ? CHART_J : ''}}}`;
   },
   qsetPrompt(sk) {
     const C = this.c(), T = this.topic(C.topic), gt = Store.settings.ieltsType === 'general', ph = Exam.phase('ielts');
@@ -304,33 +363,96 @@ Chỉ trả JSON dạng ${body}.`;
     return `Bạn là giáo viên IELTS Speaking thân thiện. Đây là bài LUYỆN CÓ HƯỚNG DẪN (không phải thi) cho người học band khoảng ${this.level()}. Khung đang học: ${R.keys.map(k => k + ' = ' + R.fw[k].n).join('; ')}. Ngữ pháp trọng tâm: ${G.n}.
 Bản chép lời do nhận dạng giọng nói tạo ra: không trừ lỗi chính tả, dấu câu; không chấm phát âm.
 ${this.qa(this.pack.guided, 's')}
-Với MỖI câu trả lời, theo đúng thứ tự: "has": phần nào của khung có mặt {${R.keys.map(k => `"${k}":true`).join(',')}}; "fix": tối đa 2 lỗi quan trọng nhất, ưu tiên lỗi về ${G.n} [{"wrong":"trích nguyên văn","right":"sửa","why":"≤ 12 từ tiếng Việt"}]; "better": viết lại câu trả lời CỦA NGƯỜI HỌC thành bản band 6 tự nhiên, giữ ý của họ, đúng khung, ${R.len}; "good": 1 điểm làm tốt (tiếng Việt, ngắn).
-Chỉ trả JSON: {"items":[{"has":{},"fix":[],"better":"...","good":"..."}],"tip":"1 lời khuyên chung, tiếng Việt"}`;
+Với MỖI câu trả lời, theo đúng thứ tự: "has": phần nào của khung có mặt {${R.keys.map(k => `"${k}":true`).join(',')}}; "fix": tối đa 2 lỗi quan trọng nhất (lỗi đang sửa thì phải ghi), ưu tiên lỗi về ${G.n} [${Errbook.spec}]; "tk": mã các mục trong bộ công cụ người học dùng ĐÚNG, ví dụ ["s0","c2"]; "better": viết lại câu trả lời CỦA NGƯỜI HỌC thành bản band 6 tự nhiên, giữ ý của họ, đúng khung, ${R.len}; "good": 1 điểm làm tốt (tiếng Việt, ngắn).
+Bộ công cụ của unit:
+${this.tkText()}
+${Errbook.note()}
+Chỉ trả JSON: {"items":[{"has":{},"fix":[],"tk":[],"better":"...","good":"..."}],"tip":"1 lời khuyên chung, tiếng Việt"}`;
   },
   f432Prompt(text) {
     return `Bạn là giáo viên IELTS Speaking. Người học vừa nói lần 1 (giới hạn 2 phút) trong bài luyện 4/3/2 (nói cùng nội dung 3 lần, thời gian giảm dần) về đề: "${this.pack.f432.q}". Ngữ pháp trọng tâm của unit: ${this.G().n}. Bản chép lời (nhận dạng giọng nói, không trừ chính tả):
 """${String(text).slice(0, 3000)}"""
-Cho phản hồi NGẮN để lần 2 nói tốt hơn: "fix": 3 lỗi quan trọng nhất [{"wrong":"trích nguyên văn","right":"sửa","why":"≤ 12 từ tiếng Việt"}]; "phrases": 3 cụm tự nhiên hơn có thể dùng lại ngay [{"x":"...","v":"nghĩa"}]; "tip": 1 lời khuyên về bố cục hoặc ý (tiếng Việt, ≤ 25 từ).
+Cho phản hồi NGẮN để lần 2 nói tốt hơn: "fix": 3 lỗi quan trọng nhất (lỗi đang sửa thì phải ghi) [${Errbook.spec}]; "phrases": 3 cụm tự nhiên hơn có thể dùng lại ngay [{"x":"...","v":"nghĩa"}]; "tip": 1 lời khuyên về bố cục hoặc ý (tiếng Việt, ≤ 25 từ).
+${Errbook.note()}
 Chỉ trả JSON: {"fix":[],"phrases":[],"tip":"..."}`;
   },
-  wparaPrompt() {
-    const W = this.W(), d = this.pack.wpara, text = coState().ans.w || '', ch = d.chart;
-    return `Bạn là giáo viên chấm bài viết IELTS. Chấm ĐOẠN VIẾT LUYỆN TẬP "${W.n}" theo bảng tiêu chí bên dưới: nhận xét thẳng, cụ thể.
-Đề: """${d.prompt}"""${d.point ? `\nNội dung phụ của đề: ${d.point}` : ''}${ch ? `\nSố liệu (${ch.kind}, ${ch.unit}): nhãn ${JSON.stringify(ch.labels)}; ${ch.series.map(s => `${s.name}: ${JSON.stringify(s.values)}`).join('; ')}` : ''}
+  wparaPrompt() { return this.wJudgePrompt(false, this.pack.wpara, coState().ans.w || ''); },
+  wJudgePrompt(test, d, text) {
+    const W = this.W(), ch = d.chart;
+    return `Bạn là ${test ? 'giám khảo IELTS Writing, chấm phần VIẾT của BÀI KIỂM TRA unit' : 'giáo viên chấm bài viết IELTS. Chấm ĐOẠN VIẾT LUYỆN TẬP'} "${W.n}" (${W.vi}). Khung: ${W.frame.join(' → ')}. Nhận xét thẳng, cụ thể, khách quan; không đòi hỏi trình độ trên band 6.
+Đề: """${d.prompt}"""${d.point ? `\nNội dung phụ của đề: ${d.point}` : ''}${ch ? `\nSố liệu (${ch.kind}, ${ch.unit}): nhãn ${JSON.stringify(ch.labels)}; ${ch.series.map(x => `${x.name}: ${JSON.stringify(x.values)}`).join('; ')}` : ''}
 Bài làm (${wordsEN(text)} từ):
-"""${text.slice(0, 3000)}"""
-Bảng tiêu chí (trả đúng 5 mục theo thứ tự, ok = true chỉ khi thật sự đạt):
+"""${String(text).slice(0, 3000)}"""
+A. FORMAT — bảng tiêu chí (trả đúng 5 mục theo thứ tự, ok = true chỉ khi thật sự đạt):
 ${W.checks.map((c, i) => `${i + 1}. ${c}`).join('\n')}
-Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":6,"errors":[{"wrong":"trích nguyên văn","right":"sửa","why":"≤ 12 từ tiếng Việt"}],"tip":"1 việc cụ thể nhất để viết tốt hơn, tiếng Việt","model":"bài mẫu band 6.5 cho đúng đề này"}`;
+B. BỘ CÔNG CỤ của unit (người học đã học):
+${this.tkText()}
+${this.useRule()}
+C. LỖI: tối đa 6 lỗi quan trọng nhất. ${Errbook.note()}
+Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":6,${this.useSpec},"errors":[${Errbook.spec}],"tip":"1 việc cụ thể nhất để viết tốt hơn, tiếng Việt","model":"bài mẫu band 6.5 cho đúng đề này, dùng tự nhiên vài mục trong bộ công cụ"}`;
+  },
+  tkText() { return tkList(this.pack).map(it => `${it.id} [${TKT[it.t]}${it.t === 'p' ? (it.sk === 'W' ? ', viết' : ', nói') : ''}] ${it.x}${it.f ? ' — công thức: ' + it.f : ''}`).join('\n'); },
+  useSpec: '"used":[{"id":"mã mục","q":"trích NGUYÊN VĂN chỗ người học dùng","ok":true,"why":"≤ 12 từ tiếng Việt"}],"extra":[{"x":"cách diễn đạt","q":"trích nguyên văn","why":"vì sao hay, ≤ 12 từ"}]',
+  useRule() {
+    return `VẬN DỤNG — "used": liệt kê MỌI mục của bộ công cụ mà người học có dùng (kể cả dùng sai, khi đó ok=false). ok=true chỉ khi dùng đúng công thức, đúng nghĩa và tự nhiên trong câu; nhồi nhét gượng ép hoặc sai ngữ cảnh → ok=false. Cụm dùng với dạng khác của động từ (made a decision) vẫn tính.
+ĐIỂM CỘNG — "extra": tối đa ${BONUS_MAX} cách diễn đạt KHÔNG có trong bộ công cụ mà người học dùng ĐÚNG và TỰ NHIÊN, ở mức trên band 6 (collocation ít gặp, cụm thành ngữ đúng ngữ cảnh, cấu trúc câu phức hay). Không ghi từ/cụm cơ bản; không có thì để mảng rỗng.`;
+  },
+  /* đọc phần "used"/"extra": chỉ tính khi trích dẫn có thật trong bài (hoặc máy thấy mục đó trong bài) */
+  parseUse(r, text) {
+    const L = tkList(this.pack), by = Object.fromEntries(L.map(x => [x.id, x])), used = [], seen = new Set();
+    for (const u of arr(r?.used)) {
+      const it = by[str(u?.id)]; if (!it || seen.has(it.id)) continue;
+      const q = str(u?.q); if (!(q && inText(q, text)) && !tkHit(it, text)) continue;
+      seen.add(it.id); used.push({id: it.id, t: it.t, x: it.x, q: q || it.x, ok: u?.ok === true || u?.ok === 'true', why: str(u?.why)});
+    }
+    const extra = arr(r?.extra).map(e => ({x: str(e?.x), q: str(e?.q), why: str(e?.why)}))
+      .filter(e => e.x && e.q && inText(e.q, text) && !L.some(it => this.covers(it.x, e.x))).slice(0, BONUS_MAX);
+    const ok = used.filter(u => u.ok), sN = ok.filter(u => u.t === 's').length;
+    return {used, extra, n: ok.length, s: sN, pass: ok.length >= TK_NEED && sN >= TK_SNEED};
+  },
+  /* cách diễn đạt "tự thêm" mà thực chất là mục của bộ công cụ (trùng, nằm trong, hoặc chiếm ≥ 60% số từ) thì không tính điểm cộng */
+  covers(tk, x) {
+    const a = normTxt(tk).trim(), b = normTxt(x).trim(); if (!a || !b) return false;
+    if (a === b || a.includes(b)) return true;
+    return (' ' + b + ' ').includes(' ' + a + ' ') && a.split(' ').length / b.split(' ').length >= 0.6;
+  },
+  /* điều kiện đạt của phần Nói/Viết trong bài kiểm tra: format + vận dụng + không lặp lỗi đang sửa */
+  gate(g, r, text) {
+    g.fmt = g.pass; g.tool = this.parseUse(r, text); g.hit = Errbook.hits(g.errors); g.rep = Errbook.reps(g.errors);
+    g.pass = g.fmt && g.tool.pass && !g.rep.length;
+    return g;
+  },
+  tkPick() { const L = tkList(this.pack); return [...L.filter(x => x.t === 's').slice(0, 2), ...L.filter(x => x.t === 'c').slice(0, 2), ...L.filter(x => x.t === 'p' && x.sk === 'W').slice(0, 1)]; },
+  tkusePrompt(L) {
+    const X = coState(), T = this.topic(this.c().topic);
+    return `Bạn là giáo viên IELTS, chấm bài LUYỆN DÙNG BỘ CÔNG CỤ: người học tự đặt 1 câu (về bản thân hoặc chủ đề "${T.en}") cho mỗi mục. Với MỖI câu theo thứ tự: "ok" = true khi dùng ĐÚNG mục đó (đúng công thức, đúng nghĩa, tự nhiên) và câu không có lỗi ngữ pháp; "why" ≤ 15 từ tiếng Việt; "better": câu đã sửa hoặc tự nhiên hơn, giữ ý người học (bắt buộc khi ok = false); "errors": các lỗi trong câu [${Errbook.spec}].
+${Errbook.note()}
+${L.map((it, i) => `${i + 1}. Mục: ${it.x}${it.f ? ' (công thức: ' + it.f + ')' : ''}\n   Câu của người học: ${X.ans['u' + i] || '(bỏ trống)'}`).join('\n')}
+Chỉ trả JSON: {"items":[{"ok":true,"why":"...","better":"...","errors":[]}]}`;
+  },
+  parseTkuse(r, L) {
+    const X = coState(), raw = arr(r?.items);
+    if (!raw.length) return null;
+    const items = L.map((it, i) => { const x = raw[i] || {}, blank = wordsEN(X.ans['u' + i]) < 3; return {ok: !blank && (x.ok === true || x.ok === 'true'), why: blank ? 'Chưa đặt câu.' : str(x.why), better: str(x.better), errors: arr(x.errors).filter(e => e && str(e.right)).map(errOf).slice(0, 3)}; });
+    return {items, ok: items.filter(x => x.ok).length, n: items.length, errors: items.flatMap(x => x.errors)};
+  },
+  collocQs() { return arr(this.pack?.colloc).map((c, i) => c.bad && normTxt(c.bad) !== normTxt(c.x) ? {q: `Cách nói nào đúng? — "${c.v}"`, o: i % 2 ? [c.bad, c.x] : [c.x, c.bad], a: i % 2 ? 1 : 0, why: `Nói "${c.x}"${c.ex ? '. Ví dụ: ' + c.ex : ''}`} : null).filter(Boolean); },
+  missText(C = this.c()) {
+    const R = this.R(C), W = this.W(C), rem = C.test.rem || {};
+    return [...arr(rem.crit).map(i => R.crit[i] ? 'Nói: ' + R.crit[i].t : '').filter(Boolean), ...(rem.g ? ['Ngữ pháp: ' + this.G(C).n] : []), ...(arr(rem.tk).length ? ['Nói: vận dụng bộ công cụ (≥ 3 mục, có 1 cấu trúc)'] : []), ...(rem.w ? ['Viết: ' + W.n] : []), ...arr(rem.ek).map(k => 'Lỗi lặp: ' + (ERRK[k]?.n || k))];
   },
   testCrit(C = this.c()) { const R = this.R(C), G = this.G(C); return R.crit.map(c => c.chk.kind === 'gram' ? `${c.t} — điểm ngữ pháp của unit: "${G.n}" (${G.rule})` : c.t); },
   testPrompt() {
     const C = this.c(), R = this.R(C), X = coState();
-    return `Bạn là giám khảo IELTS, chấm BÀI KIỂM TRA NHỎ của unit. Bài này chỉ kiểm tra đúng phần đã học: ${R.part}, khung ${R.keys.join('-')} (${R.keys.map(k => k + ' = ' + R.fw[k].n).join('; ')}), độ dài cần ${R.len}. Bản chép lời do nhận dạng giọng nói tạo ra: không trừ chính tả/dấu câu, không chấm phát âm. Chấm khách quan: tiêu chí đạt khi người học thực sự làm được điều đó; không đòi hỏi trình độ cao hơn band 6.
+    return `Bạn là giám khảo IELTS, chấm phần NÓI của BÀI KIỂM TRA unit. Bài này kiểm tra đúng phần đã học: ${R.part}, khung ${R.keys.join('-')} (${R.keys.map(k => k + ' = ' + R.fw[k].n).join('; ')}), độ dài cần ${R.len}. Bản chép lời do nhận dạng giọng nói tạo ra: không trừ chính tả/dấu câu, không chấm phát âm. Chấm khách quan: tiêu chí đạt khi người học thực sự làm được điều đó; không đòi hỏi trình độ cao hơn band 6.
 ${this.qa(X.td.qs, 'a')}
-Bảng tiêu chí (trả đúng 5 mục theo thứ tự):
+A. FORMAT — bảng tiêu chí (trả đúng 5 mục theo thứ tự):
 ${this.testCrit(C).map((c, i) => `${i + 1}. ${c}`).join('\n')}
-Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":5.5,"errors":[{"wrong":"trích nguyên văn","right":"sửa","why":"≤ 12 từ tiếng Việt"}],"tip":"1 việc cụ thể nhất cần làm, tiếng Việt","model":"câu trả lời mẫu theo đúng khung cho 1 câu hỏi trong bài"}`;
+B. BỘ CÔNG CỤ của unit (người học đã học):
+${this.tkText()}
+${this.useRule()}
+C. LỖI: tối đa 6 lỗi quan trọng nhất. ${Errbook.note()}
+Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":5.5,${this.useSpec},"errors":[${Errbook.spec}],"tip":"1 việc cụ thể nhất cần làm, tiếng Việt","model":"câu trả lời mẫu theo đúng khung cho 1 câu hỏi trong bài, dùng tự nhiên 2–3 mục trong bộ công cụ"}`;
   },
   parseChecks(names, r) {
     const raw = arr(r?.checks); if (raw.length < 3) return null;
@@ -348,20 +470,41 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     if (p === 'phrases') X.res.phrases = P.phrases.map((ph, i) => { const a = X.ans['ph' + i]; if (!str(a)) return null; const g = Grade.check({x: ph.ex || ph.x, l: 'EN'}, a); return {pass: g.pass, diff: g.diff}; });
     else if (p === 'gram') X.res.gram = fixes('g', P.gram.slice(0, 2));
     else if (p === 'check') X.res.check = this.concepts().map((q, i) => ({ok: String(X.ans['c' + i]) === String(q.a)}));
+    else if (p === 'colloc') X.res.colloc = this.collocQs().map((q, i) => ({ok: String(X.ans['k' + i]) === String(q.a)}));
+    else if (p === 'edrill') return this.checkDrill();
+    else if (p === 'tkuse') {
+      const L = this.tkPick(), empty = L.filter((it, i) => wordsEN(X.ans['u' + i]) < 3).length;
+      if (empty && !(await UI.confirm(`${empty} mục chưa có câu. Vẫn nộp?`, 'Vẫn nộp'))) return;
+      return this.judge('tkuse', this.tkusePrompt(L), r => this.parseTkuse(r, L));
+    }
+    else if (p === 'twrite') {
+      const W = this.W(), text = X.ans.tw || '', n = wordsEN(text);
+      if (n < 10 && !(await UI.confirm('Bài viết quá ngắn — nộp bây giờ gần như chắc chắn chưa đạt. Vẫn nộp?', 'Vẫn nộp'))) return;
+      return this.judge('twrite', this.wJudgePrompt(true, X.td.w, text), r => {
+        const g = this.parseChecks(W.checks, r); if (!g) return null;
+        if (n < W.minW) { g.lenFail = true; g.notes.push(`Chỉ ${n} từ — phần này cần ít nhất ${W.minW} từ.`); }
+        if (n < 10) g.checks.forEach(c => { c.ok = false; });
+        return this.gate(this.tally(g), r, text);
+      });
+    }
     else if (p === 'label') X.res.label = P.label.sents.map((s, i) => ({ok: X.ans['l' + i] === s.k}));
     else if (p === 'gfix') X.res.gfix = fixes('x', P.gram.slice(2, 7));
     else if (p === 'qset') X.res.qset = this.markQs();
     else if (p === 'tgram') { const m = fixes('t', X.td.gram), ok = m.filter(x => x.ok).length; X.res.tgram = {marks: m, ok, n: m.length, pass: ok >= Math.ceil(m.length * COPASS)}; }
     else if (p === 'rem') {
       const out = {};
-      for (const it of this.remItems()) out[it.key] = it.g ? fixOk(it.g, X.ans[it.key]) : chkOk(it.chk, X.ans[it.key]);
+      const L = tkList(this.pack), W = this.W();
+      for (const it of this.remItems()) {
+        const a = X.ans[it.key] || '';
+        out[it.key] = it.g ? fixOk(it.g, a) : it.chk.kind === 'tk' ? tkHit(it.tk, a) && wordsEN(a) >= 8 : it.chk.kind === 'wtk' ? wordsEN(a) >= W.minW && L.filter(t => tkHit(t, a)).length >= 2 : chkOk(it.chk, a);
+      }
       X.res.remMarks = out;
       if (Object.values(out).every(Boolean)) X.res.rem = {all: true};
     }
     else if (p === 'guided') return this.judge('guided', this.guidedPrompt(), r => this.parseGuided(r));
     else if (p === 'wpara') {
       if (wordsEN(X.ans.w) < 10 && !(await UI.confirm('Bài quá ngắn để nhận phản hồi có ích. Vẫn nộp?', 'Vẫn nộp'))) return;
-      return this.judge('wpara', this.wparaPrompt(), r => { const g = this.parseChecks(this.W().checks, r); if (!g) return null; if (wordsEN(X.ans.w) < this.W().minW) g.notes.push(`Chỉ ${wordsEN(X.ans.w)} từ — kỹ năng này cần khoảng ${this.W().minW} từ trở lên.`); return this.tally(g); });
+      return this.judge('wpara', this.wparaPrompt(), r => { const g = this.parseChecks(this.W().checks, r); if (!g) return null; if (wordsEN(X.ans.w) < this.W().minW) g.notes.push(`Chỉ ${wordsEN(X.ans.w)} từ — kỹ năng này cần khoảng ${this.W().minW} từ trở lên.`); g.tool = this.parseUse(r, X.ans.w || ''); g.hit = Errbook.hits(g.errors); return this.tally(g); });
     }
     else if (p === 'tspeak') {
       const R = this.R(C), texts = X.td.qs.map((q, i) => X.ans['a' + i] || ''), total = wordsEN(texts.join(' '));
@@ -375,10 +518,32 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
           g.notes.push(`${short} câu trả lời dưới ${minW} từ — chưa đủ dài cho ${R.short} (cần ${R.len}).`);
         }
         if (total < 10) g.checks.forEach(c => { c.ok = false; });
-        return this.tally(g);
+        return this.gate(this.tally(g), r, texts.join('\n'));
       });
     }
     UI.render(true);
+  },
+  async checkDrill() {
+    const X = coState(), r = X.res.edrill || {fix: {}, prod: {}}, fix = {...r.fix}, prod = {...r.prod}, groups = [], keys = [];
+    X.tries ||= {};
+    X.ed.forEach((g, gi) => g.items.forEach((it, i) => { const key = `e${gi}_${i}`; if (fix[key] === true) return; fix[key] = fixOk(it, X.ans[key]); if (!fix[key]) X.tries[key] = (X.tries[key] || 0) + 1; }));
+    X.ed.forEach((g, gi) => {
+      const sents = [];
+      [0, 1].forEach(i => { const key = `p${gi}_${i}`, t = str(X.ans[key]); if (prod[key]?.ok) return; if (wordsEN(t) < 4) { prod[key] = {ok: false, why: 'Câu quá ngắn — viết câu đầy đủ, ít nhất 4 từ.'}; return; } sents.push(t); keys.push(key); });
+      if (sents.length) groups.push({k: g.k, sents});
+    });
+    if (groups.length) {
+      X.err = null; X.view = 'grading'; UI.render(true);
+      try {
+        const j = await AI.json(Errbook.checkPrompt(groups), {modelTier: 'default', cache: false});
+        if (coState() !== X) return;
+        const items = arr(j?.items); if (items.length < keys.length) throw {code: 'invalid_json'};
+        keys.forEach((key, i) => { const it = items[i]; prod[key] = {ok: it?.ok === true || it?.ok === 'true', right: str(it?.right), why: str(it?.why)}; });
+      } catch (e) { if (coState() !== X) return; X.err = 'Chưa chấm được câu tự đặt: ' + AI.msg(e) + ' Bấm Kiểm tra lại.'; }
+      X.view = 'run';
+    }
+    X.res.edrill = {fix, prod, all: Object.values(fix).every(Boolean) && X.ed.every((g, gi) => [0, 1].every(i => prod[`p${gi}_${i}`]?.ok))};
+    if (UI.route === 'ielts') UI.render(true);
   },
   async judge(key, prompt, parse) {
     const X = coState();
@@ -395,6 +560,8 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
   parseGuided(r) {
     const R = this.R(), n = this.pack.guided.length;
     const items = arr(r?.items).slice(0, n).map(it => ({has: Object.fromEntries(R.keys.map(k => [k, it?.has?.[k] === true || it?.has?.[k] === 'true'])), fix: arr(it?.fix).filter(e => e && str(e.right)).map(errOf).slice(0, 2), better: str(it?.better), good: str(it?.good)}));
+    const ids = new Set(tkList(this.pack).map(x => x.id));
+    items.forEach((it, i) => { it.tk = [...new Set(arr(arr(r?.items)[i]?.tk).map(str).filter(id => ids.has(id)))]; });
     return items.length ? {items, tip: str(r?.tip)} : null;
   },
   markQs() {
@@ -410,7 +577,11 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
       const cr = R.crit[ci]; if (!cr || cr.chk.kind === 'gram') continue;
       out.push({key: 'r' + ci, ci, q: td.spare[j++ % td.spare.length], chk: cr.chk, task: cr.task});
     }
-    if (rem.len) out.push({key: 'rlen', ci: -1, q: td.spare[j % td.spare.length], chk: {kind: 'len', min: R.minW}, task: `Trả lời đủ khung ${R.keys.join('-')}, ít nhất ${R.minW} từ.`});
+    if (rem.len) out.push({key: 'rlen', ci: -1, q: td.spare[j++ % td.spare.length], chk: {kind: 'len', min: R.minW}, task: `Trả lời đủ khung ${R.keys.join('-')}, ít nhất ${R.minW} từ.`});
+    const by = Object.fromEntries(tkList(this.pack).map(it => [it.id, it])), W = this.W(C);
+    for (const id of arr(rem.tk)) { const it = by[id]; if (it) out.push({key: 'rt' + id, tk: it, q: td.spare[j++ % td.spare.length], chk: {kind: 'tk'}, task: `Trả lời câu hỏi (ít nhất 8 từ), có dùng đúng: "${it.x}"${it.f ? ' — công thức: ' + it.f : ''}.`}); }
+    if (rem.w) out.push({key: 'rw', w: true, q: {q: td.w?.prompt || this.pack.wpara.prompt, bullets: [], end: '', hint: ''}, chk: {kind: 'wtk'}, task: `Viết lại 1 đoạn (≥ ${W.minW} từ) đúng khung: ${W.frame.join(' → ')}; dùng ít nhất 2 mục trong bộ công cụ.`});
+    for (const k of arr(rem.ek)) Errbook.items(k).slice(0, 2).forEach((g, i) => out.push({key: 're' + k + i, g, ek: k}));
     if (rem.g || !out.length) td.gram2.slice(0, 3).forEach((g, i) => out.push({key: 'rg' + i, g}));
     return out;
   },
@@ -459,7 +630,12 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     const X = coState(), P = this.pack, src = `IELTS · Unit ${X.u}`, out = [];
     const err = (e, sk) => ({x: e.right, v: `❌ ${e.wrong} → ✅ ${e.right}${e.why ? ' · ' + e.why : ''}`, c: cardCode(sk, 'err'), s: src});
     const gaps = () => { const q = X.qs, r = X.res.qset; if (q && r) q.qs.forEach((x, j) => { if (!r.marks[j].right && x.type === 'gap' && out.length < 8) out.push({x: x.a[0], v: `${q.sk === 'L' ? 'Nghe' : 'Đọc'} – điền: ${x.q.replace(/_{2,}/g, '___')}`, c: cardCode(q.sk, 'err'), s: src}); }); };
-    if (step === 0) P.phrases.forEach(p => out.push({x: p.x, v: p.v + (p.ex ? ' · VD: ' + p.ex : ''), c: cardCode('S', 'vocab'), s: src}));
+    if (step === 0) {
+      P.phrases.forEach(p => out.push({x: p.x, v: p.v + (p.f ? ' · Công thức: ' + p.f : '') + (p.ex ? ' · VD: ' + p.ex : ''), c: cardCode(p.sk === 'W' ? 'W' : 'S', 'vocab'), s: src}));
+      arr(P.colloc).forEach(c => out.push({x: c.x, v: c.v + (c.bad ? ' · ✗ không nói: ' + c.bad : '') + (c.ex ? ' · VD: ' + c.ex : ''), c: cardCode('S', 'vocab'), s: src}));
+      arr(P.structs).forEach(x => out.push({x: x.f, v: x.n + ' · ' + x.v + (x.ex ? ' · VD: ' + x.ex : ''), c: cardCode('W', 'vocab'), s: src}));
+    }
+    if (step === 1 || X.tk) (X.res.tkuse?.items || []).forEach((m, i) => { const it = this.tkPick()[i]; if (it && !m.ok && m.better) out.push({x: m.better, v: `Dùng đúng "${it.x}"${m.why ? ' · ' + m.why : ''}`, c: cardCode('S', 'err'), s: src}); });
     if (step === 1) {
       P.gram.slice(2, 7).forEach((g, i) => { if (X.res.gfix && !X.res.gfix[i].ok) out.push(err(g, 'S')); });
       (X.res.guided?.items || []).flatMap(it => it.fix).slice(0, 3).forEach(e => out.push(err(e, 'S')));
@@ -473,22 +649,32 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     if (step === 3) {
       X.td.gram.forEach((g, i) => { if (X.res.tgram && !X.res.tgram.marks[i].ok) out.push(err(g, 'S')); });
       (X.res.tspeak?.errors || []).slice(0, 3).forEach(e => out.push(err(e, 'S')));
+      (X.res.twrite?.errors || []).slice(0, 2).forEach(e => out.push(err(e, 'W')));
+      [...(X.res.tspeak?.tool?.extra || []), ...(X.res.twrite?.tool?.extra || [])].forEach(e => out.push({x: e.x, v: `⭐ Cách diễn đạt hay bạn tự dùng: "${e.q}"${e.why ? ' · ' + e.why : ''}`, c: cardCode('S', 'vocab'), s: src}));
     }
     return out;
   },
   newErrs(step) {
     const X = coState();
-    if (step === 1) return (X.res.guided?.items || []).flatMap(it => it.fix);
-    if (step === 2) return [...(X.ffb?.fix || []), ...(X.res.wpara?.errors || []).slice(0, 2)];
-    if (step === 3) return (X.res.tspeak?.errors || []).slice(0, 4);
+    if (X.tk) return X.res.tkuse?.errors || [];
+    if (step === 1) return [...(X.res.guided?.items || []).flatMap(it => it.fix), ...(X.res.tkuse?.errors || [])];
+    if (step === 2) return [...(X.ffb?.fix || []), ...(X.res.wpara?.errors || [])];
+    if (step === 3) return [...(X.res.tspeak?.errors || []), ...(X.res.twrite?.errors || [])];
     return [];
   },
   async finishStep() {
     const X = coState(), C = this.c();
     if (X.lesson) { UI.state.co = {view: null}; UI.render(true); return; }
-    const step = X.step, t = today();
+    const step = X.step, t = today(), errs = this.newErrs(step);
     X.cardsN = this.addCards(this.cardsFor(step));
-    const C2 = {...C, done: C.done.map((d, i) => i === step ? t : d), step: Math.max(C.step, step + 1), errs: [...C.errs, ...this.newErrs(step).map(errOf)].slice(-12)};
+    if (X.res.guided || X.res.tkuse || X.ffb || X.res.wpara) X.eb = await Errbook.log(errs, 'unit');
+    if (X.tk) {
+      try { await this.save({...C, tk: t, errs: [...C.errs, ...errs.map(errOf)].slice(-12)}); } catch (e) {}
+      Store.saveSession({kind: 'unit', d: t, ts: Date.now(), dur: this.dur(), u: C.u, step: 0, tk: 1, topic: C.topic, rung: C.rung, req: 1});
+      X.view = 'done'; X.tkDone = true;
+      UI.render(true); Cal.sync(); return;
+    }
+    const C2 = {...C, done: C.done.map((d, i) => i === step ? t : d), step: Math.max(C.step, step + 1), errs: [...C.errs, ...errs.map(errOf)].slice(-12), ...(step === 0 ? {tk: t} : {})};
     if (step === 2) C2.f = X.f.map(f => ({w: f.w, s: f.s, wpm: f.wpm, fill: f.fill}));
     try { await this.save(C2); } catch (e) {}
     const skipped = Object.keys(X.skip).filter(k => X.skip[k]);
@@ -497,17 +683,38 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     UI.render(true); Cal.sync();
   },
   async finishTest() {
-    const X = coState(), C = this.c(), g = X.res.tgram, s = X.res.tspeak;
-    const pass = g.pass && s.pass, tries = C.test.tries + 1;
+    const X = coState(), C = this.c(), g = X.res.tgram, s = X.res.tspeak, w = X.res.twrite, R = this.R(C);
+    const pass = g.pass && s.pass && w.pass, tries = C.test.tries + 1;
     const failed = s.checks.map((c, i) => c.ok ? -1 : i).filter(i => i >= 0);
+    const ek = [...new Set([...(s.rep || []), ...(w.rep || [])])];
     const miss = [...new Set([...(C.test.miss || []), ...failed, ...(g.pass ? [] : [4])])].sort();
-    const test = {tries, pass, rem: pass ? null : {crit: failed.filter(i => this.R(C).crit[i].chk.kind !== 'gram'), g: !g.pass || failed.some(i => this.R(C).crit[i].chk.kind === 'gram'), len: !!s.lenFail, done: false}, crit: s.checks.map(c => c.ok), miss, gq: [g.ok, g.n]};
-    const C2 = {...C, test, errs: [...C.errs, ...this.newErrs(3).map(errOf)].slice(-12)};
+    /* phần vận dụng còn thiếu: ưu tiên 1 cấu trúc, rồi các mục chưa dùng đúng */
+    const tkMiss = res => {
+      if (res.tool.pass) return [];
+      const okIds = new Set(res.tool.used.filter(u => u.ok).map(u => u.id)), L = tkList(this.pack).filter(it => !okIds.has(it.id) && (it.t !== 'p' || it.sk === 'S')), need = [];
+      if (res.tool.s < TK_SNEED) need.push(...L.filter(it => it.t === 's').slice(0, 1));
+      for (const it of L) if (need.length < Math.max(1, TK_NEED - res.tool.n) && !need.includes(it)) need.push(it);
+      return need.map(it => it.id);
+    };
+    const rem = pass ? null : {crit: failed.filter(i => R.crit[i].chk.kind !== 'gram'), g: !g.pass || failed.some(i => R.crit[i].chk.kind === 'gram'), len: !!s.lenFail, tk: tkMiss(s), w: w.pass ? null : {crit: w.checks.map((c, i) => c.ok ? -1 : i).filter(i => i >= 0), len: !!w.lenFail, tk: !w.tool.pass}, ek, done: false};
+    const bonus = s.tool.extra.length + w.tool.extra.length;
+    const test = {tries, pass, rem, crit: s.checks.map(c => c.ok), wcrit: w.checks.map(c => c.ok), miss, gq: [g.ok, g.n], tool: [s.tool.n, w.tool.n], bonus, ek};
+    const allErr = [...s.errors, ...w.errors];
+    const C2 = {...C, test, errs: [...C.errs, ...allErr.slice(0, 6).map(errOf)].slice(-12)};
     if (pass) { C2.done = C.done.map((d, i) => i === 3 ? today() : d); C2.step = 4; C2.rp = (C.rp || 0) + 1; }
     X.cardsN = this.addCards(this.cardsFor(3));
+    X.eb = await Errbook.log(allErr, 'test');
     try { await this.save(C2); } catch (e) {}
-    Store.saveSession({kind: 'unit', d: today(), ts: Date.now(), dur: this.dur(), u: C.u, step: 3, topic: C.topic, rung: C.rung, req: 1, pass, tries, score: s.ok, gq: [g.ok, g.n], ...(s.band != null ? {band: s.band} : {})});
+    Store.saveSession({kind: 'unit', d: today(), ts: Date.now(), dur: this.dur(), u: C.u, step: 3, topic: C.topic, rung: C.rung, req: 1, pass, tries, score: s.ok, wscore: w.ok, gq: [g.ok, g.n], tool: [s.tool.n, w.tool.n], bonus,
+      ans: {g: X.td.gram.map((_, i) => str(X.ans['t' + i]).slice(0, 200))}, ...(ek.length ? {rep: ek} : {}), ...(s.band != null ? {band: s.band} : {}), ...(w.band != null ? {wband: w.band} : {})});
     X.view = 'done'; X.pass = pass;
+    UI.render(true); Cal.sync();
+  },
+  async finishDrill() {
+    const X = coState();
+    await Errbook.drilled(X.ebk);
+    Store.saveSession({kind: 'err', d: today(), ts: Date.now(), dur: this.dur(), keys: X.ebk, ...(X.extra ? {extra: 1} : {})});
+    X.view = 'done'; X.ebDone = true;
     UI.render(true); Cal.sync();
   },
   async finishRem() {
@@ -524,7 +731,7 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     if (rp >= 2 && rung < 3) { rung++; rp = 0; }
     const f = C.f || [];
     const h = {u: C.u, topic: C.topic, rung: C.rung, tries: C.test.tries, w1: f[0]?.wpm || 0, w3: f[2]?.wpm || 0, f1: f[0]?.fill ?? null, f3: f[2]?.fill ?? null, conf: Number(X.ans.conf) || null,
-      e: C.errs.slice(-3).map(e => e.why || e.right).filter(Boolean), d: today()};
+      e: C.errs.slice(-3).map(e => e.why || e.right).filter(Boolean), b: C.test.bonus || 0, d: today()};
     const cp = C.u % 2 === 0 ? this.cpPlan(C) : null;
     const N = this.fresh(C.u + 1, nextT, rung, rp, [...C.hist, h].slice(-30), cp, C.cpl || null);
     try { await this.save(N); } catch (e) {}
@@ -564,12 +771,27 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     }).join('');
   },
   judgeHtml(r, gate) {
-    return `<div class="card sec"><h3>${gate ? (r.pass ? '<span class="ok">✓ Đạt</span>' : '<span class="bad">✗ Chưa đạt</span>') + ' · ' : ''}${r.ok}/${r.n} tiêu chí${gate ? ' (cần ' + Math.ceil(r.n * COPASS) + ')' : ''}${r.band != null ? ` · ước lượng band ${r.band.toFixed(1)} (tham khảo)` : ''}</h3>
-${r.checks.map(c => `<p>${c.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'} <b>${esc(c.t)}</b>${c.why ? `<br><small class="mute">${esc(c.why)}</small>` : ''}</p>`).join('')}${r.notes.map(n => `<p class="bad">${esc(n)}</p>`).join('')}
-${r.tip ? `<p><b>Làm tốt hơn:</b> ${esc(r.tip)}</p>` : ''}${r.errors.length ? `<h4>Lỗi cần sửa</h4>${r.errors.map(e => `<p><span class="bad">✗ ${esc(e.wrong)}</span> → <b class="ok">${esc(e.right)}</b>${e.why ? `<br><small>${esc(e.why)}</small>` : ''}</p>`).join('')}` : ''}
+    const t = r.tool, ok = b => b ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>';
+    const cond = gate && t ? `<div class="gate3">
+<p>${ok(r.fmt)} <b>Format:</b> ${r.ok}/${r.n} tiêu chí (cần ${Math.ceil(r.n * COPASS)})${r.lenFail ? ' · thiếu độ dài' : ''}</p>
+<p>${ok(t.pass)} <b>Vận dụng bộ công cụ:</b> ${t.n} mục dùng đúng, ${t.s} cấu trúc (cần ≥ ${TK_NEED} mục, ≥ ${TK_SNEED} cấu trúc)</p>
+<p>${ok(!r.rep.length)} <b>Không lặp lỗi đang sửa:</b> ${r.rep.length ? 'lặp ' + r.rep.map(k => `${esc(ERRK[k].n)} ×${r.hit[k]}`).join(', ') : Object.keys(r.hit || {}).length ? 'có mắc 1 lần (' + Object.keys(r.hit).map(k => esc(ERRK[k].n)).join(', ') + ') — chưa tới mức trượt' : 'sạch'}</p>
+${t.extra.length ? `<p>⭐ <b>Điểm cộng sáng tạo +${t.extra.length}</b> <small class="mute">(ghi nhận, không bù được phần thiếu)</small></p>` : ''}</div>` : '';
+    const tool = t ? `<h4>Bộ công cụ bạn đã dùng</h4>${t.used.length ? t.used.map(u => `<p>${ok(u.ok)} <span class="chip">${TKT[u.t]}</span> <b>${esc(u.x)}</b> — <i>"${esc(u.q)}"</i>${u.why ? `<br><small class="mute">${esc(u.why)}</small>` : ''}</p>`).join('') : '<p class="bad">Chưa dùng mục nào của bộ công cụ.</p>'}
+${t.extra.length ? `<h4>⭐ Điểm cộng: cách diễn đạt hay bạn tự thêm</h4>${t.extra.map(e => `<p class="ok">+ <b>${esc(e.x)}</b> — <i>"${esc(e.q)}"</i>${e.why ? `<br><small class="mute">${esc(e.why)}</small>` : ''}</p>`).join('')}` : ''}` : '';
+    return `<div class="card sec"><h3>${gate ? (r.pass ? '<span class="ok">✓ Đạt</span>' : '<span class="bad">✗ Chưa đạt</span>') + ' · ' : ''}${gate && t ? 'đủ 3 điều kiện' : `${r.ok}/${r.n} tiêu chí`}${gate && !t ? ' (cần ' + Math.ceil(r.n * COPASS) + ')' : ''}${r.band != null ? ` · ước lượng band ${r.band.toFixed(1)} (tham khảo)` : ''}</h3>${cond}
+${gate && t ? '<h4>Format</h4>' : ''}${r.checks.map(c => `<p>${ok(c.ok)} <b>${esc(c.t)}</b>${c.why ? `<br><small class="mute">${esc(c.why)}</small>` : ''}</p>`).join('')}${r.notes.map(n => `<p class="bad">${esc(n)}</p>`).join('')}
+${tool}${r.tip ? `<p><b>Làm tốt hơn:</b> ${esc(r.tip)}</p>` : ''}${r.errors.length ? `<h4>Lỗi cần sửa</h4>${r.errors.map(e => this.errLine(e)).join('')}` : ''}
 ${r.model ? `<details><summary>Bài mẫu tham khảo</summary><p style="white-space:pre-wrap">${esc(r.model)}</p><div class="row">${playBtn(r.model.slice(0, 1500), 'en', 'Nghe bài mẫu')}</div></details>` : ''}</div>`;
   },
-  errLine(e) { return `<p><span class="bad">✗ ${esc(e.wrong)}</span> → <b class="ok">${esc(e.right)}</b>${e.why ? `<br><small>${esc(e.why)}</small>` : ''}</p>`; },
+  errLine(e) {
+    const w = e.k && e.k !== 'other' && Errbook.watch().includes(e.k);
+    return `<p>${e.k && ERRK[e.k] && e.k !== 'other' ? `<span class="chip ${w ? 'bad' : ''}">${esc(ERRK[e.k].n)}${w ? ' · đang sửa' : ''}</span> ` : ''}<span class="bad">✗ ${esc(e.wrong)}</span> → <b class="ok">${esc(e.right)}</b>${e.why ? `<br><small>${esc(e.why)}</small>` : ''}</p>`;
+  },
+  tkCard(it) {
+    if (it.t === 's') return `<div class="q"><div class="row"><b style="flex:1">${esc(it.x)}</b>${it.ex ? playBtn(it.ex, 'en', 'Nghe') : ''}</div><p class="fml">${esc(it.f)}</p>${it.ex ? `<p><i>${esc(it.ex)}</i></p>` : ''}</div>`;
+    return `<div class="q"><div class="row"><b style="flex:1">${esc(it.x)}</b>${it.ex ? playBtn(it.ex, 'en', 'Nghe') : ''}</div>${it.f ? `<p class="fml">${esc(it.f)}</p>` : ''}${it.ex ? `<p><i>${esc(it.ex)}</i></p>` : ''}</div>`;
+  },
 
   /* ---- các phần ---- */
   pKhung() {
@@ -581,14 +803,27 @@ ${r.model ? `<details><summary>Bài mẫu tham khảo</summary><p style="white-s
   },
   pPhrases() {
     const X = coState(), r = X.res.phrases;
-    return `<div class="card"><p class="mute">Với mỗi cụm: bấm Nghe → bấm micro và nói lại câu ví dụ (hoặc gõ). Phần này không chấm đạt/trượt — mục đích là để miệng quen cụm từ trước khi dùng. Học xong, 8 cụm này vào thẻ ôn L1.</p>
-${this.pack.phrases.map((p, i) => { const m = r?.[i]; return `<div class="q ${m ? (m.pass ? 'right' : '') : ''}"><div class="row"><b style="flex:1">${esc(p.x)}</b>${playBtn(p.ex || p.x, 'en', 'Nghe')}</div><div class="mute">${esc(p.v)}</div>${p.ex ? `<p><i>${esc(p.ex)}</i></p>` : ''}<div class="ansbox">${micBtn('coP' + i, 'en')}<textarea id="coP${i}" data-co="ph${i}" placeholder="Nói lại câu ví dụ…" aria-label="Nói lại cụm ${i + 1}" spellcheck="false">${esc(X.ans['ph' + i] || '')}</textarea></div><p class="hint mute"></p>${m ? `<p class="${m.pass ? 'ok' : 'warn'}" style="margin:6px 0 0">${m.pass ? '✓ Khớp câu mẫu' : '≈ Gần đúng — phần gạch dưới là chỗ khác câu mẫu:'}</p>${m.pass ? '' : `<p class="diff">${m.diff}</p>`}` : ''}</div>`; }).join('')}
+    return `<div class="card"><h3>Bộ công cụ 1/3 · Cụm từ áp dụng cao</h3><p class="mute">Mỗi cụm có <b>công thức dùng đúng</b>, nhãn Nói/Viết và chỗ nên dùng. Bấm Nghe → bấm micro và nói lại câu ví dụ (hoặc gõ) để miệng quen. Phần này không chấm đạt/trượt; bài kiểm tra sẽ chấm việc bạn <b>tự dùng được</b> các cụm này. Học xong, các cụm vào thẻ ôn L1.</p>
+${this.pack.phrases.map((p, i) => { const m = r?.[i]; return `<div class="q ${m ? (m.pass ? 'right' : '') : ''}"><div class="row"><span class="chip">${p.sk === 'W' ? 'Viết' : 'Nói'}</span><b style="flex:1">${esc(p.x)}</b>${playBtn(p.ex || p.x, 'en', 'Nghe')}</div>${p.f ? `<p class="fml">${esc(p.f)}</p>` : ''}<div class="mute">${esc(p.v)}${p.use ? ' · dùng ở: ' + esc(p.use) : ''}</div>${p.ex ? `<p><i>${esc(p.ex)}</i></p>` : ''}<div class="ansbox">${micBtn('coP' + i, 'en')}<textarea id="coP${i}" data-co="ph${i}" placeholder="Nói lại câu ví dụ…" aria-label="Nói lại cụm ${i + 1}" spellcheck="false">${esc(X.ans['ph' + i] || '')}</textarea></div><p class="hint mute"></p>${m ? `<p class="${m.pass ? 'ok' : 'warn'}" style="margin:6px 0 0">${m.pass ? '✓ Khớp câu mẫu' : '≈ Gần đúng — phần gạch dưới là chỗ khác câu mẫu:'}</p>${m.pass ? '' : `<p class="diff">${m.diff}</p>`}` : ''}</div>`; }).join('')}
 <div class="row end"><button class="btn ghost" data-act="coCheck">So với câu mẫu</button></div></div>`;
   },
+  pColloc() {
+    const X = coState(), r = X.res.colloc, L = arr(this.pack.colloc), qs = this.collocQs();
+    return `<div class="card"><h3>Bộ công cụ 2/3 · Collocation (kết hợp từ)</h3><p class="mute">Collocation là những từ người bản xứ luôn đi cùng nhau. Dịch từng chữ từ tiếng Việt sẽ ra cách nói sai (cột ✗) — đây là lỗi giám khảo bắt nhiều nhất ở tiêu chí Lexical Resource.</p>
+${L.map(c => `<div class="q"><div class="row"><b class="ok" style="flex:1">✓ ${esc(c.x)}</b>${playBtn(c.ex || c.x, 'en', 'Nghe')}</div><div class="mute">${esc(c.v)}${c.bad ? ` · <span class="bad">✗ không nói: ${esc(c.bad)}</span>` : ''}</div>${c.ex ? `<p><i>${esc(c.ex)}</i></p>` : ''}</div>`).join('')}</div>
+${qs.length ? `<div class="card sec"><h3>Chọn cách nói đúng</h3>${this.mcqHtml('k', qs, r)}${r ? `<p><b>${r.filter(m => m.ok).length}/${r.length} câu đúng.</b>${r.filter(m => m.ok).length < r.length ? ' Câu sai: đọc lại ví dụ ở trên.' : ''}</p>` : '<div class="row end"><button class="btn ghost" data-act="coCheck">Kiểm tra</button></div>'}</div>` : ''}`;
+  },
   pGram() {
-    const G = this.G(), X = coState(), r = X.res.gram;
-    return `<div class="card"><h3>${esc(G.n)}</h3><p>${esc(G.rule)}</p>${G.ex.map(e => `<p><span class="bad">✗ ${esc(e[0])}</span><br><b class="ok">✓ ${esc(e[1])}</b> <small class="mute">— ${esc(e[2])}</small></p>`).join('')}</div>
+    const G = this.G(), X = coState(), r = X.res.gram, S = arr(this.pack.structs);
+    return `<div class="card"><h3>Bộ công cụ 3/3 · Ngữ pháp: ${esc(G.n)}</h3><p>${esc(G.rule)}</p>${G.ex.map(e => `<p><span class="bad">✗ ${esc(e[0])}</span><br><b class="ok">✓ ${esc(e[1])}</b> <small class="mute">— ${esc(e[2])}</small></p>`).join('')}</div>
+${S.length ? `<div class="card sec"><h3>Cấu trúc câu áp dụng cao</h3><p class="mute">Học thuộc CÔNG THỨC, không học thuộc câu. Bài kiểm tra cần ít nhất ${TK_SNEED} cấu trúc dùng đúng.</p>${S.map(x => `<div class="q"><div class="row"><b style="flex:1">${esc(x.n)}</b>${x.ex ? playBtn(x.ex, 'en', 'Nghe') : ''}</div><p class="fml">${esc(x.f)}</p><div class="mute">${esc(x.v)}${x.use ? ' · dùng ở: ' + esc(x.use) : ''}</div>${x.ex ? `<p><i>${esc(x.ex)}</i></p>` : ''}</div>`).join('')}</div>` : ''}
 <div class="card sec"><h3>Thử sửa 2 câu</h3><p class="mute">Sửa trực tiếp trong ô (câu sai đã điền sẵn).</p>${this.pack.gram.slice(0, 2).map((g, i) => this.fixItem('g', i, g, r?.[i])).join('')}${r ? '' : '<div class="row end"><button class="btn ghost" data-act="coCheck">Kiểm tra</button></div>'}</div>`;
+  },
+  pTkuse() {
+    const X = coState(), r = X.res.tkuse, L = this.tkPick();
+    return `<div class="card"><h3>Dùng thử bộ công cụ</h3><p class="mute">Tự đặt 1 câu cho mỗi mục — nói về bản thân bạn hoặc chủ đề "${esc(this.topic(this.c().topic).n)}". Viết câu của CHÍNH BẠN, đừng chép câu ví dụ. AI kiểm tra bạn dùng đúng công thức chưa và sửa lỗi.</p></div>
+${L.map((it, i) => { const m = r?.items?.[i]; return `<div class="card sec ${m ? (m.ok ? 'right' : 'wrong') : ''}"><div class="row"><span class="chip">${TKT[it.t]}</span><b style="flex:1">${esc(it.x)}</b></div>${it.f ? `<p class="fml">${esc(it.f)}</p>` : ''}${it.ex ? `<p class="mute"><i>VD: ${esc(it.ex)}</i></p>` : ''}<div class="ansbox">${r ? '' : micBtn('coU' + i, 'en')}<textarea id="coU${i}" data-co="u${i}" placeholder="Câu của bạn…" aria-label="Câu dùng ${esc(it.x)}" spellcheck="false" ${r ? 'readonly' : ''}>${esc(X.ans['u' + i] || '')}</textarea></div><p class="hint mute"></p>${m ? `<p class="${m.ok ? 'ok' : 'bad'}">${m.ok ? '✓ Dùng đúng' : '✗ Chưa đúng'}${m.why ? ' — ' + esc(m.why) : ''}</p>${m.better ? `<p>→ <b>${esc(m.better)}</b></p>` : ''}${m.errors.map(e => this.errLine(e)).join('')}` : ''}</div>`; }).join('')}
+${r ? `<p class="sec"><b>${r.ok}/${r.n} câu dùng đúng.</b> ${r.ok < r.n ? 'Câu sai đã vào thẻ ôn. Đọc lại công thức trước khi làm bài kiểm tra.' : 'Tốt — giờ bạn đã tự đặt câu được với bộ công cụ.'}</p>` : ''}${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}${r ? '' : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Nộp & nhận phản hồi</button></div>'}`;
   },
   pWrite() {
     const W = this.W(), m = this.pack.wmodel;
@@ -613,8 +848,8 @@ ${r ? `<p><b>${r.filter(m => m.ok).length}/${r.length} câu đúng.</b> Câu sai
   },
   pGuided() {
     const R = this.R(), X = coState(), r = X.res.guided;
-    return `<div class="card"><p class="mute">Trả lời theo khung, dùng câu mở gợi ý nếu cần (${esc(R.len)}). Bấm micro và NÓI; không có micro thì gõ đúng những gì bạn nói. Đây là luyện tập: AI chỉ ra phần nào của khung đã có và sửa lỗi, không chấm đạt/trượt.</p><div class="row">${R.keys.map((k, i) => `<span class="chip"><span class="tag k${i}">${k}</span>${esc(R.fw[k].st[0])}</span>`).join('')}</div></div>
-${this.pack.guided.map((q, i) => { const it = r?.items?.[i]; return `<div class="card sec">${this.qHead(q)}<div class="row">${playBtn(this.qText(q), 'en', 'Nghe câu hỏi')}</div>${q.hint ? `<p class="mute">Gợi ý ý: ${esc(q.hint)}</p>` : ''}<div class="ansbox" style="margin-top:8px">${r ? '' : micBtn('coS' + i, 'en')}<textarea id="coS${i}" data-co="s${i}" placeholder="Câu trả lời của bạn…" aria-label="Trả lời câu ${i + 1}" ${r ? 'readonly' : ''}>${esc(X.ans['s' + i] || '')}</textarea></div><p class="hint mute"></p>${it ? `<div class="fb"><div class="row">${R.keys.map((k, j) => `<span class="chip"><span class="tag k${j}">${k}</span>${it.has[k] ? '<span class="ok">✓ có</span>' : '<span class="bad">✗ thiếu</span>'}</span>`).join('')}</div>${it.good ? `<p class="ok">+ ${esc(it.good)}</p>` : ''}${it.fix.map(e => this.errLine(e)).join('')}${it.better ? `<details open><summary>Bản sửa band 6 (giữ ý của bạn)</summary><p>${esc(it.better)}</p><div class="row">${playBtn(it.better, 'en', 'Nghe bản sửa')}</div></details>` : ''}</div>` : ''}</div>`; }).join('')}
+    return `<div class="card"><p class="mute">Trả lời theo khung, dùng câu mở gợi ý nếu cần (${esc(R.len)}). Bấm micro và NÓI; không có micro thì gõ đúng những gì bạn nói. Cố dùng vài mục trong bộ công cụ. Đây là luyện tập: AI chỉ ra phần nào của khung đã có, mục nào của bộ công cụ bạn đã dùng đúng và sửa lỗi, không chấm đạt/trượt.</p><div class="row">${R.keys.map((k, i) => `<span class="chip"><span class="tag k${i}">${k}</span>${esc(R.fw[k].st[0])}</span>`).join('')}</div></div>
+${this.pack.guided.map((q, i) => { const it = r?.items?.[i]; return `<div class="card sec">${this.qHead(q)}<div class="row">${playBtn(this.qText(q), 'en', 'Nghe câu hỏi')}</div>${q.hint ? `<p class="mute">Gợi ý ý: ${esc(q.hint)}</p>` : ''}<div class="ansbox" style="margin-top:8px">${r ? '' : micBtn('coS' + i, 'en')}<textarea id="coS${i}" data-co="s${i}" placeholder="Câu trả lời của bạn…" aria-label="Trả lời câu ${i + 1}" ${r ? 'readonly' : ''}>${esc(X.ans['s' + i] || '')}</textarea></div><p class="hint mute"></p>${it ? `<div class="fb"><div class="row">${R.keys.map((k, j) => `<span class="chip"><span class="tag k${j}">${k}</span>${it.has[k] ? '<span class="ok">✓ có</span>' : '<span class="bad">✗ thiếu</span>'}</span>`).join('')}</div>${it.good ? `<p class="ok">+ ${esc(it.good)}</p>` : ''}${it.tk?.length ? `<p class="ok">Bộ công cụ đã dùng: ${it.tk.map(id => esc(tkList(this.pack).find(x => x.id === id)?.x || id)).join(' · ')}</p>` : ''}${it.fix.map(e => this.errLine(e)).join('')}${it.better ? `<details open><summary>Bản sửa band 6 (giữ ý của bạn)</summary><p>${esc(it.better)}</p><div class="row">${playBtn(it.better, 'en', 'Nghe bản sửa')}</div></details>` : ''}</div>` : ''}</div>`; }).join('')}
 ${r?.tip ? `<p class="note sec">${esc(r.tip)}</p>` : ''}${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}${r ? '' : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Nộp & nhận phản hồi</button></div>'}`;
   },
   pQset() {
@@ -646,37 +881,75 @@ ${n >= 3 && X.f[0].wpm ? `<p class="${X.f[2].wpm >= X.f[0].wpm ? 'ok' : 'warn'}"
   pWpara() {
     const W = this.W(), d = this.pack.wpara, X = coState(), r = X.res.wpara, n = wordsEN(X.ans.w);
     return `<div class="card"><h3>Viết · ${esc(W.n)}</h3>${d.chart ? `<h4>${esc(d.chart.title)}</h4>${Chart.svg(d.chart)}<details><summary>Số liệu dạng bảng</summary>${Chart.table(d.chart)}</details>` : ''}<p style="font-size:17px;white-space:pre-wrap">${esc(d.prompt)}</p>${d.point ? `<p class="note">${esc(d.point)}</p>` : ''}
-<details ${r ? '' : 'open'}><summary>Khung và tiêu chí (luyện tập, không chặn tiến độ)</summary><p class="mute">Khung: ${W.frame.map(esc).join(' → ')}</p>${W.checks.map((c, i) => `<p>${i + 1}. ${esc(c)}</p>`).join('')}</details>
+<details ${r ? '' : 'open'}><summary>Khung và tiêu chí (luyện tập, không chặn tiến độ)</summary><p class="mute">Khung: ${W.frame.map(esc).join(' → ')}</p>${W.checks.map((c, i) => `<p>${i + 1}. ${esc(c)}</p>`).join('')}<p class="mute">Dùng ít nhất ${TK_NEED} mục của bộ công cụ (có 1 cấu trúc) — bài kiểm tra chấm điều này.</p></details>
 <textarea data-co="w" id="coW" style="min-height:180px;margin-top:10px" placeholder="Write here…" aria-label="Bài viết" spellcheck="false" ${r ? 'readonly' : ''}>${esc(X.ans.w || '')}</textarea>
 <div class="row"><span class="${n >= W.minW ? 'ok' : 'mute'}" id="coWc">${n} / ≥ ${W.minW} từ</span><span class="sp"></span>${r ? '' : '<button class="btn" data-act="coCheck">Nộp & nhận phản hồi</button>'}</div>${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}</div>${r ? this.judgeHtml(r, false) : ''}`;
   },
   pTgram() {
     const G = this.G(), X = coState(), r = X.res.tgram;
-    return `<div class="card"><h3>Phần 1/2 · Ngữ pháp: ${esc(G.n)}</h3><p class="mute">Sửa 5 câu (câu sai đã điền sẵn). Cần đúng ít nhất 4/5.</p>${X.td.gram.map((g, i) => this.fixItem('t', i, g, r?.marks[i])).join('')}
-${r ? `<p class="${r.pass ? 'ok' : 'bad'}"><b>${r.ok}/${r.n} câu đúng — ${r.pass ? 'đạt' : 'chưa đạt'}.</b> Kết quả cuối cùng tính sau phần Nói.</p>` : '<div class="row end"><button class="btn" data-act="coCheck">Nộp phần ngữ pháp</button></div>'}</div>`;
+    return `<div class="card"><h3>Phần 1/3 · Ngữ pháp: ${esc(G.n)}</h3><p class="mute">Sửa 5 câu (câu sai đã điền sẵn). Cần đúng ít nhất 4/5.</p>${X.td.gram.map((g, i) => this.fixItem('t', i, g, r?.marks[i])).join('')}
+${r ? `<p class="${r.pass ? 'ok' : 'bad'}"><b>${r.ok}/${r.n} câu đúng — ${r.pass ? 'đạt' : 'chưa đạt'}.</b> Kết quả cuối cùng tính sau phần Viết.</p>` : '<div class="row end"><button class="btn" data-act="coCheck">Nộp phần ngữ pháp</button></div>'}</div>`;
   },
+  passRule() { return `<details><summary>Cách chấm: đạt khi đủ 3 điều kiện</summary><p>1. <b>Đúng format</b>: đạt ≥ 4/5 tiêu chí bên dưới.</p><p>2. <b>Vận dụng</b>: dùng ĐÚNG và tự nhiên ≥ ${TK_NEED} mục trong bộ công cụ đã học (cụm từ, collocation, cấu trúc), trong đó ≥ ${TK_SNEED} cấu trúc câu. Nhồi nhét gượng ép không tính.</p><p>3. <b>Không lặp lỗi đang sửa</b> (Sổ lỗi) từ 2 lần trở lên.</p><p>⭐ <b>Điểm cộng</b>: mỗi cách diễn đạt hay, đúng mà bạn tự thêm ngoài bộ công cụ (tối đa ${BONUS_MAX}). Điểm cộng được ghi nhận và lưu thành thẻ, nhưng không bù được điều kiện thiếu.</p>`; },
   pTspeak() {
     const C = this.c(), R = this.R(C), X = coState(), r = X.res.tspeak;
-    return `<div class="card"><h3>Phần 2/2 · Nói: ${esc(R.part)}</h3><p class="mute">Không có gợi ý. Bấm micro và nói (không có micro thì gõ đúng những gì bạn nói). ${esc(R.len)}${R.short === 'Part 2' ? '. Có 1 phút ghi chú từ khoá trước khi nói (ô ghi chú không được chấm)' : ''}.</p>
-<details><summary>Bài được chấm theo 5 tiêu chí (cần đạt 4)</summary>${this.testCrit(C).map((c, i) => `<p>${i + 1}. ${esc(c)}</p>`).join('')}</details></div>
+    return `<div class="card"><h3>Phần 2/3 · Nói: ${esc(R.part)}</h3><p class="mute">Không có gợi ý, không xem bộ công cụ. Bấm micro và nói (không có micro thì gõ đúng những gì bạn nói). ${esc(R.len)}${R.short === 'Part 2' ? '. Có 1 phút ghi chú từ khoá trước khi nói (ô ghi chú không được chấm)' : ''}.</p>
+${this.passRule()}${this.testCrit(C).map((c, i) => `<p>${i + 1}. ${esc(c)}</p>`).join('')}</details></div>${r ? '' : ebChecklist()}
 ${R.short === 'Part 2' && !r ? `<div class="card sec"><label for="coTn">Ghi chú 1 phút (không chấm)</label><textarea id="coTn" data-co="tn" style="min-height:70px">${esc(X.ans.tn || '')}</textarea></div>` : ''}
 ${X.td.qs.map((q, i) => `<div class="card sec">${this.qHead(q)}<div class="row">${playBtn(this.qText(q), 'en', 'Nghe câu hỏi')}</div><div class="ansbox" style="margin-top:8px">${r ? '' : micBtn('coA' + i, 'en')}<textarea id="coA${i}" data-co="a${i}" placeholder="Câu trả lời của bạn…" aria-label="Trả lời câu ${i + 1}" ${r ? 'readonly' : ''}>${esc(X.ans['a' + i] || '')}</textarea></div><p class="hint mute"></p></div>`).join('')}
 ${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}${r ? this.judgeHtml(r, true) : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Nộp & chấm</button></div>'}`;
   },
+  pTwrite() {
+    const W = this.W(), X = coState(), d = X.td.w, r = X.res.twrite, n = wordsEN(X.ans.tw);
+    return `<div class="card"><h3>Phần 3/3 · Viết: ${esc(W.n)}</h3><p class="mute">Không xem bộ công cụ. Viết ≥ ${W.minW} từ theo khung đã học.</p>${this.passRule()}<p class="mute">Khung: ${W.frame.map(esc).join(' → ')}</p>${W.checks.map((c, i) => `<p>${i + 1}. ${esc(c)}</p>`).join('')}</details></div>${r ? '' : ebChecklist()}
+<div class="card sec">${d.chart ? `<h4>${esc(d.chart.title)}</h4>${Chart.svg(d.chart)}<details><summary>Số liệu dạng bảng</summary>${Chart.table(d.chart)}</details>` : ''}<p style="font-size:17px;white-space:pre-wrap">${esc(d.prompt)}</p>${d.point ? `<p class="note">${esc(d.point)}</p>` : ''}
+<textarea data-co="tw" id="coW" style="min-height:200px;margin-top:10px" placeholder="Write here…" aria-label="Bài viết" spellcheck="false" ${r ? 'readonly' : ''}>${esc(X.ans.tw || '')}</textarea>
+<div class="row"><span class="${n >= W.minW ? 'ok' : 'mute'}" id="coWc">${n} / ≥ ${W.minW} từ</span><span class="sp"></span>${r ? '' : '<button class="btn" data-act="coCheck">Nộp & chấm</button>'}</div>${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}</div>${r ? this.judgeHtml(r, true) : ''}`;
+  },
+  pEdrill() {
+    const X = coState(), r = X.res.edrill, E = Errbook.E();
+    const grp = (g, gi) => {
+      const K = ERRK[g.k], e = E[g.k] || {};
+      const fix = g.items.map((it, i) => {
+        const key = `e${gi}_${i}`, ok = r?.fix?.[key], tries = X.tries?.[key] || 0;
+        return `<div class="q ${ok === true ? 'right' : ok === false ? 'wrong' : ''}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.wrong)}</span>${it.own ? ' <small class="chip">câu của bạn</small>' : ''}</div><input data-co="${key}" value="${esc(X.ans[key] ?? it.wrong)}" aria-label="Câu ${i + 1} đã sửa" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.right)}</p>` : ok === false ? `<p class="bad">✗ Chưa đúng${tries >= 2 ? ` — câu đúng: <b>${esc(it.right)}</b>. Gõ lại cho đúng để ghi nhớ.` : it.why ? ' — gợi ý: ' + esc(it.why) : ' — đọc lại quy tắc ở trên.'}</p>` : ''}</div>`;
+      }).join('');
+      const prod = [0, 1].map(i => {
+        const key = `p${gi}_${i}`, m = r?.prod?.[key];
+        return `<div class="q ${m ? (m.ok ? 'right' : 'wrong') : ''}"><div class="ansbox">${m?.ok ? '' : micBtn('coE' + key, 'en')}<textarea id="coE${key}" data-co="${key}" placeholder="Câu mới của bạn ${i + 1}…" aria-label="Câu tự đặt ${i + 1}" spellcheck="false" ${m?.ok ? 'readonly' : ''}>${esc(X.ans[key] || '')}</textarea></div>${m ? `<p class="${m.ok ? 'ok' : 'bad'}">${m.ok ? '✓ Đúng' : '✗ Chưa đạt'}${m.why ? ' — ' + esc(m.why) : ''}</p>${!m.ok && m.right ? `<p>→ <b>${esc(m.right)}</b></p>` : ''}` : ''}</div>`;
+      }).join('');
+      return `<div class="card sec eb"><div class="row"><h3 style="flex:1;margin:0">${esc(K.n)}</h3><span class="chip bad">mắc ${e.n || 0} lỗi ở ${e.ss || 0} bài</span></div>
+<p><b>Quy tắc:</b> ${esc(K.r)}</p>${K.ex.filter(x => !g.items.some(it => it.wrong === x[0])).slice(0, 2).map(x => `<p><span class="bad">✗ ${esc(x[0])}</span> → <b class="ok">${esc(x[1])}</b></p>`).join('')}
+<h4>A. Sửa lại câu sai (câu của bạn trước)</h4>${fix}
+<h4>B. Tự đặt 2 câu mới</h4><p class="note">${esc(K.p)}</p>${prod}</div>`;
+    };
+    return `<div class="card"><p class="mute">Lỗi lặp đi lặp lại không tự hết khi chỉ đọc lại thẻ: phải tự SỬA và tự VIẾT ĐÚNG. Làm đạt hết các câu dưới đây (sửa và kiểm tra bao nhiêu lần cũng được).${X.extra ? ' Đây là luyện thêm, không bắt buộc.' : ''}</p></div>
+${X.ed.map(grp).join('')}${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}
+${r?.all ? '<p class="ok sec"><b>✓ Đã đạt hết phần luyện sửa lỗi.</b></p>' : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Kiểm tra</button></div>'}`;
+  },
   pRem() {
     const C = this.c(), R = this.R(C), G = this.G(C), X = coState(), m = X.res.remMarks || {}, P = this.pack;
     const items = this.remItems();
-    const box = it => { const ok = m[it.key]; return `<div class="ansbox" style="margin-top:8px">${ok ? '' : micBtn('coR' + it.key, 'en')}<textarea id="coR${it.key}" data-co="${it.key}" aria-label="Luyện bù" ${ok ? 'readonly' : ''}>${esc(X.ans[it.key] || '')}</textarea></div>${ok === true ? '<p class="ok">✓ Đạt</p>' : ok === false ? '<p class="bad">✗ Chưa đạt — xem lại yêu cầu ở trên, sửa rồi bấm Kiểm tra.</p>' : ''}`; };
-    const crit = items.filter(it => !it.g).map(it => {
+    const box = (it, big) => { const ok = m[it.key]; return `<div class="ansbox" style="margin-top:8px">${ok ? '' : micBtn('coR' + it.key, 'en')}<textarea id="coR${it.key}" data-co="${it.key}" aria-label="Luyện bù" ${big ? 'style="min-height:170px"' : ''} ${ok ? 'readonly' : ''}>${esc(X.ans[it.key] || '')}</textarea></div>${ok === true ? '<p class="ok">✓ Đạt</p>' : ok === false ? '<p class="bad">✗ Chưa đạt — xem lại yêu cầu ở trên, sửa rồi bấm Kiểm tra.</p>' : ''}`; };
+    const crit = items.filter(it => !it.g && !it.tk && !it.w).map(it => {
       const cr = it.ci >= 0 ? R.crit[it.ci] : {t: 'Đủ độ dài: ' + R.len, fix: `Câu trả lời quá ngắn thì giám khảo không có gì để chấm. Đi đủ từng phần của khung ${R.keys.join('-')}: mỗi phần ít nhất 1 câu, nói chậm cũng được.`};
       const key = it.ci >= 0 ? R.keys[it.ci] : null, ex = key ? [...new Map(P.models.flatMap(md => md.sents.filter(s => s.k === key)).map(s => [s.t, s])).values()].slice(0, 2) : [];
       return `<div class="card sec"><h3>Phần còn thiếu: ${esc(cr.t)}</h3><p>${esc(cr.fix)}</p>${ex.length ? `<p class="mute">Trong bài mẫu:</p>${ex.map(s => `<p>${this.tag(R, s.k)}${esc(s.t)}</p>`).join('')}` : ''}
 <div class="q">${this.qHead(it.q)}<p class="note">${esc(it.task)}</p>${box(it)}</div></div>`;
     }).join('');
-    const gi = items.filter(it => it.g);
+    const tki = items.filter(it => it.tk);
+    const tk = tki.length ? `<div class="card sec"><h3>Vận dụng bộ công cụ</h3><p>Bài Nói chưa dùng đủ bộ công cụ (cần ≥ ${TK_NEED} mục đúng, có ≥ ${TK_SNEED} cấu trúc). Học lại từng mục rồi trả lời câu hỏi có dùng mục đó.</p>${tki.map(it => `${this.tkCard(it.tk)}<div class="q">${this.qHead(it.q)}<p class="note">${esc(it.task)}</p>${box(it)}</div>`).join('')}</div>` : '';
+    const wi = items.find(it => it.w), W = this.W(C), wr = C.test.rem?.w;
+    const wsec = wi ? `<div class="card sec"><h3>Viết: ${esc(W.n)}</h3>${wr?.crit?.length ? `<p class="bad">Tiêu chí format còn thiếu:</p>${wr.crit.map(i => `<p>• ${esc(W.checks[i] || '')}</p>`).join('')}` : ''}${wr?.tk ? '<p class="bad">Chưa vận dụng đủ bộ công cụ.</p>' : ''}${wr?.len ? `<p class="bad">Chưa đủ ${W.minW} từ.</p>` : ''}<p class="mute">Khung: ${W.frame.map(esc).join(' → ')}</p>
+<details><summary>Bộ công cụ (xem để dùng)</summary>${tkList(P).map(t => `<p><span class="chip">${TKT[t.t]}</span> <b>${esc(t.x)}</b>${t.f ? ' — ' + esc(t.f) : ''}</p>`).join('')}</details>
+<div class="q"><p style="white-space:pre-wrap">${esc(wi.q.q)}</p><p class="note">${esc(wi.task)}</p>${box(wi, true)}</div></div>` : '';
+    const ei = items.filter(it => it.g && it.ek), eks = [...new Set(ei.map(it => it.ek))];
+    const fixRow = (it, i) => { const ok = m[it.key]; return `<div class="q ${ok === true ? 'right' : ok === false ? 'wrong' : ''}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.g.wrong)}</span></div><input data-co="${it.key}" value="${esc(X.ans[it.key] ?? it.g.wrong)}" aria-label="Câu đã sửa" autocomplete="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.g.right)}</p>` : ok === false ? `<p class="bad">✗ Chưa đúng — gợi ý: ${esc(it.g.why || 'xem lại quy tắc ở trên')}</p>` : ''}</div>`; };
+    const esec = eks.map(k => `<div class="card sec eb"><h3>Lỗi lặp trong bài: ${esc(ERRK[k].n)}</h3><p>${esc(ERRK[k].r)}</p>${ei.filter(it => it.ek === k).map(fixRow).join('')}</div>`).join('');
+    const gi = items.filter(it => it.g && !it.ek);
     const gram = gi.length ? `<div class="card sec"><h3>Ngữ pháp: ${esc(G.n)}</h3><p>${esc(G.rule)}</p>${G.ex.slice(0, 2).map(e => `<p><span class="bad">✗ ${esc(e[0])}</span> → <b class="ok">${esc(e[1])}</b></p>`).join('')}
-${gi.map((it, i) => { const ok = m[it.key]; return `<div class="q ${ok === true ? 'right' : ok === false ? 'wrong' : ''}"><div><b>${i + 1}.</b> <span class="bad">${esc(it.g.wrong)}</span></div><input data-co="${it.key}" value="${esc(X.ans[it.key] ?? it.g.wrong)}" aria-label="Câu đã sửa" autocomplete="off" spellcheck="false" ${ok ? 'readonly' : ''}>${ok === true ? `<p class="ok">✓ ${esc(it.g.right)}</p>` : ok === false ? `<p class="bad">✗ Chưa đúng — gợi ý: ${esc(it.g.why || 'xem lại quy tắc ở trên')}</p>` : ''}</div>`; }).join('')}</div>` : '';
-    return `<div class="card"><h3>Học bù ~5 phút · lần kiểm tra ${C.test.tries}</h3><p class="mute">Chỉ học lại đúng phần còn thiếu ở lần kiểm tra vừa rồi. Làm đạt các câu luyện dưới đây (sửa và kiểm tra bao nhiêu lần cũng được), rồi làm bài kiểm tra mới.</p></div>${crit}${gram}
+${gi.map(fixRow).join('')}</div>` : '';
+    return `<div class="card"><h3>Học bù ~5 phút · lần kiểm tra ${C.test.tries}</h3><p class="mute">Chỉ học lại đúng phần còn thiếu ở lần kiểm tra vừa rồi. Làm đạt các câu luyện dưới đây (sửa và kiểm tra bao nhiêu lần cũng được), rồi làm bài kiểm tra mới.</p></div>${crit}${tk}${wsec}${esec}${gram}
 ${X.res.rem ? '<p class="ok sec"><b>✓ Đã đạt hết phần học bù.</b></p>' : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Kiểm tra</button></div>'}`;
   },
   pReview() {
@@ -687,9 +960,9 @@ ${X.res.rem ? '<p class="ok sec"><b>✓ Đã đạt hết phần học bù.</b><
     const cmp = prev ? `<p>So với Unit ${prev.u} (${esc(this.topic(prev.topic).n)}): kiểm tra nhỏ đạt sau <b>${prev.tries}</b> lần → unit này <b>${C.test.tries}</b> lần${prev.w3 && f[2]?.wpm ? `; tốc độ nói lần 3: <b>${prev.w3} → ${f[2].wpm}</b> từ/phút` : ''}.${prev.e?.length ? ` Lỗi hay gặp ở unit trước: ${prev.e.map(esc).join('; ')}.` : ''}</p>` : '<p class="mute">Đây là unit đầu tiên — từ unit sau sẽ có so sánh.</p>';
     const errs = C.errs.filter((e, i, a) => a.findIndex(x => x.right === e.right) === i).slice(-6);
     const miss = C.test.miss || [];
-    return `<div class="card"><h3>Kết quả Unit ${C.u} · ${esc(this.topic(C.topic).n)}</h3><div class="kpis">${kpi(C.test.tries ? C.test.tries + ' lần' : '—', 'số lần làm kiểm tra nhỏ đến khi đạt')}${fluency}${kpi((C.rp || 0) + '/2', 'lần đạt ở nấc ' + esc(R.short))}</div>${cmp}
-<h4>Tiêu chí kiểm tra nhỏ</h4>${R.crit.map((c, i) => `<p>${miss.includes(i) ? '<span class="warn">↻</span>' : '<span class="ok">✓</span>'} ${esc(c.t)}${miss.includes(i) ? ' <small class="mute">— từng phải học bù, đã đạt</small>' : ''}</p>`).join('')}
-${errs.length ? `<h4>Lỗi bạn mắc trong unit này (đã vào thẻ ôn)</h4>${errs.map(e => this.errLine(e)).join('')}` : ''}</div>
+    return `<div class="card"><h3>Kết quả Unit ${C.u} · ${esc(this.topic(C.topic).n)}</h3><div class="kpis">${kpi(C.test.tries ? C.test.tries + ' lần' : '—', 'số lần làm kiểm tra nhỏ đến khi đạt')}${fluency}${kpi((C.rp || 0) + '/2', 'lần đạt ở nấc ' + esc(R.short))}${kpi('+' + (C.test.bonus || 0), 'điểm cộng sáng tạo ở lần kiểm tra đạt')}</div>${cmp}
+<h4>Tiêu chí phần Nói</h4>${R.crit.map((c, i) => `<p>${miss.includes(i) ? '<span class="warn">↻</span>' : '<span class="ok">✓</span>'} ${esc(c.t)}${miss.includes(i) ? ' <small class="mute">— từng phải học bù, đã đạt</small>' : ''}</p>`).join('')}
+${errs.length ? `<h4>Lỗi bạn mắc trong unit này (đã vào thẻ ôn và Sổ lỗi)</h4>${errs.map(e => this.errLine(e)).join('')}` : ''}${Errbook.watch().length ? `<p class="mute">Sổ lỗi đang theo dõi: ${Errbook.watch().map(k => esc(ERRK[k].n)).join(', ')}. <a href="#so-loi">Mở Sổ lỗi</a></p>` : ''}</div>
 <div class="card sec"><h3>Tự đánh giá</h3><p>Bạn tự tin nói về chủ đề "${esc(this.topic(C.topic).n)}" ở mức nào?</p><div class="row">${[1, 2, 3, 4, 5].map(v => `<button class="chip ${String(X.ans.conf) === String(v) ? 'on' : ''}" data-act="coConf" data-v="${v}">${v} · ${['rất ít', 'ít', 'tạm được', 'khá', 'rất tự tin'][v - 1]}</button>`).join('')}</div></div>
 <div class="card sec"><h3>Unit ${C.u + 1}: chọn chủ đề</h3><div class="row">${CTOPICS.map(t => `<button class="chip ${t.id === nextT ? 'on' : ''}" data-act="coTopic" data-v="${t.id}">${C.hist.some(h => h.topic === t.id) || t.id === C.topic ? '✓ ' : ''}${esc(t.n)}</button>`).join('')}</div>
 <p style="margin-top:10px">Unit ${C.u + 1}: <b>${esc(RUNGS[nr].n)}</b>${up ? ' <span class="chip lv5">lên nấc mới</span>' : ''} · ngữ pháp: ${esc(GRAM[C.u % GRAM.length].n)} · viết: ${esc(WSK[C.u % WSK.length].n)}.</p>
@@ -698,24 +971,24 @@ ${C.u % 2 === 0 ? '<p class="note">Trước Unit ' + (C.u + 1) + ' có bài đo 
   },
   part() {
     const p = coState().parts[coState().pi];
-    return ({khung: this.pKhung, phrases: this.pPhrases, gram: this.pGram, write: this.pWrite, check: this.pCheck, label: this.pLabel, gfix: this.pGfix, guided: this.pGuided, qset: this.pQset, f432: this.pF432, wpara: this.pWpara, tgram: this.pTgram, tspeak: this.pTspeak, rem: this.pRem, review: this.pReview})[p].call(this);
+    return ({khung: this.pKhung, phrases: this.pPhrases, colloc: this.pColloc, gram: this.pGram, write: this.pWrite, check: this.pCheck, label: this.pLabel, gfix: this.pGfix, tkuse: this.pTkuse, guided: this.pGuided, qset: this.pQset, f432: this.pF432, wpara: this.pWpara, tgram: this.pTgram, tspeak: this.pTspeak, twrite: this.pTwrite, rem: this.pRem, edrill: this.pEdrill, review: this.pReview})[p].call(this);
   },
-  readOnly(p) { return ['khung', 'phrases', 'gram', 'write'].includes(p); },
-  partReady(p) { const X = coState(); if (this.readOnly(p)) return true; if (p === 'f432') return X.f.length >= 3; if (p === 'rem') return !!X.res.rem?.all; if (p === 'review') return false; return !!X.res[p] || !!X.skip[p]; },
+  readOnly(p) { return ['khung', 'phrases', 'gram', 'write'].includes(p) || (p === 'colloc' && coState().lesson); },
+  partReady(p) { const X = coState(); if (this.readOnly(p)) return true; if (p === 'f432') return X.f.length >= 3; if (p === 'rem') return !!X.res.rem?.all; if (p === 'edrill') return !!X.res.edrill?.all; if (p === 'review') return false; return !!X.res[p] || !!X.skip[p]; },
   hdr(C) { return `${this.topic(C?.topic).n} · ${this.R(C).n} · ngữ pháp: ${this.G(C).n} · viết: ${this.W(C).n}`; },
   head() {
     const X = coState(), C = this.c();
-    const title = X.lesson ? `Xem lại bài giảng · Unit ${X.u}` : X.rem ? `Unit ${X.u} · Học bù` : `Unit ${X.u} · Bước ${X.step + 1}: ${CSTEPS[X.step].n}`;
+    const title = X.ebk ? 'Sửa lỗi lặp' : X.lesson ? `Xem lại bài giảng · Unit ${X.u}` : X.tk ? `Unit ${X.u} · Học bộ công cụ` : X.rem ? `Unit ${X.u} · Học bù` : `Unit ${X.u} · Bước ${X.step + 1}: ${CSTEPS[X.step].n}`;
     const bar = X.parts.length > 1 ? `<div class="lsteps">${X.parts.map((p, i) => `<span class="${i === X.pi && X.view !== 'done' ? 'on' : i < X.pi || X.view === 'done' ? 'done' : ''}">${i + 1}. ${esc(p === 'qset' ? (X.step === 1 ? 'Nghe' : 'Đọc') : PART_N[p])}${i < X.pi || X.view === 'done' ? ' ✓' : ''}</span>`).join('')}</div>` : '';
     return `<div class="row" style="margin-bottom:6px"><h1 style="flex:1;margin:0">${esc(title)}</h1>${X.view !== 'done' ? '<button class="btn ghost sm" data-act="coQuit">Dừng</button>' : ''}</div>
 <p class="mute" style="margin:0 0 6px">${esc(X.hdr || this.hdr(C))}</p>${bar}`;
   },
   navHtml() {
     const X = coState(), p = X.parts[X.pi], last = X.pi === X.parts.length - 1, ready = this.partReady(p);
-    if (p === 'review' || (p === 'rem' && !ready)) return '';
+    if (p === 'review' || ((p === 'rem' || p === 'edrill') && !ready)) return '';
     const np = X.parts[X.pi + 1], nn = np === 'qset' ? (X.step === 1 ? 'Nghe' : 'Đọc') : PART_N[np];
-    const label = last ? (X.lesson ? 'Đóng bài giảng' : p === 'tspeak' ? 'Xem kết quả kiểm tra' : p === 'rem' ? 'Xong học bù' : `Hoàn thành bước ${X.step + 1}`) : `Tiếp: ${nn} ›`;
-    const canSkip = !ready && !['tgram', 'tspeak', 'rem'].includes(p);
+    const label = last ? (X.lesson ? 'Đóng bài giảng' : X.tk ? 'Hoàn thành bài học bộ công cụ' : p === 'twrite' ? 'Xem kết quả kiểm tra' : p === 'rem' ? 'Xong học bù' : p === 'edrill' ? 'Xong luyện sửa lỗi' : `Hoàn thành bước ${X.step + 1}`) : `Tiếp: ${nn} ›`;
+    const canSkip = !ready && !['tgram', 'tspeak', 'twrite', 'rem', 'edrill'].includes(p) && !(X.tk && p === 'tkuse');
     return `<div class="row" style="margin-top:16px">${X.pi && !X.fr ? '<button class="btn ghost sm" data-act="coPrev">‹ Quay lại</button>' : ''}<span class="sp"></span>${canSkip ? '<button class="btn ghost sm" data-act="coSkip">Bỏ qua phần này</button>' : ''}<button class="btn" data-act="coNext" ${ready ? '' : 'disabled'}>${esc(label)}</button></div>`;
   },
   doneHtml() {
@@ -723,7 +996,17 @@ ${C.u % 2 === 0 ? '<p class="note">Trước Unit ' + (C.u + 1) + ' có bài đo 
     const mins = `<p class="mute">Hôm nay đã học ${m}/${min} phút tối thiểu${m >= min ? ' ✓' : ''}.</p>`;
     const cards = X.cardsN ? `<p class="mute">✓ ${X.cardsN} thẻ (cụm từ, lỗi sai) đã vào lịch ôn L1 ngày ${fmtD(addDays(today(), 3))} và Google Calendar.</p>` : '';
     let body, btns;
-    if (X.unitDone) {
+    const ebLine = X.eb?.fresh && (X.eb.fresh.length || X.eb.relapse.length) ? `<p class="bad"><b>Sổ lỗi:</b> ${[...X.eb.fresh.map(k => `"${esc(ERRK[k].n)}" đã lặp ở ≥ 2 bài → bắt buộc luyện sửa`), ...X.eb.relapse.map(k => `"${esc(ERRK[k].n)}" tái phạm sau khi đã sửa → quay lại bắt buộc`)].join('; ')}. Bài luyện ~3 phút sẽ hiện trước bài mới.</p>` : '';
+    const nx0 = this.next(C), goNext = nx0 && nx0.kind !== 'cp' ? `<button class="btn" data-act="coGo">Tiếp: ${esc(nx0.n)}</button>` : '';
+    if (X.ebDone) {
+      const E = Errbook.E();
+      body = `<div class="card"><h3 class="ok">✓ Xong luyện sửa lỗi</h3>${X.ebk.map(k => { const e = E[k] || {}, days = new Set(e.dd || []).size; return e.s === 'ok' ? `<p class="ok"><b>${esc(ERRK[k].n)}: ✓ đã sửa xong.</b> Nếu mắc lại sẽ quay về bắt buộc.</p>` : `<p><b>${esc(ERRK[k].n)}</b>: luyện đạt ${Math.min(2, days)}/2 ngày · bài nói/viết sạch liền sau ${Math.min(2, e.cl || 0)}/2. ${days < 2 ? 'Mai luyện tiếp 1 lần nữa.' : 'Giờ chỉ cần 2 bài nói/viết tới không mắc lại.'}</p>`; }).join('')}<p class="mute">Lỗi tính là đã sửa khi luyện đạt ở 2 ngày khác nhau và 2 bài nói/viết sau đó không mắc lại — vì nhớ quy tắc chưa đủ, phải tự dùng đúng khi nói/viết thật.</p>${mins}</div>`;
+      btns = `${X.extra ? '' : goNext}<button class="btn ghost" data-act="go" data-to="so-loi">Về Sổ lỗi</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>`;
+    } else if (X.tkDone) {
+      const r = X.res.tkuse;
+      body = `<div class="card"><h3 class="ok">✓ Xong bộ công cụ Unit ${C.u}</h3>${r ? `<p>Dùng thử: <b>${r.ok}/${r.n}</b> câu dùng đúng.</p>` : ''}<p>Từ giờ bài kiểm tra (Ngữ pháp + Nói + Viết) chấm 3 điều kiện cho mỗi phần Nói/Viết: <b>đúng format</b>, <b>vận dụng ≥ ${TK_NEED} mục của bộ công cụ (≥ ${TK_SNEED} cấu trúc)</b>, <b>không lặp lỗi đang sửa</b>. Cách diễn đạt hay ngoài bộ công cụ được điểm cộng.</p>${ebLine}${cards}${mins}</div>`;
+      btns = `${goNext}<button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>`;
+    } else if (X.unitDone) {
       const U = X.unitDone;
       body = `<div class="row"><span class="verdict pass">XONG UNIT ${U.u}</span></div><div class="card sec"><h3>Tiếp theo</h3>${U.rungUp ? `<p class="ok"><b>Lên nấc mới: ${esc(RUNGS[U.rung].n)}.</b> Bạn đã đạt kiểm tra nhỏ ở 2 unit của nấc trước.</p>` : ''}
 <p>Unit ${U.u + 1}: <b>${esc(this.topic(U.topic).n)}</b> · ${esc(RUNGS[U.rung].n)}.</p>${U.cp ? `<p class="note">Trước khi vào Unit ${U.u + 1}: <b>bài đo định kỳ</b> gồm ${U.cp.parts.map(t => esc(Exam.taskName('ielts', t))).join(' + ')} (đề như thi thật, mỗi phần 1 buổi). Chỉ để đo band và tính cổng giai đoạn — không tạo bài nợ.</p>` : ''}${mins}</div>`;
@@ -732,16 +1015,30 @@ ${C.u % 2 === 0 ? '<p class="note">Trước Unit ' + (C.u + 1) + ' có bài đo 
       body = `<div class="card"><h3 class="ok">✓ Xong học bù</h3><p>Giờ làm bài kiểm tra mới (câu hỏi khác) — ngay bây giờ hoặc lúc khác trong ngày, không giới hạn số lần.</p>${mins}</div>`;
       btns = `<button class="btn" data-act="coGo">Kiểm tra lại ngay</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>`;
     } else if (X.step === 3) {
-      const g = X.res.tgram, s = X.res.tspeak, R = this.R(C), T = Math.round(COPASS * 100);
+      const g = X.res.tgram, s = X.res.tspeak, w = X.res.twrite, R = this.R(C), W = this.W(C), T = Math.round(COPASS * 100);
       const bar = (name, ok, n, pass) => `<div class="hb"><span>${name}</span><span class="tr"><i style="width:${Math.round(ok / n * 100)}%;background:${pass ? 'var(--ok)' : 'var(--bad)'}"></i><b class="tgt" style="left:${T}%"></b></span><span>${ok}/${n}</span></div>`;
-      body = `<div class="row"><span class="verdict ${X.pass ? 'pass' : 'fail'}">${X.pass ? 'ĐẠT' : 'CHƯA ĐẠT'}</span><span class="mute">mỗi phần cần ≥ ${T}%</span></div>
-<div class="hbars" style="margin:12px 0">${bar('Ngữ pháp', g.ok, g.n, g.pass)}${bar('Nói', s.ok, s.n, s.pass)}</div>
-<div class="card sec"><h3>Phương hướng</h3>${X.pass ? `<p class="ok">Đạt kiểm tra nhỏ Unit ${C.u}. Nấc ${esc(R.short)}: ${C.rp}/2 lần đạt${C.rp >= 2 && C.rung < 3 ? ' — unit sau lên nấc mới' : ''}. Bước cuối: Đánh giá unit (~5 phút).</p>` : `<p class="bad"><b>Chưa đạt — chưa sang bước Đánh giá.</b> Việc tiếp theo: học bù ~5 phút đúng phần còn thiếu, rồi kiểm tra lại với câu hỏi mới. Không giới hạn số lần; làm ngay hoặc lúc khác.</p>${s.checks.filter(c => !c.ok).map(c => `<p>• ${esc(c.t)}</p>`).join('')}${g.pass ? '' : `<p>• Ngữ pháp: ${esc(this.G(C).n)} (${g.ok}/${g.n})</p>`}${C.test.tries >= 3 ? '<p class="mute">Đã thử nhiều lần: nghỉ 10–15 phút, đọc lại bài mẫu ở "Xem lại bài giảng", rồi làm tiếp thường hiệu quả hơn làm liên tục.</p>' : ''}`}${cards}${mins}</div>`;
-      btns = X.pass ? `<button class="btn" data-act="coGo">Tiếp: Đánh giá unit</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>` : `<button class="btn" data-act="coGo">Học bù ngay</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>`;
+      const tbar = (name, t) => `<div class="hb"><span>${name}</span><span class="tr"><i style="width:${Math.min(100, Math.round(t.n / TK_NEED * 100))}%;background:${t.pass ? 'var(--ok)' : 'var(--bad)'}"></i><b class="tgt" style="left:99%"></b></span><span>${t.n}/${TK_NEED}</span></div>`;
+      const yn = b => b ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>';
+      const row = (n, r) => `<tr><td>${n}</td><td>${yn(r.fmt)} ${r.ok}/${r.n}</td><td>${yn(r.tool.pass)} ${r.tool.n} mục · ${r.tool.s} cấu trúc</td><td>${yn(!r.rep.length)} ${r.rep.length ? r.rep.map(k => esc(ERRK[k].n)).join(', ') : 'sạch'}</td><td>${r.tool.extra.length ? '⭐ +' + r.tool.extra.length : '—'}</td><td><b class="${r.pass ? 'ok' : 'bad'}">${r.pass ? 'Đạt' : 'Chưa'}</b></td></tr>`;
+      const bonus = s.tool.extra.length + w.tool.extra.length;
+      const dir = [];
+      if (!g.pass) dir.push(`Ngữ pháp: ${esc(this.G(C).n)} (${g.ok}/${g.n}, cần 4)`);
+      s.checks.filter(c => !c.ok).forEach(c => dir.push('Nói — format: ' + esc(c.t)));
+      if (!s.tool.pass) dir.push(`Nói — vận dụng: mới dùng đúng ${s.tool.n} mục, ${s.tool.s} cấu trúc → học bù từng mục còn thiếu`);
+      w.checks.filter(c => !c.ok).forEach(c => dir.push('Viết — format: ' + esc(c.t)));
+      if (w.lenFail) dir.push(`Viết — chưa đủ ${W.minW} từ`);
+      if (!w.tool.pass) dir.push(`Viết — vận dụng: mới dùng đúng ${w.tool.n} mục, ${w.tool.s} cấu trúc`);
+      [...new Set([...s.rep, ...w.rep])].forEach(k => dir.push(`Lỗi lặp: ${esc(ERRK[k].n)} — sửa lại các câu sai trong phần học bù`));
+      body = `<div class="row"><span class="verdict ${X.pass ? 'pass' : 'fail'}">${X.pass ? 'ĐẠT' : 'CHƯA ĐẠT'}</span><span class="mute">cả 3 phần phải đạt</span>${bonus ? `<span class="chip ok">⭐ Điểm cộng sáng tạo +${bonus}</span>` : ''}</div>
+<div class="hbars" style="margin:12px 0">${bar('Ngữ pháp', g.ok, g.n, g.pass)}${bar('Nói · format', s.ok, s.n, s.fmt)}${tbar('Nói · vận dụng', s.tool)}${bar('Viết · format', w.ok, w.n, w.fmt)}${tbar('Viết · vận dụng', w.tool)}</div>
+<div class="card sec"><div class="scroll"><table><thead><tr><th>Phần</th><th>Format</th><th>Vận dụng bộ công cụ</th><th>Lỗi đang sửa</th><th>Điểm cộng</th><th>Kết quả</th></tr></thead><tbody><tr><td>Ngữ pháp</td><td>${yn(g.pass)} ${g.ok}/${g.n}</td><td>—</td><td>—</td><td>—</td><td><b class="${g.pass ? 'ok' : 'bad'}">${g.pass ? 'Đạt' : 'Chưa'}</b></td></tr>${row('Nói', s)}${row('Viết', w)}</tbody></table></div>
+${bonus ? `<p class="ok">⭐ Cách diễn đạt hay bạn tự thêm (đã lưu thành thẻ): ${[...s.tool.extra, ...w.tool.extra].map(e => '<b>' + esc(e.x) + '</b>').join(' · ')}</p>` : ''}</div>
+<div class="card sec"><h3>Phương hướng</h3>${X.pass ? `<p class="ok">Đạt bài kiểm tra Unit ${C.u}. Nấc ${esc(R.short)}: ${C.rp}/2 lần đạt${C.rp >= 2 && C.rung < 3 ? ' — unit sau lên nấc mới' : ''}. Bước cuối: Đánh giá unit (~5 phút).</p>${bonus ? '' : '<p class="mute">Lần sau thử thêm 1–2 cách diễn đạt của riêng bạn (collocation, cụm hay) để có điểm cộng — đó là phần đưa bạn lên band cao hơn.</p>'}` : `<p class="bad"><b>Chưa đạt — chưa sang bước Đánh giá.</b> Việc tiếp theo: học bù đúng phần còn thiếu dưới đây, rồi kiểm tra lại với đề mới. Không giới hạn số lần; làm ngay hoặc lúc khác.</p>${dir.map(d => `<p>• ${d}</p>`).join('')}${bonus ? '<p class="mute">Điểm cộng vẫn được ghi nhận, nhưng không bù được phần thiếu.</p>' : ''}${C.test.tries >= 3 ? '<p class="mute">Đã thử nhiều lần: nghỉ 10–15 phút, mở "Xem lại bài giảng" đọc lại bộ công cụ, rồi làm tiếp thường hiệu quả hơn làm liên tục.</p>' : ''}`}${ebLine}${cards}${mins}</div>`;
+      btns = X.pass ? `<button class="btn" data-act="coGo">${nx0?.kind === 'err' ? 'Tiếp: ' + esc(nx0.n) : 'Tiếp: Đánh giá unit'}</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>` : `<button class="btn" data-act="coGo">${nx0?.kind === 'err' ? 'Tiếp: sửa lỗi lặp → học bù' : 'Học bù ngay'}</button><button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button>`;
     } else {
       const nx = this.next(C);
-      body = `<div class="card"><h3 class="ok">✓ Xong bước ${X.step + 1}: ${esc(CSTEPS[X.step].n)}</h3>${cards}${mins}<p>Khuyên: 1 bước mỗi ngày để kịp củng cố trí nhớ. Muốn học tiếp ngay vẫn được.</p></div>`;
-      btns = `${nx && nx.kind !== 'cp' ? `<button class="btn" data-act="coGo">Học tiếp: ${esc(CSTEPS[nx.step]?.n || nx.n)} (không bắt buộc)</button>` : ''}<button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button><button class="btn ghost" data-act="go" data-to="on-tap">Ôn thẻ</button>`;
+      body = `<div class="card"><h3 class="ok">✓ Xong bước ${X.step + 1}: ${esc(CSTEPS[X.step].n)}</h3>${ebLine}${cards}${mins}<p>Khuyên: 1 bước mỗi ngày để kịp củng cố trí nhớ. Muốn học tiếp ngay vẫn được.</p></div>`;
+      btns = `${nx && nx.kind !== 'cp' ? `<button class="btn" data-act="coGo">${nx.kind === 'err' ? 'Tiếp: ' + esc(nx.n) + ' (bắt buộc)' : `Học tiếp: ${esc(CSTEPS[nx.step]?.n || nx.n)} (không bắt buộc)`}</button>` : ''}<button class="btn ghost" data-act="go" data-to="hom-nay">Về Hôm nay</button><button class="btn ghost" data-act="go" data-to="on-tap">Ôn thẻ</button>`;
     }
     return `<div class="rv">${this.head()}${body}<div class="row" style="margin-top:14px">${btns}</div></div>`;
   },
@@ -749,7 +1046,7 @@ ${C.u % 2 === 0 ? '<p class="note">Trước Unit ' + (C.u + 1) + ' có bài đo 
     const X = coState();
     if (!this.c()) { UI.state.co = {view: null}; return '<p class="skel">Đang chuẩn bị lộ trình…</p>'; }
     if (X.view === 'gen') {
-      const what = {pack: `Claude đang soạn bài học Unit ${X.u}: bài mẫu, cụm từ, câu luyện và bài kiểm tra (thường 30–60 giây)…`, retest: 'Claude đang soạn bài kiểm tra mới…'}[X.genWhat] || 'Đang soạn…';
+      const what = {pack: `Claude đang soạn bài học Unit ${X.u}: bài mẫu, bộ công cụ (cụm từ, collocation, cấu trúc câu), câu luyện và bài kiểm tra (thường 30–90 giây)…`, retest: 'Claude đang soạn bài kiểm tra mới…'}[X.genWhat] || 'Đang soạn…';
       if (X.err) return `<div class="rv">${this.head()}<p class="bad">${esc(X.err)}</p><div class="row"><button class="btn" data-act="coRegen">Soạn lại</button><button class="btn ghost" data-act="coQuit">Huỷ</button></div></div>`;
       return `<div class="rv">${this.head()}<p class="skel" id="coProg">${esc(what)}</p></div>`;
     }
@@ -775,7 +1072,7 @@ ${C.u % 2 === 0 ? '<p class="note">Trước Unit ' + (C.u + 1) + ' có bài đo 
     if (!Sessions.loaded) Sessions.load();
     if (C && !this.packTried) this.loadPack();
     const phases = E.phases.map(p => `<li class="${p.id < ph ? 'done' : p.id === ph ? 'on' : ''}"><b>${p.id === 0 ? 'Đầu vào' : 'GĐ ' + p.id + ' · ' + esc(p.n)}</b><span>${p.id === 0 ? '4 bài · xếp giai đoạn' : 'cổng ' + Exam.fmt(k, Exam.target(k, p.id))}</span></li>`).join('');
-    const btn = `<button class="btn" ${tt.attrs} ${AI.ok() ? '' : 'disabled'}>${tt.kind === 'rem' ? 'Học bù ngay' : tt.kind === 'retest' ? 'Kiểm tra lại' : tt.done ? 'Học tiếp (không bắt buộc)' : 'Bắt đầu'} · ${tt.mins}'</button>`;
+    const btn = `<button class="btn" ${tt.attrs} ${AI.ok() ? '' : 'disabled'}>${tt.kind === 'err' ? 'Sửa lỗi lặp ngay' : tt.kind === 'tk' ? 'Học bộ công cụ' : tt.kind === 'rem' ? 'Học bù ngay' : tt.kind === 'retest' ? 'Kiểm tra lại' : tt.done ? 'Học tiếp (không bắt buộc)' : 'Bắt đầu'} · ${tt.mins}'</button>`;
     let hero;
     if (!C) hero = `<section class="hero sec"><div><small>Bài hôm nay</small><div class="big2" style="font-size:clamp(26px,4vw,38px);margin:8px 0">${esc(tt.n)}</div><p class="mute">${esc(tt.why)}</p><div class="row">${ph ? '' : btn}</div></div><div><small>Sau 4 bài đầu vào</small><p>App xếp giai đoạn rồi bắt đầu lộ trình theo unit: mỗi unit 1 chủ đề, 5 bước Học → Luyện có hướng dẫn → Luyện tự do → Kiểm tra nhỏ → Đánh giá.</p></div></section>`;
     else {
@@ -809,12 +1106,13 @@ ${C.u % 2 === 0 ? '<p class="note">Trước Unit ' + (C.u + 1) + ' có bài đo 
 ${hero}
 <section class="sec g2">
   <div class="card"><h3>Cách học mỗi unit (~1 tuần)</h3>
-    ${CSTEPS.map((s, i) => `<p><b>${i + 1}. ${esc(s.n)}</b> (~${s.min}') — ${esc(s.d)}${i === 3 ? '. <b>Bước duy nhất chặn tiến độ</b>: chưa đạt thì học bù ~5 phút rồi kiểm tra lại, không giới hạn số lần' : ''}.</p>`).join('')}
+    ${CSTEPS.map((s, i) => `<p><b>${i + 1}. ${esc(s.n)}</b> (~${s.min}') — ${esc(s.d)}${i === 3 ? `. <b>Bước chặn tiến độ</b>: Nói và Viết mỗi phần phải đúng format + dùng đúng ≥ ${TK_NEED} mục của bộ công cụ (≥ ${TK_SNEED} cấu trúc) + không lặp lỗi đang sửa; tự thêm cách diễn đạt hay → điểm cộng. Chưa đạt thì học bù đúng phần thiếu rồi kiểm tra lại, không giới hạn số lần` : ''}.</p>`).join('')}
+    <p><b>Sổ lỗi</b> — lỗi lặp ở ≥ 2 bài thành bài sửa bắt buộc (~3 phút/nhóm, tối đa 2 nhóm/ngày) trước bài mới, đến khi luyện đạt 2 ngày và 2 bài sau không mắc lại. <a href="#so-loi">Mở Sổ lỗi</a></p>
     <p class="mute">Khuyên 1 bước/ngày (≥ ${Exam.dayMin()} phút cả ôn thẻ); học tiếp trong ngày vẫn được. Mỗi 2 unit có 1 bài đo định kỳ như thi thật. Thời gian chia theo điểm yếu: phần Nói nhiều nhất, sau đó Viết, Nghe/Đọc để giữ phong độ.</p>
     <p class="mute">Cơ sở: dạy thành bước nhỏ, có bài mẫu và luyện có hướng dẫn trước khi luyện tự do, giữ tỉ lệ làm đúng cao khoảng 80% (Rosenshine, "Principles of Instruction"); nói lặp lại với thời gian giảm dần để tăng độ trôi chảy (kỹ thuật 4/3/2 của Paul Nation); chỉ sang phần mới khi đã đạt phần cũ (mastery learning); lỗi sai và cụm từ vào lịch ôn L1–L4.</p></div>
   <div class="card"><h3>Luyện thêm (tự chọn)</h3>
     <div class="more">
-      <div class="more-i"><div><b>Xem lại bài giảng Unit ${C?.u || 1}</b><span class="mute">khung, bài mẫu, cụm từ, ngữ pháp, viết</span></div><button class="btn sm" data-act="coLesson" ${ai && C && this.packOk(C) ? '' : 'disabled'}>Mở</button></div>
+      <div class="more-i"><div><b>Xem lại bài giảng Unit ${C?.u || 1}</b><span class="mute">khung, bài mẫu, cụm từ, collocation, ngữ pháp & cấu trúc, viết</span></div><button class="btn sm" data-act="coLesson" ${ai && C && this.packOk(C) ? '' : 'disabled'}>Mở</button></div>
       <div class="more-i"><div><b>Bước nhỏ 1 kỹ năng</b><span class="mute">Nghe 5 câu · Đọc 5 câu · Viết 1 đoạn · Nói 2 câu — không tạo bài nợ</span></div><div class="row">${SK.map(s => `<button class="btn ghost sm" data-act="cxStart" data-sk="${s}" ${ai ? '' : 'disabled'}>${esc(CSK[s])}</button>`).join('')}</div></div>
       <div class="more-i"><div><b>Bài đo band (đề như thi thật)</b><span class="mute">tính vào cổng giai đoạn và "Đủ thi chưa?", không tạo bài nợ</span></div><div class="row">${Object.entries(E.tasks).map(([t, o]) => `<button class="btn ghost sm" data-act="exStart" data-k="${k}" data-t="${t}" ${ai ? '' : 'disabled'}>${esc(o.n)}</button>`).join('')}</div></div>
     </div></div>
@@ -840,6 +1138,8 @@ ACT.coGo = () => {
   const C = Course.c(); if (!C) return;
   const nx = Course.next(C);
   if (nx.kind === 'cp') return ACT.exStart({dataset: {k: 'ielts', t: nx.task}});
+  if (nx.kind === 'err') return Course.startDrill(nx.keys);
+  if (nx.kind === 'tk') return Course.start(0, {tk: true});
   Course.start(nx.step);
 };
 ACT.coLesson = () => Course.start(0, {lesson: true});
@@ -853,8 +1153,9 @@ ACT.coNext = () => {
   if (X.fr || !Course.partReady(p)) return;
   Course.collect(); Voice.stop(); Mic.stop(); X.err = null;
   if (X.pi < X.parts.length - 1) { X.pi++; UI.render(true); return; }
-  if (p === 'tspeak') return Course.finishTest();
+  if (p === 'twrite') return Course.finishTest();
   if (p === 'rem') return Course.finishRem();
+  if (p === 'edrill') return Course.finishDrill();
   Course.finishStep();
 };
 ACT.coRound = b => Course.startRound(b);

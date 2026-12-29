@@ -55,7 +55,7 @@ const DEFAULTS = {failMode: 'back1', reflexSec: 0, calOn: true, calLinked: '', c
 const CHUNK_MAX = 100;
 const Store = {
   uid: null, base: null, chunks: {}, pend: {}, fly: {}, known: new Set(), cards: new Map(),
-  settings: {...DEFAULTS}, setExists: null, exam: {ielts: {}}, examExists: null, calmap: {}, calExists: null,
+  settings: {...DEFAULTS}, setExists: null, exam: {ielts: {}}, examExists: null, calmap: {}, calExists: null, eb: {}, ebExists: null,
   loaded: false, cacheOnly: true, err: null, saveErr: null, timer: null,
   get canWrite() { return !!(Cap.db && Store.base && Store.loaded); },
   path(p) { return Store.base + '/' + p; },
@@ -81,6 +81,7 @@ const Store = {
     docSub('settings', s => { if (!s.metadata.fromCache) Store.setExists = s.exists; Store.settings = {...DEFAULTS, ...(s.data() || {})}; });
     docSub('calmap', s => { if (!s.metadata.fromCache) Store.calExists = s.exists; Store.calmap = (s.data() || {}).d || {}; });
     docSub('exam', s => { if (!s.metadata.fromCache) Store.examExists = s.exists; const d = s.data() || {}; Store.exam = {ielts: d.ielts || {}}; });
+    docSub('errbook', s => { if (!s.metadata.fromCache) Store.ebExists = s.exists; Store.eb = s.data() || {}; });
   },
 
   rebuild() {
@@ -487,7 +488,7 @@ const Cal = {
     for (const c of items) if (!c.rd) by[c.st]++;
     const parts = [1, 2, 3, 4].filter(i => by[i]).map(i => `L${i} ${by[i]}`);
     if (rdN) parts.unshift(`ôn lại ${rdN}`);
-    const summary = items.length ? `IELTS · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + học bù/kiểm tra lại' : ''}` : 'IELTS · Học bù + kiểm tra lại unit';
+    const summary = items.length ? `IELTS · Ôn ${items.length} thẻ (${parts.join(' · ')})${redo ? ' + ' + redo.list.map(r => r.s).join(' + ') : ''}` : 'IELTS · ' + (redo?.list || []).map(r => r.s).join(' + ');
     const lines = [];
     if (redo) for (const r of redo.list) lines.push(`BẮT BUỘC: ${r.n} — ${r.v}, cần ${r.T}. Làm ngay được, không giới hạn số lần.`, ...(r.focus || []).slice(0, 3).map(f => '  · ' + f));
     const groups = [['Ôn lại (đã trượt)', items.filter(c => c.rd)], ...[1, 2, 3, 4].map(i => [`L${i} — ${LV_HINT[i]}`, items.filter(c => !c.rd && c.st === i)])];
@@ -511,13 +512,18 @@ const Cal = {
     for (const c of Store.cards.values()) put(c);
     return want;
   },
-  /* kiểm tra nhỏ của unit chưa đạt: học bù + kiểm tra lại làm được ngay trong ngày, nên nằm ở sự kiện hôm nay */
+  /* việc bắt buộc làm được ngay hôm nay: sửa lỗi lặp (sổ lỗi) + học bù/kiểm tra lại unit chưa đạt */
   redo() {
     if (typeof Course === 'undefined') return null;
-    const C = Course.c(); if (!C || C.step !== 3 || !C.test?.tries || C.test.pass) return null;
-    const R = RUNGS[C.rung] || RUNGS[1], miss = (C.test.rem?.crit || []).map(i => R.crit[i]?.t).filter(Boolean);
-    const n = C.test.rem && !C.test.rem.done ? `học bù ~5 phút rồi kiểm tra lại Unit ${C.u}` : `kiểm tra lại Unit ${C.u} (đề mới)`;
-    return {d: today(), list: [{n, v: `đã thử ${C.test.tries} lần`, T: '≥ 80% mỗi phần', focus: [...miss, ...(C.test.rem?.g ? ['Ngữ pháp: ' + (GRAM[C.g]?.n || '')] : [])]}]};
+    const list = [], C = Course.c();
+    const due = typeof Errbook !== 'undefined' && C ? Errbook.due() : [];
+    if (due.length) list.push({s: 'sửa lỗi lặp', n: `sửa lỗi lặp: ${due.map(k => ERRK[k].n).join(' + ')} (~${due.length * 3} phút)`, v: 'làm trước bài mới', T: 'sửa đúng hết câu sai của mình + 2 câu mới', focus: due.map(k => ERRK[k].n + ': ' + ERRK[k].r.split('. ')[0])});
+    if (C && C.step === 3 && C.test?.tries && !C.test.pass) {
+      const R = RUNGS[C.rung] || RUNGS[1], miss = Course.missText(C);
+      const n = C.test.rem && !C.test.rem.done ? `học bù ~5 phút rồi kiểm tra lại Unit ${C.u}` : `kiểm tra lại Unit ${C.u} (đề mới)`;
+      list.push({s: 'học bù/kiểm tra lại', n, v: `đã thử ${C.test.tries} lần`, T: 'đạt cả Ngữ pháp, Nói, Viết', focus: miss});
+    }
+    return list.length ? {d: today(), list} : null;
   },
   async call(tool, input) { return Cap.mcp.callTool(CAL, tool, input); },
   msg(e, pre = '') {

@@ -185,6 +185,13 @@ h4{font:600 15px/1.2 "Space Grotesk",Inter,sans-serif}
 .usteps li.on{outline:2px solid var(--acc);outline-offset:-2px}
 .hero .phases li{background:light-dark(#0d3443,#d2ebf3)}.hero .phases li span{color:inherit;opacity:.8}.hero .phases li.on{border-color:var(--acc)}
 .chip.ok{color:var(--ok)}
+.chip.bad{color:var(--bad);border-color:var(--bad)}
+.fml{font-weight:600;font-size:15px;letter-spacing:.01em;background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ebprog{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0}.ebprog span{padding:2px 0}
+.ebcheck{margin-top:12px;border-left-color:var(--bad)}.ebcheck div{margin-top:4px}
+.card.eb{border-left:4px solid var(--bad)}
+.gate3{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.gate3 p{margin:4px 0}
+.card.right{border-color:var(--ok)}.card.wrong{border-color:var(--bad)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -196,6 +203,7 @@ h4{font:600 15px/1.2 "Space Grotesk",Inter,sans-serif}
 <a href="#ielts" data-r="ielts">Lộ trình IELTS</a>
 <a href="#danh-gia" data-r="danh-gia">Đủ thi chưa?</a>
 <a href="#on-tap" data-r="on-tap">Ôn thẻ L1–L4<span class="n" id="navDue" hidden></span></a>
+<a href="#so-loi" data-r="so-loi">Sổ lỗi<span class="n" id="navErr" hidden></span></a>
 <a href="#so-tay" data-r="so-tay">Sổ tay</a>
 <a href="#cai-dat" data-r="cai-dat">Cài đặt</a>
 </nav>
@@ -209,6 +217,7 @@ h4{font:600 15px/1.2 "Space Grotesk",Inter,sans-serif}
 <script src="js/exam.js"></script>
 <script src="js/circuit.js"></script>
 <script src="js/curriculum.js"></script>
+<script src="js/errbook.js"></script>
 <script src="js/course.js"></script>
 <script src="js/ready.js"></script>
 <script src="js/boot.js"></script>

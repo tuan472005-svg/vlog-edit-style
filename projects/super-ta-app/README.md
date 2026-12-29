@@ -27,17 +27,25 @@ node test/run16.js
 
 ## Bản "IELTS" (appielts/)
 
-App riêng chỉ cho IELTS Academic, mục tiêu 7.0 (chỉnh được 6.0–8.0), khoảng 20–30 phút mỗi ngày. Có 6 trang: Hôm nay, Lộ trình IELTS, Đủ thi chưa?, Ôn thẻ L1–L4, Sổ tay, Cài đặt.
+App riêng chỉ cho IELTS Academic, mục tiêu 7.0 (chỉnh được 6.0–8.0), tối thiểu 20 phút mỗi ngày, học thêm không giới hạn. Có 7 trang: Hôm nay, Lộ trình IELTS, Đủ thi chưa?, Ôn thẻ L1–L4, Sổ lỗi, Sổ tay, Cài đặt.
 
-Lộ trình:
-- 4 bài đầu vào (Listening, Reading, Writing Task 2, Speaking) để xếp giai đoạn.
-- GĐ1 cổng 5.5 → GĐ2 cổng 6.5 → GĐ3 "Về đích" cổng bằng mục tiêu, bấm giờ như thi thật.
-- Lên giai đoạn khi 3 buổi gần nhất của mỗi kỹ năng có trung bình ≥ cổng và không buổi nào thấp hơn cổng quá 0.5.
-- Xen ngày giữa 2 loại buổi:
-  - Chuỗi 4 kỹ năng (~20 phút): các bước nhỏ, kỹ năng yếu nhất trước. Nghe 5 câu, Đọc 5 câu, Viết 1 đoạn (thân bài, mở bài Task 2, hoặc mở bài + overview Task 1, xoay vòng), Nói 2 câu. Mỗi bước có phản hồi ngay; đạt khi ≥ 80% (Nghe/Đọc 4/5 câu, Viết/Nói 4/5 tiêu chí do AI chấm). Band ước lượng của bước nhỏ chỉ để tham khảo.
-  - Bài đo band: đề đầy đủ như thi thật. Chỉ bài này tính vào cổng giai đoạn. App chọn kỹ năng yếu nhất và lâu chưa luyện, không lặp kỹ năng của bài đo trước.
-- Chưa đạt thì bắt buộc làm lại (câu hỏi mới, có hướng dẫn), làm ngay được, không giới hạn số lần. Chuỗi chỉ làm lại các bước chưa đạt; chưa đạt thì chưa mở chuỗi mới. Trượt bài đo từ lần 3: app xếp chuỗi bước nhỏ trước rồi mới làm lại bài đo.
-- Tối thiểu 20 phút mỗi ngày (đổi được 15–60 phút); "Học thêm" không giới hạn: ôn chủ động 10 thẻ vừa học (không đổi lịch ôn), bước nhỏ 1 kỹ năng, chuỗi 4 kỹ năng, bài đo band. Phần học thêm không tạo bài nợ.
+Lộ trình theo unit (1 unit ≈ 1 tuần, 1 chủ đề), 5 bước:
+1. **Học** — khung trả lời, bài mẫu và **bộ công cụ** của unit: 8 cụm từ áp dụng cao kèm công thức dùng đúng (5 cho Nói, 3 cho Viết), 8 collocation kèm cách nói sai người Việt hay dùng (có bài chọn nhanh), 3 cấu trúc câu gắn với điểm ngữ pháp của unit. Tất cả vào thẻ ôn L1.
+2. **Luyện có hướng dẫn** — gắn nhãn câu, sửa câu, tự đặt câu với bộ công cụ (AI chấm dùng đúng công thức chưa), nói có gợi ý, nghe ngắn.
+3. **Luyện tự do** — nói 4/3/2, viết 1 đoạn, đọc ngắn.
+4. **Kiểm tra** (bước chặn tiến độ) — 3 phần: Ngữ pháp (≥ 4/5), Nói, Viết. Mỗi phần Nói/Viết đạt khi đủ 3 điều kiện:
+   - đúng format: ≥ 4/5 tiêu chí của khung (Viết còn phải đủ số từ);
+   - vận dụng: dùng đúng và tự nhiên ≥ 3 mục của bộ công cụ, trong đó ≥ 1 cấu trúc câu (trích dẫn của AI phải có thật trong bài, nhồi nhét gượng ép không tính);
+   - không lặp lỗi đang sửa trong Sổ lỗi từ 2 lần trở lên.
+   Cách diễn đạt hay, đúng mà người học tự thêm ngoài bộ công cụ được **điểm cộng** (tối đa 5, lưu thành thẻ), nhưng không bù được điều kiện thiếu. Chưa đạt thì học bù đúng phần thiếu (tiêu chí, mục bộ công cụ, đoạn viết, câu lỗi lặp) rồi kiểm tra lại với đề mới, không giới hạn số lần.
+5. **Đánh giá** — so với unit trước, tự đánh giá, chọn chủ đề tiếp. Đạt 2 unit thì lên nấc Speaking tiếp theo (Part 1 → Part 2 → Part 3). Mỗi 2 unit có 1 bài đo band như thi thật để tính cổng giai đoạn (GĐ1 5.5 → GĐ2 6.5 → GĐ3 mục tiêu); bài đo không tạo bài nợ.
+
+Sổ lỗi (`js/errbook.js`):
+- Mọi bài nói/viết được chấm đều xếp lỗi vào 1 trong 19 nhóm (chia động từ, câu cụt, mạo từ, số ít/nhiều, collocation…).
+- Một nhóm lỗi mắc ở ≥ 2 bài khác nhau → bắt buộc luyện sửa trước bài mới: sửa lại chính câu sai của người học, rồi tự viết 2 câu mới đúng quy tắc (AI chấm). Tối đa 2 nhóm mỗi ngày, ~3 phút mỗi nhóm.
+- Tính là đã sửa khi luyện đạt ở 2 ngày khác nhau và 2 bài nói/viết sau đó không mắc lại. Mắc lại thì quay về bắt buộc.
+- Khi chấm, AI được báo các nhóm lỗi đang sửa để soi kỹ; trước phần Nói/Viết của bài kiểm tra, app nhắc danh sách lỗi cần tránh.
+- Lần đầu mở bản này, lỗi cũ trong unit và thẻ lỗi IELTS được phân loại lại để phát hiện lỗi đã lặp.
 
 Trang "Đủ thi chưa?":
 - Ước tính band từng kỹ năng từ 3 bài gần nhất (làm tròn xuống), rồi tính band tổng theo quy tắc làm tròn của IELTS.
@@ -47,11 +55,11 @@ Trang "Đủ thi chưa?":
 Thẻ ôn:
 - Từ mới, lỗi sai và câu nghe sai trong mỗi bài tự thành thẻ, tối đa 6 từ, 4 lỗi và 3 câu nghe mỗi bài.
 - Thẻ vào thẳng L1: L1 sau 3 ngày, L2 sau 7 ngày, L3 sau 3 tuần, L4 sau 2 tháng. Trượt thì lùi 1 bậc.
-- Google Calendar: mỗi ngày có thẻ đến hạn hoặc có bài bắt buộc làm lại thì có 1 sự kiện. Có thể tạo thêm nhắc luyện hằng ngày.
+- Google Calendar: mỗi ngày có thẻ đến hạn, bài sửa lỗi lặp hoặc bài kiểm tra lại thì có 1 sự kiện. Có thể tạo thêm nhắc luyện hằng ngày.
 
 Thư mục và lệnh chạy thử:
-- `appielts/`: các file của app (`data.js`, `core.js`, `exam.js`, `circuit.js`, `ready.js`, `ui.js`, `boot.js`).
-- `test/runielts.js`: kiểm thử bằng Playwright (28 bước). App này không cần dữ liệu nạp sẵn.
+- `appielts/`: các file của app (`data.js`, `core.js`, `exam.js`, `circuit.js`, `errbook.js`, `course.js`, `ready.js`, `ui.js`, `boot.js`).
+- `test/runielts.js`: kiểm thử bằng Playwright (34 bước, AI và Google Calendar được giả lập). App này không cần dữ liệu nạp sẵn.
 
 ```bash
 (cd appielts && python3 -m http.server 8767 --bind 127.0.0.1) &

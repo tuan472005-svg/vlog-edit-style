@@ -110,14 +110,16 @@ Bài làm (${wordsEN(text)} từ):
 """${text.slice(0, 3000)}"""
 Bảng tiêu chí (trả đúng 5 mục theo thứ tự, ok = true chỉ khi thật sự đạt):
 ${list}
-Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":6,"errors":[{"wrong":"trích nguyên văn chỗ sai","right":"cách sửa","why":"≤ 12 từ tiếng Việt"}],"tip":"1 việc cụ thể nhất để làm tốt hơn lần sau, tiếng Việt","model":"đoạn mẫu band ${(Math.max(Exam.target('ielts') || 6.5, 6.5) + 0.5).toFixed(1)} cho đúng bước này"}`;
+${Errbook.note()}
+Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":6,"errors":[${Errbook.spec}],"tip":"1 việc cụ thể nhất để làm tốt hơn lần sau, tiếng Việt","model":"đoạn mẫu band ${(Math.max(Exam.target('ielts') || 6.5, 6.5) + 0.5).toFixed(1)} cho đúng bước này"}`;
     }
     const qa = d.S.qs.map((q, i) => `${q.part} · ${q.q}${q.bullets?.length ? ' (' + q.bullets.join('; ') + ')' : ''}\nTrả lời: ${X.ans['S' + i] || '(bỏ trống)'}`).join('\n\n');
     return `Bạn là giám khảo IELTS Speaking, chấm BƯỚC LUYỆN NHỎ (2 câu hỏi) theo bảng tiêu chí bên dưới, trên bản chép lời (do nhận dạng giọng nói tạo ra — không trừ điểm chính tả/dấu câu, không chấm phát âm). Chấm nghiêm.
 ${qa}
 Bảng tiêu chí (trả đúng 5 mục theo thứ tự):
 ${list}
-Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":6,"errors":[{"wrong":"...","right":"...","why":"..."}],"tip":"1 việc cụ thể, tiếng Việt","model":"câu trả lời mẫu tự nhiên cho câu khó hơn, 60–100 từ"}`;
+${Errbook.note()}
+Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"band":6,"errors":[${Errbook.spec}],"tip":"1 việc cụ thể, tiếng Việt","model":"câu trả lời mẫu tự nhiên cho câu khó hơn, 60–100 từ"}`;
   },
   parseJudge(sk, r) {
     const X = cxState(), names = this.checksOf(sk);
@@ -130,7 +132,7 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
     const ok = checks.filter(c => c.ok).length, n = checks.length;
     const band = Number(r?.band);
     return {ok, n, pass: ok >= Math.ceil(n * CPASS), checks, notes, band: Number.isFinite(band) ? clamp(Math.round(band * 2) / 2, 0, 9) : null, tip: str(r?.tip), model: str(r?.model),
-      errors: arr(r?.errors).filter(e => e && str(e.right)).map(e => ({wrong: str(e.wrong), right: str(e.right), why: str(e.why)})).slice(0, 6),
+      errors: arr(r?.errors).filter(e => e && str(e.right)).map(e => ({wrong: str(e.wrong), right: str(e.right), why: str(e.why), k: str(e.k)})).slice(0, 6),
       focus: checks.filter(c => !c.ok).map(c => c.t)};
   },
   async check() {
@@ -144,6 +146,7 @@ Chỉ trả JSON: {"checks":[{"ok":true,"why":"≤ 15 từ tiếng Việt"}],"ba
       const g = this.parseJudge(sk, await AI.json(this.judgePrompt(sk), {modelTier: 'complex', cache: false}));
       if (!g) throw {code: 'invalid_json'};
       X.res[sk] = g;
+      g.eb = await Errbook.log(g.errors, 'circuit');
     } catch (e) { X.err = 'Chưa chấm được: ' + AI.msg(e) + ' Bài làm vẫn còn nguyên — bấm chấm lại.'; }
     X.view = 'run';
     if (UI.route === 'ielts') UI.render(true);

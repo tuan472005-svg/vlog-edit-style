@@ -1,6 +1,6 @@
 /* ui.js — router + views: Hôm nay, Ôn thẻ, Sổ tay, Cài đặt (Lộ trình: exam.js · Đủ thi chưa?: ready.js) */
 'use strict';
-const ROUTES = ['hom-nay', 'ielts', 'danh-gia', 'on-tap', 'so-tay', 'cai-dat'];
+const ROUTES = ['hom-nay', 'ielts', 'danh-gia', 'on-tap', 'so-loi', 'so-tay', 'cai-dat'];
 const ACT = {};
 const UI = {
   route: 'hom-nay', state: {}, views: {}, dirty: false,
@@ -59,6 +59,8 @@ function navBadge() {
   const el = $('#navDue'); if (!el) return;
   const k = n.due + n.redo;
   el.hidden = !k; el.textContent = k;
+  const ee = $('#navErr'), d = typeof Errbook !== 'undefined' && Course.c() ? Errbook.due().length : 0;
+  if (ee) { ee.hidden = !d; ee.textContent = d; }
 }
 function langTag(c) { return `<span class="lang">${c.l === 'ZH' ? '中文' : c.l === 'VI' ? 'VI' : 'EN'}</span>`; }
 function xHtml(c) { return `<span class="${c.l === 'ZH' ? 'zh' : ''}">${esc(c.x)}</span>`; }
@@ -104,11 +106,10 @@ UI.views['hom-nay'] = {
     const wait = loadingBlock(), d = new Date(), title = `${WEEKDAYS[d.getDay()]}, ${fmtD(today())}`;
     if (wait) return `<h1>Hôm nay · ${esc(title)}</h1>${wait}`;
     if (!Sessions.loaded) Sessions.load();
-    const k = 'ielts', n = counts(), dueAll = n.due + n.redo, tt = Course.today(), done = tt.done && tt.kind !== 'rem' && tt.kind !== 'retest', ph = Exam.phase(k);
+    const k = 'ielts', n = counts(), dueAll = n.due + n.redo, tt = Course.today(), must = ['rem', 'retest', 'err', 'tk'].includes(tt.kind), done = tt.done && !must, ph = Exam.phase(k);
     if (Course.c() && !Course.packTried) Course.loadPack();
     const mins = tt.mins, rvMin = dueAll ? clamp(Math.round(dueAll * 15 / 60), 2, 15) : 0;
     const act = `${tt.attrs} ${AI.ok() ? '' : 'disabled'}`;
-    const must = tt.kind === 'rem' || tt.kind === 'retest';
     const steps = [
       {done, t: done ? 'Đã xong phần bắt buộc hôm nay' : tt.n, s: done ? `Tiếp theo: ${tt.n} (~${mins} phút)` : `~${mins} phút · ${tt.why}`, btn: `<button class="btn sm" ${act}>${must ? 'Làm ngay' : 'Bắt đầu'}</button>`},
       {done: !dueAll, t: dueAll ? `Ôn ${dueAll} thẻ đến hạn` : 'Không còn thẻ đến hạn', s: n.redo ? `${n.redo} thẻ trượt phải ôn lại trước` : dueAll ? `~${rvMin} phút · trượt là ${SRS.after()}` : 'Từ mới & lỗi sai của bài hôm nay sẽ đến hạn sau 3 ngày', btn: '<button class="btn sm" data-act="go" data-to="on-tap">Ôn ngay</button>'},
@@ -120,11 +121,11 @@ UI.views['hom-nay'] = {
     return `<h1>Hôm nay · ${esc(title)}</h1>
 <section class="hero">
   <div>
-    <small>${done ? 'Học tiếp (phần bắt buộc hôm nay đã xong)' : 'Bài IELTS hôm nay' + (tt.kind === 'rem' ? ' · HỌC BÙ RỒI KIỂM TRA LẠI' : tt.kind === 'retest' ? ' · KIỂM TRA LẠI' : tt.kind === 'place' ? ' · đầu vào' : tt.kind === 'cp' ? ' · bài đo định kỳ' : '')}</small>
+    <small>${done ? 'Học tiếp (phần bắt buộc hôm nay đã xong)' : 'Bài IELTS hôm nay' + (tt.kind === 'err' ? ' · SỬA LỖI LẶP (BẮT BUỘC)' : tt.kind === 'tk' ? ' · BỔ SUNG BỘ CÔNG CỤ' : tt.kind === 'rem' ? ' · HỌC BÙ RỒI KIỂM TRA LẠI' : tt.kind === 'retest' ? ' · KIỂM TRA LẠI' : tt.kind === 'place' ? ' · đầu vào' : tt.kind === 'cp' ? ' · bài đo định kỳ' : '')}</small>
     <div class="big2" style="font-size:clamp(28px,4.6vw,44px);margin:8px 0">${esc(tt.n)}</div>
     <p class="mute">${esc(tt.why)}</p>
     ${Course.c() ? `<div class="ustrip">${CSTEPS.map((st, i) => { const C = Course.c(); return `<span class="${C.done[i] ? 'done' : i === C.step && !C.cp ? 'on' : ''}">${C.done[i] ? '✓' : i + 1}. ${esc(st.n)}</span>`; }).join('')}</div>` : ''}
-    <div class="row" style="margin-top:12px"><button class="btn" ${act}>${tt.kind === 'rem' ? 'Học bù ngay' : tt.kind === 'retest' ? 'Kiểm tra lại ngay' : done ? 'Học tiếp · ' + mins + ' phút' : 'Bắt đầu · ' + mins + ' phút'}</button>${done ? '<span class="chip" style="background:#45d69f;color:#06222e;border:0">✓ Đã xong phần bắt buộc</span>' : ''}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" ${act}>${tt.kind === 'err' ? 'Sửa lỗi ngay · ' + mins + ' phút' : tt.kind === 'tk' ? 'Học bộ công cụ · ' + mins + ' phút' : tt.kind === 'rem' ? 'Học bù ngay' : tt.kind === 'retest' ? 'Kiểm tra lại ngay' : done ? 'Học tiếp · ' + mins + ' phút' : 'Bắt đầu · ' + mins + ' phút'}</button>${done ? '<span class="chip" style="background:#45d69f;color:#06222e;border:0">✓ Đã xong phần bắt buộc</span>' : ''}</div>
     ${AI.ok() ? '' : '<p class="mute">Cần cho phép app dùng Claude để tạo đề và chấm bài.</p>'}
     ${dayMinBlock()}
     ${calLine()}
