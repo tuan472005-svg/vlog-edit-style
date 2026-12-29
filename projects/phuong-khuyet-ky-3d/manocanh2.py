@@ -283,7 +283,7 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
         g.append('<path d="M246 420 Q288 680 330 420" stroke="#8a3a2a" stroke-width="7" fill="none"/>')
     # cổ áo tròn + mặt
     g.append(f'<rect x="266" y="356" width="44" height="62" fill="{DA}"/><path d="M250 400 Q288 420 326 400 L328 420 Q288 440 248 420 Z" fill="{vien}"/>')
-    g.append(f'<ellipse cx="288" cy="300" rx="56" ry="70" fill="{DA}"/>')
+    g.append(f'<ellipse cx="288" cy="300" rx="56" ry="70" fill="{DA}" stroke="#a8785a" stroke-width="4"/>')  # viền mặt: để bản nét có dáng đầu dưới vành mũ
     g.append('<ellipse cx="266" cy="296" rx="9" ry="4" fill="#2a1a1a"/><ellipse cx="310" cy="296" rx="9" ry="4" fill="#2a1a1a"/><rect x="274" y="338" width="28" height="5" fill="#9a5a50"/>')
     if rau:
         g.append(f'<path d="M258 330 Q288 350 318 330 M270 352 Q288 400 306 352" stroke="{"#d8d4cc" if gia else "#1a1412"}" stroke-width="7" fill="none"/>')

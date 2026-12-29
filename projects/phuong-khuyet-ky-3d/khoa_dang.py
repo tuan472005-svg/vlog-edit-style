@@ -22,9 +22,10 @@ def ban_net(khung_sach, xoa_mat=(288, 300, 62, 80), xoa_tay=(290, 654, 74, 42)):
     return cv2.cvtColor(e, cv2.COLOR_GRAY2BGR)
 
 
-def ve_khoa(p, n, khung_nhieu, khung_sach, seed, out, strength=0.85, cn=0.65, steps=10, cfg=2.5, loai='canny'):
+def ve_khoa(p, n, khung_nhieu, khung_sach, seed, out, strength=0.85, cn=0.65, steps=10, cfg=2.5, loai='canny', xoa_mat=(288, 300, 62, 80)):
+    """xoa_mat: vùng mặt xoá khỏi bản nét; nhân vật đội mũ dùng (288, 322, 56, 54) để giữ nguyên mép dưới vành mũ."""
     net = out.replace('.png', '_net.png')
-    cv2.imwrite(net, ban_net(khung_sach))
+    cv2.imwrite(net, ban_net(khung_sach, xoa_mat=xoa_mat))
     h, w = cv2.imread(khung_sach).shape[:2]
     cmd = [f'{SDCPP}/sd-cli', '-m', f'{MODELS}/realvis.safetensors', '--vae', f'{MODELS}/sdxl_vae_fp16.safetensors',
            '--control-net', f'{MODELS}/cn_union_promax.safetensors', '--type', 'q8_0', '-t', '4', '-M', 'img_gen',
