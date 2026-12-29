@@ -183,8 +183,7 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
         g.append(f'<path d="M300 426 Q262 470 200 482 L196 700" stroke="{vien}" stroke-width="12" fill="none"/>')
         g.append(f'<path d="M184 424 L178 700 M392 424 L398 700" stroke="{vien}" stroke-width="10" fill="none"/>')
     # tay áo + bàn tay theo tư thế: 'chap' chắp trước bụng, 'xuoi' buông hai bên, 'bung' đặt lên bụng bầu
-    # đầu tay áo là đường vai xuôi liền thân: đỉnh nhọn ở vai làm máy vẽ thành cánh/giáp vai,
-    # điểm điều khiển cao hơn vai (y 402) làm máy vẽ thành tay bồng -> giữ điểm điều khiển thấp ngang vai (y 420)
+    # đầu tay áo là đường vai tròn liền thân (đỉnh nhọn ở vai làm máy vẽ thành cánh/giáp vai)
     for sx in (1, -1):
         if tay == 'om':  # tay phải đặt cạnh bụng, tay trái đỡ dưới bụng
             if sx == 1:
@@ -195,16 +194,16 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
                 g.append('<path d="M246 804 L268 772 L284 784 L262 816 Z" fill="#f6f2ea"/>')
             continue
         if tay == 'xuoi':
-            g.append(f'<path d="M{288+sx*86} 414 Q{288+sx*136} 420 {288+sx*160} 470 L{288+sx*170} 700 L{288+sx*120} 706 L{288+sx*104} 480 Z" '
+            g.append(f'<path d="M{288+sx*86} 414 Q{288+sx*148} 402 {288+sx*160} 470 L{288+sx*170} 700 L{288+sx*120} 706 L{288+sx*104} 480 Z" '
                      f'fill="{toi(ao, .92)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
             g.append(f'<path d="M{288+sx*170} 696 L{288+sx*120} 702 L{288+sx*122} 720 L{288+sx*172} 714 Z" fill="#f6f2ea"/>')
             g.append(f'<ellipse cx="{288+sx*146}" cy="738" rx="18" ry="28" fill="{DA}" stroke="#b88a70" stroke-width="3"/>')
         elif tay == 'bung':
-            g.append(f'<path d="M{288+sx*86} 414 Q{288+sx*138} 420 {288+sx*162} 470 L{288+sx*156} 560 L{288+sx*80} 600 L{288+sx*70} 566 L{288+sx*112} 530 L{288+sx*100} 470 Z" '
+            g.append(f'<path d="M{288+sx*86} 414 Q{288+sx*150} 402 {288+sx*162} 470 L{288+sx*156} 560 L{288+sx*80} 600 L{288+sx*70} 566 L{288+sx*112} 530 L{288+sx*100} 470 Z" '
                      f'fill="{toi(ao, .92)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
             g.append(f'<path d="M{288+sx*82} 596 L{288+sx*70} 564 L{288+sx*56} 586 L{288+sx*66} 612 Z" fill="#f6f2ea"/>')
         else:
-            g.append(f'<path d="M{288+sx*86} 414 Q{288+sx*138} 420 {288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
+            g.append(f'<path d="M{288+sx*86} 414 Q{288+sx*150} 402 {288+sx*162} 470 L{288+sx*150} 600 L{288+sx*60} 650 L{288+sx*44} 610 L{288+sx*104} 560 L{288+sx*96} 470 Z" '
                      f'fill="{toi(ao, .92)}" stroke="{toi(ao, .68)}" stroke-width="4"/>')
             if not thatsung:  # viền cổ tay ngắn, không chạm nhau giữa bụng (tránh máy vẽ thành đai)
                 g.append(f'<path d="M{288+sx*150} 590 L{288+sx*104} 616" stroke="{vien}" stroke-width="16"/>')
