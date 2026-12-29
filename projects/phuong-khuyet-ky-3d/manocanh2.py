@@ -78,6 +78,11 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
     if kieu == 'tron':  # thất sủng: búi trơn thấp, không trang sức
         g.append(f'<ellipse cx="288" cy="214" rx="62" ry="30" fill="{toc}"/>')
         return ''.join(g)
+    if kieu == 'tronhoa':  # búi thấp gọn sau đỉnh, cài 2 bông hoa nhỏ hai bên (tiểu thư ở nhà, cung nữ)
+        g.append(f'<ellipse cx="288" cy="214" rx="62" ry="30" fill="{toc}"/>')
+        for i, x in enumerate((244, 332)):
+            g.append(f'<circle cx="{x}" cy="212" r="11" fill="{hoa[i % len(hoa)]}"/>')
+        return ''.join(g)
     if kieu == 'canh':  # lưỡng bả đầu: hai cánh tóc ngang
         g.append(f'<path d="M136 200 Q146 138 288 150 Q430 138 440 200 Q424 232 288 222 Q152 232 136 200 Z" fill="{toc}"/>')
         for i, x in enumerate((206, 250, 326, 370)):
@@ -301,6 +306,8 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
             g.append(f'<path d="M288 184 Q{288 + i * 8} 204 {288 + i * 10} 236" stroke="#8a1a16" stroke-width="2.5" fill="none"/>')
         g.append('<path d="M208 236 Q288 222 368 236 L362 272 Q288 262 214 272 Z" fill="#1a1614"/>')
         g.append('<path d="M214 244 Q288 232 362 244" stroke="#3a3430" stroke-width="3" fill="none"/>')
+        for x in range(216, 362, 7):  # lông chồn
+            g.append(f'<path d="M{x} {240 + abs(x - 288) // 12} l2 {22 - abs(x - 288) // 20}" stroke="#3e3632" stroke-width="2"/>')
         g.append(f'<circle cx="288" cy="176" r="11" fill="{vang}"/>')
     elif mu == 'trieu':  # mũ triều hoàng đế: tua đỏ, đỉnh vàng cao nhiều tầng
         g.append(f'<path d="M214 250 Q288 166 362 250 Z" fill="#c22a22"/><rect x="210" y="238" width="156" height="22" rx="10" fill="#2a1e14"/>'
@@ -325,7 +332,11 @@ def ve(ma, spec, thu='khung2'):
     spec = dict(spec)
     k = spec.pop('nen', 'phong')
     fn = nam if spec.pop('gioi', 'nu') == 'nam' else nguoi
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">{nen(k)}{fn(**spec)}</svg>'
+    tl = spec.pop('tile', 1)  # trẻ con: tỉ lệ < 1, mặt dời xuống (288, H*(1-tl) + 300*tl)
+    than = fn(**spec)
+    if tl != 1:
+        than = f'<g transform="translate({288 * (1 - tl):.1f} {H * (1 - tl):.1f}) scale({tl})">{than}</g>'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">{nen(k)}{than}</svg>'
     open(f'{thu}/{ma}.svg', 'w').write(svg)
     subprocess.run(['node', 'svg2png.cjs', f'{thu}/{ma}.svg', f'{thu}/{ma}.png', str(W), str(H)], check=True)
     im = Image.open(f'{thu}/{ma}.png').convert('RGB').filter(ImageFilter.GaussianBlur(4))
