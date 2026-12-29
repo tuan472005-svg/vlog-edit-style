@@ -78,10 +78,13 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
     if kieu == 'tron':  # thất sủng: búi trơn thấp, không trang sức
         g.append(f'<ellipse cx="288" cy="214" rx="62" ry="30" fill="{toc}"/>')
         return ''.join(g)
-    if kieu == 'tronhoa':  # búi thấp gọn sau đỉnh, cài 2 bông hoa nhỏ hai bên (tiểu thư ở nhà, cung nữ)
-        g.append(f'<ellipse cx="288" cy="214" rx="62" ry="30" fill="{toc}"/>')
-        for i, x in enumerate((244, 332)):
-            g.append(f'<circle cx="{x}" cy="212" r="11" fill="{hoa[i % len(hoa)]}"/>')
+    if kieu == 'tronhoa':  # tiểu lưỡng bả đầu: tóc thật chải thành hai cánh dẹt nhỏ, thấp trên đỉnh, cài 2 hoa nhỏ (tiểu thư ở nhà, cung nữ)
+        g.append(f'<path d="M198 212 Q200 192 226 194 L350 194 Q376 192 378 212 Q334 220 288 218 Q242 220 198 212 Z" fill="{toc}"/>')
+        g.append(f'<path d="M232 260 Q228 222 256 214 L320 214 Q348 222 344 260 Q334 240 288 238 Q242 240 232 260 Z" fill="{toc}"/>')
+        for y in (200, 207):  # sợi tóc bóng: cho thấy cánh làm bằng tóc, không phải bản sa tanh
+            g.append(f'<path d="M214 {y} Q288 {y - 4} 362 {y}" stroke="{sang(toc, .25)}" stroke-width="2" fill="none"/>')
+        for i, x in enumerate((222, 354)):
+            g.append(f'<circle cx="{x}" cy="204" r="10" fill="{hoa[i % len(hoa)]}"/>')
         return ''.join(g)
     if kieu == 'canh':  # lưỡng bả đầu: hai cánh tóc ngang
         g.append(f'<path d="M136 200 Q146 138 288 150 Q430 138 440 200 Q424 232 288 222 Q152 232 136 200 Z" fill="{toc}"/>')
