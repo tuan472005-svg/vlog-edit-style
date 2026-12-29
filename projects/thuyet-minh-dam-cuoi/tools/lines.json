@@ -1,0 +1,18 @@
+[
+{"s":"hook","l":"en","slow":1.12,"t":"Vu Quy is a traditional Vietnamese ceremony, held at the bride's house, where the family prepares betel, tea, cakes...","say":"Voo Kwee is a traditional Vietnamese ceremony, held at the bride's house, where the family prepares betel, tea, cakes,","v":"Vu Quy là một nghi lễ truyền thống của Việt Nam, tổ chức tại nhà gái, gia đình chuẩn bị trầu cau, trà, bánh…"},
+{"s":"stop","l":"vi","t":"Dừng! Bạn vừa định lướt, đúng không? Khách của bạn cũng vậy."},
+{"s":"stop","l":"vi","t":"Cùng thông tin đó, thêm ba bước, khách sẽ nghe đến câu cuối."},
+{"s":"chon","l":"vi","t":"Bước một: CHỌN. Đừng biết gì kể hết. Giữ lại một thứ khách cũng có.","say":"Bước một: chọn. Đừng biết gì kể hết. Giữ lại một thứ khách cũng có."},
+{"s":"chon","l":"en","t":"The dress? The gifts? The betel? The gold? The lucky hour? No. I keep this one: the altar.","v":"Váy cưới? Quà? Trầu cau? Vàng? Giờ lành? Không. Tôi giữ thứ này: bàn thờ."},
+{"s":"so","l":"vi","t":"Bước hai: SO SÁNH. Đặt của họ cạnh của mình.","say":"Bước hai: so sánh. Đặt của họ cạnh của mình."},
+{"s":"so","l":"en","side":"L","t":"In a church wedding, the bride stands before an altar and faces God.","v":"Trong đám cưới ở nhà thờ, cô dâu đứng trước bàn thờ và hướng về Chúa."},
+{"s":"so","l":"en","side":"R","t":"In northern Vietnam, she also stands before an altar. But she faces her ancestors.","v":"Ở miền Bắc Việt Nam, cô dâu cũng đứng trước bàn thờ. Nhưng cô hướng về tổ tiên."},
+{"s":"so","l":"vi","t":"Cùng một chỗ đứng, hai ý nghĩa. Chỗ khác nhau đó chính là câu chuyện."},
+{"s":"chot","l":"vi","t":"Bước ba: CHỐT. Khách quên ngày tháng, nhưng nhớ một câu.","say":"Bước ba: chốt. Khách quên ngày tháng, nhưng nhớ một câu."},
+{"s":"chot","l":"en","t":"You marry a person. We marry a family.","v":"Các bạn cưới một người. Chúng tôi cưới cả một gia đình."},
+{"s":"dien","l":"en","t":"Everyone, come closer. I want to show you two brides. Both are standing before an altar.","v":"Cả đoàn lại gần đây. Tôi muốn cho mọi người xem hai cô dâu. Cả hai đang đứng trước bàn thờ."},
+{"s":"dien","l":"en","side":"L","t":"This bride is facing God.","v":"Cô dâu này hướng về Chúa."},
+{"s":"dien","l":"en","side":"R","t":"This bride is facing the people who came before her: her ancestors. Her family lights incense and tells them: our girl is getting married today.","v":"Cô dâu này hướng về những người đi trước: tổ tiên của cô. Gia đình thắp hương và thưa: hôm nay con gái nhà mình đi lấy chồng."},
+{"s":"dien","l":"en","big":1,"t":"In the West, you marry a person. Here in Vietnam, we marry a family.","v":"Ở phương Tây, các bạn cưới một người. Ở Việt Nam, chúng tôi cưới cả một gia đình."},
+{"s":"ket","l":"vi","t":"Chọn. So sánh. Chốt. Giờ đến lượt bạn: trầu cau. Viết câu chốt của bạn xuống bình luận nhé!"}
+]

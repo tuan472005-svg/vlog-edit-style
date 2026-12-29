@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản chạy thử tập đám cưới</title>
+<meta name="claude:search" content="Bản chạy thử có tiếng (animatic, storyboard động) của một video ngang khoảng 76 giây dạy cách xây bài thuyết minh cho người học nghề hướng dẫn viên, lấy so sánh đám cưới ở nhà thờ và đám cưới miền Bắc Việt Nam làm ví dụ. Bấm phát để xem từng cảnh vẽ minh họa, lời thoại Anh Việt và việc cần làm, bên dưới là phần phản biện và danh sách quay. Nền đỏ sơn mài.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170a0b);--ink:light-dark(#1d1011,#f6ecec);--mute:light-dark(#6a5556,#c0a7a8);--line:light-dark(#e6d9da,#432527);--red:#8c1220;--gold:#f4c552}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}.wrap{max-width:1240px;margin:auto}
+.red{background:var(--red);color:#fff}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px}p{margin:0}
+.play{display:grid;gap:20px;margin-top:20px}@media(min-width:1000px){.play{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.frame{position:relative;aspect-ratio:16/9;background:#000;container-type:inline-size;overflow:hidden;border-radius:6px}
+.frame svg,.shot svg{display:block;width:100%;height:auto}
+.top{position:absolute;inset:4.6cqw 4cqw auto;font-size:max(9px,1.3cqw);color:#fff9;display:flex;justify-content:space-between}
+.sub{position:absolute;left:5cqw;right:5cqw;bottom:0;height:12.8%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:clamp(9.5px,2.05cqw,24px);line-height:1.25;text-wrap:balance}
+.big{position:absolute;inset:0;display:grid;place-items:center;border:0;background:#0006;cursor:pointer;color:#fff;width:100%;font:600 17px "Be Vietnam Pro",sans-serif}
+.big span{display:flex;align-items:center;gap:12px;background:var(--red);padding:14px 24px 14px 20px;border-radius:99px}.big[hidden]{display:none}
+.segs{display:flex;gap:3px;margin-top:10px}.segs button{height:44px;border:0;background:none;padding:14px 0;cursor:pointer}
+.segs i{display:block;height:16px;background:#ffffff40;border-radius:3px;overflow:hidden}.segs b{display:block;height:100%;width:0;background:var(--gold)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #ffffff80;background:none;color:inherit;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}.btn.on{background:#fff;color:var(--red);border-color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.now{display:flex;flex-direction:column;gap:16px}.now small{font-size:14px;color:#ffd9dc}
+.now h3{font-size:22px;margin:0}.now .say{font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:500;min-height:5.6em}.now .say span{display:block;font-size:15px;font-weight:400;color:#ffd9dc;margin-top:6px}
+.crit{display:grid;gap:0}.crit>div{display:grid;gap:6px 32px;padding:20px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.crit>div{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}}
+.crit small,.shot small{display:block;font-size:14px;color:var(--mute)}.crit .fix{font-weight:600}
+.shots{display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.shot svg{border-radius:6px;margin-bottom:12px}.shot ul{margin:8px 0 0;padding-left:20px}.shot li{margin:4px 0}.red .shot small{color:#ffd9dc}
+.o{transition:opacity .25s}.off{opacity:0}
+.pan{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.dim{transition:opacity .4s;opacity:0}
+.pan.act{transform:scale(1.16)}.dim.act{opacity:.62}
+@media(prefers-reduced-motion:reduce){.o,.pan,.dim{transition:none}}
+.note{color:var(--mute);margin-top:20px;max-width:70ch}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="pic"><rect x="0" y="115" width="1600" height="670"/></clipPath>
+<clipPath id="cl"><rect x="0" y="115" width="799" height="670"/></clipPath><clipPath id="cr"><rect x="801" y="115" width="799" height="670"/></clipPath>
+<linearGradient id="wall" x1="0" x2="1"><stop stop-color="#dcdcdb"/><stop offset="1" stop-color="#b9babd"/></linearGradient>
+<linearGradient id="stone" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dfe6ee"/><stop offset="1" stop-color="#a9b6c6"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff6d2"/><stop offset="1" stop-color="#9cc4e6"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7a1c17"/><stop offset="1" stop-color="#3f0d0c"/></linearGradient>
+</defs></svg>
+
+<section class="band red"><div class="wrap">
+<h1>Dạy xây bài thuyết minh bằng một đám cưới</h1>
+<p>Bấm phát để xem cả video chạy thử. Hình vẽ và giọng máy chỉ để bạn hình dung, video thật là bạn.</p>
+<div class="play"><div>
+<div class="frame"><div id="stage"></div><div class="top"><span id="chap"></span><span>Bản chạy thử</span></div><div class="sub" id="sub"></div>
+<button class="big" id="big"><span><svg width="18" height="20" viewBox="0 0 18 20" style="width:18px"><path d="M0 0L18 10L0 20Z" fill="#fff"/></svg>Phát, 76 giây</span></button></div>
+<div class="segs" id="segs"></div>
+<div class="ctl"><button class="btn on" id="pp">Phát</button><button class="btn" id="prev">Cảnh trước</button><button class="btn" id="next">Cảnh sau</button><span id="clock"></span></div>
+</div>
+<div class="now"><div><small id="n1"></small><h3 id="n2"></h3></div>
+<div><small>Bạn nói</small><p class="say" id="say"></p></div>
+<div><small>Bạn làm</small><p id="act"></p></div>
+<div><small>Tôi dựng</small><p id="edit"></p></div></div></div>
+<audio id="au" src="audio.mp3" preload="auto"></audio>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Bốn chỗ tôi phản biện ý tưởng của bạn</h2><div class="crit">
+<div><h3>Một video vừa dạy nghề, vừa truyền bá văn hóa, vừa so sánh</h3><p><small>Vấn đề</small>Ba mục tiêu ngang nhau thì người xem không nhớ được mục tiêu nào.</p><p class="fix"><small>Cách sửa</small>Chỉ dạy một công thức: Chọn, So sánh, Chốt. Đám cưới là ví dụ, so sánh là bước hai.</p></div>
+<div><h3>70% tiếng Anh</h3><p><small>Vấn đề</small>Khán giả là người Việt học nghề. Giảng bằng tiếng Anh thì họ phải dịch xong mới hiểu bài.</p><p class="fix"><small>Cách sửa</small>Giữ gần đúng tỷ lệ của bạn, nhưng tiếng Anh chỉ để diễn, tiếng Việt để dạy. Bản chạy thử có 66% Anh, 34% Việt theo thời lượng, câu Anh nào cũng có phụ đề Việt.</p></div>
+<div><h3>Đám cưới phương Tây và châu Á</h3><p><small>Vấn đề</small>Mỗi nước cưới một kiểu. Người học nghề hướng dẫn sẽ bắt lỗi ngay.</p><p class="fix"><small>Cách sửa</small>Tiêu đề vẫn là Tây và Á. Lời thoại phần so sánh nói rõ "church wedding" và "northern Vietnam".</p></div>
+<div><h3>Nền lướt qua thật nhiều hình</h3><p><small>Vấn đề</small>Hình chạy liên tục thì người xem nhìn hình, không nhìn bạn. Mà bạn mới là lý do họ theo dõi kênh.</p><p class="fix"><small>Cách sửa</small>Cả video chỉ có hai hình nền: bàn thờ trong nhà thờ và bàn thờ gia tiên. Chỉ tay bên nào, bên đó phóng to.</p></div>
+</div><p class="note">Câu "you marry a person, we marry a family" là cách nói gợi hình để khách nhớ, không phải định nghĩa. Nếu có người phản bác ở bình luận thì đó là dịp tốt để trò chuyện.</p></div></section>
+
+<section class="band red"><div class="wrap"><h2>Bạn chỉ cần quay ba lượt, cùng một chỗ</h2><div class="shots" id="shots"></div>
+<p style="margin-top:28px;max-width:70ch">Đặt máy ngang, lùi ra đến khi thấy từ hông trở lên, chừa trống hai bên để tôi ghép hình. Nhớ tắt chế độ lật gương vì chữ trên bằng khen ở video trước đang bị ngược.</p>
+<p style="margin-top:20px"><button class="btn on" id="copy">Chép toàn bộ lời thoại</button></p></div></section>
+
+<script>{
+const L=/*LINES*/;
+const $=i=>document.getElementById(i);
+const S=[
+['hook','Bản chán','Cầm tờ giấy, đọc đều đều, không nhìn máy. Sau đó đội mũ, đóng vai khách ngáp và lướt điện thoại.','Cắt từ bạn sang ông khách ở giữa câu. Tiếng nhỏ dần như khách hết nghe.'],
+['stop','Dừng lại','Giơ tay chặn, nhìn thẳng vào máy. Câu sau hạ giọng như nói riêng với một người.','Cắt phập vào chữ "Dừng", nhạc tắt một nhịp rồi mới vào lại.'],
+['chon','Chọn','Lắc đầu, gạt tay theo từng món. Đến "the altar" thì dừng hẳn, chỉ một ngón tay.','Năm chữ hiện hai bên rồi bị gạch dần, chỉ còn lại "The altar" thật to.'],
+['so','So sánh','Đứng giữa. Chỉ tay trái, giữ hai giây. Rồi chỉ tay phải, giữ hai giây.','Màn hình chia đôi. Bên được chỉ phóng to, bên kia tối đi.'],
+['chot','Chốt','Nói chậm. Nghỉ một nhịp giữa hai câu tiếng Anh.','Câu chốt hiện thật to phía sau bạn. Không có gì khác trên hình.'],
+['dien','Diễn lại bản hay','Vẫy cả đoàn lại gần, hạ giọng, nhìn vào máy như nhìn khách. Đây là đoạn quan trọng nhất.','Giống bước hai, nhưng khách đã cất điện thoại và ngẩng lên. Nhạc ấm dần đến câu chốt.'],
+['ket','Mời người xem thử','Đếm ba ngón tay theo ba chữ, rồi chỉ vào máy: đến lượt bạn.','Ba chữ hiện lần lượt, sau đó là "trầu cau".']
+].map(([id,name,act,edit])=>{const x=L.filter(l=>l.s===id);return{id,name,act,edit,x,a:x[0].a-.3,b:0}});
+S.forEach((s,i)=>s.b=S[i+1]?S[i+1].a:76.3);S[0].a=0;const END=76.3;
+const at=(id,n)=>S.find(s=>s.id===id).x[n];
+const O=(a,b,c)=>`<g class="o" data-a="${a}" data-b="${b}">${c}</g>`;
+const room=`<rect y="115" width="1600" height="670" fill="url(#wall)"/><path d="M1290 115V785" stroke="#a9aaad" stroke-width="3"/>
+<rect x="120" y="115" width="300" height="125" fill="#c9962f"/><rect x="138" y="115" width="264" height="107" fill="#eef3fa"/><path d="M190 150H350M210 175H330" stroke="#8fa3c2" stroke-width="7"/>
+<rect x="1375" y="280" width="170" height="270" fill="#f3f3f1"/><rect x="1391" y="296" width="138" height="238" fill="#fff"/><path d="M1391 296h138v24q-70 30-138 0z" fill="#a0382f"/><circle cx="1460" cy="375" r="16" fill="#b7813a"/><path d="M1415 420H1505M1428 445H1492" stroke="#b9a58c" stroke-width="7"/>
+<rect x="1350" y="575" width="220" height="210" fill="#1a1b22"/><circle cx="1460" cy="690" r="52" fill="#2740e8"/><circle cx="1460" cy="690" r="30" fill="#0f1330"/>`;
+const sk='#e3ad8b',sh='#6d563f',sd='#574430';
+const arm=(s,ex,ey,hx,hy,f='')=>`<path d="M${s*122} 478L${s*ex} ${ey}L${s*hx} ${hy}" fill="none" stroke="${sd}" stroke-width="62" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${s*hx}" cy="${hy}" r="31" fill="${sk}"/>${f}`;
+const P={
+rest:()=>arm(-1,190,640,60,715)+arm(1,190,640,60,715),
+L:()=>arm(1,190,640,95,730)+arm(-1,255,560,375,470,`<path d="M-385 462L-440 428" stroke="${sk}" stroke-width="19" stroke-linecap="round"/>`),
+R:()=>arm(-1,190,640,95,730)+arm(1,255,560,375,470,`<path d="M385 462L440 428" stroke="${sk}" stroke-width="19" stroke-linecap="round"/>`),
+one:()=>arm(-1,190,640,95,730)+arm(1,225,610,205,430,`<path d="M205 415V345" stroke="${sk}" stroke-width="20" stroke-linecap="round"/>`),
+open:()=>arm(-1,235,600,330,490)+arm(1,235,600,330,490),
+stop:()=>arm(-1,190,640,95,730)+arm(1,215,620,175,480,`<g stroke="${sk}" stroke-width="21" stroke-linecap="round"><path d="M150 470L138 400M168 460L163 385M187 460L190 386M205 470L215 403M150 495L118 465"/></g><circle cx="176" cy="485" r="42" fill="${sk}"/>`),
+paper:()=>arm(-1,185,630,95,640)+arm(1,185,630,95,640)+`<path d="M-95 540H95V730H-95Z" fill="#fff"/><path d="M-68 575H68M-68 603H68M-68 631H50M-68 659H68M-68 687H30" stroke="#b9b9b9" stroke-width="8"/>`,
+phone:()=>arm(-1,185,640,70,690)+arm(1,205,600,72,372,'')+`<rect x="-112" y="585" width="70" height="120" rx="10" fill="#111"/><rect x="-105" y="595" width="56" height="98" fill="#8fd0ff"/>`};
+const man=(x,p,m='talk',k=1,hat)=>`<g transform="translate(${x} ${785-(785)*k}) scale(${k})"><rect x="-34" y="345" width="68" height="90" fill="#c98f6d"/><path d="M-152 800L-150 485Q-142 428-48 405Q0 440 48 405Q142 428 150 485L152 800Z" fill="${sh}"/><path d="M-50 404L0 470L50 404L70 425L22 490L0 470L-22 490L-70 425Z" fill="${sd}"/><path d="M0 480V785" stroke="${sd}" stroke-width="4"/><rect x="-46" y="495" width="20" height="38" rx="5" fill="#111"/><circle cx="-36" cy="507" r="4" fill="#3b62ff"/>
+<ellipse cx="0" cy="288" rx="69" ry="84" fill="${sk}"/>
+${m==='yawn'?`<path d="M-42 282q14 10 28 0M14 282q14 10 28 0" stroke="#2a1a12" stroke-width="5" fill="none"/><ellipse cx="0" cy="335" rx="21" ry="27" fill="#5a1d1a"/>`:m==='flat'?`<path d="M-40 290h24M16 290h24" stroke="#2a1a12" stroke-width="6"/><path d="M-18 336H18" stroke="#9b4a3d" stroke-width="6" stroke-linecap="round"/>`:`<circle cx="-27" cy="284" r="7" fill="#2a1a12"/><circle cx="27" cy="284" r="7" fill="#2a1a12"/><path d="M-40 264q13-9 26-2M14 262q13-7 26 2" stroke="#2a1a12" stroke-width="5" fill="none"/><path d="M-25 322Q0 335 25 322Q18 352 0 352Q-18 352-25 322Z" fill="#fff" stroke="#a34b3f" stroke-width="4"/>`}
+${hat?`<path d="M-62 232Q-60 165 0 165Q60 165 62 232Z" fill="#e8dcc0"/><path d="M-110 250Q0 195 110 250Q0 232-110 250Z" fill="#cdbb93"/>`:`<path d="M-76 290Q-92 190 0 186Q92 190 76 290Q70 255 58 242Q30 262 4 238Q-20 262-52 244Q-68 258-76 290Z" fill="#17120f"/>`}${P[p]()}</g>`;
+const guests=(ph)=>[[250,1],[560,0],[1040,0],[1350,1]].map(([x,b],i)=>`<path d="M${x-150} 800Q${x-140} 700 ${x-48} 690L${x+48} 690Q${x+140} 700 ${x+150} 800Z" fill="${['#2f3a4d','#5b2f3c','#31473f','#4a3b56'][i]}"/><circle cx="${x}" cy="650" r="58" fill="${['#8a5a33','#1d1512','#c9a25c','#2b1c14'][i]}"/>${ph&&b?`<g transform="translate(${x+(i?-115:115)} 640)"><rect x="-30" y="-52" width="60" height="104" rx="8" fill="#111"/><rect x="-24" y="-44" width="48" height="88" fill="#bfe6ff"/></g>`:''}`).join('');
+const church=x=>`<g transform="translate(${x} 0)"><rect x="-460" y="60" width="1060" height="800" fill="url(#stone)"/>${[-250,250].map(d=>`<path d="M${d-55} 480V270Q${d-55} 200 ${d} 175Q${d+55} 200 ${d+55} 270V480Z" fill="url(#glass)" stroke="#8494a8" stroke-width="9"/><path d="M${d} 178V480M${d-55} 330H${d+55}" stroke="#8494a8" stroke-width="6"/>`).join('')}
+<path d="M-130 560V300Q-130 180 0 135Q130 180 130 300V560Z" fill="#f7f9fb"/><path d="M0 200V400M-58 262H58" stroke="#8d6a34" stroke-width="20"/>
+<rect x="-165" y="520" width="330" height="95" fill="#fff"/><rect x="-180" y="505" width="360" height="22" fill="#cdb98f"/><path d="M-135 505V440M135 505V440" stroke="#f3e7c6" stroke-width="14"/><path d="M-135 436q-9-14 0-28q9 14 0 28M135 436q-9-14 0-28q9 14 0 28" fill="#ffb534"/>
+<path d="M-460 700H600V860H-460Z" fill="#8b98a9"/>
+<path d="M-32 555Q-50 640-130 800H130Q50 640 32 555Z" fill="#fff"/><path d="M-32 555Q-38 650-85 800H-130Q-55 660-32 555Z" fill="#dfe6ee"/><circle cy="512" r="36" fill="#6b4425"/><path d="M-40 505Q0 455 40 505Q62 640 70 760Q0 790-70 760Q-62 640-40 505Z" fill="#ffffffb0" stroke="#e8eef4" stroke-width="3"/></g>`;
+const home=x=>`<g transform="translate(${x} 0)"><rect x="-600" y="60" width="1060" height="800" fill="url(#wood)"/><path d="M-600 150H460" stroke="#d9a441" stroke-width="10"/>${[-300,300].map(d=>`<rect x="${d-38}" y="195" width="76" height="290" fill="#b3202a" stroke="#d9a441" stroke-width="6"/><path d="M${d} 225V455" stroke="#f0c45a" stroke-width="16" stroke-dasharray="30 18"/>`).join('')}
+<rect x="-130" y="180" width="260" height="66" fill="#b3202a" stroke="#d9a441" stroke-width="6"/><path d="M-92 213H92" stroke="#f0c45a" stroke-width="16" stroke-dasharray="36 22"/>
+<rect x="-105" y="290" width="86" height="112" fill="#e9dcc3" stroke="#d9a441" stroke-width="8"/><rect x="19" y="290" width="86" height="112" fill="#e9dcc3" stroke="#d9a441" stroke-width="8"/>${[-62,62].map(d=>`<circle cx="${d}" cy="332" r="18" fill="#7c6a58"/><path d="M${d-30} 396Q${d} 340 ${d+30} 396Z" fill="#7c6a58"/>`).join('')}
+<rect x="-235" y="470" width="470" height="26" fill="#c08a35"/><path d="M-215 496H215V610H-215Z" fill="#8d2a1c"/><path d="M-190 515H190M-190 590H190" stroke="#d9a441" stroke-width="5"/>
+<path d="M-34 430H34L25 470H-25Z" fill="#e9eef5" stroke="#4d73ad" stroke-width="5"/><path d="M-12 430V350M0 430V340M12 430V350" stroke="#d25a2c" stroke-width="5"/><path d="M0 334Q-26 300 0 268Q24 236-4 196" fill="none" stroke="#ffffff70" stroke-width="9" stroke-linecap="round"/>
+<path d="M-165 470V410M165 470V410" stroke="#d9a441" stroke-width="14"/><path d="M-165 406q-10-15 0-30q10 15 0 30M165 406q-10-15 0-30q10 15 0 30" fill="#ffb534"/><g fill="#f08a24"><circle cx="-105" cy="452" r="19"/><circle cx="-75" cy="452" r="19"/><circle cx="-90" cy="426" r="19"/></g><g fill="#8fb23a"><circle cx="85" cy="452" r="19"/><circle cx="115" cy="452" r="19"/></g>
+<path d="M-600 700H460V860H-600Z" fill="#2c0908"/>
+<path d="M-44 560Q-62 680-72 800H72Q62 680 44 560Q0 535-44 560Z" fill="#e0202c"/><path d="M-44 560Q-72 610-80 700M44 560Q72 610 80 700" stroke="#b51621" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M0 600V790" stroke="#f0c45a" stroke-width="5"/><circle cy="515" r="34" fill="#17120f"/><path d="M-50 508Q0 448 50 508Q0 484-50 508Z" fill="#e0202c" stroke="#f0c45a" stroke-width="6"/></g>`;
+const split=`<g clip-path="url(#cl)"><g class="pan" data-side="L" style="transform-origin:290px 480px">${church(290)}</g><rect class="dim" data-dim="R" y="115" width="800" height="670" fill="#000"/></g><g clip-path="url(#cr)"><g class="pan" data-side="R" style="transform-origin:1310px 480px">${home(1310)}</g><rect class="dim" data-dim="L" x="800" y="115" width="800" height="670" fill="#000"/></g><rect x="797" y="115" width="6" height="670" fill="#fff"/>`;
+const T=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-family="'Cormorant Garamond',Georgia,serif" font-weight="600" font-size="${s}" fill="#1e1a17" text-anchor="middle" ${o}>${t}</text>`;
+const step=(t,b)=>O(0,b,T(285,400,150,t));
+const D={
+hook:()=>{const c=4.3;return O(0,c,room+T(330,390,60,'Vu Quy…')+T(330,460,44,'tổ chức tại nhà gái,')+T(330,520,44,'trầu cau, trà, bánh…')+man(860,'paper','flat')+guests(1))+O(c,99,room+man(800,'phone','yawn',1.04,1))},
+stop:()=>room+O(0,at('stop',1).a,T(330,470,190,'Dừng!')+man(800,'stop'))+O(at('stop',1).a,99,T(330,440,130,'Ba bước')+T(330,510,56,'cùng thông tin đó','font-style="italic"')+man(800,'rest')),
+chon:()=>{const e=at('chon',1),w=[['The dress',265,320],['The gifts',265,410],['The betel',265,640],['The gold',1190,320],['The lucky hour',1190,410]],d=(e.b-e.a)/8.2;
+return room+step('Chọn',e.a)+w.map(([t,x,y],i)=>O(e.a+i*d*1.05,e.b-d*1.2,T(x,y,64,t))+O(e.a+(i+.7)*d*1.05,e.b-d*1.2,`<path d="M${x-t.length*15} ${y-20}H${x+t.length*15}" stroke="#a3131f" stroke-width="8"/>`)).join('')+O(e.b-d*1.2,99,T(320,480,150,'The altar'))+O(0,e.b-d*1.2,man(800,'open'))+O(e.b-d*1.2,99,man(800,'one'))},
+so:()=>{const a=at('so',0).b,x=at('so',1),y=at('so',2),z=at('so',3);return O(0,a,room+T(330,460,140,'So sánh')+man(800,'rest'))+O(a,99,split)+O(a,x.b,man(800,'L','talk',.92))+O(x.b,y.b,man(800,'R','talk',.92))+O(y.b,99,man(800,'open','talk',.92))},
+chot:()=>{const e=at('chot',1);return room+step('Chốt',e.a)+O(e.a,99,T(400,350,96,'You marry')+T(400,445,96,'a person.')+'')+O(e.a+1.35,99,T(1175,350,96,'We marry')+T(1175,445,96,'a family.','font-style="italic"'))+man(800,'rest','talk',.86)},
+dien:()=>{const [i,x,y,z]=[0,1,2,3].map(n=>at('dien',n));return split+O(0,x.a,man(800,'open','talk',.92))+O(x.a,y.a,man(800,'L','talk',.92))+O(y.a,y.b,man(800,'R','talk',.92))+O(y.b,99,`<rect y="115" width="1600" height="670" fill="#000" opacity=".55"/>`+man(800,'open','talk',.92)+[['You marry','a person.',300],['We marry','a family.',1300]].map(r=>T(r[2],300,100,r[0],'style="fill:#fff"')+T(r[2],395,100,r[1],'style="fill:#fff"')).join(''))+guests(0)},
+ket:()=>{const e=at('ket',0);return room+['Chọn','So sánh','Chốt'].map((w,i)=>O(e.a+i*.62-(i?0:.4),99,T(330,350+i*125,110,w))).join('')+O(e.a+2.1,99,T(1185,300,50,'Đến lượt bạn','font-style="italic"')+T(1185,390,92,'Trầu cau'))+man(780,'one','talk',.96)}
+};
+const svg=id=>`<svg viewBox="0 0 1600 900" role="img" aria-label="Minh họa cảnh"><rect width="1600" height="900" fill="#000"/><g clip-path="url(#pic)">${D[id]()}</g></svg>`;
+const upd=(el,t)=>{const l=L.find(l=>l.side&&t>=l.a-.05&&t<l.b+.1);
+el.querySelectorAll('.o').forEach(o=>o.classList.toggle('off',!(t>=+o.dataset.a&&t<+o.dataset.b)));
+el.querySelectorAll('.pan').forEach(p=>p.classList.toggle('act',l?.side===p.dataset.side));
+el.querySelectorAll('.dim').forEach(p=>p.classList.toggle('act',l?.side===p.dataset.dim))};
+const au=$('au');let cur=-1,t=0,run=false,last=0,noAu=false;
+$('segs').innerHTML=S.map((s,i)=>`<button data-i="${i}" style="flex:${s.b-s.a}" aria-label="Cảnh ${i+1}: ${s.name}"><i><b></b></i></button>`).join('');
+const fm=x=>`0:${String(Math.floor(x)).padStart(2,'0')}`.replace('0:7','1:1').replace(/0:6(\d)/,'1:0$1');
+const show=()=>{const i=Math.max(0,S.findIndex(s=>t<s.b)),s=S[i];
+if(i!==cur){cur=i;$('stage').innerHTML=svg(s.id);$('chap').textContent=s.name;$('n1').textContent=`Cảnh ${i+1} trên ${S.length}, từ ${fm(s.a)} đến ${fm(s.b)}`;$('n2').textContent=s.name;$('act').textContent=s.act;$('edit').textContent=s.edit}
+upd($('stage'),t);const l=s.x.filter(l=>t>=l.a-.3).pop()||s.x[0];
+$('sub').textContent=l.v||l.t;if($('say').dataset.k!=l.a){$('say').dataset.k=l.a;$('say').textContent=l.t;if(l.v){const v=document.createElement('span');v.textContent='Phụ đề: '+l.v;$('say').append(v)}}
+document.querySelectorAll('#segs b').forEach((b,j)=>b.style.width=100*Math.min(1,Math.max(0,(t-S[j].a)/(S[j].b-S[j].a)))+'%');$('clock').textContent=fm(t)+' / 1:16'};
+const setRun=r=>{run=r;$('pp').textContent=r?'Dừng':'Phát';$('big').hidden=r||t>0;if(r){last=performance.now();if(!noAu){au.currentTime=t;au.play().catch(()=>noAu=true)}requestAnimationFrame(tick)}else au.pause()};
+const tick=n=>{if(!run)return;const d=(n-last)/1000;last=n;t=!noAu&&!au.paused&&au.currentTime>0?au.currentTime:noAu?t+d:t;if(t>=END-.1||au.ended){t=END-.1;setRun(false);show();t=0;return}show();requestAnimationFrame(tick)};
+const go=i=>{t=S[Math.max(0,Math.min(S.length-1,i))].a+.02;$('big').hidden=true;if(!noAu)au.currentTime=t;show()};
+au.addEventListener('error',()=>noAu=true);
+$('big').onclick=()=>setRun(true);$('pp').onclick=()=>setRun(!run);$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('segs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+const li=f=>L.filter(f).map(l=>`<li>${l.t}</li>`).join('');
+const shots=[['Lượt dạy, tiếng Việt','stop',at('stop',0).a+.5,'Đứng giữa, nhìn thẳng vào máy, nói như với một người bạn.',li(l=>l.l==='vi')],
+['Lượt diễn, tiếng Anh','so',at('so',2).a+1,'Coi máy quay là cả đoàn khách. Đã chỉ tay thì giữ hai giây.',li(l=>l.l==='en')],
+['Lượt đóng vai khách, không lời','hook',6,'Chỉ cần vài giây, chuẩn bị mũ và điện thoại.','<li>Đội mũ, nhìn hướng dẫn viên một lúc rồi ngáp.</li><li>Lôi điện thoại ra lướt.</li><li>Quay thêm một cảnh: cất điện thoại, ngẩng lên nghe. Tôi dùng ở đoạn diễn lại.</li>']];
+$('shots').innerHTML=shots.map(([h,id,,p,u])=>`<div class="shot">${svg(id)}<h3>${h}</h3><small>${p}</small><ul>${u}</ul></div>`).join('');
+document.querySelectorAll('.shot').forEach((e,i)=>upd(e,shots[i][2]));
+$('copy').onclick=()=>{const x=S.map(s=>s.name.toUpperCase()+'\n'+s.x.map(l=>(l.l==='vi'?'[Việt] ':'[Anh] ')+l.t).join('\n')).join('\n\n');navigator.clipboard.writeText(x).then(()=>$('copy').textContent='Đã chép',()=>$('copy').textContent='Không chép được, bạn bôi đen lời thoại ở trên nhé')};
+show();window.__seek=x=>{t=x;$('big').hidden=true;show()};
+}</script></body></html>
