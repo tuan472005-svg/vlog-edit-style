@@ -12,6 +12,11 @@ from PIL import Image, ImageFilter
 DA = '#ecc9ae'
 
 
+def sang(c, k=.35):
+    r, g, b = (int(c[i:i + 2], 16) for i in (1, 3, 5))
+    return '#%02x%02x%02x' % tuple(int(v + (255 - v) * k) for v in (r, g, b))
+
+
 def toi(h, k=0.78):
     h = h.lstrip('#')
     return '#' + ''.join(f'{int(int(h[i:i+2], 16) * k):02x}' for i in (0, 2, 4))
@@ -47,6 +52,14 @@ def nen(k):
                 f'<rect x="0" y="0" width="70" height="{H}" fill="#8a1d18"/><rect x="{W-70}" y="0" width="70" height="{H}" fill="#8a1d18"/>')
     # nội thất cung kiểu Như Ý: gỗ tối, song cửa ô sáng, đèn lồng tua xanh, rèm lụa
     s = [f'<rect width="{W}" height="{H}" fill="#2b1a14"/>']
+    if k == 'binhphong':  # bình phong lụa sáng sau lưng: làm nổi bản đen, mũ và vai áo
+        s.append(f'<rect x="96" y="30" width="384" height="600" fill="#eadfc8" stroke="#5a3220" stroke-width="12"/>')
+        for x in (224, 352):
+            s.append(f'<path d="M{x} 30 L{x} 630" stroke="#5a3220" stroke-width="6"/>')
+        s.append('<path d="M120 520 Q200 470 260 520 M330 500 Q400 450 460 500" stroke="#9aa88a" stroke-width="5" fill="none"/>')
+        s.append(f'<path d="M0 0 Q70 160 30 {H} L0 {H} Z" fill="#c45a78" opacity=".55"/>'
+                 f'<path d="M{W} 0 Q{W-70} 160 {W-30} {H} L{W} {H} Z" fill="#c45a78" opacity=".55"/>')
+        return ''.join(s)
     for x0 in (20, 400):
         s.append(f'<rect x="{x0}" y="60" width="156" height="300" fill="#e9dcc0" stroke="#3a2418" stroke-width="10"/>')
         for i in range(1, 4):
@@ -253,14 +266,14 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
         g.append(f'<path d="M140 430 L190 430 L200 {H} L130 {H} Z M436 430 L386 430 L376 {H} L446 {H} Z" fill="{long}"/>')
     for sx in (1, -1):
         g.append(f'<path d="M{288+sx*122} 424 L{288+sx*168} 476 L{288+sx*156} 610 L{288+sx*62} 660 L{288+sx*46} 620 L{288+sx*108} 570 L{288+sx*100} 476 Z" '
-                 f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
+                 f'fill="{toi(ao)}" stroke="{sang(ao, .45)}" stroke-width="6"/>')
         g.append(f'<path d="M{288+sx*64} 652 L{288+sx*42} 614 L{288+sx*26} 648 L{288+sx*48} 676 Z" fill="{vien}"/>')
     g.append(f'<ellipse cx="276" cy="654" rx="36" ry="24" fill="{DA}" stroke="#a87a60" stroke-width="3"/><ellipse cx="302" cy="660" rx="36" ry="24" fill="{DA}" stroke="#a87a60" stroke-width="3"/>')
     if dai:  # đai lưng sẫm, túi thêu và ngọc bội treo hai bên hông
-        g.append(f'<rect x="150" y="612" width="276" height="22" fill="#1e1a18"/><rect x="276" y="608" width="24" height="30" fill="{vang}"/>')
+        g.append(f'<rect x="150" y="676" width="276" height="14" fill="#1e1a18"/><rect x="280" y="672" width="16" height="22" fill="{vang}"/>')
         for x, c in ((178, '#7a3a8a'), (398, '#2a6a4a')):
-            g.append(f'<path d="M{x} 634 L{x} 700" stroke="{vang}" stroke-width="3"/><ellipse cx="{x}" cy="716" rx="16" ry="20" fill="{c}"/>'
-                     f'<path d="M{x} 736 L{x} 790" stroke="#c43a3a" stroke-width="4"/>')
+            g.append(f'<path d="M{x} 690 L{x} 730" stroke="{vang}" stroke-width="3"/><ellipse cx="{x}" cy="746" rx="15" ry="19" fill="{c}"/>'
+                     f'<path d="M{x} 765 L{x} 820" stroke="#c43a3a" stroke-width="4"/>')
     if kiem:
         g.append('<path d="M120 520 L170 860" stroke="#3a2a1a" stroke-width="12"/><rect x="104" y="500" width="40" height="14" fill="#c9a24a"/>')
     if philinh:
@@ -290,7 +303,10 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
     elif mu == 'khong':  # đầu trần: cạo nửa trước (da đầu bóng), tóc chỉ còn phía sau đỉnh, tết bím sau gáy
         g.append(f'<path d="M232 292 Q228 206 288 198 Q348 206 344 292 Z" fill="{DA}"/>')
         g.append('<ellipse cx="270" cy="222" rx="26" ry="12" fill="#ffffff" opacity=".25"/>')
-        g.append('<path d="M246 206 Q288 188 330 206 Q288 198 246 206 Z" fill="#1a1412"/>')
+        g.append('<path d="M234 236 Q236 172 288 168 Q340 172 342 236 Q326 202 288 200 Q250 202 234 236 Z" fill="#1a1412"/>')
+        g.append('<path d="M340 300 Q352 360 336 420 Q326 520 340 620" stroke="#1a1412" stroke-width="16" fill="none"/>')
+        for y in range(330, 610, 22):
+            g.append(f'<path d="M{334 + (y % 3)} {y} l12 10" stroke="#3a3230" stroke-width="3"/>')
     return ''.join(g)
 
 
