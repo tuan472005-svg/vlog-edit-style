@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản chạy thử tập ông Táo</title>
+<meta name="claude:search" content="Bản chạy thử có tiếng (animatic, storyboard động) của một video ngang khoảng 59 giây dạy cách khiến khách tò mò cho người học nghề hướng dẫn viên, qua trò đoán đồ vật giấu dưới khăn: cá chép của Táo quân, so với ông già Noel. Bấm phát để xem từng cảnh vẽ minh họa, lời thoại Anh Việt và việc cần làm, bên dưới là các chi tiết dễ nói sai và danh sách quay. Nền màu đỏ cam cá chép.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170a0b);--ink:light-dark(#1d1011,#f6ecec);--mute:light-dark(#6a5556,#c0a7a8);--line:light-dark(#e6d9da,#432527);--red:#b0320d;--gold:#f4c552}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}.wrap{max-width:1240px;margin:auto}
+.red{background:var(--red);color:#fff}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;font-weight:800;margin:0 0 20px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px}p{margin:0}
+.play{display:grid;gap:20px;margin-top:20px}@media(min-width:1000px){.play{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.frame{position:relative;aspect-ratio:16/9;background:#000;container-type:inline-size;overflow:hidden;border-radius:6px}
+.frame svg,.shot svg{display:block;width:100%;height:auto}
+.top{position:absolute;inset:4.6cqw 4cqw auto;font-size:max(9px,1.3cqw);color:#fff9;display:flex;justify-content:space-between}
+.sub{position:absolute;left:5cqw;right:5cqw;bottom:0;height:12.8%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:clamp(9.5px,2.05cqw,24px);line-height:1.25;text-wrap:balance}
+.big{position:absolute;inset:0;display:grid;place-items:center;border:0;background:#0006;cursor:pointer;color:#fff;width:100%;font:600 17px "Be Vietnam Pro",sans-serif}
+.big span{display:flex;align-items:center;gap:12px;background:var(--red);padding:14px 24px 14px 20px;border-radius:99px}.big[hidden]{display:none}
+.segs{display:flex;gap:3px;margin-top:10px}.segs button{height:44px;border:0;background:none;padding:14px 0;cursor:pointer}
+.segs i{display:block;height:16px;background:#ffffff40;border-radius:3px;overflow:hidden}.segs b{display:block;height:100%;width:0;background:var(--gold)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #ffffff80;background:none;color:inherit;font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer}.btn.on{background:#fff;color:var(--red);border-color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.now{display:flex;flex-direction:column;gap:16px}.now small{font-size:14px;color:#ffe2d3}
+.now h3{font-size:22px;margin:0}.now .say{font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:500;min-height:5.6em}.now .say span{display:block;font-size:15px;font-weight:400;color:#ffe2d3;margin-top:6px}
+.crit{display:grid;gap:0}.crit>div{display:grid;gap:6px 32px;padding:20px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.crit>div{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr)}}
+.crit small,.shot small{display:block;font-size:14px;color:var(--mute)}.crit .fix{font-weight:600}
+.shots{display:grid;gap:28px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.shot svg{border-radius:6px;margin-bottom:12px}.shot ul{margin:8px 0 0;padding-left:20px}.shot li{margin:4px 0}.red .shot small{color:#ffe2d3}
+.o{transition:opacity .25s}.off{opacity:0}
+.pan{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.dim{transition:opacity .4s;opacity:0}
+.pan.act{transform:scale(1.16)}.dim.act{opacity:.62}
+@media(prefers-reduced-motion:reduce){.o,.pan,.dim{transition:none}}
+.note{color:var(--mute);margin-top:20px;max-width:70ch}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="pic"><rect x="0" y="115" width="1600" height="670"/></clipPath>
+<clipPath id="cl"><rect x="0" y="115" width="799" height="670"/></clipPath><clipPath id="cr"><rect x="801" y="115" width="799" height="670"/></clipPath>
+<linearGradient id="wall" x1="0" x2="1"><stop stop-color="#dcdcdb"/><stop offset="1" stop-color="#b9babd"/></linearGradient>
+<linearGradient id="stone" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#dfe6ee"/><stop offset="1" stop-color="#a9b6c6"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff6d2"/><stop offset="1" stop-color="#9cc4e6"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7a1c17"/><stop offset="1" stop-color="#3f0d0c"/></linearGradient>
+</defs></svg>
+
+<section class="band red"><div class="wrap">
+<h1>Khiến khách tò mò bằng một con cá chép</h1>
+<p>Bấm phát để xem cả video chạy thử. Hình vẽ và giọng máy chỉ để bạn hình dung, video thật là bạn.</p>
+<div class="play"><div>
+<div class="frame"><div id="stage"></div><div class="top"><span id="chap"></span><span>Bản chạy thử</span></div><div class="sub" id="sub"></div>
+<button class="big" id="big"><span><svg width="18" height="20" viewBox="0 0 18 20" style="width:18px"><path d="M0 0L18 10L0 20Z" fill="#fff"/></svg>Phát, 59 giây</span></button></div>
+<div class="segs" id="segs"></div>
+<div class="ctl"><button class="btn on" id="pp">Phát</button><button class="btn" id="prev">Cảnh trước</button><button class="btn" id="next">Cảnh sau</button><span id="clock"></span></div>
+</div>
+<div class="now"><div><small id="n1"></small><h3 id="n2"></h3></div>
+<div><small>Bạn nói</small><p class="say" id="say"></p></div>
+<div><small>Bạn làm</small><p id="act"></p></div>
+<div><small>Tôi dựng</small><p id="edit"></p></div></div></div>
+<audio id="au" src="audio.mp3" preload="auto"></audio>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Bốn chi tiết dễ nói sai</h2><div class="crit">
+<div><h3>"Ông Công ông Táo là một người"</h3><p><small>Thực ra</small>Ông Công trông coi đất đai. Ông Táo là ba vị trông bếp, hai nam một nữ. Hai lễ thường làm chung.</p><p class="fix"><small>Trong video</small>Luôn nói số nhiều "the Kitchen Gods" và vẽ đủ ba vị.</p></div>
+<div><h3>"Cả nước đều cúng cá chép"</h3><p><small>Thực ra</small>Cá chép là tục phổ biến ở miền Bắc. Mâm cúng miền Nam thường không có.</p><p class="fix"><small>Trong video</small>Nói rõ "in northern Vietnam", đúng vùng bạn chọn.</p></div>
+<div><h3>"Cúng lúc nào trong ngày 23 cũng được"</h3><p><small>Thực ra</small>Miền Bắc thường cúng trước 12 giờ trưa. Năm nay 23 tháng Chạp là thứ Bảy, 30/1/2027.</p><p class="fix"><small>Trong video</small>Không nhắc giờ. Nên đăng trong khoảng 25 đến 27/1 để người xem kịp dùng.</p></div>
+<div><h3>"Sự tích hai ông một bà chỉ có một bản"</h3><p><small>Thực ra</small>Mỗi nguồn kể một khác, giải thích đủ thì hết cả video.</p><p class="fix"><small>Trong video</small>Bỏ hẳn. Ai hỏi ở bình luận thì bạn làm một tập riêng.</p></div>
+</div></div></section>
+
+<section class="band red"><div class="wrap"><h2>Quay ba lượt, thêm một chiếc bát phủ khăn</h2><div class="shots" id="shots"></div>
+<p style="margin-top:28px;max-width:70ch">Chuẩn bị một bát thủy tinh, một khăn đỏ, một bàn thấp và cá chép. Không có cá thật thì dùng cá giấy hàng mã. Máy vẫn đặt ngang, lấy từ hông trở lên, chừa trống hai bên và tắt lật gương.</p>
+<p style="margin-top:20px"><button class="btn on" id="copy">Chép toàn bộ lời thoại</button></p></div></section>
+
+<script>{
+const L=[{"s": "hook", "l": "en", "gap": 0.15, "t": "Under this cloth is a vehicle.", "v": "Dưới tấm khăn này là một phương tiện đi lại.", "a": 0.3, "b": 1.89}, {"s": "hook", "l": "en", "gap": 0.2, "t": "It has no wheels and no engine, but it can go all the way to heaven.", "v": "Nó không có bánh xe, không có động cơ, nhưng lên được tận trời.", "a": 2.04, "b": 5.81}, {"s": "hook", "l": "en", "gap": 1.3, "t": "What is it?", "v": "Đố bạn là gì?", "a": 6.01, "b": 6.42}, {"s": "giau", "l": "vi", "t": "Khoan! Mình chưa giải thích gì, mà bạn đã ngồi đoán rồi, đúng không?", "a": 8.17, "b": 11.88}, {"s": "giau", "l": "vi", "t": "Mẹo một: GIẤU. Cho khách thấy bí mật trước, câu trả lời để sau.", "say": "Mẹo một: giấu. Cho khách thấy bí mật trước, câu trả lời để sau.", "a": 12.08, "b": 15.39}, {"s": "goi", "l": "vi", "t": "Mẹo hai: GỢI. Lấy manh mối từ thứ khách đã biết.", "say": "Mẹo hai: gợi. Lấy manh mối từ thứ khách đã biết.", "a": 16.04, "b": 18.61}, {"s": "goi", "l": "en", "side": "L", "t": "You have Santa. He knows if you've been good or bad, and he comes down the chimney.", "v": "Các bạn có ông già Noel. Ông biết bạn ngoan hay hư, và ông đi xuống từ ống khói.", "a": 18.81, "b": 23.54}, {"s": "goi", "l": "en", "side": "R", "t": "In northern Vietnam, we have the Kitchen Gods. They live in our kitchen all year, so they know everything.", "v": "Ở miền Bắc Việt Nam có các vị Táo quân. Các vị ở trong bếp quanh năm, nên chuyện gì cũng biết.", "a": 23.74, "b": 29.4}, {"s": "goi", "l": "en", "side": "R", "t": "And once a year, they go up to heaven to report.", "v": "Mỗi năm một lần, các vị lên trời để báo cáo.", "a": 29.6, "b": 31.98}, {"s": "mo", "l": "vi", "t": "Mẹo ba: MỞ. Để khách chờ thêm một nhịp, rồi mới lật khăn.", "say": "Mẹo ba: mở. Để khách chờ thêm một nhịp, rồi mới lật khăn.", "a": 32.63, "b": 35.63}, {"s": "mo", "l": "en", "gap": 0.9, "t": "Santa has reindeer. Our Kitchen Gods have...", "say": "Santa has reindeer. Our Kitchen Gods have,", "v": "Ông già Noel có tuần lộc. Còn Táo quân có…", "a": 35.83, "b": 38.66}, {"s": "mo", "l": "en", "t": "This! A carp. In our legends, a carp can turn into a dragon.", "v": "Đây! Cá chép. Trong truyền thuyết của chúng tôi, cá chép có thể hóa rồng.", "a": 39.56, "b": 43.7}, {"s": "chot", "l": "en", "gap": 0.3, "t": "So remember this. Santa comes down with gifts.", "v": "Vậy hãy nhớ nhé. Ông già Noel đi xuống, mang theo quà.", "a": 44.35, "b": 47.58}, {"s": "chot", "l": "en", "gap": 0.6, "t": "Our Kitchen Gods go up, with your secrets.", "v": "Còn Táo quân đi lên, mang theo bí mật của bạn.", "a": 47.88, "b": 50.44}, {"s": "ket", "l": "vi", "t": "Giấu. Gợi. Mở. 23 tháng Chạp này, bạn thử đố khách xem.", "say": "Giấu. Gợi. Mở. Hai ba tháng Chạp này, bạn thử đố khách xem.", "a": 51.49, "b": 55.36}, {"s": "ket", "l": "vi", "t": "Tập sau bạn muốn mình giấu món gì? Viết xuống bình luận nhé!", "a": 55.56, "b": 58.54}];
+const $=i=>document.getElementById(i);
+const S=[
+['hook','Câu đố','Đặt một bát phủ khăn đỏ trước mặt. Nói nhỏ, chậm, như đang giữ bí mật. Hỏi xong thì im hẳn một nhịp và nhìn vào máy.','Từng manh mối hiện bên trái. Sau câu hỏi, nhạc tắt hẳn một giây, chỉ còn dấu hỏi thật to.'],
+['giau','Giấu','Giơ tay chặn, cười như vừa bắt quả tang người xem. Tay kia giữ khăn, không cho ai mở.','Cắt phập vào chữ "Khoan". Tấm khăn vẫn ở nguyên trong khung hình.'],
+['goi','Gợi','Chỉ tay trái khi nói về ông già Noel, chỉ tay phải khi nói về Táo quân. Giữ tay hai giây.','Chia đôi màn hình: lò sưởi và gian bếp. Mũi tên đi xuống bên trái, đi lên bên phải.'],
+['mo','Mở','Cầm mép khăn, nói đến "have..." thì dừng. Đếm thầm một, hai rồi mới kéo khăn lên.','Cắt sang cận cảnh chiếc bát đúng lúc khăn bật lên. Một tiếng vút nhẹ, không thêm gì khác.'],
+['chot','Chốt','Tay chỉ xuống ở "comes down", chỉ lên ở "go up". Hai chữ cuối nói gần như thì thầm.','Cả hai bên cùng chuyển động: Noel đi xuống, ba vị Táo cưỡi cá đi lên. Câu chốt hiện thật to.'],
+['ket','Mời người xem thử','Đếm ba ngón tay theo ba chữ. Câu cuối thì phủ khăn lại lên bát.','Ba chữ hiện lần lượt. Kết bằng tấm khăn đỏ phủ lại, mở sẵn tập sau.']
+].map(([id,name,act,edit])=>{const x=L.filter(l=>l.s===id);return{id,name,act,edit,x,a:x[0].a-.3,b:0}});
+const END=L.at(-1).b+.6;
+S.forEach((s,i)=>s.b=S[i+1]?S[i+1].a:END);S[0].a=0;
+const at=(id,n)=>S.find(s=>s.id===id).x[n];
+const O=(a,b,c)=>`<g class="o" data-a="${a}" data-b="${b}">${c}</g>`;
+const room=`<rect y="115" width="1600" height="670" fill="url(#wall)"/><path d="M1290 115V785" stroke="#a9aaad" stroke-width="3"/>
+<rect x="120" y="115" width="300" height="125" fill="#c9962f"/><rect x="138" y="115" width="264" height="107" fill="#eef3fa"/><path d="M190 150H350M210 175H330" stroke="#8fa3c2" stroke-width="7"/>
+<rect x="1375" y="280" width="170" height="270" fill="#f3f3f1"/><rect x="1391" y="296" width="138" height="238" fill="#fff"/><path d="M1391 296h138v24q-70 30-138 0z" fill="#a0382f"/><circle cx="1460" cy="375" r="16" fill="#b7813a"/><path d="M1415 420H1505M1428 445H1492" stroke="#b9a58c" stroke-width="7"/>
+<rect x="1350" y="575" width="220" height="210" fill="#1a1b22"/><circle cx="1460" cy="690" r="52" fill="#2740e8"/><circle cx="1460" cy="690" r="30" fill="#0f1330"/>`;
+const sk='#e3ad8b',sh='#6d563f',sd='#574430';
+const arm=(s,ex,ey,hx,hy,f='')=>`<path d="M${s*122} 478L${s*ex} ${ey}L${s*hx} ${hy}" fill="none" stroke="${sd}" stroke-width="62" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${s*hx}" cy="${hy}" r="31" fill="${sk}"/>${f}`;
+const P={
+rest:()=>arm(-1,190,640,60,715)+arm(1,190,640,60,715),
+L:()=>arm(1,190,640,95,730)+arm(-1,255,560,375,470,`<path d="M-385 462L-440 428" stroke="${sk}" stroke-width="19" stroke-linecap="round"/>`),
+R:()=>arm(-1,190,640,95,730)+arm(1,255,560,375,470,`<path d="M385 462L440 428" stroke="${sk}" stroke-width="19" stroke-linecap="round"/>`),
+one:()=>arm(-1,190,640,95,730)+arm(1,225,610,205,430,`<path d="M205 415V345" stroke="${sk}" stroke-width="20" stroke-linecap="round"/>`),
+open:()=>arm(-1,235,600,330,490)+arm(1,235,600,330,490),
+stop:()=>arm(-1,190,640,95,730)+arm(1,215,620,175,480,`<g stroke="${sk}" stroke-width="21" stroke-linecap="round"><path d="M150 470L138 400M168 460L163 385M187 460L190 386M205 470L215 403M150 495L118 465"/></g><circle cx="176" cy="485" r="42" fill="${sk}"/>`),
+paper:()=>arm(-1,185,630,95,640)+arm(1,185,630,95,640)+`<path d="M-95 540H95V730H-95Z" fill="#fff"/><path d="M-68 575H68M-68 603H68M-68 631H50M-68 659H68M-68 687H30" stroke="#b9b9b9" stroke-width="8"/>`,
+phone:()=>arm(-1,185,640,70,690)+arm(1,205,600,72,372,'')+`<rect x="-112" y="585" width="70" height="120" rx="10" fill="#111"/><rect x="-105" y="595" width="56" height="98" fill="#8fd0ff"/>`};
+const man=(x,p,m='talk',k=1,hat)=>`<g transform="translate(${x} ${785-(785)*k}) scale(${k})"><rect x="-34" y="345" width="68" height="90" fill="#c98f6d"/><path d="M-152 800L-150 485Q-142 428-48 405Q0 440 48 405Q142 428 150 485L152 800Z" fill="${sh}"/><path d="M-50 404L0 470L50 404L70 425L22 490L0 470L-22 490L-70 425Z" fill="${sd}"/><path d="M0 480V785" stroke="${sd}" stroke-width="4"/><rect x="-46" y="495" width="20" height="38" rx="5" fill="#111"/><circle cx="-36" cy="507" r="4" fill="#3b62ff"/>
+<ellipse cx="0" cy="288" rx="69" ry="84" fill="${sk}"/>
+${m==='yawn'?`<path d="M-42 282q14 10 28 0M14 282q14 10 28 0" stroke="#2a1a12" stroke-width="5" fill="none"/><ellipse cx="0" cy="335" rx="21" ry="27" fill="#5a1d1a"/>`:m==='flat'?`<path d="M-40 290h24M16 290h24" stroke="#2a1a12" stroke-width="6"/><path d="M-18 336H18" stroke="#9b4a3d" stroke-width="6" stroke-linecap="round"/>`:`<circle cx="-27" cy="284" r="7" fill="#2a1a12"/><circle cx="27" cy="284" r="7" fill="#2a1a12"/><path d="M-40 264q13-9 26-2M14 262q13-7 26 2" stroke="#2a1a12" stroke-width="5" fill="none"/><path d="M-25 322Q0 335 25 322Q18 352 0 352Q-18 352-25 322Z" fill="#fff" stroke="#a34b3f" stroke-width="4"/>`}
+${hat?`<path d="M-62 232Q-60 165 0 165Q60 165 62 232Z" fill="#e8dcc0"/><path d="M-110 250Q0 195 110 250Q0 232-110 250Z" fill="#cdbb93"/>`:`<path d="M-76 290Q-92 190 0 186Q92 190 76 290Q70 255 58 242Q30 262 4 238Q-20 262-52 244Q-68 258-76 290Z" fill="#17120f"/>`}${P[p]()}</g>`;
+const scal=(x0,y0,n,c)=>Array.from({length:n},(_,i)=>`<path d="M${x0+i*17} ${y0}q11 10 0 20" fill="none" stroke="${c}" stroke-width="3"/>`).join('');
+const carp=(x,y,k,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-62 0Q-105-46-128-40Q-112 0-128 42Q-105 46-62 0Z" fill="#f59a3c"/><path d="M-20-32Q10-70 44-30Z" fill="#f59a3c"/><path d="M-72 0Q-30-46 34-40Q84-34 96 2Q80 38 30 40Q-34 42-72 0Z" fill="#e4461f"/><path d="M-66 5Q-30 40 30 40Q80 38 96 2Q60 22 10 22Q-36 22-66 5Z" fill="#ffd9a0"/>${scal(-34,-20,4,'#a92c10')}${scal(-26,-2,4,'#a92c10')}<path d="M8 26Q14 58 40 54Q38 34 26 26Z" fill="#f59a3c"/><path d="M50-32Q38 0 52 32" fill="none" stroke="#a92c10" stroke-width="4"/><circle cx="70" cy="-8" r="8" fill="#fff"/><circle cx="72" cy="-8" r="4.5" fill="#1d1011"/><path d="M92 8Q104 16 102 28" fill="none" stroke="#a92c10" stroke-width="3"/></g>`;
+const table=`<rect x="590" y="752" width="420" height="33" fill="#7a4a28"/><rect x="590" y="752" width="420" height="9" fill="#a56a3c"/>`;
+const covered=`${table}<path d="M690 752Q676 690 706 656Q745 618 800 622Q858 616 896 656Q925 690 910 752Q890 738 872 752Q850 738 826 752Q800 738 776 752Q752 738 730 752Q710 740 690 752Z" fill="#c41c28"/><path d="M722 668Q712 700 716 742M770 640Q758 690 762 742M838 640Q850 690 844 742M880 668Q892 700 888 740" stroke="#8e0f1a" stroke-width="6" fill="none"/><path d="M735 648Q790 622 850 640" stroke="#ef5b60" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+const open=`${table}<path d="M688 640Q690 752 750 752H850Q910 752 912 640Z" fill="#d7eef7"/><path d="M692 672Q700 745 752 745H848Q900 745 908 672Q800 688 692 672Z" fill="#8fd0e8"/>${carp(796,706,.74)}<ellipse cx="800" cy="640" rx="112" ry="13" fill="#f3fbff" stroke="#9cc6d6" stroke-width="5"/>`;
+const cloth=`<path d="M960 392Q1040 360 1092 410Q1080 470 1112 540Q1070 526 1046 556Q1020 520 984 548Q996 470 960 392Z" fill="#c41c28"/><path d="M1010 400Q1020 470 1010 530M1058 402Q1050 470 1072 524" stroke="#8e0f1a" stroke-width="6" fill="none"/>`;
+const arrow=(x,y1,y2,c)=>{const d=Math.sign(y2-y1);return`<path d="M${x} ${y1}V${y2-d*30}" stroke="${c}" stroke-width="20"/><path d="M${x-36} ${y2-d*36}H${x+36}L${x} ${y2+d*14}Z" fill="${c}"/>`};
+const santa=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M36-8Q104-34 112 36Q112 94 52 92Z" fill="#8a5a33"/><path d="M-50 6Q0-22 50 6L58 104H-58Z" fill="#cf1f2b"/><path d="M-58 72H58V88H-58Z" fill="#1d1011"/><rect x="-12" y="68" width="24" height="24" fill="#f4c552"/><rect x="-46" y="104" width="36" height="34" fill="#1d1011"/><rect x="10" y="104" width="36" height="34" fill="#1d1011"/><circle cy="-34" r="35" fill="#f0bd9c"/><path d="M-37-36Q-42 34 0 38Q42 34 37-36Q20-14 0-16Q-20-14-37-36Z" fill="#fff"/><circle cx="-12" cy="-40" r="4" fill="#1d1011"/><circle cx="12" cy="-40" r="4" fill="#1d1011"/><circle cy="-28" r="7" fill="#d98a6d"/><path d="M-38-56Q-22-112 40-92Q30-78 38-56Z" fill="#cf1f2b"/><rect x="-43" y="-64" width="86" height="17" rx="8" fill="#fff"/><circle cx="44" cy="-90" r="12" fill="#fff"/></g>`;
+const god=(x,y,c,w)=>`<g transform="translate(${x} ${y})"><path d="M-34 0Q0-20 34 0L46 82H-46Z" fill="${c}"/><path d="M0-8V82" stroke="#f4c552" stroke-width="6"/><circle cy="-32" r="25" fill="#e9b793"/>${w?'<path d="M-27-34Q-28-66 0-66Q28-66 27-34Q12-52 0-52Q-12-52-27-34Z" fill="#17120f"/>':'<path d="M-14-20Q0 26 14-20Q0-12-14-20Z" fill="#33261f"/>'}<circle cx="-9" cy="-34" r="3" fill="#1d1011"/><circle cx="9" cy="-34" r="3" fill="#1d1011"/><path d="M-27-48H27L20-78H-20Z" fill="${c}" stroke="#f4c552" stroke-width="5"/><ellipse cx="-46" cy="-55" rx="20" ry="7" fill="#f4c552"/><ellipse cx="46" cy="-55" rx="20" ry="7" fill="#f4c552"/></g>`;
+const cloud=(x,y,k,c='#fff')=>`<path transform="translate(${x} ${y}) scale(${k})" d="M-90 20Q-112-14-70-22Q-54-58-14-40Q22-66 48-32Q96-34 92 4Q96 22 70 22Z" fill="${c}"/>`;
+const noel=x=>`<g transform="translate(${x} 0)"><rect x="-460" y="60" width="1060" height="800" fill="#29506b"/><path d="M-460 700H600V860H-460Z" fill="#6b4630"/>
+<rect x="-140" y="60" width="280" height="460" fill="#8e4030"/><rect x="-84" y="60" width="168" height="470" fill="#2b1712"/>
+<rect x="-215" y="500" width="430" height="240" fill="#a34c38"/><path d="M-215 545H-110M110 545H215M-215 595H-110M110 595H215M-215 645H-110M110 645H215M-215 695H-110M110 695H215" stroke="#7a3323" stroke-width="5"/><path d="M-108 740V600Q-108 545 0 545Q108 545 108 600V740Z" fill="#2b1712"/><rect x="-240" y="482" width="480" height="28" fill="#f1e6d6"/>
+<path d="M-72 740L72 712M-72 712L72 740" stroke="#7a4a28" stroke-width="20" stroke-linecap="round"/>
+${[-170,170].map((d,i)=>`<path d="M${d-18} 510H${d+18}V566Q${d+44} 566 ${d+40} 590H${d-18}Z" fill="${i?'#2f7d4f':'#cf1f2b'}"/><rect x="${d-22}" y="506" width="44" height="16" fill="#fff"/>`).join('')}
+<g transform="translate(-300 0)"><rect x="-14" y="660" width="28" height="60" fill="#5b3a22"/><path d="M0 330L-70 460H-38L-98 570H-52L-116 670H116L52 570H98L38 460H70Z" fill="#2f7d4f"/><g fill="#f4c552"><circle cx="-30" cy="500" r="9"/><circle cx="30" cy="590" r="9"/><circle cx="-50" cy="640" r="9"/><circle cx="10" cy="430" r="9"/></g><path d="M0 296L10 322H38L15 338L24 366L0 349L-24 366L-15 338L-38 322H-10Z" fill="#f4c552"/></g></g>`;
+const bep=x=>`<g transform="translate(${x} 0)"><rect x="-600" y="60" width="1060" height="800" fill="#d9903f"/><path d="M-600 60H460V330Q200 300 0 330Q-300 370-600 320Z" fill="#8fc3dd"/>${cloud(-190,190,1.1)}${cloud(215,230,1)}${cloud(40,165,.8,'#ffffffb0')}
+<path d="M-600 715H460V860H-600Z" fill="#8a4c22"/>
+<path d="M-70 640Q-110 560-60 500Q-10 440-50 370" fill="none" stroke="#ffffff66" stroke-width="22" stroke-linecap="round"/>
+<path d="M-60 715Q0 640-10 690Q14 640 60 715Z" fill="#ffb534"/><path d="M-30 715Q0 670 30 715Z" fill="#fff0b0"/>
+${[-78,0,78].map(d=>`<path d="M${d-24} 740Q${d-24} 672 ${d} 668Q${d+24} 672 ${d+24} 740Z" fill="#5b2f1c"/>`).join('')}
+<path d="M-105 590H105Q104 672 50 676H-50Q-104 672-105 590Z" fill="#2b2220"/><rect x="-118" y="578" width="236" height="17" rx="8" fill="#463a36"/><path d="M-75 578Q0 540 75 578Z" fill="#463a36"/><circle cy="552" r="10" fill="#2b2220"/>
+<g transform="translate(225 640)"><path d="M-36 0Q-50 75 0 78Q50 75 36 0Z" fill="#e9eef5" stroke="#4d73ad" stroke-width="5"/><path d="M-20 38Q0 22 20 38" fill="none" stroke="#4d73ad" stroke-width="5"/></g></g>`;
+const gods=(x,y,ride)=>[[-118,'#2d5aa0',0,14],[0,'#c41c28',1,-26],[118,'#2f7d4f',0,14]].map(([d,c,w,e])=>(ride?carp(x+d,y+e+92,.62,-14):'')+god(x+d,y+e,c,w)).join('')+(ride?'':cloud(x-80,y+100,1.05)+cloud(x+80,y+100,1.05));
+const split=(l,r)=>`<g clip-path="url(#cl)"><g class="pan" data-side="L" style="transform-origin:290px 420px">${noel(290)}${l}</g><rect class="dim" data-dim="R" y="115" width="800" height="670" fill="#000"/></g><g clip-path="url(#cr)"><g class="pan" data-side="R" style="transform-origin:1310px 420px">${bep(1310)}${r}</g><rect class="dim" data-dim="L" x="800" y="115" width="800" height="670" fill="#000"/></g><rect x="797" y="115" width="6" height="670" fill="#fff"/>`;
+const T=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-family="'Cormorant Garamond',Georgia,serif" font-weight="600" font-size="${s}" fill="#1e1a17" text-anchor="middle" ${o}>${t}</text>`;
+const W='style="fill:#fff"',I='font-style="italic"';
+const D={
+hook:()=>{const [a,b,c]=[0,1,2].map(n=>at('hook',n));return room+T(265,345,88,'A vehicle')+O(b.a+.5,99,T(265,420,58,'no wheels',I))+O(b.a+1.2,99,T(265,487,58,'no engine',I))+O(b.a+2.5,99,T(265,554,58,'goes to heaven',I))+O(c.a,99,T(1235,410,270,'?'))+O(0,c.a,man(800,'rest'))+O(c.a,99,man(800,'open'))+covered},
+giau:()=>{const b=at('giau',1);return room+O(0,b.a,T(300,420,150,'Khoan!')+man(800,'stop'))+O(b.a,99,T(285,420,170,'Giấu')+man(800,'one'))+covered},
+goi:()=>{const a=at('goi',0),l=at('goi',1),r=at('goi',2),u=at('goi',3);return O(0,a.b,room+T(285,420,170,'Gợi')+man(800,'one')+covered)+O(a.b,99,split(O(a.b,l.a+2.6,santa(290,235,.8))+O(l.a+2.6,99,santa(290,360,.8)+arrow(470,200,440,'#fff')),O(a.b,u.a,gods(1310,470))+O(u.a,99,gods(1310,320)+arrow(1510,560,300,'#fff'))))+O(a.b,l.b,man(800,'L','talk',.92))+O(l.b,99,man(800,'R','talk',.92))+O(a.b,99,covered)},
+mo:()=>{const a=at('mo',0),w=at('mo',1),f=at('mo',2);return room+O(0,a.b,T(285,420,170,'Mở'))+O(a.b,f.a-.15,T(300,430,66,'Our Kitchen Gods',I)+T(300,510,96,'have…'))+O(0,f.a-.15,man(800,'rest')+covered)+O(f.a-.15,99,T(290,470,190,'A carp')+cloth+man(800,'one')+open)},
+chot:()=>{const a=at('chot',0),b=at('chot',1);return split(O(0,a.a+1.7,santa(290,235,.8))+O(a.a+1.7,99,santa(290,360,.8)+arrow(470,200,440,'#fff')),O(0,b.a+.2,gods(1310,470,1))+O(b.a+.2,99,gods(1310,300,1)+arrow(1510,560,300,'#fff')))+O(0,b.a,man(800,'L','talk',.92))+O(b.a,99,man(800,'R','talk',.92))+open+O(b.b,99,`<rect y="115" width="1600" height="670" fill="#000" opacity=".55"/>`+man(800,'open','talk',.92)+open+[['Down','with gifts.',300],['Up','with your secrets.',1290]].map(r=>T(r[2],400,120,r[0],W)+T(r[2],480,66,r[1],W+' '+I)).join(''))},
+ket:()=>{const e=at('ket',0),g=at('ket',1);return room+['Giấu','Gợi','Mở'].map((w,i)=>O(i?e.a+i*.65:0,99,T(290,350+i*125,120,w))).join('')+O(e.a+2,g.a,T(1185,300,50,'Thử đố khách',I)+T(1185,385,80,'23 Chạp'))+O(g.a,99,T(1185,320,56,'Tập sau',I)+T(1185,480,190,'?'))+man(780,'one','talk',.96)+O(0,g.a,open)+O(g.a,99,covered)}
+};
+const svg=id=>`<svg viewBox="0 0 1600 900" role="img" aria-label="Minh họa cảnh"><rect width="1600" height="900" fill="#000"/><g clip-path="url(#pic)">${D[id]()}</g></svg>`;
+const upd=(el,t)=>{const l=L.find(l=>l.side&&t>=l.a-.05&&t<l.b+.1);
+el.querySelectorAll('.o').forEach(o=>o.classList.toggle('off',!(t>=+o.dataset.a&&t<+o.dataset.b)));
+el.querySelectorAll('.pan').forEach(p=>p.classList.toggle('act',l?.side===p.dataset.side));
+el.querySelectorAll('.dim').forEach(p=>p.classList.toggle('act',l?.side===p.dataset.dim))};
+const au=$('au');let cur=-1,t=0,run=false,last=0,noAu=false;
+$('segs').innerHTML=S.map((s,i)=>`<button data-i="${i}" style="flex:${s.b-s.a}" aria-label="Cảnh ${i+1}: ${s.name}"><i><b></b></i></button>`).join('');
+const fm=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,'0')}`;
+const show=()=>{const i=Math.max(0,S.findIndex(s=>t<s.b)),s=S[i];
+if(i!==cur){cur=i;$('stage').innerHTML=svg(s.id);$('chap').textContent=s.name;$('n1').textContent=`Cảnh ${i+1} trên ${S.length}, từ ${fm(s.a)} đến ${fm(s.b)}`;$('n2').textContent=s.name;$('act').textContent=s.act;$('edit').textContent=s.edit}
+upd($('stage'),t);const l=s.x.filter(l=>t>=l.a-.3).pop()||s.x[0];
+$('sub').textContent=l.v||l.t;if($('say').dataset.k!=l.a){$('say').dataset.k=l.a;$('say').textContent=l.t;if(l.v){const v=document.createElement('span');v.textContent='Phụ đề: '+l.v;$('say').append(v)}}
+document.querySelectorAll('#segs b').forEach((b,j)=>b.style.width=100*Math.min(1,Math.max(0,(t-S[j].a)/(S[j].b-S[j].a)))+'%');$('clock').textContent=fm(t)+' / '+fm(END)};
+const setRun=r=>{run=r;$('pp').textContent=r?'Dừng':'Phát';$('big').hidden=r||t>0;if(r){last=performance.now();if(!noAu){au.currentTime=t;au.play().catch(()=>noAu=true)}requestAnimationFrame(tick)}else au.pause()};
+const tick=n=>{if(!run)return;const d=(n-last)/1000;last=n;t=!noAu&&!au.paused&&au.currentTime>0?au.currentTime:noAu?t+d:t;if(t>=END-.1||au.ended){t=END-.1;setRun(false);show();t=0;return}show();requestAnimationFrame(tick)};
+const go=i=>{t=S[Math.max(0,Math.min(S.length-1,i))].a+.02;$('big').hidden=true;if(!noAu)au.currentTime=t;show()};
+au.addEventListener('error',()=>noAu=true);
+$('big').onclick=()=>setRun(true);$('pp').onclick=()=>setRun(!run);$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('segs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+const li=f=>L.filter(f).map(l=>`<li>${l.t}</li>`).join('');
+const shots=[['Lượt dạy, tiếng Việt','giau',at('giau',1).a+.5,'Bát phủ khăn luôn ở trước mặt.',li(l=>l.l==='vi')],
+['Lượt diễn, tiếng Anh','goi',at('goi',3).a+1,'Coi máy quay là cả đoàn khách. Đã chỉ tay thì giữ hai giây.',li(l=>l.l==='en')],
+['Lượt cận cảnh chiếc bát, không lời','mo',at('mo',2).a+1,'Đưa máy lại gần, chỉ thấy bát và bàn tay.','<li>Tay đặt lên khăn, giữ yên ba giây.</li><li>Kéo khăn lên, quay ít nhất ba lần: chậm, vừa, thật nhanh.</li><li>Phủ khăn lại, dùng cho cảnh cuối.</li>']];
+$('shots').innerHTML=shots.map(([h,id,,p,u])=>`<div class="shot">${svg(id)}<h3>${h}</h3><small>${p}</small><ul>${u}</ul></div>`).join('');
+document.querySelectorAll('.shot').forEach((e,i)=>upd(e,shots[i][2]));
+$('copy').onclick=()=>{const x=S.map(s=>s.name.toUpperCase()+'\n'+s.x.map(l=>(l.l==='vi'?'[Việt] ':'[Anh] ')+l.t).join('\n')).join('\n\n');navigator.clipboard.writeText(x).then(()=>$('copy').textContent='Đã chép',()=>$('copy').textContent='Không chép được, bạn bôi đen lời thoại ở trên nhé')};
+show();window.__seek=x=>{t=x;$('big').hidden=true;show()};
+}</script></body></html>
