@@ -149,7 +149,17 @@ def _segment(pin, target, erhua):
     go(0, [])
     if not best:
         return None
-    pick = next((b for b in best if len(b) == target), best[0])
+
+    def legal(b):
+        # chính tả pinyin: âm tiết không đứng đầu mà bắt đầu bằng a/o/e thì phải có dấu ' phía trước
+        # (dàngāo = dàn|gāo, không phải dàng|āo); mỗi âm tiết tối đa 1 dấu thanh
+        for k, (i, j) in enumerate(b):
+            if k and seq[i] in 'aoe' and seq[i - 1] != '|':
+                return False
+            if sum(1 for x in tones[i:j] if x) > 1:
+                return False
+        return True
+    pick = next((b for b in best if len(b) == target and legal(b)), None) or next((b for b in best if len(b) == target), best[0])
     out = []
     for i, j in pick:
         t = next((x for x in tones[i:j] if x), 5)

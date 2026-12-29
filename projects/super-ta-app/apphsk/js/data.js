@@ -101,6 +101,5 @@ const SOURCES = [
   ['Từ điển Trung–Việt CVDICT (CC BY-SA 4.0)', 'https://github.com/ph0ngp/CVDICT'],
   ['Âm Hán Việt theo pinyin', 'https://github.com/ph0ngp/hanviet-pinyin-wordlist'],
   ['Dạng phồn thể của từ HSK 3.0 (CC BY-SA 4.0)', 'https://github.com/bezlant/hsk-3-vocabulary'],
-  ['Thứ tự thông dụng của từ', 'https://github.com/drkameleon/complete-hsk-vocabulary'],
-  ['Phiên âm câu: thư viện pinyin-pro (MIT)', 'https://github.com/zh-lx/pinyin-pro'],
+  ['Thứ tự thông dụng và phiên âm của từ (MIT)', 'https://github.com/drkameleon/complete-hsk-vocabulary'],
 ];

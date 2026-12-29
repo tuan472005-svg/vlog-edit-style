@@ -62,7 +62,7 @@ node test/runielts.js
 
 App riêng cho người bắt đầu tiếng Trung từ con số 0, mục tiêu HSK5 theo đề cương HSK 3.0 (bản 2025). Mỗi ngày khoảng 20–30 phút. Có 7 trang: Hôm nay, Lộ trình HSK, Đủ thi chưa?, Ôn thẻ L1–L4, Học mặt chữ, Sổ từ, Cài đặt.
 
-Phiên âm: mọi chữ Hán trong app có pinyin ở trên (ruby), kể cả ngữ pháp, bài đọc, câu hỏi, đáp án và nội dung AI soạn (`js/zhpy.js`, tự gắn vào mọi nội dung mới hiện ra). Không có pinyin ở 3 chỗ: câu hỏi kiểm tra chính cách đọc (chọn pinyin, biến điệu), phần học phát âm (đã ghi pinyin cạnh chữ) và mục Học mặt chữ. Phiên âm lấy theo thứ tự: phiên âm chuẩn của từ HSK (`js/pydict.js`, tạo bằng `scripts/build_pydict.js`; gồm thanh nhẹ và 儿 hoá) → thư viện pinyin-pro (MIT, `js/vendor/`) → quy tắc cho 得/地 → với chữ đa âm, theo pinyin AI ghi nếu đó là cách đọc có thật của chữ. Nút "Pinyin" trên thanh trên cùng bật/tắt nhanh (lưu vào Cài đặt).
+Phiên âm: mọi chữ Hán trong app có pinyin ở trên (ruby), kể cả ngữ pháp, bài đọc, câu hỏi, đáp án và nội dung AI soạn (`js/zhpy.js`, tự gắn vào mọi nội dung mới hiện ra). Không có pinyin ở 3 chỗ: câu hỏi kiểm tra chính cách đọc (chọn pinyin, biến điệu), phần học phát âm (đã ghi pinyin cạnh chữ) và mục Học mặt chữ. Phiên âm lấy theo thứ tự: phiên âm chuẩn của từ HSK trong app (thanh nhẹ, 儿 hoá) → từ có cách đọc riêng trong từ điển (银行 háng, 睡觉 jiào…; tách từ dài nhất theo 2 chiều) → cách đọc thông dụng nhất của từng chữ → quy tắc biến điệu 一/不, lượng từ 只, trợ từ 得/地 → với chữ đa âm, theo pinyin AI ghi nếu đó là cách đọc có thật của chữ. Dữ liệu `js/pydict.js` tạo bằng `scripts/build_pydict.py` từ CVDICT (CC BY-SA 4.0), complete-hsk-vocabulary (MIT) và danh sách từ của app; giấy phép CC BY-SA 4.0. Nút "Pinyin" trên thanh trên cùng bật/tắt nhanh (lưu vào Cài đặt).
 
 Học mặt chữ (kiểu Quizlet, `js/chars.js`): bộ thẻ theo nhóm từ đã học (đúng thứ tự bài), xem trước bài tiếp theo, tất cả, từ hay nhầm. 4 chế độ: Thẻ ghi nhớ (lật thẻ, tự chấm, mẹo nhớ mặt chữ do AI soạn), Học (mỗi từ qua 3 mức: chữ → nghĩa, chữ → cách đọc, nghe/nghĩa → chữ; sai lùi 1 mức, hỏi lại), Ghép thẻ (tính giờ, sai +1 giây, lưu kỷ lục), Kiểm tra (trộn 5 dạng, cần ≥ 90%, từ sai lùi mức và vào bộ "Từ hay nhầm"). Thời gian được cộng vào số phút học trong ngày.
 
@@ -101,7 +101,7 @@ Thư mục và lệnh chạy thử:
 - `apphsk/`: `index.html`, `data/hsk1–5.json` và `js/`:
   - `data.js`, `core.js`, `syl.js`, `words.js`, `hsk.js` (lộ trình, ngữ pháp, AI soạn bài).
   - `run.js` (chạy bài), `ui.js`, `ready.js`, `chars.js` (Học mặt chữ), `boot.js`.
-  - `zhpy.js`, `pydict.js`, `vendor/pinyin-pro.js` (phiên âm).
+  - `zhpy.js`, `pydict.js` (phiên âm).
 - `test/runhsk.js`: kiểm thử bằng Playwright (27 bước; mọi ảnh chụp đều kiểm tra không có chữ Hán nào thiếu pinyin ngoài vùng không-pinyin; câu trả lời AI mẫu nằm trong `test/cannedhsk.js`).
 
 ```bash
