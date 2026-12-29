@@ -2,7 +2,7 @@
 import { vn, addDays, hm, toMin, esc, dLabel, ym, addMonths, monthDays, weekStart, dow, DOW } from './util.js';
 import { S, putPlan } from './store.js';
 import { $, $$, toast, modal, ask, mountKept, keepBox, aiErr, HOT } from './ui.js';
-import { CATS, tasksOn, dayStats, sdPlan, sdItems, SD_CATS, wakeOn, owedList, gymWeek } from './engine.js';
+import { CATS, tasksOn, dayStats, sdPlan, sdItems, SD_CATS, wakeOn, owedList, gymWeek, isDebt } from './engine.js';
 import * as A from './actions.js';
 import { ok, CAL, SHEETS, DRIVE, errText, parsePasted } from './google.js';
 import { planWeek, planMonth } from './brain.js';
@@ -152,7 +152,7 @@ function srcTab(el, n) {
   const shifts = all.filter(t => t.origin === 'sheet' && t.date >= n.date && t.date <= addDays(n.date, 13) && vis(t)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
   const shoots = all.filter(t => t.cat === 'quay' && t.date >= n.date && vis(t)).sort((a, b) => a.date.localeCompare(b.date));
   el.innerHTML = `<div class="g2">
-    <div class="card"><h3 style="margin-top:0">Ca làm (sheet lịch làm việc)</h3>
+    <div class="card"><h3 style="margin-top:0">Ca làm (sheet lịch làm việc)</h3><p><a class="b t s" href="#ca-fro">Mở mục Ca Fro</a> <span class="mu">— nhập tay cả tháng, ca tháng sau, đổi/nghỉ ca</span></p>
       <p class="mu">${p.shiftSheetId ? `Đọc sheet đã cấu hình, ký hiệu của bạn: <b>${esc(p.shiftCode || 'T')}</b>. ` : 'Chưa cấu hình sheet (mục Cài đặt). '}Đọc qua: ${ok(SHEETS) ? 'Google Sheets' : ok(DRIVE) ? 'Google Drive (file lớn có thể lỗi — dùng Dán lịch)' : 'chưa có connector'}.</p>
       <div class="row"><button class="b t s" id="s-m0">Đọc ca tháng ${+m.slice(5)}</button><button class="b g s" id="s-m1">Tháng ${+addMonths(m, 1).slice(5)}</button><button class="b g s" id="s-paste">Dán lịch từ sheet</button>${ok(CAL) ? '<button class="b g s" id="s-push">Ghi ca lên Calendar</button>' : ''}</div>
       <p id="s-res" class="mu" role="status"></p>
@@ -210,8 +210,8 @@ function sdCard(all, p, n) {
   const owed = owedList(all, n, p), gw = gymWeek(n.date, all, p, n);
   const rows = days.map(d => {
     const ts = all.filter(t => t.date === d && (t.origin === 'sd' || SD_CATS.has(t.cat)) && !['merged', 'moved', 'cancelled'].includes(t.status)).sort((a, b) => a.start - b.start);
-    const miss = p.sdStart && d >= p.sdStart ? sdPlan(d, all, p, { now: n }).missing.filter(m => !m.covered) : [];
-    const debt = all.filter(t => t.date === d && t.owed && t.sdDropped && t.status === 'cancelled');
+    const miss = p.sdStart && d >= p.sdStart ? sdPlan(d, all, p, { now: n }).missing.filter(m => !m.covered && !m.quiet) : [];
+    const debt = all.filter(t => t.date === d && isDebt(t));
     for (let i = miss.length - 1; i >= 0; i--) if (debt.some(t => t.sdKey === miss[i].key)) miss.splice(i, 1);
     return `<tr><td>${esc(dLabel(d))}<br><small class="mu">dậy ${esc(wakeOn(d, p))}</small></td><td>${ts.map(t => `<span class="sdc" style="border-color:${CATS[t.cat]?.[1] || '#888'}" title="${esc(t.title)}">${hm(t.start)} ${t.makeupOf ? 'Bù ' : ''}${esc((CATS[t.cat]?.[0] || t.cat).replace('SD · ', ''))}${t.atShop ? ' (quán)' : ''}${t.short ? ' ↓' : ''}${t.status === 'done' ? ' ✓' : ''}</span>`).join(' ') || '<span class="mu">—</span>'}</td>
       <td>${miss.length || debt.length ? `<span class="dn">${[...debt.map(t => 'Nợ bù: ' + esc(t.title.replace('SD · ', ''))), ...miss.map(m => esc(CATS[m.cat]?.[0].replace('SD · ', '') || m.title))].join(', ')}</span>${miss[0] ? `<br><small>${esc(miss[0].why)}</small>` : ''}` : '—'}</td></tr>`;
@@ -224,7 +224,7 @@ function sdCard(all, p, n) {
     <p id="sd-res" class="mu" role="status"></p>
     <table class="stack"><thead><tr><th>Ngày</th><th>Các khối</th><th>Không xếp được / nợ bù</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
-function pasteDialog(m) {
+export function pasteDialog(m) {
   modal('Dán lịch ca từ sheet', `
     <p class="mu">Mở sheet lịch làm việc, chọn từ hàng "NGÀY" đến hết các hàng ca (cả cột tên ca), Ctrl+C rồi dán vào đây.</p>
     <label for="pm">Tháng</label><input id="pm" type="month" value="${m}">

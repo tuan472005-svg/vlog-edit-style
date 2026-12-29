@@ -2,11 +2,12 @@
 import { vn, addDays, hm, esc, dLabel, md, norm } from './util.js';
 import { S, setProfile } from './store.js';
 import { HOT } from './ui.js';
-import { $, toast, mountKept, keepBox } from './ui.js';
+import { $, toast, ask, mountKept, keepBox } from './ui.js';
+import { shiftAlert, monthInfo } from './v-shifts.js';
 import { blockers, tasksOn, dayStats, compareDays, conflicts, goalProgress, METRICS, SD_CATS, CATS, sdPlan, openQuestions, owedList } from './engine.js';
 import * as A from './actions.js';
 import { ok, CAL } from './google.js';
-import { addDialog, variantDialog, checkinDialog, checkoutDialog, runVerdict, doneDialog, makeupDialog, excuseDialog } from './dialogs.js';
+import { addDialog, variantDialog, checkinDialog, checkoutDialog, runVerdict, doneDialog, makeupDialog, excuseDialog, quickCheckinDialog } from './dialogs.js';
 import { timelineHTML, bindTimeline } from './parts.js';
 import { ctx } from './brain.js';
 
@@ -15,10 +16,10 @@ function askPanel(qs) {
   if (!qs.length) return '';
   return `<div class="ask sec"><h2>Anh cần hỏi em${qs.length > 3 ? ` <small class="mu">(${qs.length} câu, hỏi 3 câu gấp trước)</small>` : ''}</h2>
     ${qs.slice(0, 3).map(q => `<div class="it"><p>${esc(q.text)}</p><div class="row">
-      ${q.kind === 'cat' ? QCATS.map(([c, l]) => `<button class="b g s" data-qc="${c}" data-qt="${esc(q.taskId)}" data-q="${esc(q.id)}">${l}</button>`).join('') : `<button class="b t s" data-qa="${esc(q.id)}">Trả lời</button>`}
+      ${q.kind === 'cat' ? QCATS.map(([c, l]) => `<button class="b g s" data-qc="${c}" data-qt="${esc(q.taskId)}" data-q="${esc(q.id)}">${l}</button>`).join('') : q.link ? `<a class="b t s" href="${esc(q.link)}">Cập nhật ngay</a>` : `<button class="b t s" data-qa="${esc(q.id)}">Trả lời</button>`}
       <button class="b g s" data-qx="${esc(q.id)}">Bỏ qua</button></div></div>`).join('')}</div>`;
 }
-const PACE = { ahead: ['vượt nhịp', 'up'], on: ['đúng nhịp', ''], behind: ['chậm nhịp', 'down'], none: ['chưa có chỉ tiêu', ''] };
+const PACE = { ahead: ['vượt nhịp', 'up'], on: ['đúng nhịp', ''], behind: ['chậm nhịp', 'down'], none: ['chưa có chỉ tiêu', ''], nodata: ['thiếu số liệu', 'dn'], later: ['chưa tới kỳ', 'mu'], wait: ['tính từ ngày mai', 'mu'] };
 
 function lockPanel(bl, n) {
   if (!bl.length) return '';
@@ -44,13 +45,30 @@ export function render(el) {
   const rows = compareDays(y, d, all, S.days);
   const mode = day.mode || 'A';
   const sd = list.filter(t => (t.origin === 'sd' || SD_CATS.has(t.cat)) && !['merged', 'moved', 'cancelled'].includes(t.status));
-  const sdMiss = S.profile.sdStart && d >= S.profile.sdStart ? sdPlan(d, all, S.profile, { now: n }).missing.filter(m => !m.covered) : [];
+  const sdMiss = S.profile.sdStart && d >= S.profile.sdStart ? sdPlan(d, all, S.profile, { now: n }).missing.filter(m => !m.covered && !m.quiet) : [];
   const qs = openQuestions(all, S.profile, n), owed = owedList(all, n, S.profile);
+  // check-in: việc đã đến giờ (từ mốc khóa) mà chưa chốt
+  const since = S.profile.lockSince || d;
+  const unchk = all.filter(t => t.date >= since && !t.allDay && t.start != null && (t.date < d || (t.date === d && t.start <= n.min)) && (['todo', 'doing'].includes(t.status) || (t.status === 'missed' && !t.excused && !t.movedTo)));
+  const backlog = all.filter(t => t.date < addDays(d, -1) && t.date >= addDays(d, -30) && !t.allDay && ['todo', 'doing'].includes(t.status)).length;
+  // ca Fro, video, mục tiêu: 1 dòng mỗi thứ
+  const al = shiftAlert(n), shToday = list.filter(t => t.cat === 'fro' && !['cancelled', 'merged', 'moved', 'past'].includes(t.status));
+  const nm = addDays(d.slice(0, 8) + '01', 40).slice(0, 7), nmi = monthInfo(nm, all, n);
+  const vid = list.filter(t => ['onq', 'quay', 'dang'].includes(t.cat) && !['cancelled', 'merged', 'moved', 'past'].includes(t.status));
+  const tmQ = all.find(t => t.id === `sd-${addDays(d, 1)}-quay`), tpMiss = tmQ && !tmQ.topic && !S.profile.videoTopics?.[addDays(d, 1)];
+  const gp = S.goals.map(g => goalProgress(g, c)), gAct = gp.filter(p => !['later', 'none', 'wait'].includes(p.pace)), gOk = gAct.filter(p => ['on', 'ahead'].includes(p.pace)).length, gNo = gp.filter(p => p.pace === 'nodata').length;
 
   el.innerHTML = `
   <div class="lede"><div class="sp"><h1>${esc(dLabel(d, true))}</h1>
     <p class="mu">Bản ${mode}${mode !== 'A' ? ' (đang chạy dự phòng)' : ''} · ${st.done}/${st.base} việc xong · kỷ luật ${st.discipline ?? '–'} · ${Math.round(st.focus / 6) / 10} giờ cho mục tiêu</p></div>
-    <div class="row"><button class="b t" id="t-add">Thêm việc</button><button class="b g" id="t-urg">Đột xuất</button><button class="b g" id="t-shoot">Ngày quay</button></div></div>
+    <div class="row"><button class="b ${unchk.length ? 'c' : 'g'}" id="t-qc">Check-in nhanh${unchk.length ? ` (${unchk.length})` : ''}</button><button class="b t" id="t-add">Thêm việc</button><button class="b g" id="t-urg">Đột xuất</button><button class="b g" id="t-shoot">Ngày quay</button></div></div>
+  ${backlog >= 6 ? `<div class="banner bad row"><span class="sp">Có ${backlog} việc từ trước hôm qua vẫn chưa chốt — dữ liệu cũ đang làm sai mọi con số. Làm lại từ hôm nay: việc cũ chuyển thành "trước mốc", xóa nợ cũ, ca Fro theo sheet tạm tính là đã làm.</span><button class="b c s" id="t-reset">Làm lại từ hôm nay</button></div>` : ''}
+  ${unchk.length ? `<div class="banner row"><span class="sp">${unchk.length} việc đã đến giờ mà chưa chốt. Chốt 1 lần trên 1 màn — món nhịp ngày không làm sẽ tự thành nợ bù.</span><button class="b t s" id="t-qc2">Check-in nhanh</button></div>` : ''}
+  <div class="g3 sec" style="margin:8px 0">
+    <a class="card mini${al ? ' bad' : ''}" href="#ca-fro"><b>Ca Fro</b><br><span class="mu">${shToday.length ? 'Hôm nay ' + shToday.map(t => `${hm(t.start)}–${hm(t.end)}`).join(', ') : 'Hôm nay không có ca'} · tháng ${+nm.slice(5)}: ${nmi.empty ? '<b class="dn">chưa có ca</b>' : nmi.n + ' ca'}</span><br><small>Cập nhật ca →</small></a>
+    <a class="card mini${tpMiss ? ' bad' : ''}" href="#lich-quay"><b>Lịch quay</b><br><span class="mu">${vid.length ? vid.map(t => `${t.status === 'done' ? '✓' : t.status === 'missed' ? '✗' : '○'} ${esc((CATS[t.cat]?.[0] || t.cat).replace('Ôn trước quay', 'Ôn').replace('Quay video', 'Quay').replace('Đăng video', 'Đăng'))} ${hm(t.start)}`).join(' · ') : 'Hôm nay không có buổi quay'}${tpMiss ? ' · <b class="dn">mai chưa có chủ đề</b>' : ''}</span><br><small>Ôn · quay · đăng →</small></a>
+    <a class="card mini${gNo ? ' bad' : ''}" href="#muc-tieu"><b>Mục tiêu</b><br><span class="mu">${gAct.length ? `${gOk}/${gAct.length} đúng nhịp` : 'chưa có mục tiêu đang chạy'}${gNo ? ` · <b class="dn">${gNo} thiếu số liệu</b>` : ''}</span><br><small>Tổng hợp →</small></a>
+  </div>
   ${main ? `<p class="banner">Mục tiêu chính: <b>${esc(main.title)}</b> — ${esc(String(pr.cur))}/${esc(String(main.target || '?'))} ${esc(main.unit || '')} (${pr.pct}%, <span class="${PACE[pr.pace][1]}">${PACE[pr.pace][0]}</span>${pr.projected !== pr.cur ? `, cuối kỳ dự phóng ${esc(String(pr.projected))}` : ''})</p>`
     : `<p class="banner bad">Chưa đặt mục tiêu chính — anh không có thước đo để chấm em. <a href="#muc-tieu">Đặt ngay</a>.</p>`}
   ${askPanel(qs)}
@@ -97,6 +115,14 @@ export function render(el) {
   };
   const on = (id, f) => { const x = $('#' + id, el); if (x) x.onclick = f; };
   on('t-add', () => addDialog(d));
+  on('t-qc', () => quickCheckinDialog(d));
+  on('t-qc2', () => quickCheckinDialog(d));
+  on('t-reset', async e => {
+    if (!(await ask(`Làm lại hệ thống từ hôm nay (${dLabel(d)})?\n\n• ${backlog} việc cũ chưa chốt → ghi "trước mốc" (không tính trượt, không khóa app)\n• Nợ bù cũ → xóa\n• Ca Fro cũ theo sheet → tạm tính là đã làm (ca nào không đi thì sửa ở mục Ca Fro)\n• Mốc khóa và nhịp ngày tính lại từ hôm nay\n\nViệc hôm nay vẫn giữ để em check-in.`, 'Làm lại từ hôm nay'))) return;
+    e.target.disabled = true;
+    try { const r = await A.resetFrom(d); toast(`Đã làm lại từ ${dLabel(d)}: ${r.past} việc cũ → trước mốc, ${r.shifts} ca tạm tính đã làm, xóa ${r.waived} nợ.`, 8000); }
+    catch (err) { toast('Lỗi: ' + (err?.message || err)); e.target.disabled = false; }
+  });
   on('t-urg', () => addDialog(d, 'urgent'));
   on('t-shoot', () => addDialog(d, 'shoot'));
   on('t-b', () => variantDialog(d, 'B'));

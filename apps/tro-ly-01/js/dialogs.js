@@ -6,7 +6,7 @@ import { CATS, FIXED, LOST, dur, sleepOf, compareDays, wakeOn } from './engine.j
 import * as A from './actions.js';
 import { dayVerdict, learnFrom } from './brain.js';
 
-const slotBtn = s => `<button class="b g s" data-slot="${s.date}|${s.start}|${s.end}">${esc(dLabel(s.date))} ${hm(s.start)}–${hm(s.end)}</button>`;
+const slotBtn = s => `<button class="b g s" data-slot="${s.date}|${s.start}|${s.end}">${esc(dLabel(s.date))} ${hm(s.start)}–${hm(s.end)}${s.heavy ? ' · ngày nặng' : ''}</button>`;
 
 export function doneDialog(t, after) {
   const paid = ['mc', 'tour'].includes(t.cat) || /job|booking/i.test(t.title);
@@ -30,7 +30,7 @@ export function makeupDialog(t, { markMiss = true, planned = false } = {}) {
   const fixedT = FIXED.has(t.cat) || t.fixed;
   const sug = A.suggestMakeup(t, 4), now = vn(), d = dur(t) || 60;
   modal((t.status === 'missed' || markMiss ? 'Lịch bù: ' : 'Dời: ') + t.title, `
-    <p class="mu">${esc(dLabel(t.date))} ${hm(t.start)}–${hm(t.end)} · ${d} phút. Luật: phải có lịch bù trong ${S.profile.maxDelayDays || 7} ngày, không trùng lịch, không vào giờ ngủ. Chưa xếp xong thì app vẫn khóa.</p>
+    <p class="mu">${esc(dLabel(t.date))} ${hm(t.start)}–${hm(t.end)} · ${d} phút. Luật: phải có lịch bù trong ${S.profile.maxDelayDays || 7} ngày, không trùng lịch, không vào giờ ngủ. Ngày đã quá ${S.profile.maxLoadH || 12} giờ việc <b>vẫn xếp được</b> (anh chỉ cảnh báo). Chưa xếp xong thì app vẫn khóa.</p>
     ${fixedT ? `<p class="warnbox">Đây là cam kết cố định (${esc(CATS[t.cat]?.[0] || '')}). Không bù được thì dùng "Hủy có lý do".</p>` : ''}
     <h3>Gợi ý chỗ trống phù hợp</h3><div class="row" id="sg">${sug.map(slotBtn).join('') || '<span class="mu">Không còn chỗ trống trong 7 ngày — lịch đang quá tải, phải bỏ bớt việc khác.</span>'}</div>
     <h3 class="sec">Hoặc tự chọn</h3>
@@ -43,9 +43,10 @@ export function makeupDialog(t, { markMiss = true, planned = false } = {}) {
       const go = async slot => {
         const err = A.checkSlot(slot, t.id);
         if (err) { $('#mv', el).textContent = 'Không hợp lệ: ' + err; return; }
+        const warn = A.slotWarn(slot, t.id);
         if (markMiss && ['todo', 'doing'].includes(t.status)) await A.markMissed(t.id);
         const r = await A.moveTask(t.id, slot, { planned, reason: planned ? 'Dời trước' : '' });
-        close(); toast(`Đã xếp lịch bù ${dLabel(slot.date)} ${hm(slot.start)}.` + (r.calNote ? ' (Calendar: ' + r.calNote + ')' : ' Đã cập nhật Google Calendar.'), 5000);
+        close(); toast(`Đã xếp lịch bù ${dLabel(slot.date)} ${hm(slot.start)}.` + (r.calNote ? ' (Calendar: ' + r.calNote + ')' : ' Đã cập nhật Google Calendar.') + (warn ? ' ' + warn : ''), warn ? 8000 : 5000);
       };
       $$('[data-slot]', el).forEach(b => b.onclick = () => { const [date, s, e] = b.dataset.slot.split('|'); go({ date, start: +s, end: +e }); });
       $('#mok', el).onclick = () => { const s = toMin($('#ms', el).value), l = +$('#ml', el).value || d; go({ date: $('#md', el).value, start: s, end: s + l }); };
@@ -221,4 +222,37 @@ export async function runVerdict(date, box) {
     for (const l of lessons) await remember(l, 'tự học ' + date);
     if (lessons.length) toast('Trợ lý đã ghi nhớ thêm ' + lessons.length + ' điều về bạn.');
   } catch {}
+}
+
+// Check-in nhanh: mọi khối chưa chốt (từ mốc khóa đến giờ) trên 1 màn — bấm Xong / Một phần / Không làm, lưu 1 lần
+export function quickCheckinDialog(date = vn().date) {
+  const n = vn(), since = S.profile.lockSince || n.date;
+  const list = A.all().filter(t => t.date >= since && t.date <= date && !t.allDay && t.start != null && (['todo', 'doing'].includes(t.status) || (t.status === 'missed' && !t.excused && !t.movedTo)))
+    .sort((a, b) => (a.date + String(a.start).padStart(4, '0')).localeCompare(b.date + String(b.start).padStart(4, '0')));
+  const due = list.filter(t => t.date < n.date || (t.start ?? 0) <= n.min), later = list.filter(t => !due.includes(t));
+  const row = t => `<div class="qc-r" data-id="${esc(t.id)}"><span class="sp"><b>${esc(t.title)}</b><br><small class="mu">${esc(dLabel(t.date))} ${hm(t.start)}–${hm(t.end)}${A.CHECK_ROUTINE(t) ? ' · không làm → app tự xếp bù' : ''}</small></span>
+    <span class="qc-b" role="group" aria-label="Kết quả"><button class="b g s" data-v="done">Xong</button><button class="b g s" data-v="half">Một phần</button><button class="b g s" data-v="no">Không làm</button></span></div>`;
+  modal('Check-in nhanh', `
+    <p class="mu">Chốt hết một lần, không cần mở từng việc. Món nhịp ngày em không làm sẽ thành <b>nợ bù</b> và app tự tìm chỗ bù trong ${S.profile.makeupDays ?? 3} ngày. Ca làm, lịch học hay job mà không đi thì chọn "Không làm" (ghi là hủy).</p>
+    <div class="row"><button class="b g s" id="qall">Tất cả đã đến giờ = Xong</button></div>
+    ${due.length ? due.map(row).join('') : '<p class="mu">Không còn việc nào đến giờ mà chưa chốt. 👍</p>'}
+    ${later.length ? `<details><summary>Việc còn lại hôm nay (${later.length}) — chốt sớm nếu đã làm</summary>${later.map(row).join('')}</details>` : ''}
+    <p id="qres" class="mu" role="status"></p>
+    <div class="row end"><button class="b t" id="qok">Lưu check-in</button></div>`, {
+    onMount: (el, close) => {
+      const pick = (r, v) => { r.dataset.v = v; for (const b of $$('[data-v]', r)) { const on = b.dataset.v === v; b.classList.toggle('t', on); b.classList.toggle('g', !on); b.setAttribute('aria-pressed', on); } };
+      for (const r of $$('.qc-r', el)) for (const b of $$('[data-v]', r)) b.onclick = () => pick(r, b.dataset.v);
+      $('#qall', el).onclick = () => { for (const r of $$('.qc-r', el)) if (due.some(t => t.id === r.dataset.id) && !r.dataset.v) pick(r, 'done'); };
+      $('#qok', el).onclick = async e => {
+        const entries = $$('.qc-r', el).filter(r => r.dataset.v).map(r => ({ id: r.dataset.id, v: r.dataset.v }));
+        if (!entries.length) return toast('Chưa chọn việc nào.');
+        e.target.disabled = true; $('#qres', el).textContent = 'Đang lưu…';
+        try {
+          const r = await A.quickCheckin(entries);
+          await putDay(date, { checkins: [...((S.days.get(date) || {}).checkins || []), { at: Date.now(), n: entries.length }].slice(-10) });
+          close(); toast(`Đã chốt ${entries.length} việc: xong ${r.done}, một phần ${r.half}, không làm ${r.no}${r.debt ? ` (${r.debt} món thành nợ bù, app đã tự xếp chỗ bù)` : ''}.`, 7000);
+        } catch (err) { e.target.disabled = false; $('#qres', el).textContent = 'Lỗi: ' + (err?.message || err); }
+      };
+    }
+  });
 }

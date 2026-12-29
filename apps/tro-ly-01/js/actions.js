@@ -1,8 +1,8 @@
 // Hành động lõi: làm/xong/trượt, xếp lịch bù, thêm việc (có khóa), đồng bộ Calendar & ca làm, áp bản B/C, áp kế hoạch tuần.
 import { vn, addDays, uid, hm, toMin, norm, monthDays, dow } from './util.js';
-import { S, putTask, patchTask } from './store.js';
+import { S, putTask, patchTask, putPost, setProfile } from './store.js';
 import { G, ok, CAL, calList, calCreate, calMove, calDelete, errText, readShifts } from './google.js';
-import { guessCat, blockers, canStart, isLocked, validateSlot, findSlots, autoB, autoC, sdPlan, prepItem, isJob, FIXED, GRACE, dur } from './engine.js';
+import { guessCat, blockers, canStart, isLocked, validateSlot, loadWarn, findSlots, autoB, autoC, sdPlan, prepItem, isJob, isVideo, isDebt, FIXED, GRACE, dur, SD_CATS } from './engine.js';
 
 export const all = () => [...S.tasks.values()];
 export const locked = () => isLocked(all(), vn(), S.profile);
@@ -22,8 +22,19 @@ export function doneTask(id, extra = {}) {
   if (t.status === 'todo' && !isPastT(t)) { const c = canStart(t, all(), n, S.profile); if (!c.ok) return c; }
   const actual = extra.actualMin ?? (t.startedAt ? Math.max(5, Math.round((Date.now() - t.startedAt) / 60000)) : dur(t));
   patchTask(id, { status: 'done', doneAt: Date.now(), actualMin: actual, quality: extra.quality ?? t.quality ?? null, note: extra.note ?? t.note ?? '', startedMin: t.startedMin ?? t.start });
+  if (t.cat === 'dang') recordPost(t);
   return { ok: true };
 }
+// Bấm xong khối "Đăng video" → ghi 1 bài vào tab Kênh (để đếm chỉ tiêu bài/tháng) và đánh dấu video đó đã đăng
+export function recordPost(t) {
+  const v = t.videoOf ? S.tasks.get(t.videoOf) : null, n = vn(), id = 'p-' + t.id;
+  if (S.posts.has(id)) return;
+  const title = v?.topic || (v ? 'Video quay ' + +v.date.slice(8) + '/' + +v.date.slice(5, 7) : 'Video ' + +t.date.slice(8) + '/' + +t.date.slice(5, 7));
+  putPost({ id, platform: 'tiktok', date: t.date, time: hm(t.date === n.date ? n.min : t.start), title, format: 'video', source: 'app', taskId: t.id, videoOf: v?.id || null, createdAt: Date.now() });
+  if (v) patchTask(v.id, { postedAt: Date.now(), postId: id });
+}
+// Cảnh báo ngày quá tải (không chặn)
+export function slotWarn(slot, excludeId) { return loadWarn(slot, all(), S.profile, new Set(excludeId ? [excludeId] : [])); }
 export function markMissed(id, reason = '') { return patchTask(id, { status: 'missed', reason, missedAt: Date.now() }); }
 export function excuse(id, reason) {
   if (String(reason || '').trim().length < 12) return Promise.reject(new Error('Ghi rõ lý do (ít nhất 12 ký tự) — hủy không lý do là trốn việc.'));
@@ -198,7 +209,7 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false, fo
       for (const c of plan.containers) { await patchTask(c.id, { status: 'merged', mergedInto: 'sd-' + d, prevStatus: c.status, reason: 'Thay bằng các khối chi tiết' }); res.merged++; }
       for (const b of plan.blocks) {
         const id = b.id || `sd-${d}-${b.key}`, prev = S.tasks.get(id);
-        const meta = { short: b.short, title: b.title, atShop: !!b.atShop, makeupOf: b.makeupOf || null, prepFor: b.prepFor || null };
+        const meta = { short: b.short, title: b.title, atShop: !!b.atShop, makeupOf: b.makeupOf || null, prepFor: b.prepFor || null, videoOf: b.videoOf || null, ...(b.topic ? { topic: b.topic } : {}) };
         const back = prev && prev.status === 'cancelled' && prev.sdDropped;   // ngày rảnh lại → khối đã gỡ được xếp lại
         if (prev && (prev.status === 'todo' || back)) {
           if (!back && prev.start === b.start && prev.end === b.end && prev.title === b.title) continue;
@@ -214,7 +225,7 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false, fo
       }
       // khối không còn chỗ (đổi ca, job đột xuất) → gỡ khỏi lịch; món mặc định thì ghi NỢ BÙ
       if (d > n.date) for (const m of plan.missing) {
-        const owe = !m.covered && m.cat !== 'gym' && !m.makeupOf && !m.prepFor && !plan.light;
+        const owe = !m.covered && m.cat !== 'gym' && !m.noDebt && !m.makeupOf && !m.prepFor && !plan.light;
         const prev = m.id ? S.tasks.get(m.id) : S.tasks.get(`sd-${d}-${m.key}`);
         if (prev) {
           if (prev.status !== 'todo' || prev.pinned || prev.startedAt) { if (prev.status === 'cancelled' && prev.sdDropped && !!prev.owed !== owe) await patchTask(prev.id, { owed: owe }); continue; }
@@ -226,14 +237,14 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false, fo
           res.owed++;
         }
       }
-      res.days.push({ date: d, n: plan.blocks.length, missing: plan.missing.filter(m => !m.covered).map(m => m.title + ' — ' + m.why), heavy: plan.heavy });
+      res.days.push({ date: d, n: plan.blocks.length, missing: plan.missing.filter(m => !m.covered && !m.quiet).map(m => m.title + ' — ' + m.why), heavy: plan.heavy });
     }
     // 3) khối bù / chuẩn bị không còn cần (khối gốc đã xếp lại được, job bị hủy) → gỡ
     for (const t of all().filter(t => t.origin === 'sd' && t.status === 'todo' && t.date > n.date && (t.makeupOf || t.prepFor))) {
       const o = S.tasks.get(t.makeupOf || t.prepFor);
-      const stale = t.makeupOf ? (!o || o.status !== 'cancelled' || !o.owed) : (!o || !isJob(o) || o.status !== 'todo');
+      const stale = t.makeupOf ? (!o || !isDebt(o)) : (!o || !isJob(o) || o.status !== 'todo');   // nợ: bị đẩy khỏi lịch HOẶC em báo không làm lúc check-in
       if (!stale) continue;
-      await patchTask(t.id, { status: 'cancelled', excused: true, sdDropped: false, owed: false, reason: t.makeupOf ? 'Không cần bù nữa' : 'Job đã đổi/hủy' });
+      await patchTask(t.id, { status: 'cancelled', excused: true, sdDropped: true, owed: false, reason: t.makeupOf ? 'Không cần bù nữa' : 'Job đã đổi/hủy' });   // sdDropped: cần lại thì xếp lại được
       if (t.calId && ok(CAL)) { try { await calDelete(t.calId); await patchTask(t.id, { calId: null }); } catch (e) { res.errs.push(errText(e)); } }
     }
     // 4) đẩy lên Google Calendar (để có báo thức trên điện thoại)
@@ -280,13 +291,14 @@ export async function applyShifts(shifts, month) {
     else if (prev.start !== nt.start || prev.end !== nt.end || prev.status === 'cancelled') { await putTask({ ...nt, status: prev.status === 'cancelled' && prev.reason?.startsWith('Sheet') ? 'todo' : prev.status }); changed++; }
   }
   const today = vn().date;
-  for (const t of all()) if (t.origin === 'sheet' && t.date.startsWith(month) && t.date >= today && !ids.has(t.id) && t.status === 'todo' && !t.swap) { await patchTask(t.id, { status: 'cancelled', reason: 'Sheet không còn xếp ca này', excused: true }); dropped++; }
+  for (const t of all()) if (t.origin === 'sheet' && t.date.startsWith(month) && t.date >= today && !ids.has(t.id) && t.status === 'todo' && !t.swap && !t.manual) { await patchTask(t.id, { status: 'cancelled', reason: 'Sheet không còn xếp ca này', excused: true }); dropped++; }
   await mergeShiftDupes(today, addDays(today, 40));
   return { added, changed, dropped };
 }
 export async function importShifts(month) {
   const r = await readShifts(S.profile, month);
   const res = await applyShifts(r.shifts, month);
+  await setProfile({ shiftsUpdated: { ...(S.profile.shiftsUpdated || {}), [month]: vn().date } });
   return { ...r, ...res };
 }
 // Đẩy ca làm lên Google Calendar: sửa sự kiện "Fro" sẵn có cho đúng giờ, thiếu thì tạo mới
@@ -449,4 +461,100 @@ export async function applyChanges(changes, deps) {
   const n = vn(), lo = dates.filter(d => d >= n.date).sort()[0];
   if (lo) { try { const r = await fillSD({ from: addDays(lo, -3) < n.date ? n.date : addDays(lo, -3), to: addDays(n.date, S.profile.sdDays || 7), force: true }); if (r) out.push(`Đã xếp lại nhịp ngày: ${r.moved + r.made} khối${r.owed ? `, ${r.owed} khối phải bù` : ''}${r.prep ? `, ${r.prep} buổi chuẩn bị job` : ''}.`); } catch (e) { out.push('Xếp lại nhịp ngày lỗi: ' + (e?.message || '')); } }
   return out;
+}
+
+// ---------- làm lại từ hôm nay: việc cũ chưa check-in thành "trước mốc", xóa nợ cũ, khóa tính lại từ hôm nay ----------
+export async function resetFrom(date = vn().date, { assumeShifts = true } = {}) {
+  const res = { past: 0, shifts: 0, waived: 0 }, note = `Làm lại hệ thống từ ${dm(date)}`;
+  for (const t of all()) {
+    if (!(t.date < date)) continue;
+    if (['todo', 'doing'].includes(t.status) && !t.allDay) {
+      if (assumeShifts && t.origin === 'sheet' && t.cat === 'fro') { await patchTask(t.id, { status: 'done', assumed: true, doneAt: Date.now(), actualMin: dur(t), note: note + ': tạm tính đã làm ca theo sheet' }); res.shifts++; }
+      else { await patchTask(t.id, { status: 'past', reason: note + ' — chưa check-in', resetAt: date }); res.past++; }
+    } else if (t.status === 'missed' && !t.excused && !t.movedTo) { await patchTask(t.id, { status: 'past', reason: note, resetAt: date }); res.past++; }
+    const cur = S.tasks.get(t.id);
+    if (cur?.owed && !cur.waived) { await patchTask(t.id, { owed: false, waived: true, reason: (cur.reason || '') + ' · xóa nợ: ' + note }); res.waived++; }
+  }
+  await setProfile({ lockSince: date, sdStart: date, resetAt: date, resetLog: [...(S.profile.resetLog || []), { date, at: Date.now(), ...res }].slice(-10) });
+  try { await fillSD({ from: date, force: true }); } catch {}
+  return res;
+}
+
+// ---------- check-in nhanh: tick nhiều khối một lần (xong / một phần / không làm) ----------
+export const CHECK_ROUTINE = t => t.origin === 'sd' && !t.makeupOf && !t.prepFor && t.cat !== 'gym' && !['onq', 'dang'].includes(t.cat);
+export async function quickCheckin(entries) {
+  const n = vn(), res = { done: 0, half: 0, no: 0, debt: 0 };
+  for (const { id, v } of entries) {
+    const t = S.tasks.get(id); if (!t || !v || t.date > n.date || !['todo', 'doing', 'missed'].includes(t.status)) continue;
+    if (v === 'done' || v === 'half') {
+      const full = dur(t) || 30, a = v === 'half' ? Math.max(5, Math.round(full / 2)) : (t.startedAt ? Math.max(5, Math.round((Date.now() - t.startedAt) / 60000)) : full);
+      await patchTask(id, { status: 'done', doneAt: Date.now(), actualMin: Math.min(a, full * 2), partial: v === 'half', quick: true, note: t.note || (v === 'half' ? 'Làm một phần' : ''), startedMin: t.startedMin ?? t.start, owed: false });
+      if (t.cat === 'dang') recordPost(t);
+      res[v]++;
+    } else {
+      if (FIXED.has(t.cat) || t.fixed) await patchTask(id, { status: 'cancelled', excused: true, reason: 'Check-in: không làm / không đi' });
+      else {
+        const debt = CHECK_ROUTINE(t);
+        await patchTask(id, { status: 'missed', missedAt: Date.now(), excused: true, owed: debt, reason: debt ? 'Check-in: không làm → app tự xếp bù' : 'Check-in: không làm' });
+        if (debt) res.debt++;
+      }
+      res.no++;
+    }
+  }
+  if (res.no) { try { await fillSD({ force: true }); } catch {} }
+  return res;
+}
+
+// ---------- ca Fro: cập nhật cả tháng (lưới nhập tay) ----------
+const LIVE_SH = t => t && !['cancelled', 'merged', 'moved', 'past'].includes(t.status);
+export function monthShiftMap(month) {
+  const m = {};
+  for (const t of all()) if (t.cat === 'fro' && t.date.startsWith(month) && !t.allDay && LIVE_SH(t) && t.start != null) m[t.date] = [...new Set([...(m[t.date] || ''), t.start < 720 ? 'S' : 'T'])].sort().join('');
+  return m;
+}
+export async function setMonthShifts(month, map, { toCal = true } = {}) {
+  const today = vn().date, res = { added: 0, removed: 0, cal: 0, errs: [] };
+  for (let i = 1; i <= monthDays(month); i++) {
+    const d = month + '-' + String(i).padStart(2, '0'); if (d < today) continue;
+    const want = String(map[d] || '');
+    for (const ca of ['S', 'T']) {
+      const cur = findShift(d, ca), live = LIVE_SH(cur);
+      if (want.includes(ca) && !live) {
+        const [start, end] = shiftMin(ca), id = `sh-${d}-${ca}`, prev = S.tasks.get(id);
+        await putTask({ ...(prev || {}), id, title: ca === 'S' ? 'Fro · ca sáng' : 'Fro · ca tối', cat: 'fro', fixed: true, prio: 1, origin: 'sheet', manual: true, date: d, start, end, status: 'todo', reason: '', excused: false, swappedTo: null, createdAt: prev?.createdAt || Date.now() });
+        res.added++;
+      } else if (!want.includes(ca) && live && cur.status === 'todo') {
+        if (cur.origin !== 'sheet') { res.skipped = (res.skipped || 0) + 1; continue; }   // sự kiện em tự tạo trên Calendar: không tự xóa
+        if (cur.calId && ok(CAL)) { try { await calDelete(cur.calId); } catch (e) { res.errs.push(errText(e)); } }
+        await patchTask(cur.id, { status: 'cancelled', excused: true, reason: 'Em cập nhật ca: nghỉ', calId: null, cancelledByUser: true });
+        res.removed++;
+      }
+    }
+  }
+  if (toCal && ok(CAL) && res.added) { const r = await pushShiftsToCal(); res.cal = r.made + r.fixed; res.errs.push(...r.errs); }
+  await setProfile({ shiftsUpdated: { ...(S.profile.shiftsUpdated || {}), [month]: today } });
+  try { await fillSD({ force: true }); } catch {}
+  return res;
+}
+
+// ---------- lịch quay: chủ đề video từng ngày ----------
+export async function setTopic(date, topic) {
+  topic = String(topic || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+  const vt = { ...(S.profile.videoTopics || {}) }, cut = addDays(vn().date, -30);
+  if (topic) vt[date] = topic; else delete vt[date];
+  for (const k of Object.keys(vt)) if (k < cut) delete vt[k];
+  await setProfile({ videoTopics: vt });
+  const q = S.tasks.get(`sd-${date}-quay`);
+  const upd = async (t, title, extra = {}) => { if (!t || !['todo', 'doing'].includes(t.status)) return; await patchTask(t.id, { title, ...extra }); if (t.calId && ok(CAL)) { try { await calMove(t.calId, { ...t, title }); } catch {} } };
+  if (q) await upd(q, (topic ? 'Quay TikTok · ' + topic : 'Quay TikTok · MC/Tour (1 video)') + ((q.title.match(/\s*\((rút gọn|còn) \d+′\)/) || [''])[0]), { topic });
+  const o = S.tasks.get(`sd-${date}-onq`);
+  if (o) await upd(o, (topic ? 'Ôn kịch bản: ' + topic : 'Ôn kịch bản trước quay') + ((o.title.match(/\s*\((rút gọn|còn) \d+′\)/) || [''])[0]) + (o.atShop ? ' · tại quán' : ''));
+  if (q) for (const t of all().filter(t => t.cat === 'dang' && t.videoOf === q.id)) await upd(t, `Đăng video ${topic ? '«' + topic + '»' : 'quay ' + dm(date)} + trả lời bình luận` + (t.atShop ? ' · tại quán' : ''));
+  return topic;
+}
+
+// Ca tạm tính "đã làm" lúc làm lại hệ thống mà thực ra em không đi
+export async function markShiftSkipped(id) {
+  const t = S.tasks.get(id); if (!t) return;
+  await patchTask(id, { status: 'cancelled', excused: true, assumed: false, actualMin: 0, reason: 'Em báo: không đi ca này' });
 }

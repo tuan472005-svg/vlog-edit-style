@@ -7,6 +7,8 @@ import * as A from './actions.js';
 import { tick, unlockAudio } from './alarm.js';
 import * as today from './v-today.js';
 import * as plan from './v-plan.js';
+import * as shifts from './v-shifts.js';
+import * as quay from './v-quay.js';
 import * as goals from './v-goals.js';
 import * as channels from './v-channels.js';
 import * as money from './v-money.js';
@@ -16,7 +18,7 @@ import * as setup from './v-setup.js';
 
 document.documentElement.dataset.ok = '1'; document.getElementById('boot-fail')?.remove();   // các module đã tải xong → bỏ lớp báo lỗi khởi động
 
-const R = { 'hom-nay': today, 'ke-hoach': plan, 'muc-tieu': goals, 'kenh': channels, 'thu-chi': money, 'sinh-hoc': bio, 'tro-chuyen': chat, 'cai-dat': setup };
+const R = { 'hom-nay': today, 'ke-hoach': plan, 'ca-fro': shifts, 'lich-quay': quay, 'muc-tieu': goals, 'kenh': channels, 'thu-chi': money, 'sinh-hoc': bio, 'tro-chuyen': chat, 'cai-dat': setup };
 let cur = 'hom-nay', lastMin = -1;
 
 function route() {

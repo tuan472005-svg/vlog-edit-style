@@ -35,7 +35,7 @@ export function render(el) {
       <div><label for="pb">Giờ ngủ mục tiêu</label><input id="pb" name="bedTarget" type="time" value="${esc(p.bedTarget || '00:30')}"></div>
       <div><label for="pl">Không xếp việc sau</label><input id="pl" name="latestEnd" type="time" value="${esc(p.latestEnd || '23:00')}"></div>
       <div><label for="pz">Sau ca tối, sáng hôm sau bắt đầu từ</label><input id="pz" name="afterLateStart" type="time" value="${esc(p.afterLateStart || '09:30')}"></div>
-      <div><label for="ph">Tối đa giờ việc / ngày</label><input id="ph" name="maxLoadH" type="number" min="4" max="16" value="${esc(p.maxLoadH || 11)}"></div>
+      <div><label for="ph">Cảnh báo khi ngày vượt (giờ việc)</label><input id="ph" name="maxLoadH" type="number" min="4" max="20" value="${esc(p.maxLoadH || 12)}"><small class="mu">Chỉ cảnh báo, không chặn xếp bù.</small></div>
       <div><label for="pd">Lịch bù tối đa (ngày)</label><input id="pd" name="maxDelayDays" type="number" min="1" max="14" value="${esc(p.maxDelayDays || 7)}"></div>
       <div><label for="pn">Cần ngủ (giờ/đêm)</label><input id="pn" name="sleepNeedH" type="number" min="5" max="10" step="0.5" value="${esc(p.sleepNeedH || 8)}"></div>
       <div><label for="ps">Mức nghiêm khắc</label><select id="ps" name="strict">${opts({ 1: '1 · nhẹ nhàng', 2: '2 · thẳng', 3: '3 · tối đa' }, String(p.strict || 3))}</select></div>
@@ -115,7 +115,7 @@ export function render(el) {
     const f = formData($('#s-prof', el));
     const rem = String(f.reminders).split(/[,\s]+/).map(Number).filter(x => x >= 0 && x <= 120).slice(0, 3);
     try {
-      await setProfile({ about: f.about.slice(0, 1500), wakeTarget: f.wakeTarget, bedTarget: f.bedTarget, latestEnd: f.latestEnd, afterLateStart: f.afterLateStart, maxLoadH: +f.maxLoadH || 11, maxDelayDays: +f.maxDelayDays || 7, sleepNeedH: +f.sleepNeedH || 8, strict: +f.strict || 3, froRate: +f.froRate || 0, reminders: rem.length ? rem : [10, 0] });
+      await setProfile({ about: f.about.slice(0, 1500), wakeTarget: f.wakeTarget, bedTarget: f.bedTarget, latestEnd: f.latestEnd, afterLateStart: f.afterLateStart, maxLoadH: +f.maxLoadH || 12, maxDelayDays: +f.maxDelayDays || 7, sleepNeedH: +f.sleepNeedH || 8, strict: +f.strict || 3, froRate: +f.froRate || 0, reminders: rem.length ? rem : [10, 0] });
       toast('Đã lưu hồ sơ.');
     } catch (err) { toast(err.message); }
   };
@@ -123,7 +123,7 @@ export function render(el) {
     const raw = $('#si', el).value.trim(), id = (raw.match(/\/d\/([\w-]{20,})/) || [])[1] || raw;
     const t = x => $('#' + x, el).value;
     if (![t('s1'), t('s2'), t('t1'), t('t2')].every(v => toMin(v) != null)) return toast('Giờ ca không hợp lệ.');
-    try { await setProfile({ shiftSheetId: id, shiftCode: t('sc').trim() || 'T', shiftTab: t('stb').trim(), shiftTimes: { S: [t('s1'), tOut(t('s1'), t('s2'))], T: [t('t1'), tOut(t('t1'), t('t2'))] } }); toast('Đã lưu. Vào Kế hoạch › Nguồn lịch để đọc lại ca (giờ mới áp cho các ca).'); }
+    try { await setProfile({ shiftSheetId: id, shiftCode: t('sc').trim() || 'T', shiftTab: t('stb').trim(), shiftTimes: { S: [t('s1'), tOut(t('s1'), t('s2'))], T: [t('t1'), tOut(t('t1'), t('t2'))] } }); toast('Đã lưu. Vào mục Ca Fro để đọc lại ca (giờ mới áp cho các ca).'); }
     catch (err) { toast(err.message); }
   };
   $('#s-sd', el).onsubmit = async e => {
