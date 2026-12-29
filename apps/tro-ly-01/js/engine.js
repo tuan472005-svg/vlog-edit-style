@@ -354,8 +354,10 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [], noNe
         if (s == null) { s = fitIn(bA, from, to, d); atShop = false; }
         if (s == null) { s = shop(); atShop = s != null; }
       } else if (it.key === 'dang') {   // đăng: quanh giờ đăng (mặc định 20:00), đang ca thì đăng ở quán
-        const lo = postT - 60, hi = postT + 90;
-        s = fitIn(bA, Math.max(from, lo), Math.min(to, hi), d); atShop = false;
+        const lo = postT - 60, hi = postT + 90;   // ưu tiên đúng giờ đăng (20:00), rồi mới lùi sớm hơn
+        s = fitIn(bA, Math.max(from, postT), Math.min(to, hi), d); atShop = false;
+        if (s == null) { s = shop(postT, hi); atShop = s != null; }
+        if (s == null) { s = fitIn(bA, Math.max(from, lo), Math.min(to, hi), d); atShop = false; }
         if (s == null) { s = shop(lo, hi); atShop = s != null; }
         if (s == null) { s = fitIn(bA, from, to, d); atShop = false; }
         if (s == null) { s = shop(); atShop = s != null; }
