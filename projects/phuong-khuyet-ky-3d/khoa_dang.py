@@ -8,18 +8,21 @@ SDCPP = os.environ.get('SDCPP', '')
 MODELS = os.environ.get('MODELS', '')
 
 
-def ban_net(khung_sach, xoa_mat=(288, 300, 62, 80)):
+def ban_net(khung_sach, xoa_mat=(288, 300, 62, 80), xoa_tay=(290, 654, 74, 42)):
     g = cv2.GaussianBlur(cv2.cvtColor(cv2.imread(khung_sach), cv2.COLOR_BGR2GRAY), (3, 3), 0)
     e = cv2.Canny(g, 30, 90)
-    if xoa_mat:
+    m = np.zeros_like(e)
+    if xoa_mat:  # để máy tự vẽ mặt
         cx, cy, rx, ry = xoa_mat
-        m = np.zeros_like(e)
         cv2.ellipse(m, (cx, cy), (rx - 6, ry - 8), 0, 0, 360, 255, -1)
-        e[m > 0] = 0
+    if xoa_tay:  # bàn tay hình nộm chỉ là hai bầu dục: xoá để máy tự vẽ tay thật
+        cx, cy, rx, ry = xoa_tay
+        cv2.ellipse(m, (cx, cy), (rx, ry), 0, 0, 360, 255, -1)
+    e[m > 0] = 0
     return cv2.cvtColor(e, cv2.COLOR_GRAY2BGR)
 
 
-def ve_khoa(p, n, khung_nhieu, khung_sach, seed, out, strength=0.85, cn=0.75, steps=8, cfg=2.5, loai='canny'):
+def ve_khoa(p, n, khung_nhieu, khung_sach, seed, out, strength=0.85, cn=0.65, steps=10, cfg=2.5, loai='canny'):
     net = out.replace('.png', '_net.png')
     cv2.imwrite(net, ban_net(khung_sach))
     h, w = cv2.imread(khung_sach).shape[:2]
