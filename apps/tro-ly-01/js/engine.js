@@ -270,8 +270,8 @@ export function sdPlan(date, tasks, profile = {}, { now = vn(), extra = [], noNe
   if (dangIt && date >= (profile.sdStart || '')) {
     const lag = profile.postLag ?? 1, mine = ownOf('dang');
     const taken = new Set(tasks.filter(t => t.sdKey === 'dang' && t.videoOf && t.id !== mine?.id && ['todo', 'doing', 'done'].includes(t.status)).map(t => t.videoOf));
-    const vids = tasks.filter(t => isVideo(t) && t.date < date && diffDays(t.date, date) >= lag && diffDays(t.date, date) <= lag + 4 && !t.postedAt && !t.discarded && !taken.has(t.id)
-      && (t.status === 'done' || ((t.status === 'todo' || t.status === 'doing') && t.date >= now.date)))
+    const shot = t => t.status === 'done' || (['todo', 'doing'].includes(t.status) && (t.date > now.date || (t.date === now.date && (t.end ?? 1440) > now.min)));   // quay xong, hoặc buổi quay còn chưa tới — buổi đã qua mà chưa chốt thì chưa tính
+    const vids = tasks.filter(t => isVideo(t) && shot(t) && t.date < date && diffDays(t.date, date) >= lag && diffDays(t.date, date) <= lag + 4 && !t.postedAt && !t.discarded && !taken.has(t.id))
       .sort((a, b) => a.date.localeCompare(b.date) || (a.start ?? 0) - (b.start ?? 0));
     const keep = mine?.videoOf && vids.find(v => v.id === mine.videoOf), v = keep || vids[0];
     if (v) { const tp = v.topic || topicOf(v.date); items.push({ ...dangIt, videoOf: v.id, title: `Đăng video ${tp ? '«' + tp + '»' : 'quay ' + dLabel(v.date)} + trả lời bình luận` }); }
