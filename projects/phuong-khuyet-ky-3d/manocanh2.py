@@ -303,15 +303,12 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
         for i in range(-7, 8):
             g.append(f'<path d="M288 186 Q{288 + i * 9} 214 {288 + i * 12} {254 - abs(i)}" stroke="#8a1a16" stroke-width="2.5" fill="none"/>')
         g.append(f'<circle cx="288" cy="182" r="11" fill="{vang}"/>')
-    elif mu == 'dong':  # mũ đông (noãn mạo): vành lật dày đen, chóp phủ tua đỏ toả từ hạt chóp, hạt chóp vàng
-        g.append('<path d="M224 236 Q230 186 288 180 Q346 186 352 236 Z" fill="#c22a22"/>')
-        for i in range(-6, 7):
-            g.append(f'<path d="M288 184 Q{288 + i * 8} 204 {288 + i * 10} 236" stroke="#8a1a16" stroke-width="2.5" fill="none"/>')
-        g.append('<path d="M208 236 Q288 222 368 236 L362 272 Q288 262 214 272 Z" fill="#1a1614"/>')
-        g.append('<path d="M214 244 Q288 232 362 244" stroke="#3a3430" stroke-width="3" fill="none"/>')
-        for x in range(216, 362, 7):  # lông chồn
-            g.append(f'<path d="M{x} {240 + abs(x - 288) // 12} l2 {22 - abs(x - 288) // 20}" stroke="#3e3632" stroke-width="2"/>')
-        g.append(f'<circle cx="288" cy="176" r="11" fill="{vang}"/>')
+    elif mu == 'dong':  # mũ đông (noãn mạo): chóp đỏ trơn (không vẽ gân để máy khỏi hiểu thành chóp kim loại), vành lông đen dày mép xù
+        g.append('<path d="M226 240 Q230 190 288 184 Q346 190 350 240 Z" fill="#c22a22"/>')
+        tren = [(x, 236 - 14 * (1 - ((x - 288) / 80) ** 2) - (3 if (x // 6) % 2 else 0)) for x in range(208, 369, 6)]
+        duoi = [(x, 274 - 10 * (1 - ((x - 288) / 80) ** 2) + (3 if (x // 6) % 2 else 0)) for x in range(368, 207, -6)]
+        g.append('<path d="M' + ' L'.join(f'{x} {y:.0f}' for x, y in tren + duoi) + ' Z" fill="#1a1614"/>')
+        g.append(f'<circle cx="288" cy="180" r="10" fill="{vang}"/>')
     elif mu == 'trieu':  # mũ triều hoàng đế: tua đỏ, đỉnh vàng cao nhiều tầng
         g.append(f'<path d="M214 250 Q288 166 362 250 Z" fill="#c22a22"/><rect x="210" y="238" width="156" height="22" rx="10" fill="#2a1e14"/>'
                  f'<path d="M280 120 L296 120 L300 190 L276 190 Z" fill="{vang}"/><circle cx="288" cy="140" r="10" fill="#f4efe6"/><circle cx="288" cy="166" r="10" fill="#f4efe6"/><circle cx="288" cy="110" r="12" fill="{vang}"/>')
