@@ -73,6 +73,34 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
         for i, x in enumerate((206, 250, 326, 370)):
             g.append(f'<circle cx="{x}" cy="{188 - (i in (1, 2)) * 8}" r="15" fill="{hoa[i % len(hoa)]}"/>')
         return ''.join(g)
+    if kieu.startswith('canhden'):  # bản đen cánh rộng kiểu Như Ý/Chân Hoàn: bè ngang, thấp, hai đầu vểnh
+        # canhden:<so_hoa>:<tua 0/1>  (tú nữ ít hoa, phúc tấn/phi nhiều hoa + điểm thuý + tua một bên)
+        _, so, tua = (kieu.split(':') + ['5', '1'])[:3]
+        so, tua = int(so), tua == '1'
+        g.append('<path d="M138 150 Q140 138 158 140 L418 140 Q436 138 438 150 L424 206 Q288 200 152 206 Z" fill="#141016"/>')
+        for y in (152, 166, 180, 194):  # vân sa tanh ngang
+            g.append(f'<path d="M{150 + (y - 140) // 5} {y} L{426 - (y - 140) // 5} {y}" stroke="#2a2530" stroke-width="3"/>')
+        g.append('<path d="M232 206 Q288 222 344 206 L340 228 Q288 236 236 228 Z" fill="#141016"/>')  # chân tóc đỡ bản
+        xs = [288, 236, 340, 192, 384, 262, 314][:so]
+        for i, x in enumerate(xs):
+            g.append(f'<circle cx="{x}" cy="{172 + (i % 2) * 8}" r="{17 if i == 0 else 12}" fill="{hoa[i % len(hoa)]}"/>')
+        if so >= 3:
+            for x in (214, 362):
+                g.append(f'<path d="M{x-14} 172 L{x} 160 L{x+14} 172 L{x} 184 Z" fill="{thuy}"/>')
+        if tua:
+            g.append(f'<path d="M402 200 L402 330" stroke="{vang}" stroke-width="5"/><circle cx="402" cy="334" r="7" fill="#f4efe6"/>')
+        return ''.join(g)
+    if kieu == 'mongco':  # quý nữ thảo nguyên: mũ lông đen, khung tóc bọc bạc, chuỗi san hô–ngọc lam rủ hai bên, hai bím
+        g.append('<path d="M214 236 Q206 160 288 150 Q370 160 362 236 Z" fill="#1c1614"/>')
+        g.append('<rect x="214" y="226" width="148" height="20" fill="#c8ccd2"/>')
+        for x in (238, 288, 338):
+            g.append(f'<circle cx="{x}" cy="236" r="9" fill="#c0392b"/>')
+        for x in (206, 222, 354, 370):
+            for k in range(9):
+                g.append(f'<circle cx="{x}" cy="{256 + k * 16}" r="6" fill="{"#c0392b" if k % 2 else "#2fa6a0"}"/>')
+        for x in (226, 350):
+            g.append(f'<path d="M{x} 300 Q{x + (1 if x < 288 else -1) * 6} 420 {x} 520" stroke="#141012" stroke-width="16" fill="none"/>')
+        return ''.join(g)
     if kieu == 'ban':  # đại lạp sí: bản satin đen hình thang, hoa và điểm thuý, tua hai bên
         g.append(f'<path d="M150 112 L426 112 L404 222 L172 222 Z" fill="#141016"/>')
         g.append(f'<rect x="168" y="214" width="240" height="12" fill="{vang}"/>')
@@ -103,7 +131,7 @@ def dau(kieu, toc, hoa, thuy='#2a7fc4', vang='#d8a93a'):
 
 
 def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141012', thuy='#2a7fc4',
-          huy=False, bung=False, trieuphuc=False, thatsung=False, tay='chap', long=False, gia=False):
+          huy=False, bung=False, trieuphuc=False, thatsung=False, tay='chap', long=False, gia=False, gile=None, khan=True):
     g = []
     # thân áo thẳng (bụng bầu thì phình)
     if bung and tay == 'om':  # bụng bầu nhô nghiêng 3/4 sang phải, đổ bóng khối cầu cho máy thấy rõ khối bụng
@@ -126,8 +154,15 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
             x, y = rng.uniform(180, 400), rng.uniform(470, 840)
             g.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.uniform(9, 16):.0f}" fill="{hoa[_ % len(hoa)]}" opacity=".9"/>')
     # viền to nhiều tầng: cổ tròn -> vạt cong sang nách phải -> dọc xuống
-    for w, c in ((46, vien), (30, vang), (14, vien)) if not thatsung else ((22, vien),):
+    for w, c in ((52, vien), (30, vang), (14, vien)) if not thatsung else ((22, vien),):
         g.append(f'<path d="M248 412 Q288 432 328 412 M300 426 Q262 470 196 482 L182 {H}" stroke="{c}" stroke-width="{w}" fill="none"/>')
+    if not thatsung:  # hạt thêu nhiều màu chạy dọc nẹp
+        for y in range(500, H, 26):
+            g.append(f'<circle cx="{190 - (y - 500) * 0.03:.0f}" cy="{y}" r="5" fill="{hoa[(y // 26) % len(hoa)]}"/>')
+    if gile:  # áo gile không tay khoác ngoài, viền thêu, dài tới hông
+        g.append(f'<path d="M176 420 Q288 398 400 420 L410 760 L166 760 Z" fill="{gile}"/>')
+        g.append(f'<path d="M176 420 Q288 398 400 420 L410 760 L166 760 Z" stroke="{vien}" stroke-width="14" fill="none"/>')
+        g.append(f'<path d="M300 426 Q262 470 196 482 L190 760" stroke="{vien}" stroke-width="12" fill="none"/>')
     # tay áo + bàn tay theo tư thế: 'chap' chắp trước bụng, 'xuoi' buông hai bên, 'bung' đặt lên bụng bầu
     for sx in (1, -1):
         if tay == 'om':  # tay phải đặt cạnh bụng, tay trái đỡ dưới bụng
@@ -171,10 +206,13 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
     if long:  # áo choàng cổ lông trắng mùa đông
         g.append(f'<path d="M150 440 Q288 380 426 440 L450 {H} L126 {H} Z" fill="{toi(ao, .9)}" opacity=".95"/>')
         g.append('<path d="M196 372 Q288 440 380 372 L400 470 Q288 520 176 470 Z" fill="#f4f2ee"/>')
-    # cổ + khăn cổ trắng (lĩnh cân) quấn cổ, một dải dài buông giữa ngực
+    # cổ + khăn cổ trắng (lĩnh cân) quấn cổ, một dải dài buông giữa ngực (thảo nguyên: cổ đứng cao, không khăn)
     g.append(f'<rect x="268" y="356" width="40" height="60" fill="{DA}"/>')
-    g.append('<path d="M246 386 Q288 410 330 386 L334 418 Q288 442 242 418 Z" fill="#fbfaf6"/>')
-    g.append(f'<path d="M274 408 L266 {520 if tay == "om" else H-40} L310 {520 if tay == "om" else H-40} L304 408 Z" fill="#fbfaf6"/>')
+    if khan:
+        g.append('<path d="M246 386 Q288 410 330 386 L334 418 Q288 442 242 418 Z" fill="#fbfaf6"/>')
+        g.append(f'<path d="M278 408 L272 {520 if tay == "om" else 600} L304 {520 if tay == "om" else 600} L300 408 Z" fill="#fbfaf6"/>')
+    else:
+        g.append(f'<path d="M250 376 Q288 392 326 376 L330 420 Q288 436 246 420 Z" fill="{vien}"/>')
     if huy:
         for y in (480, 560, 640):
             g.append(f'<circle cx="288" cy="{y}" r="15" fill="{vang}"/>')
@@ -192,12 +230,15 @@ def nguoi(ao, vien, vang='#d8a93a', hoa=('#ffffff',), dau_kieu='canh', toc='#141
 
 
 def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, rong=False, giap=None,
-        long=None, rau=False, gia=False, thatthe=False, kiem=False):
+        long=None, rau=False, gia=False, thatthe=False, kiem=False, dai=False, rong1=False):
     """Nam nhà Thanh: áo thẳng, cổ tay móng ngựa, bổ tử, triều châu, mũ theo mùa / chức, giáp, áo lông."""
     g = [f'<path d="M150 424 Q288 396 426 424 L446 {H} L130 {H} Z" fill="{ao}"/>']
     if rong:  # rồng tròn thêu
         for x, y in ((288, 560), (210, 700), (366, 700), (288, 800)):
             g.append(f'<circle cx="{x}" cy="{y}" r="34" fill="{vang}" opacity=".85"/><circle cx="{x}" cy="{y}" r="18" fill="{vien}"/>')
+    if rong1:  # một bổ tử rồng tròn lớn trước ngực (hoàng tử, thân vương)
+        g.append(f'<circle cx="288" cy="520" r="62" fill="{vang}" opacity=".9"/><circle cx="288" cy="520" r="44" fill="{vien}"/>'
+                 f'<path d="M256 520 Q272 492 296 506 Q318 520 300 540 Q282 552 270 536" stroke="{vang}" stroke-width="8" fill="none"/>')
     if giap:  # giáp đinh tán
         g.append(f'<path d="M156 430 Q288 404 420 430 L432 760 L144 760 Z" fill="{giap}"/>')
         for y in range(460, 760, 34):
@@ -215,6 +256,11 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
                  f'fill="{toi(ao)}" stroke="{toi(ao, .45)}" stroke-width="5"/>')
         g.append(f'<path d="M{288+sx*64} 652 L{288+sx*42} 614 L{288+sx*26} 648 L{288+sx*48} 676 Z" fill="{vien}"/>')
     g.append(f'<ellipse cx="276" cy="654" rx="36" ry="24" fill="{DA}" stroke="#a87a60" stroke-width="3"/><ellipse cx="302" cy="660" rx="36" ry="24" fill="{DA}" stroke="#a87a60" stroke-width="3"/>')
+    if dai:  # đai lưng sẫm, túi thêu và ngọc bội treo hai bên hông
+        g.append(f'<rect x="150" y="612" width="276" height="22" fill="#1e1a18"/><rect x="276" y="608" width="24" height="30" fill="{vang}"/>')
+        for x, c in ((178, '#7a3a8a'), (398, '#2a6a4a')):
+            g.append(f'<path d="M{x} 634 L{x} 700" stroke="{vang}" stroke-width="3"/><ellipse cx="{x}" cy="716" rx="16" ry="20" fill="{c}"/>'
+                     f'<path d="M{x} 736 L{x} 790" stroke="#c43a3a" stroke-width="4"/>')
     if kiem:
         g.append('<path d="M120 520 L170 860" stroke="#3a2a1a" stroke-width="12"/><rect x="104" y="500" width="40" height="14" fill="#c9a24a"/>')
     if philinh:
@@ -241,8 +287,10 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
         g.append('<path d="M214 262 Q206 200 288 180 Q370 200 362 262 Z" fill="#7a5a3a"/><path d="M262 180 L288 120 L314 180 Z" fill="#a83a2a"/><rect x="206" y="246" width="164" height="34" rx="16" fill="#cdb48a"/>')
     elif mu == 'giap':  # mũ trụ, chóp nhọn, tua đỏ
         g.append(f'<path d="M218 262 Q222 186 288 178 Q354 186 358 262 Z" fill="#8a8f96"/><path d="M284 100 L292 100 L294 182 L282 182 Z" fill="{vang}"/><path d="M288 104 Q260 120 270 150" stroke="#c22a22" stroke-width="12" fill="none"/>')
-    elif mu == 'khong':  # đầu trần: cạo trước, tết sau
-        g.append('<path d="M234 262 Q236 222 288 218 Q340 222 342 262 Q320 246 288 246 Q256 246 234 262 Z" fill="#1a1412"/>')
+    elif mu == 'khong':  # đầu trần: cạo nửa trước (da đầu bóng), tóc chỉ còn phía sau đỉnh, tết bím sau gáy
+        g.append(f'<path d="M232 292 Q228 206 288 198 Q348 206 344 292 Z" fill="{DA}"/>')
+        g.append('<ellipse cx="270" cy="222" rx="26" ry="12" fill="#ffffff" opacity=".25"/>')
+        g.append('<path d="M246 206 Q288 188 330 206 Q288 198 246 206 Z" fill="#1a1412"/>')
     return ''.join(g)
 
 
