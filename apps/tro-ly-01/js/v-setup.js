@@ -78,6 +78,8 @@ export function render(el) {
       <label><input type="checkbox" name="sdAuto" ${p.sdAuto === false ? '' : 'checked'}> Tự xếp khi mở app</label>
       <label><input type="checkbox" name="sdToCal" ${p.sdToCal === false ? '' : 'checked'}> Ghi lên Google Calendar</label>
     </div>
+    <label>Ngày nghỉ (chỉ đi làm — tự học, quay, gym, bù không xếp)</label>
+    <div class="row">${DOW.map((d, i) => `<label><input type="checkbox" name="rest_${i}" ${(p.restDays || []).includes(i) ? 'checked' : ''}> ${esc(d)}</label>`).join('')}</div>
     <label>Ngày nhẹ (chỉ giữ cốt lõi, rút ngắn)</label>
     <div class="row">${DOW.map((d, i) => `<label><input type="checkbox" name="light_${i}" ${(p.sdLightDays || []).includes(i) ? 'checked' : ''}> ${esc(d)}</label>`).join('')}</div>
     <label for="sd-w">Lộ trình dời giờ dậy (mỗi dòng: ngày giờ, vd "2026-12-24 08:45")</label>
@@ -134,7 +136,7 @@ export function render(el) {
     if (steps.some(([d, t]) => !/^\d{4}-\d\d-\d\d$/.test(d || '') || toMin(t) == null)) return err.textContent = 'Lộ trình giờ dậy: mỗi dòng dạng "2026-12-24 08:45".';
     try {
       await setProfile({ sdItems: items, sdVer: 2, gymPerWeek: +f.gymPerWeek >= 0 ? +f.gymPerWeek : 4, makeupDays: +f.makeupDays || 3, prepMC: +f.prepMC >= 0 ? +f.prepMC : 90, prepTour: +f.prepTour >= 0 ? +f.prepTour : 60, commuteMin: +f.commuteMin || 0, mealMin: +f.mealMin || 0, morningMin: +f.morningMin || 0, heavyH: +f.heavyH || 9, sdDays: +f.sdDays || 7, sdStart: f.sdStart || '', sdAuto: !!f.sdAuto, sdToCal: !!f.sdToCal,
-        sdLightDays: DOW.map((_, i) => i).filter(i => f['light_' + i]), wakeSteps: steps.map(([d, t]) => [d, hm(toMin(t))]) });
+        sdLightDays: DOW.map((_, i) => i).filter(i => f['light_' + i]), restDays: DOW.map((_, i) => i).filter(i => f['rest_' + i]), wakeSteps: steps.map(([d, t]) => [d, hm(toMin(t))]) });
       err.textContent = ''; toast('Đã lưu. Bấm "Xếp lại" ở Kế hoạch › Nguồn lịch để xếp theo cài đặt mới.', 5000);
     } catch (x) { err.textContent = x.message; }
   };

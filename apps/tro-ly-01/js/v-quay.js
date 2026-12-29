@@ -2,7 +2,7 @@
 import { vn, addDays, hm, toMin, esc, dLabel, ym } from './util.js';
 import { S, setProfile, patchTask } from './store.js';
 import { $, $$, toast } from './ui.js';
-import { isVideo, tasksOn, goalProgress } from './engine.js';
+import { isVideo, tasksOn, goalProgress, isRest } from './engine.js';
 import { ctx } from './brain.js';
 import * as A from './actions.js';
 import { addDialog, makeupDialog } from './dialogs.js';
@@ -24,7 +24,7 @@ export function render(el) {
   const goal = S.goals.find(g => g.metric === 'posts'), gp = goal ? goalProgress(goal, ctx()) : null;
   const target = gp ? Math.round(gp.target) : 30, shouldBe = gp ? Math.round(gp.expected) : Math.round(30 * +n.date.slice(8) / 31);
   const ov = k => (p.sdVer === 2 && Array.isArray(p.sdItems) ? p.sdItems : []).find(x => x.key === k) || {};
-  const onD = ov('onq').on === false ? 0 : ov('onq').dur ?? 20, dgD = ov('dang').on === false ? 0 : ov('dang').dur ?? 15, lag = p.postLag ?? 1;
+  const onD = ov('onq').on === false ? 0 : ov('onq').dur ?? 20, dgD = ov('dang').on === false ? 0 : ov('dang').dur ?? 20, lag = p.postLag ?? 1;
   el.innerHTML = `<div class="lede"><div class="sp"><h1>Lịch quay</h1><p class="mu">Mỗi video đi 3 bước: <b>Ôn</b> — đọc trước kịch bản ${esc(String(onD))}′, cách giờ quay 2–3 tiếng (quay sáng sớm thì ôn tối hôm trước; đang ca thì đọc ở quán) → <b>Quay</b> → <b>Đăng</b> khoảng ${esc(p.postTime || '20:00')} ${lag === 0 ? 'cùng ngày' : lag === 2 ? 'sau 2 ngày' : 'ngày hôm sau'} (dựng bằng Claude Code). Đặt chủ đề trước thì buổi ôn mới có nội dung.</p></div>
     <div class="row"><button class="b t" id="q-add">Thêm buổi quay</button></div></div>
     <div class="kpis"><div class="k"><b>${mFilm}</b><span>video đã quay tháng ${+m.slice(5)}</span></div>
@@ -42,7 +42,7 @@ export function render(el) {
       return `<tr${d === n.date ? ' class="today"' : ''}><td><b>${esc(dLabel(d))}</b></td>
         <td><div class="row" style="gap:4px;flex-wrap:nowrap"><input data-tp="${d}" value="${esc(tp)}" placeholder="${q ? 'vd: MC mở màn tiệc cưới' : 'chưa có buổi quay'}" aria-label="Chủ đề video ${esc(dLabel(d))}" style="min-width:150px"><button class="b g s" data-tps="${d}">Lưu</button></div></td>
         <td>${o ? cell(o) : on ? '<small class="mu">tối hôm trước</small> ' + cell(on) : q && q.status === 'todo' ? '<small class="mu">ôn tối hôm trước</small>' : cell(o)}</td>
-        <td>${q ? cell(q) + (q.origin !== 'sd' ? '<br><small class="mu">em tự đặt</small>' : '') + (q.status === 'todo' ? ` <button class="b g s" data-mv="${esc(q.id)}">Dời</button>` : '') : (d > addDays(n.date, p.sdDays || 7) ? '<span class="mu">anh xếp trước 7 ngày</span>' : '<span class="dn">chưa có</span>')}</td>
+        <td>${q ? cell(q) + (q.origin !== 'sd' ? '<br><small class="mu">em tự đặt</small>' : '') + (q.status === 'todo' ? ` <button class="b g s" data-mv="${esc(q.id)}">Dời</button>` : '') : isRest(d, p) ? '<span class="mu">nghỉ — quay thì tự do</span>' : (d > addDays(n.date, p.sdDays || 7) ? '<span class="mu">anh xếp trước 7 ngày</span>' : '<span class="dn">chưa có</span>')}</td>
         <td>${g ? cell(g) + `<br><small class="mu">${v ? 'video ' + esc(v.topic || dLabel(v.date)) : ''}</small>` : '<span class="mu">—</span>'}</td></tr>`;
     }).join('')}</tbody></table></div>
 
@@ -59,7 +59,8 @@ export function render(el) {
       <div><label for="q-lag">Đăng video quay</label><select id="q-lag"><option value="1" ${lag === 1 ? 'selected' : ''}>hôm trước (D+1)</option><option value="0" ${lag === 0 ? 'selected' : ''}>cùng ngày</option><option value="2" ${lag === 2 ? 'selected' : ''}>2 ngày trước (D+2)</option></select></div>
       <div><label for="q-on">Ôn kịch bản (phút)</label><input id="q-on" type="number" min="0" max="60" step="5" value="${esc(String(onD))}"></div>
       <div><label for="q-dg">Đăng + trả lời bình luận (phút)</label><input id="q-dg" type="number" min="0" max="60" step="5" value="${esc(String(dgD))}"></div></div>
-      <p class="mu">Để 0 phút = tắt bước đó.</p>
+      <label><input type="checkbox" id="q-fb" ${(p.postPlatforms || ['tiktok']).includes('facebook') ? 'checked' : ''}> Đăng cả Facebook Reels (cùng video, cùng khối đăng)</label>
+      <p class="mu">Để 0 phút = tắt bước đó. Số video của mục tiêu chỉ đếm TikTok, đăng chéo Facebook không tính 2 lần.</p>
       <div class="row end"><button class="b t" id="q-save">Lưu và xếp lại</button></div></div>`;
 
   bindTimeline(el);
@@ -74,8 +75,8 @@ export function render(el) {
     e.target.disabled = true;
     const on = +$('#q-on', el).value, dg = +$('#q-dg', el).value, pt = $('#q-pt', el).value;
     const items = (p.sdVer === 2 && Array.isArray(p.sdItems) ? p.sdItems : []).filter(x => !['onq', 'dang'].includes(x.key));
-    items.push({ ...ov('onq'), key: 'onq', on: on > 0, dur: on || 20, min: Math.min(10, on || 20) }, { ...ov('dang'), key: 'dang', on: dg > 0, dur: dg || 15, min: Math.min(10, dg || 15) });
-    await setProfile({ postTime: toMin(pt) != null ? pt : '20:00', postLag: +$('#q-lag', el).value, sdItems: items, sdVer: 2 });
+    items.push({ ...ov('onq'), key: 'onq', on: on > 0, dur: on || 20, min: Math.min(10, on || 20) }, { ...ov('dang'), key: 'dang', on: dg > 0, dur: dg || 20, min: Math.min(10, dg || 20) });
+    await setProfile({ postTime: toMin(pt) != null ? pt : '20:00', postLag: +$('#q-lag', el).value, sdItems: items, sdVer: 2, postPlatforms: $('#q-fb', el).checked ? ['tiktok', 'facebook'] : ['tiktok'] });
     try { const r = await A.fillSD({ force: true }); toast(`Đã lưu. Xếp lại ${r ? r.moved + r.made : 0} khối.`); } catch { toast('Đã lưu cài đặt.'); }
     e.target.disabled = false;
   };

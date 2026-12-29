@@ -2,7 +2,7 @@
 import { vn, addDays, uid, hm, toMin, norm, monthDays, dow } from './util.js';
 import { S, putTask, patchTask, putPost, setProfile } from './store.js';
 import { G, ok, CAL, calList, calCreate, calMove, calDelete, errText, readShifts } from './google.js';
-import { guessCat, blockers, canStart, isLocked, validateSlot, loadWarn, findSlots, autoB, autoC, sdPlan, prepItem, isJob, isVideo, isDebt, FIXED, GRACE, dur, SD_CATS } from './engine.js';
+import { guessCat, blockers, canStart, isLocked, validateSlot, loadWarn, findSlots, autoB, autoC, sdPlan, prepItem, isJob, isVideo, isDebt, isRest, FIXED, GRACE, dur, SD_CATS } from './engine.js';
 
 export const all = () => [...S.tasks.values()];
 export const locked = () => isLocked(all(), vn(), S.profile);
@@ -30,7 +30,9 @@ export function recordPost(t) {
   const v = t.videoOf ? S.tasks.get(t.videoOf) : null, n = vn(), id = 'p-' + t.id;
   if (S.posts.has(id)) return;
   const title = v?.topic || (v ? 'Video quay ' + +v.date.slice(8) + '/' + +v.date.slice(5, 7) : 'Video ' + +t.date.slice(8) + '/' + +t.date.slice(5, 7));
-  putPost({ id, platform: 'tiktok', date: t.date, time: hm(t.date === n.date ? n.min : t.start), title, format: 'video', source: 'app', taskId: t.id, videoOf: v?.id || null, createdAt: Date.now() });
+  const rec = { date: t.date, time: hm(t.date === n.date ? n.min : t.start), title, format: 'video', source: 'app', taskId: t.id, videoOf: v?.id || null, createdAt: Date.now() };
+  putPost({ id, platform: 'tiktok', ...rec });
+  if ((S.profile.postPlatforms || ['tiktok']).includes('facebook') && !S.posts.has('p-fb-' + t.id)) putPost({ id: 'p-fb-' + t.id, platform: 'facebook', ...rec, format: 'reels' });
   if (v) patchTask(v.id, { postedAt: Date.now(), postId: id });
 }
 // Cảnh báo ngày quá tải (không chặn)
@@ -119,6 +121,7 @@ export async function syncCalendar({ from, to } = {}) {
       }
       const id = 'cal-' + ev.id;
       if (S.tasks.has(id)) continue;
+      if (S.profile.resetAt && ev.date < S.profile.resetAt) continue;   // trước mốc làm lại: em đã xóa, không kéo về nữa
       if (/\[TL01\]/.test(ev.desc)) {   // sự kiện do app tạo nhưng chưa kịp lưu id → nối lại, không tạo trùng
         const own = all().find(t => !t.calId && t.date === ev.date && t.start === ev.start && norm(t.title) === norm(ev.title) && !['merged', 'cancelled'].includes(t.status));
         if (own) { await patchTask(own.id, { calId: ev.id, calPending: null }); byCal.set(ev.id, own); updated++; continue; }
@@ -236,6 +239,11 @@ export async function fillSD({ from, to, toCal = S.profile.sdToCal !== false, fo
           await putTask({ id: `sd-${d}-${m.key}`, title: m.title, cat: m.cat, date: d, start: null, end: null, status: 'cancelled', sdDropped: true, owed: true, excused: true, origin: 'sd', sdKey: m.key, reason: 'Nợ bù: ' + m.why, prio: 1, createdAt: Date.now() });
           res.owed++;
         }
+      }
+      // ngày nghỉ: gỡ mọi khối tự học/quay/bù đã xếp trước đó (không thành nợ; đổi lại ngày thường thì tự xếp lại)
+      if (d > n.date && isRest(d, P)) for (const t of all().filter(t => t.date === d && t.origin === 'sd' && t.status === 'todo' && !t.prepFor && !t.pinned && !t.startedAt && !plan.blocks.some(b => (b.id || `sd-${d}-${b.key}`) === t.id))) {
+        await patchTask(t.id, { status: 'cancelled', sdDropped: true, owed: false, excused: true, reason: 'Ngày nghỉ — chỉ đi làm' }); res.dropped++;
+        if (t.calId && ok(CAL)) { try { await calDelete(t.calId); await patchTask(t.id, { calId: null }); } catch (e) { res.errs.push(errText(e)); } }
       }
       res.days.push({ date: d, n: plan.blocks.length, missing: plan.missing.filter(m => !m.covered && !m.quiet).map(m => m.title + ' — ' + m.why), heavy: plan.heavy });
     }

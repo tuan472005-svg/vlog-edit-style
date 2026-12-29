@@ -4,7 +4,7 @@ import { S, setProfile } from './store.js';
 import { HOT } from './ui.js';
 import { $, toast, ask, mountKept, keepBox } from './ui.js';
 import { shiftAlert, monthInfo } from './v-shifts.js';
-import { blockers, tasksOn, dayStats, compareDays, conflicts, goalProgress, METRICS, SD_CATS, CATS, sdPlan, openQuestions, owedList } from './engine.js';
+import { blockers, tasksOn, dayStats, compareDays, conflicts, goalProgress, METRICS, SD_CATS, CATS, sdPlan, openQuestions, owedList, isRest } from './engine.js';
 import * as A from './actions.js';
 import { ok, CAL } from './google.js';
 import { addDialog, variantDialog, checkinDialog, checkoutDialog, runVerdict, doneDialog, makeupDialog, excuseDialog, quickCheckinDialog } from './dialogs.js';
@@ -62,6 +62,7 @@ export function render(el) {
   <div class="lede"><div class="sp"><h1>${esc(dLabel(d, true))}</h1>
     <p class="mu">Bản ${mode}${mode !== 'A' ? ' (đang chạy dự phòng)' : ''} · ${st.done}/${st.base} việc xong · kỷ luật ${st.discipline ?? '–'} · ${Math.round(st.focus / 6) / 10} giờ cho mục tiêu</p></div>
     <div class="row"><button class="b ${unchk.length ? 'c' : 'g'}" id="t-qc">Check-in nhanh${unchk.length ? ` (${unchk.length})` : ''}</button><button class="b t" id="t-add">Thêm việc</button><button class="b g" id="t-urg">Đột xuất</button><button class="b g" id="t-shoot">Ngày quay</button></div></div>
+  ${isRest(d, S.profile) ? '<div class="banner row"><span class="sp"><b>Hôm nay em nghỉ.</b> Anh chỉ giữ lịch đi làm. Tự học hay quay là tự do: làm thì bấm "Thêm việc" để ghi lại, không làm cũng không thành nợ.</span></div>' : ''}
   ${backlog >= 6 ? `<div class="banner bad row"><span class="sp">Có ${backlog} việc từ trước hôm qua vẫn chưa chốt — dữ liệu cũ đang làm sai mọi con số. Làm lại từ hôm nay: việc cũ chuyển thành "trước mốc", xóa nợ cũ, ca Fro theo sheet tạm tính là đã làm.</span><button class="b c s" id="t-reset">Làm lại từ hôm nay</button></div>` : ''}
   ${unchk.length ? `<div class="banner row"><span class="sp">${unchk.length} việc đã đến giờ mà chưa chốt. Chốt 1 lần trên 1 màn — món nhịp ngày không làm sẽ tự thành nợ bù.</span><button class="b t s" id="t-qc2">Check-in nhanh</button></div>` : ''}
   <div class="g3 sec" style="margin:8px 0">
