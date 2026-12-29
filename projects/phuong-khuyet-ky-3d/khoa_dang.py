@@ -39,17 +39,43 @@ def ve_khoa(p, n, khung_nhieu, khung_sach, seed, out, strength=0.85, cn=0.65, st
     return time.time() - t
 
 
-def sua_vung(p, n, anh, vung, seed, out, strength=0.9, steps=10, cfg=2.5, mo=12):
-    """Vẽ lại riêng một vùng (danh sách hình chữ nhật/elip [(loai, x, y, a, b)]) của ảnh, phần còn lại giữ nguyên.
-    loai 'r' = chữ nhật (x, y, rộng, cao), 'e' = elip (tâm x, y, bán trục a, b)."""
-    im = cv2.imread(anh)
-    h, w = im.shape[:2]
+def mat_na(vung, h, w):
+    """Mặt nạ 0/255 từ danh sách vùng [('r', x, y, rộng, cao) | ('e', tâm x, tâm y, a, b)]."""
     m = np.zeros((h, w), np.uint8)
     for loai, x, y, a, b in vung:
         if loai == 'r':
             cv2.rectangle(m, (x, y), (x + a, y + b), 255, -1)
         else:
             cv2.ellipse(m, (x, y), (a, b), 0, 0, 360, 255, -1)
+    return m
+
+
+def dan_hinh_nom(anh, khung, vung, mau, ra, lap=(), sai=40, nhieu=10, seed=0):
+    """Chuẩn bị cho sua_vung khi vẽ lại thuần không giữ được hình (mũ, khăn): trong `vung`, dán những điểm ảnh
+    của hình nộm sạch `khung` có màu gần một màu trong `mau` (hex) lên ảnh, kèm chút nhiễu để máy có chỗ vẽ chất liệu;
+    các vùng `lap` được lấp trước bằng màu loang từ viền vào (xoá vật thừa). Sau đó sua_vung với strength ~0.6–0.75."""
+    im = cv2.imread(anh).astype(np.int16)
+    h, w = im.shape[:2]
+    k = cv2.resize(cv2.imread(khung), (w, h), interpolation=cv2.INTER_NEAREST).astype(np.int16)  # máy làm tròn cạnh lên bội 64
+    if lap:  # lấp vật thừa bằng cách loang màu từ viền vào (giữ chuyển màu của nền)
+        im = cv2.inpaint(im.astype(np.uint8), mat_na(lap, h, w), 9, cv2.INPAINT_TELEA).astype(np.int16)
+    chon = np.zeros((h, w), bool)
+    for c in mau:
+        bgr = np.array([int(c[5:7], 16), int(c[3:5], 16), int(c[1:3], 16)])
+        chon |= np.abs(k - bgr).sum(2) < sai
+    sel = chon & (mat_na(vung, h, w) > 0)
+    rng = np.random.default_rng(seed)
+    im[sel] = k[sel] + rng.normal(0, nhieu, (int(sel.sum()), 3)).astype(np.int16)
+    cv2.imwrite(ra, im.clip(0, 255).astype(np.uint8))
+    return ra
+
+
+def sua_vung(p, n, anh, vung, seed, out, strength=0.9, steps=10, cfg=2.5, mo=12):
+    """Vẽ lại riêng một vùng (danh sách hình chữ nhật/elip [(loai, x, y, a, b)]) của ảnh, phần còn lại giữ nguyên.
+    loai 'r' = chữ nhật (x, y, rộng, cao), 'e' = elip (tâm x, y, bán trục a, b)."""
+    im = cv2.imread(anh)
+    h, w = im.shape[:2]
+    m = mat_na(vung, h, w)
     mp = out.replace('.png', '_mask.png')
     cv2.imwrite(mp, cv2.dilate(m, np.ones((mo, mo), np.uint8)))
     tam = out.replace('.png', '_tho.png')
