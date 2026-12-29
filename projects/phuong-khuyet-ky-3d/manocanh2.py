@@ -259,7 +259,10 @@ def nam(ao, vien, vang='#d8a93a', mu='he', bo=None, chau=False, philinh=False, r
     if not thatthe and not giap:
         g.append(f'<path d="M248 414 Q288 434 328 414 M300 428 Q262 470 196 484 L184 {H}" stroke="{vien}" stroke-width="22" fill="none"/>')
     if bo:  # bổ tử vuông
-        g.append(f'<rect x="228" y="500" width="120" height="120" fill="{toi(ao, .6)}" stroke="{vang}" stroke-width="6"/><circle cx="288" cy="560" r="30" fill="{bo}"/>')
+        g.append(f'<rect x="224" y="492" width="128" height="128" fill="#c9b27a" stroke="{vang}" stroke-width="7"/>'
+                 f'<path d="M248 590 Q266 560 300 556 Q318 540 314 520 Q326 532 320 552 Q336 566 330 590" fill="{bo}"/>'
+                 f'<path d="M300 556 L318 600 M306 556 L326 598" stroke="#2a2420" stroke-width="3"/>'
+                 '<path d="M236 512 Q248 504 260 512 M318 610 Q330 602 342 610" stroke="#7a9ab0" stroke-width="4" fill="none"/>')
     if long:  # áo khoác lông
         g.append(f'<path d="M140 430 L190 430 L200 {H} L130 {H} Z M436 430 L386 430 L376 {H} L446 {H} Z" fill="{long}"/>')
     for sx in (1, -1):
