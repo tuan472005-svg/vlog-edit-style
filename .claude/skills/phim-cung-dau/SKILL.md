@@ -251,3 +251,16 @@ tools/dung.sh            # render + master -> out/tap1.mp4
   - Vùng mắt/miệng bỏ dần chi tiết gốc khi nhắm/há (tránh bóng con ngươi, vệt môi). Mí mắt lấy sắc độ da quanh mắt (máy dựng hay tô cam).
   - Đầu/thân/thị sai làm bằng biến dạng 2D, mặt nạ người lấy từ độ sâu. Không xoay đầu bằng LivePortrait (bản đầu đen bị gãy).
 - Mỗi shot xuất một clip 1234×1920 (`public/v/sNN.mp4`), Remotion phát bằng `OffthreadVideo` trong `Sequence from=đầu clip`, vẫn đẩy máy như cũ.
+
+## 9. Hướng chốt: phim 2.5D cắt lớp nét CG cổ trang, không dịch vụ bên thứ ba (30/12/2026)
+- Người dùng bác "ảnh sống" ở mục 8 (chỉ chớp mắt, nhép môi) vì không có chuyển động toàn thân và máy quay thật. Sau khi so chi phí video AI trả phí (90 tập ≈ 3.000–12.000 USD), người dùng **chọn 0 đồng và bỏ mọi dịch vụ bên thứ ba** (fal.ai, Kling, Kaggle…). Chỉ dùng mô hình mã nguồn mở chạy trên máy.
+- Nét vẽ: **vẽ lại nhân vật theo kiểu hoạt hình CG cổ trang Trung Quốc (2.5D)**, rồi làm **chuyển động cắt lớp**: đi, quỳ, cúi, khóc, ngã; máy quay lia/đẩy/bám theo có thị sai nhiều lớp; mưa, chớp, đèn lồng.
+- Giấy phép: chỉ dùng mô hình cho phép thương mại. DreamShaper XL Turbo (openrail++) dùng được. **Không dùng GuoFeng4 (CC BY-NC-SA)** dù đúng nét, vì người dùng có thể kiếm tiền từ kênh.
+- Bài học khi vẽ lại:
+  - img2img không khóa (strength 0,55) gần như không đổi nét, lại biến áo nhà Thanh thành áo Hán vạt chéo có thắt lưng, bản đầu bay khỏi đầu → phải khóa nét viền bằng ControlNet Union (canny, 0,85), strength 0,7.
+  - Prompt luôn neo trang phục Thanh: cổ đứng tròn, vạt cong bên phải, áo thẳng không thắt lưng, bản đầu gắn trên búi. Negative: hanfu, cross collar, belt, sash, floating headdress.
+- Công cụ:
+  - `projects/phuong-khuyet-ky-3d/catlop.py`: dựng cảnh cắt lớp từ scene.json (camera thị sai, thở/nấc vai/cúi đầu/vạt áo khi bước, mưa, chớp, grade).
+  - `projects/phuong-khuyet-ky-3d/tach_nen.py`: tách nền BiRefNet-lite (MIT). Bản đầu đen trước phông sáng hay bị mất; tốt nhất vẽ nhân vật trên nền xám trơn rồi mới tách.
+- Video AI chạy trên máy (FastWan 2.2 TI2V 5B, 3 bước): 3 giây 480p mất khoảng 16 phút (dùng bộ giải mã nhỏ taew2_2; bộ giải mã đầy đủ mất thêm ~1,5 giờ trên CPU). Có chuyển động thật nhưng **mặt bị đổi sau ~1 giây** → chỉ dùng cho shot không rõ mặt.
+- Tài liệu phân cảnh, ảnh nhân vật, prompt gắn với cốt truyện chỉ để ở scratchpad hoặc artifact riêng, không đưa lên repo.
