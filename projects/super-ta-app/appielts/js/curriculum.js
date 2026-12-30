@@ -18,7 +18,7 @@ const CTOPICS = [
 
 /* thang Speaking 3 nấc; lên nấc khi đạt kiểm tra nhỏ ở 2 unit */
 const RUNGS = {
-  1: {n: 'Part 1 · khung A-R-E', part: 'Speaking Part 1', short: 'Part 1', keys: ['A', 'R', 'E'], minW: 30, nTest: 4, nGuided: 3,
+  1: {n: 'Part 1 · khung A-R-E', part: 'Speaking Part 1', short: 'Part 1', keys: ['A', 'R', 'E'], minW: 30, nTest: 3, nGuided: 3,
     len: '3–4 câu nói, khoảng 30–50 từ (20–30 giây)',
     why: 'Part 1 là 4–5 phút đầu: giám khảo hỏi chuyện đời thường (quê, việc học, sở thích). Ở band 4–5, lỗi hay gặp nhất là trả lời 1 câu rồi dừng, hoặc nói vòng vo mà không trả lời. Khung A-R-E giúp mỗi câu trả lời có đủ 3 phần và dài vừa đủ, khoảng 20–30 giây.',
     fw: {
@@ -33,8 +33,8 @@ const RUNGS = {
     ],
     crit: [
       {t: 'Trả lời thẳng câu hỏi ngay câu đầu (A)', fix: 'Câu đầu chỉ cần 5–12 từ và trả lời đúng câu hỏi. Ví dụ: "Yes, I really like it." / "I\'d say my favourite place is the old market."', chk: {kind: 'short'}, task: 'Chỉ nói (hoặc gõ) CÂU ĐẦU TIÊN (A): 3–15 từ, trả lời thẳng câu hỏi.'},
-      {t: 'Có lý do rõ ràng (R) ở ít nhất 3/4 câu', fix: 'Sau câu A, nối ngay bằng "because / mainly because / the main reason is that". Giải thích rõ 1 lý do là đủ.', chk: {kind: 're', re: "\\b(because|since|as|reason|that's why|thats why|mainly|due to|so that)\\b", min: 8}, task: 'Trả lời bằng A + R: có "because / the main reason is …", ít nhất 8 từ.'},
-      {t: 'Có ví dụ / chi tiết cụ thể (E) ở ít nhất 3/4 câu', fix: 'Thêm 1 câu có thời gian, nơi chốn hoặc người cụ thể: "For example, last Sunday I …". Ví dụ thật của bạn luôn tốt hơn câu chung chung.', chk: {kind: 're', re: '\\b(for example|for instance|such as|like when|once|last (week|weekend|month|year|summer|sunday|time|night)|when i was|yesterday|recently|every (day|morning|evening|weekend))\\b', min: 10}, task: 'Trả lời bằng A + E: có ví dụ cụ thể ("For example, last …"), ít nhất 10 từ.'},
+      {t: 'Có lý do rõ ràng (R) ở ít nhất 2/3 câu', fix: 'Sau câu A, nối ngay bằng "because / mainly because / the main reason is that". Giải thích rõ 1 lý do là đủ.', chk: {kind: 're', re: "\\b(because|since|as|reason|that's why|thats why|mainly|due to|so that)\\b", min: 8}, task: 'Trả lời bằng A + R: có "because / the main reason is …", ít nhất 8 từ.'},
+      {t: 'Có ví dụ / chi tiết cụ thể (E) ở ít nhất 2/3 câu', fix: 'Thêm 1 câu có thời gian, nơi chốn hoặc người cụ thể: "For example, last Sunday I …". Ví dụ thật của bạn luôn tốt hơn câu chung chung.', chk: {kind: 're', re: '\\b(for example|for instance|such as|like when|once|last (week|weekend|month|year|summer|sunday|time|night)|when i was|yesterday|recently|every (day|morning|evening|weekend))\\b', min: 10}, task: 'Trả lời bằng A + E: có ví dụ cụ thể ("For example, last …"), ít nhất 10 từ.'},
       {t: 'Đủ dài: mỗi câu trả lời ít nhất 3 câu nói (khoảng 30 từ trở lên)', fix: 'Đếm trên ngón tay: A (1 câu) + R (1 câu) + E (1–2 câu). Nói chậm cũng được, miễn đủ 3 phần.', chk: {kind: 'len', min: 30}, task: 'Trả lời đủ A + R + E, ít nhất 30 từ.'},
       {t: 'Ngữ pháp trọng tâm của unit dùng đúng (tối đa 1 lỗi ở điểm này), không có lỗi làm khó hiểu', chk: {kind: 'gram'}},
     ],

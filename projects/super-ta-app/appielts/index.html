@@ -192,6 +192,7 @@ h4{font:600 15px/1.2 "Space Grotesk",Inter,sans-serif}
 .card.eb{border-left:4px solid var(--bad)}
 .gate3{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.gate3 p{margin:4px 0}
 .card.right{border-color:var(--ok)}.card.wrong{border-color:var(--bad)}
+.qsteps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.qsteps .chip.on{outline:2px solid var(--ink);font-weight:700}.qsteps .chip.done{border-color:var(--ok);color:var(--ok)}
 .remprog{margin-top:10px}.remleft{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.remleft .chip{white-space:normal;text-align:left;max-width:100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

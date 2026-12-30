@@ -234,6 +234,8 @@ const Course = {
     if (X.step === 3 && !X.lesson) {
       if (X.rem) X.td = this.testData(C, C.test.tries - 1) || this.pack.test;
       else { X.td = this.testData(C, C.test.tries); if (!X.td) return this.genRetest(); }
+      /* bài soạn trước khi đổi số câu (Part 1: 4 → 3) vẫn dùng được: chỉ lấy đúng số câu của bậc */
+      X.td = {...X.td, qs: X.td.qs.slice(0, this.R(C).nTest)};
     }
     if (!X.lesson && (X.step === 1 || X.step === 2)) this.genQset(X.step === 1 ? 'L' : 'R');
     X.view = 'run';
@@ -897,12 +899,15 @@ ${r ? `<p class="${r.pass ? 'ok' : 'bad'}"><b>${r.ok}/${r.n} câu đúng — ${r
   },
   passRule() { return `<details><summary>Cách chấm: đạt khi đủ 3 điều kiện</summary><p>1. <b>Đúng format</b>: đạt ≥ 4/5 tiêu chí bên dưới.</p><p>2. <b>Vận dụng</b>: dùng ĐÚNG và tự nhiên ≥ ${TK_NEED} mục trong bộ công cụ đã học (cụm từ, collocation, cấu trúc), trong đó ≥ ${TK_SNEED} cấu trúc câu. Nhồi nhét gượng ép không tính.</p><p>3. <b>Không lặp lỗi đang sửa</b> (Sổ lỗi) từ 2 lần trở lên.</p><p>⭐ <b>Điểm cộng</b>: mỗi cách diễn đạt hay, đúng mà bạn tự thêm ngoài bộ công cụ (tối đa ${BONUS_MAX}). Điểm cộng được ghi nhận và lưu thành thẻ, nhưng không bù được điều kiện thiếu.</p>`; },
   pTspeak() {
-    const C = this.c(), R = this.R(C), X = coState(), r = X.res.tspeak;
+    const C = this.c(), R = this.R(C), X = coState(), r = X.res.tspeak, qs = X.td.qs, n = qs.length, minW = Math.round(R.minW * 0.8);
+    /* mỗi màn hình 1 câu: dễ tập trung, nói xong câu này mới sang câu sau (vẫn quay lại sửa được trước khi nộp) */
+    const qi = X.qi = clamp(X.qi || 0, 0, n - 1), wc = i => wordsEN(X.ans['a' + i] || '');
+    const qCard = (q, i) => `<div class="card sec" id="coQ${i}">${n > 1 ? `<p class="mute">Câu ${i + 1}/${n}</p>` : ''}${this.qHead(q)}<div class="row">${playBtn(this.qText(q), 'en', 'Nghe câu hỏi')}</div><div class="ansbox" style="margin-top:8px">${r ? '' : micBtn('coA' + i, 'en')}<textarea id="coA${i}" data-co="a${i}" placeholder="Câu trả lời của bạn…" aria-label="Trả lời câu ${i + 1}" ${r ? 'readonly' : ''}>${esc(X.ans['a' + i] || '')}</textarea></div>${r ? '' : `<p class="${wc(i) >= minW ? 'ok' : 'mute'}" id="coAc${i}">${wc(i)} / ≥ ${minW} từ</p>`}</div>`;
     return `<div class="card"><h3>Phần 2/3 · Nói: ${esc(R.part)}</h3><p class="mute">Không có gợi ý, không xem bộ công cụ. Bấm micro và nói (không có micro thì gõ đúng những gì bạn nói). ${esc(R.len)}${R.short === 'Part 2' ? '. Có 1 phút ghi chú từ khoá trước khi nói (ô ghi chú không được chấm)' : ''}.</p>
 ${this.passRule()}${this.testCrit(C).map((c, i) => `<p>${i + 1}. ${esc(c)}</p>`).join('')}</details></div>${r ? '' : ebChecklist()}
 ${R.short === 'Part 2' && !r ? `<div class="card sec"><label for="coTn">Ghi chú 1 phút (không chấm)</label><textarea id="coTn" data-co="tn" style="min-height:70px">${esc(X.ans.tn || '')}</textarea></div>` : ''}
-${X.td.qs.map((q, i) => `<div class="card sec">${this.qHead(q)}<div class="row">${playBtn(this.qText(q), 'en', 'Nghe câu hỏi')}</div><div class="ansbox" style="margin-top:8px">${r ? '' : micBtn('coA' + i, 'en')}<textarea id="coA${i}" data-co="a${i}" placeholder="Câu trả lời của bạn…" aria-label="Trả lời câu ${i + 1}" ${r ? 'readonly' : ''}>${esc(X.ans['a' + i] || '')}</textarea></div><p class="hint mute"></p></div>`).join('')}
-${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}${r ? this.judgeHtml(r, true) : '<div class="row end" style="margin-top:10px"><button class="btn" data-act="coCheck">Nộp & chấm</button></div>'}`;
+${r ? qs.map(qCard).join('') : `${n > 1 ? `<div class="qsteps">${qs.map((_, i) => `<button class="chip ${i === qi ? 'on' : ''} ${wc(i) >= minW ? 'done' : ''}" id="coQc${i}" data-act="coQi" data-i="${i}" aria-label="Câu ${i + 1}">${wc(i) >= minW ? '✓ ' : ''}Câu ${i + 1}</button>`).join('')}</div>` : ''}${qCard(qs[qi], qi)}`}
+${X.err ? `<p class="bad">${esc(X.err)}</p>` : ''}${r ? this.judgeHtml(r, true) : `<div class="row" style="margin-top:10px">${qi > 0 ? `<button class="btn ghost" data-act="coQi" data-i="${qi - 1}">← Câu ${qi}</button>` : ''}<span class="sp"></span>${qi < n - 1 ? `<button class="btn" data-act="coQi" data-i="${qi + 1}">Câu ${qi + 2} →</button>` : `${n > 1 ? `<span class="mute">${qs.map((_, i) => `Câu ${i + 1}: <span id="coAs${i}">${wc(i)}</span> từ`).join(' · ')}</span>` : ''}<button class="btn" data-act="coCheck">Nộp & chấm</button>`}</div>`}`;
   },
   pTwrite() {
     const W = this.W(), X = coState(), d = X.td.w, r = X.res.twrite, n = wordsEN(X.ans.tw);
@@ -1096,6 +1101,12 @@ ${bonus ? `<p class="ok">⭐ Cách diễn đạt hay bạn tự thêm (đã lưu
     main.oninput = e => {
       const el = e.target; if (!el.dataset?.co) return;
       X.ans[el.dataset.co] = el.value;
+      if (/^coA\d+$/.test(el.id)) {
+        const i = Number(el.id.slice(3)), c = $('#coAc' + i), ch = $('#coQc' + i), sm = $('#coAs' + i), m = Math.round(this.R().minW * 0.8), n = wordsEN(el.value);
+        if (c) { c.textContent = `${n} / ≥ ${m} từ`; c.className = n >= m ? 'ok' : 'mute'; }
+        if (ch) { ch.classList.toggle('done', n >= m); ch.textContent = (n >= m ? '✓ ' : '') + 'Câu ' + (i + 1); }
+        if (sm) sm.textContent = n;
+      }
       if (el.id === 'coW') { const c = $('#coWc'), W = this.W(), n = wordsEN(el.value); if (c) { c.textContent = `${n} / ≥ ${W.minW} từ`; c.className = n >= W.minW ? 'ok' : 'mute'; } }
     };
     main.onchange = e => { const el = e.target; if (el.dataset?.co && (el.type === 'radio' || el.tagName === 'SELECT')) X.ans[el.dataset.co] = el.value; };
@@ -1182,6 +1193,7 @@ ACT.coLesson = () => Course.start(0, {lesson: true});
 ACT.coRegen = () => { const X = coState(); X.genWhat === 'retest' ? Course.genRetest() : Course.genPack(); };
 ACT.coQretry = () => { const X = coState(); Course.genQset(X.step === 1 ? 'L' : 'R'); UI.render(true); };
 ACT.coCheck = () => Course.check();
+ACT.coQi = b => { const X = coState(); X.qi = Number(b.dataset.i) || 0; X.jump = 'coQ' + X.qi; UI.render(true); };
 ACT.coJump = b => document.getElementById(b.dataset.k)?.scrollIntoView({block: 'center', behavior: 'smooth'});
 ACT.coSkip = () => { const X = coState(); X.skip[X.parts[X.pi]] = true; ACT.coNext(); };
 ACT.coPrev = () => { const X = coState(); if (X.fr) return; Course.collect(); Voice.stop(); Mic.stop(); X.pi = Math.max(0, X.pi - 1); X.err = null; UI.render(true); };

@@ -166,7 +166,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await shot('10-home-unit');
     await click('.hero [data-act=coGo]');
     if (await coView() !== 'run') throw new Error('view ' + await ev(() => coState().view + ' ' + coState().err));
-    if (await ev(() => [Course.pack?.u, Course.pack?.phrases.length, Course.pack?.test.qs.length].join()) !== '1,8,4') throw new Error('pack');
+    if (await ev(() => [Course.pack?.u, Course.pack?.phrases.length, Course.pack?.test.qs.length].join()) !== '1,8,3') throw new Error('pack');
     let t = await text(); if (!/Khung A-R-E/.test(t) || !/Bài mẫu band 6/.test(t) || !/Vì sao học phần này/.test(t)) throw new Error(t.slice(0, 300));
     if ((await page.$$('.msents .tag')).length < 6) throw new Error('labels');
     await shot('11-learn-khung');
@@ -324,8 +324,17 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await next();
     if (!/Phần 2\/3/.test(await text()) || !/đủ 3 điều kiện/.test(await text())) throw new Error('tspeak header');
     const n = await ev(() => coState().td.qs.length);
-    for (let i = 0; i < n; i++) await page.fill(`#coA${i}`, speak);
+    if (await ev(() => Course.R().short === 'Part 1') && n !== 3) throw new Error('Part 1 test must have 3 questions, got ' + n);
+    if (n > 1) {
+      if ((await page.$$('textarea[id^=coA]')).length !== 1 || !/Câu 1\/3/.test(await text()) || await page.$('[data-act=coCheck]')) throw new Error('one question per screen');
+      await page.fill('#coA0', speak);
+      if (!/✓ Câu 1/.test(await text()) || !/\d+ \/ ≥ 24 từ/.test(await text())) throw new Error('word counter / done chip');
+      if (!globalThis.__tspShot) { globalThis.__tspShot = 1; const vp = page.viewportSize(); await page.setViewportSize({width: 390, height: 844}); await click('.qsteps [data-act=coQi][data-i="1"]'); await page.fill('#coA1', 'Yes, I do.'); await page.evaluate(() => document.querySelector('.qsteps').scrollIntoView({block: 'start'})); await shot('17a-tspeak-stepper'); await page.setViewportSize(vp); await click('.qsteps [data-act=coQi][data-i="0"]'); }
+    }
+    for (let i = 0; i < n; i++) { if (n > 1) await click(`.qsteps [data-act=coQi][data-i="${i}"]`); await page.fill(`#coA${i}`, speak); }
+    if (n > 1 && !/Câu 1: \d+ từ · Câu 2: \d+ từ/.test(await text())) throw new Error('summary before submit');
     await click('[data-act=coCheck]'); await coView();
+    if (n > 1 && (await page.$$('textarea[id^=coA]')).length !== n) throw new Error('all answers shown after grading');
     await next();
     if (await part() !== 'twrite' || !/Phần 3\/3 · Viết/.test(await text())) throw new Error('twrite ' + await part());
     if (!(await page.isDisabled('[data-act=coNext]'))) throw new Error('twrite must be graded first');
