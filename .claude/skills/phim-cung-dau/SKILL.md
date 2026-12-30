@@ -264,3 +264,45 @@ tools/dung.sh            # render + master -> out/tap1.mp4
   - `projects/phuong-khuyet-ky-3d/tach_nen.py`: tách nền BiRefNet-lite (MIT). Bản đầu đen trước phông sáng hay bị mất; tốt nhất vẽ nhân vật trên nền xám trơn rồi mới tách.
 - Video AI chạy trên máy (FastWan 2.2 TI2V 5B, 3 bước): 3 giây 480p mất khoảng 16 phút (dùng bộ giải mã nhỏ taew2_2; bộ giải mã đầy đủ mất thêm ~1,5 giờ trên CPU). Có chuyển động thật nhưng **mặt bị đổi sau ~1 giây** → chỉ dùng cho shot không rõ mặt.
 - Tài liệu phân cảnh, ảnh nhân vật, prompt gắn với cốt truyện chỉ để ở scratchpad hoặc artifact riêng, không đưa lên repo.
+
+## 10. Lễ nghi nhà Thanh: bắt buộc trong mọi tập, không chờ nhắc (30/12/2026)
+Người dùng: "lễ nghi của nhà Thanh… làm chuẩn chỉ nhé, một lần thôi đừng để nhắc nhiều". Mỗi lần viết thoại hoặc hoạt cảnh, soát đủ bảng dưới. Câu chào và lễ là **cảnh có thật trong phim** (có hình, có tiếng), không chỉ ghi trong ghi chú.
+- **Nữ chào (thỉnh an, vạn phúc, 蹲安):** hai tay chồng lên nhau đặt bên hông phải, khuỵu gối nhẹ, lưng thẳng, cúi đầu, mắt nhìn xuống. Giữ 1–1,5 giây rồi mới đứng lên sau khi được cho phép.
+  - Với vua: "Thần thiếp thỉnh an Hoàng thượng, Hoàng thượng vạn phúc kim an". Với Hoàng hậu, Thái hậu: "…thỉnh an Hoàng hậu nương nương".
+  - Với hoàng tử: "…thỉnh an Tứ a ca, Tứ a ca cát tường". Tiểu thư chưa gả tự xưng "thần nữ".
+  - Người trên đáp "Đứng lên đi" hoặc "Miễn lễ". Người dưới chưa được đáp thì vẫn giữ tư thế.
+- **Nam, thái giám, thị vệ:**
+  - 打千 (đả thiên): khuỵu gối phải, tay phải buông thẳng xuống, tay trái đặt lên gối trái, cúi đầu.
+  - Lễ lớn trước vua (lĩnh chỉ, nhận tội, xin tha): phủi hai tay áo móng ngựa (trái rồi phải), quỳ hai gối, đặt hai bàn tay xuống nền, dập đầu.
+  - Hoàng tử vội vàng, hỗn hào thì bỏ bước phủi tay áo. Đây là chi tiết dùng để tả tính cách, không phải lỗi.
+- **Xưng hô:**
+  - Vua tự xưng "trẫm". Phi tần: "thần thiếp". Thái giám, cung nữ, nô bộc người Mãn: "nô tài". Cung nữ người Hán: "nô tỳ".
+  - Hoàng tử với vua: "nhi thần", gọi vua là **"Hoàng a mã"** (không dùng "Phụ hoàng").
+  - Hoàng tử gọi mẹ ruột là **"Ngạch nương"** (không dùng "Mẫu phi"), gọi Hoàng hậu là **"Hoàng ngạch nương"** (không dùng "Mẫu hậu"), kể cả khi Hoàng hậu là mẹ ruột.
+  - Người hầu gọi phi tần là "nương nương" hoặc "chủ tử". Hoàng tử được gọi là "a ca" (Tứ a ca, Đại a ca). Con gái nhà quan được gọi là "tiểu thư".
+  - Các phi gọi nhau "tỷ tỷ"/"muội muội" khi riêng tư. Trước mặt vua thì gọi đúng tước vị.
+  - Lĩnh chỉ: "Nô tài tuân chỉ". Lui: "Thần thiếp cáo lui" hoặc "Nhi thần cáo lui".
+  - Thái giám báo người đến: "Hoàng hậu nương nương giá đáo". Hoàng tử về phủ: "Tứ a ca hồi phủ".
+- **Cử chỉ:**
+  - Người hầu không nhìn thẳng mặt vua hay chủ tử. Đứng cúi đầu, tay buông hoặc chắp thấp trước bụng.
+  - Lui ra khỏi chỗ vua: lùi 2–3 bước rồi mới quay lưng.
+  - Dâng trà: hai tay nâng cả đĩa lót, hơi cúi người. Ra lệnh hay đuổi người thì người trên chỉ khoát tay.
+- **Trang phục theo thân phận:**
+  - Thiếu nữ Mãn chưa gả: tóc tết một bím sau lưng, cài hoa hoặc ngọc nhỏ. Đã gả hoặc đã vào cung: lưỡng bả đầu.
+  - Thất thế, nhận tội: tháo trâm (thoát trâm thỉnh tội), mặt mộc.
+  - Quốc tang: bỏ đỏ, bỏ hoa.
+- Soát lại sau khi viết: tìm trong kịch bản các chữ "Phụ hoàng", "Mẫu hậu", "Mẫu phi", "hoàng tử" (trong lời thoại) và "ta" khi người dưới nói với vua. Gặp chữ nào phải sửa theo bảng trên.
+
+## 11. Trước mỗi tập: đọc Sổ tay đạo diễn và các chỉnh sửa trong storyboard (30/12/2026)
+- **Sổ tay đạo diễn** là artifact riêng (slug `6675c246-8987-41cf-8603-5aebf8bcf816`). Trước khi viết hoặc dựng, đọc lại bằng `read_artifact` và áp dụng hết.
+  - Bối cảnh theo cụm: mã cảnh, không khí ánh sáng, góc máy chủ đạo.
+  - Bảng màu theo giai đoạn: mỗi khung hình chỉ một màu chủ, một màu phụ và một điểm sáng.
+  - Bộ diễn xuất từng nhân vật: biểu cảm, động tác riêng, nhịp, máy, **điều cấm**.
+  - Trang điểm theo 3 trục địa vị, tính cách, thời thế. Không kẻ mắt đen kéo dài. Son chỉ tô lòng môi.
+- **Storyboard của tập** là artifact có db. Trước khi dựng, đọc hết bằng `db_list`:
+  - `sua/<shot>`: thoại, hoạt cảnh, chữ, âm thanh, số giây người dùng sửa. Chép **nguyên văn** chữ trên màn hình người dùng gõ.
+  - `canh/<cảnh>`, `quyet/<điểm duyệt>`, `giong/<vai>`: ghi chú giọng như "ồm quá" hay "nhanh lên" phải sửa ngay trong lần lồng.
+  - `chung/ghi`: ghi chú chung như độ dài hoặc cảnh cần thêm.
+  - Người dùng sửa chữ trên màn hình mà lời kể còn dùng chữ cũ (ví dụ đổi tên triều đại) thì sửa luôn lời kể cho khớp, và báo lại khi giao.
+- Độ dài chốt từ Tập 1 bản 2D: **phần chính ~5 phút + mở đầu 1:20–2:00** (hook, tên phim, thế cục hoặc "tập trước", thẻ nhân vật).
+- Ghi chú giọng kiểu "ồm quá": nâng cao độ về gần 0 (chẳng hạn −3 thành −1), cắt 200–300 Hz mạnh hơn, high-pass 120 Hz. Ghi chú "nhanh lên": tăng tempo khi lồng ×1,08–1,12 và nâng mục tiêu rút nhịp của vai đó thêm 0,3 chữ/giây.
