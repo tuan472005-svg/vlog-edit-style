@@ -98,6 +98,13 @@ function veMat(h, bc, dau) {
   for (const [x, y, r] of h.not || []) s += `<circle cx="${f(sx(x))}" cy="${f(y + yv)}" r="${r}" fill="#4a2a22" opacity="0.85"/>`;
   // miệng
   s += veMieng(h, bc, sx(0) + u * 4, -11 + yv * 0.85);
+  // râu (nam): ria hai bên + chòm dưới cằm
+  if (h.rau) {
+    const R = h.rau, rc = R.mau || '#2a2220', mx = sx(0) + u * 4, my = -11 + yv * 0.85, cy = cl + yv * 0.6;
+    if (R.ria) s += `<path d="M${f(mx - 2)} ${f(my - 7)} C${f(mx - 9)} ${f(my - 9.5)} ${f(mx - 15)} ${f(my - 4)} ${f(mx - 16 - R.ria)} ${f(my + 2 + R.ria * 1.4)} M${f(mx + 2)} ${f(my - 7)} C${f(mx + 9)} ${f(my - 9.5)} ${f(mx + 15)} ${f(my - 4)} ${f(mx + 16 + R.ria)} ${f(my + 2 + R.ria * 1.4)}" stroke="${rc}" stroke-width="${R.day || 2.6}" fill="none" stroke-linecap="round"/>`;
+    if (R.chom) s += `<path d="M${f(mx - 6)} ${f(cy - 5)} Q${f(mx - 3)} ${f(cy + R.chom * 0.7)} ${f(mx + 1)} ${f(cy + R.chom)} Q${f(mx + 4)} ${f(cy + R.chom * 0.6)} ${f(mx + 6)} ${f(cy - 5)} Q${f(mx)} ${f(cy - 2)} ${f(mx - 6)} ${f(cy - 5)}Z" fill="${rc}"/>`;
+  }
+  if (M.nhan) for (const k of [0, 1]) s += `<path d="M${f(sx(-16 + k * 3))} ${f(-84 - k * 6 + yv)} Q${f(sx(0))} ${f(-87 - k * 6 + yv)} ${f(sx(16 - k * 3))} ${f(-84 - k * 6 + yv)}" stroke="${daTo}" stroke-width="1.1" fill="none" opacity="${M.nhan}"/>`;
   // nước mắt
   if (bc.le > 0.05) for (const sd of [-1, 1]) {
     const x0 = sx(sd * 16);
@@ -143,6 +150,7 @@ function veMatMot(h, bc, sd, sx, yv, u) {
   s += `<path d="M${f(inX + sd * 2)} ${f(inY + 0.5)} ${lower.replace(/^C/, 'C')}" stroke="${mau(h.da, -0.25)}" stroke-width="0.9" fill="none" opacity="0.6"/>`;
   if (bc.doMat) s += `<path d="M${f(inX)} ${f(inY + 1)} Q${f(cx)} ${f(bot + 3)} ${f(outX)} ${f(outY + 1)}" stroke="#d9787a" stroke-width="2" fill="none" opacity="${f(0.5 * bc.doMat)}"/>`;
   if (h.trang.mat) s += `<path d="${upper} L${f(outX)} ${f(top - 7)} L${f(inX)} ${f(top - 6)}Z" fill="${h.trang.mat}" opacity="0.22"/>`;
+  if (M.tui) s += `<path d="M${f(inX + sd * 2)} ${f(bot + 4)} Q${f(cx)} ${f(bot + 8)} ${f(outX - sd * 1)} ${f(outY + 4)}" stroke="${mau(h.da, -0.25)}" stroke-width="1.2" fill="none" opacity="${M.tui}"/>`;
   return s;
 }
 
@@ -206,7 +214,10 @@ function veTocSau(h, dau) {
     return `<path d="M-46 -44 C-54 -84 -44 -120 0 -127 C44 -120 54 -84 46 -44 C40 -36 -40 -36 -46 -44Z" fill="${c}"/>` +
       `<ellipse cx="0" cy="6" rx="22" ry="11" fill="${mau(c, 0.05)}"/>`;
   }
-  if (T.kieu === 'nam') return '';
+  if (T.kieu === 'nam') {          // nửa sau đầu còn tóc: viền tối sau tai và đỉnh đầu
+    const cw = h.mat.gom;
+    return `<path d="M${-cw - 5} -56 C${-cw - 11} -112 -22 -141 0 -142 C22 -141 ${cw + 11} -112 ${cw + 5} -56 C${cw} -44 ${-cw} -44 ${-cw - 5} -56Z" fill="${c}"/>`;
+  }
   if (T.kieu === 'haibui') {
     let b = '';
     for (const sd of [-1, 1]) b += `<circle cx="${sd * 30}" cy="-128" r="20" fill="${c}"/><path d="M${sd * 30 - 14} -134 q14 -10 28 0" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.5"/>`;
@@ -219,10 +230,11 @@ function veTocTruoc(h, dau) {
   const T = h.toc, c = T.mau, bong = mau(c, 0.22);
   const u = dau.u || 0, v = dau.v || 0, cw = h.mat.gom;
   let s = '';
-  if (T.kieu === 'nam') {
-    s += `<path d="M${-cw - 2} -70 C${-cw - 4} -112 ${cw + 4} -112 ${cw + 2} -70 C${cw - 6} -92 ${-cw + 6} -92 ${-cw - 2} -70Z" fill="${c}"/>`;
-    return s;
+  if (T.kieu === 'nam') {          // trán cạo nhẵn tới đỉnh đầu, ánh xanh chân tóc
+    const fw = h.mat.tran, d = `M${-fw - 1} -95 C${-cw - 3} -104 ${-cw + 3} -132 0 -135 C${cw - 3} -132 ${cw + 3} -104 ${fw + 1} -95Z`;
+    return `<path d="${d}" fill="${h.da}" stroke="${mau(h.da, -0.16)}" stroke-width="1.2"/><path d="${d}" fill="#566577" opacity="${T.cao ?? 0.2}"/>`;
   }
+  if (T.kieu === 'bim') s += bimToc(h, c);
   // mái rẽ ngôi giữa ôm hai bên thái dương
   const px = u * 6, hl = -94 - (T.chan || 0) + v * 6;
   s += `<path d="M${f(px)} ${f(hl - 2)} C${f(px - 18)} ${f(hl - 4)} ${f(-cw + 2)} ${f(hl + 12)} ${f(-cw - 3)} -50 C${f(-cw - 9)} -72 ${f(-cw - 8)} -108 ${f(-20)} -126 C${f(-6)} -132 ${f(6)} -132 ${f(20)} -126 C${f(cw + 8)} -108 ${f(cw + 9)} -72 ${f(cw + 3)} -50 C${f(cw - 2)} ${f(hl + 12)} ${f(px + 18)} ${f(hl - 4)} ${f(px)} ${f(hl - 2)}Z" fill="${c}"/>`;
@@ -234,6 +246,58 @@ function veTocTruoc(h, dau) {
   }
   if (T.kieu === 'haibui') for (const sd of [-1, 1]) s += doTrangSuc({loai: 'hoa', x: sd * 40, co: 0.55, mau: T.hoa || '#f3d6dd', tam: '#e0b04a', dy: 0}, -134);
   if (T.uot) s += `<path d="M-18 -122 C-30 -114 -40 -96 -44 -74 M18 -122 C30 -114 40 -96 44 -74" stroke="#a9bccf" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round"/>`;
+  return s;
+}
+
+// bím tóc dài vắt trước vai (thiếu nữ chưa vào cung)
+function bimToc(h, c) {
+  const cw = h.mat.gom, T = h.toc, n = T.bimDai || 11;
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1), x = cw + 4 + Math.sin(t * 2.2) * 10, y = -48 + i * 22;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(10 - t * 3)}" ry="14" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="0.8" transform="rotate(${i % 2 ? 22 : -22} ${f(x)} ${f(y)})"/>`;
+    s += `<path d="M${f(x - 4)} ${f(y - 6)} q4 4 8 0" stroke="${mau(c, 0.35)}" stroke-width="1.6" fill="none" opacity="0.6"/>`;
+  }
+  const ex = cw + 4 + Math.sin(2.2) * 10, ey = -48 + (n - 1) * 22 + 12, nc = T.no || '#c0392b';
+  s += `<path d="M${f(ex - 5)} ${f(ey)} L${f(ex - 7)} ${f(ey + 26)} L${f(ex + 7)} ${f(ey + 26)} L${f(ex + 5)} ${f(ey)}Z" fill="${c}"/>`;
+  s += `<path d="M${f(ex)} ${f(ey)} l-14 -7 l0 14z M${f(ex)} ${f(ey)} l14 -7 l0 14z" fill="${nc}"/><path d="M${f(ex - 2)} ${f(ey + 2)} l-6 20 M${f(ex + 2)} ${f(ey + 2)} l7 18" stroke="${nc}" stroke-width="3"/>`;
+  return s;
+}
+
+// mũ nam: quả dưa (thường ngày), mũ lông đỏ (triều/quan/thái giám), mũ lông thảo nguyên
+function veMuNam(h) {
+  const M = h.mu; if (!M) return '';
+  const cw = h.mat.gom; let s = '';
+  if (M.kieu === 'quadua') {
+    const c = M.mau || '#1c1a1e';
+    s += `<path d="M${-cw - 4} -97 C${-cw - 6} -130 -26 -147 0 -148 C26 -147 ${cw + 6} -130 ${cw + 4} -97 Q0 -103 ${-cw - 4} -97Z" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="1.2"/>`;
+    for (const x of [-0.55, -0.2, 0.2, 0.55]) s += `<path d="M${f(x * (cw + 4))} -101 Q${f(x * (cw + 2) * 0.7)} -133 0 -147" stroke="${mau(c, 0.28)}" stroke-width="1.2" fill="none" opacity="0.7"/>`;
+    s += `<path d="M${-cw - 5} -97 Q0 -103 ${cw + 5} -97 L${cw + 5} -90 Q0 -96 ${-cw - 5} -90Z" fill="${mau(c, -0.25)}"/>`;
+    s += `<circle cx="0" cy="-150" r="6.5" fill="${M.num || '#b3261e'}" stroke="#6e1410" stroke-width="1"/>`;
+    if (M.ngoc) s += `<rect x="-7" y="-113" width="14" height="10" rx="2.5" fill="${M.ngoc}" stroke="#6f8a68" stroke-width="0.9"/>`;
+    return s;
+  }
+  if (M.kieu === 'long') {           // mũ lông thảo nguyên: vành lông dày, chóp vải màu, núm vàng
+    const c = M.mau || '#2f5d8a', l = M.vanh || '#6b4a2e';
+    s += `<path d="M${-cw + 2} -122 C${-cw} -158 -16 -171 0 -172 C16 -171 ${cw} -158 ${cw - 2} -122Z" fill="${c}" stroke="${mau(c, -0.35)}" stroke-width="1.2"/>`;
+    s += `<path d="M-10 -168 Q-4 -140 -12 -124 M10 -168 Q4 -140 12 -124" stroke="${mau(c, 0.25)}" stroke-width="1.5" fill="none" opacity="0.6"/>`;
+    s += `<circle cx="0" cy="-174" r="5.5" fill="#e0b04a" stroke="#9c7322" stroke-width="1"/>`;
+    s += `<path d="M${-cw - 15} -90 C${-cw - 20} -110 ${-cw - 14} -128 ${-cw} -131 Q0 -136 ${cw} -131 C${cw + 14} -128 ${cw + 20} -110 ${cw + 15} -90 Q0 -99 ${-cw - 15} -90Z" fill="${l}" stroke="${mau(l, -0.35)}" stroke-width="1.4"/>`;
+    for (let i = 0; i < 16; i++) { const x = -cw - 12 + i * ((2 * cw + 24) / 15), y = -112 + Math.sin(i * 1.7) * 4; s += `<path d="M${f(x)} ${f(y + 8)} l${i % 2 ? 2 : -2} -12" stroke="${mau(l, 0.3)}" stroke-width="1.6" opacity="0.7"/>`; }
+    return s;
+  }
+  // mũ lông đỏ (noãn mạo): chóp tua đỏ, vành lật nhung đen, đỉnh ngọc theo phẩm
+  const k = M.kieu === 'thaigiam' ? 0.9 : 1, vanh = M.vanh || '#231c1a', tua = M.tua || '#b3261e';
+  const bw = cw + 9 * k, tw = cw + 19 * k, by = -92, ty = -124;
+  s += `<path d="M${f(-cw - 10)} ${ty + 2} C${f(-cw - 6)} -152 -20 ${f(-170 - 6 * k)} 0 ${f(-172 - 6 * k)} C20 ${f(-170 - 6 * k)} ${f(cw + 6)} -152 ${f(cw + 10)} ${ty + 2}Z" fill="${tua}"/>`;
+  for (let i = -5; i <= 5; i++) s += `<path d="M0 ${f(-172 - 6 * k)} Q${f(i * (cw + 8) / 7)} -150 ${f(i * (cw + 9) / 5)} ${ty + 1}" stroke="${mau(tua, -0.28)}" stroke-width="1.3" fill="none"/>`;
+  if (M.long) s += `<path d="M6 -168 C40 -160 ${cw + 40} -120 ${cw + 36} -70 C${cw + 30} -90 ${cw + 18} -130 4 -160Z" fill="#3f6b4a"/><ellipse cx="${cw + 34}" cy="-80" rx="7" ry="10" fill="#2a4f8a" stroke="#d8b24a" stroke-width="2"/>`;
+  s += `<path d="M${f(-bw)} ${by} L${f(bw)} ${by} L${f(tw)} ${ty} Q0 ${ty - 6} ${f(-tw)} ${ty}Z" fill="${vanh}" stroke="${mau(vanh, -0.4)}" stroke-width="1.2"/>`;
+  s += `<path d="M${f(-tw + 3)} ${ty + 3} Q0 ${ty - 3} ${f(tw - 3)} ${ty + 3}" stroke="${mau(vanh, 0.35)}" stroke-width="1.4" fill="none" opacity="0.6"/>`;
+  const dt = -172 - 6 * k, d = M.dinh || '#c0392b';
+  s += `<rect x="-3" y="${f(dt - 8)}" width="6" height="9" fill="#d4a540"/>`;
+  if (M.vua) s += `<circle cx="0" cy="${f(dt - 14)}" r="8" fill="#e8c34a" stroke="#9c7322" stroke-width="1.2"/><circle cx="0" cy="${f(dt - 24)}" r="5" fill="#f4efe3" stroke="#bba982"/><circle cx="0" cy="${f(dt - 32)}" r="3.5" fill="#e8c34a"/>`;
+  else s += `<circle cx="0" cy="${f(dt - 14)}" r="${f(7 * k)}" fill="${d}" stroke="${mau(d, -0.4)}" stroke-width="1"/><circle cx="-2" cy="${f(dt - 16)}" r="2" fill="#fff" opacity="0.6"/>`;
   return s;
 }
 
@@ -292,7 +356,9 @@ function veAo(h, than) {
   const y0 = -440 + Y, hem = -12;
   // dáng áo: đứng = áo dài thẳng; quỳ = phần dưới thành khối loe trên nền
   let d;
-  if (q < 0.5) {
+  if (q < 0.5 && A.nam) {
+    d = `M-16 ${y0 - 14} C-36 ${y0 - 8} -58 ${y0 + 2} -68 ${y0 + 18} C-76 ${y0 + 70} -80 -250 -82 -150 L-88 ${hem - 22} L88 ${hem - 22} L82 -150 C80 -250 76 ${y0 + 70} 68 ${y0 + 18} C58 ${y0 + 2} 36 ${y0 - 8} 16 ${y0 - 14}Z`;
+  } else if (q < 0.5) {
     d = `M-16 ${y0 - 14} C-34 ${y0 - 8} -54 ${y0 + 2} -64 ${y0 + 18} C-74 ${y0 + 70} -80 -250 -86 -150 L-98 ${hem} L98 ${hem} L86 -150 C80 -250 74 ${y0 + 70} 64 ${y0 + 18} C54 ${y0 + 2} 34 ${y0 - 8} 16 ${y0 - 14}Z`;
   } else {
     const hip = -96;          // hông khi quỳ
@@ -305,8 +371,10 @@ function veAo(h, than) {
   s += `<path d="M-110 ${y0} L-62 ${y0} C-70 -300 -74 -150 -80 0 L-110 0Z" fill="${mau(nen, -0.1)}" opacity="0.7"/>`;
   // hoa văn rải
   if (A.hoaVan) s += hoaVanAo(A.hoaVan, q);
-  // viền gấu áo
-  s += `<rect x="-140" y="${hem - 22}" width="280" height="22" fill="${vien}"/>`;
+  // viền gấu áo (áo nam: sóng nước hải thủy nếu có)
+  const hm = A.nam && q < 0.5 ? hem - 22 : hem;
+  if (A.song) s += hoaVanSong(A.song, hm);
+  s += `<rect x="-140" y="${hm - (A.nam ? 14 : 22)}" width="280" height="${A.nam ? 14 : 22}" fill="${vien}"/>`;
   if (A.vien2) s += `<rect x="-140" y="${hem - 28}" width="280" height="5" fill="${A.vien2}"/>`;
   // vạt chéo đại khâm: từ cổ lệch sang nách phải người mặc (bên trái màn hình)
   const lp = `M-6 ${y0 - 12} C-14 ${y0 + 20} -40 ${y0 + 34} -66 ${y0 + 52} L-66 ${y0 + 70} C-38 ${y0 + 52} -6 ${y0 + 40} 6 ${y0 + 2}Z`;
@@ -325,7 +393,56 @@ function veAo(h, than) {
   }
   // khuy vàng
   for (const [x, yy] of [[-30, y0 + 36], [-56, y0 + 54], [-66, y0 + 110], [-68, y0 + 170]]) s += `<circle cx="${x}" cy="${yy}" r="3.2" fill="#e0b04a" stroke="#9c7322" stroke-width="0.8"/>`;
+  // bổ tử tròn trước ngực (hoàng tộc): rồng cuộn vàng trên nền đậm
+  if (A.bo) s += boTu(A.bo, 0, y0 + 92);
   s += `</g>`;
+  // phi lĩnh (khăn choàng vai nhọn) + triều châu
+  if (A.phiLinh) {
+    const P = A.phiLinh;
+    s += `<path d="M-22 ${y0 - 10} L-86 ${y0 + 20} L-46 ${y0 + 46} L0 ${y0 + 84} L46 ${y0 + 46} L86 ${y0 + 20} L22 ${y0 - 10}Z" fill="${P.mau}" stroke="${P.vien || '#e0b04a'}" stroke-width="4" stroke-linejoin="round"/>`;
+    s += boTu({nen: P.mau, vang: '#e0b04a', co: 0.6}, -46, y0 + 26) + boTu({nen: P.mau, vang: '#e0b04a', co: 0.6}, 46, y0 + 26);
+  }
+  if (A.chau) {
+    const c = A.chau, N = 26;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, a = Math.PI * t, x = -Math.cos(a) * 24, yy = y0 - 8 + Math.sin(a) * 175 * (0.5 + 0.5 * Math.sin(a));
+      s += `<circle cx="${f(x * (1 + Math.sin(a) * 0.3))}" cy="${f(yy)}" r="${i === N / 2 ? 6 : 3.6}" fill="${i % 7 === 0 ? '#3f8f7a' : c}" stroke="${mau(c, -0.45)}" stroke-width="0.7"/>`;
+    }
+    for (const [x0, n] of [[-30, 5], [-22, 5], [28, 5]]) for (let i = 0; i < n; i++) s += `<circle cx="${x0}" cy="${f(y0 + 60 + i * 8)}" r="2.6" fill="#c0392b"/>`;
+  }
+  // đai lưng + túi thơm + ngọc bội + kiếm
+  if (A.dai) {
+    const D = A.dai, wy = -306 + Y * 0.98;
+    s += `<rect x="-72" y="${f(wy)}" width="144" height="14" rx="3" fill="${D.mau}" stroke="${mau(D.mau, -0.4)}" stroke-width="1"/>`;
+    for (const x of [-48, -16, 16, 48]) s += `<rect x="${x - 6}" y="${f(wy + 2)}" width="12" height="10" rx="2" fill="#e0b04a" stroke="#9c7322" stroke-width="0.8"/>`;
+    if (D.tui) for (const [x, c] of [[-56, D.tui], [58, D.tui2 || D.tui]]) {
+      s += `<path d="M${x} ${f(wy + 14)} L${x} ${f(wy + 26)}" stroke="#d4a540" stroke-width="1.6"/><path d="M${x - 10} ${f(wy + 26)} Q${x - 12} ${f(wy + 52)} ${x} ${f(wy + 56)} Q${x + 12} ${f(wy + 52)} ${x + 10} ${f(wy + 26)}Z" fill="${c}" stroke="${mau(c, -0.35)}" stroke-width="1"/>`;
+      s += `<path d="M${x - 2} ${f(wy + 56)} L${x - 4} ${f(wy + 80)} M${x + 2} ${f(wy + 56)} L${x + 4} ${f(wy + 80)}" stroke="${mau(c, -0.1)}" stroke-width="2"/>`;
+    }
+    if (D.ngoc) s += `<circle cx="34" cy="${f(wy + 40)}" r="9" fill="#cfe3c8" stroke="#7a9a74" stroke-width="1.2"/><circle cx="34" cy="${f(wy + 40)}" r="3" fill="none" stroke="#7a9a74"/><path d="M34 ${f(wy + 14)} L34 ${f(wy + 31)}" stroke="#c0392b" stroke-width="1.6"/>`;
+  }
+  if (A.kiem && q < 0.5) {
+    const wy = -300;
+    s += `<g transform="translate(-70 ${wy}) rotate(${A.kiem.goc ?? 22})"><rect x="-6" y="0" width="12" height="190" rx="4" fill="${A.kiem.vo || '#3a2418'}" stroke="#1d120c" stroke-width="1.2"/>` +
+      `<rect x="-7" y="0" width="14" height="12" fill="#d4a540"/><rect x="-7" y="96" width="14" height="8" fill="#d4a540"/><path d="M-6 190 L0 202 L6 190Z" fill="#d4a540"/>` +
+      `<rect x="-15" y="-8" width="30" height="7" rx="2" fill="#d4a540"/><rect x="-4" y="-46" width="8" height="38" fill="#5a2a1a"/><circle cx="0" cy="-50" r="6" fill="#d4a540"/></g>`;
+  }
+  return s;
+}
+
+function boTu(B, x, y) {         // huy hiệu rồng tròn
+  const k = B.co || 1, v = B.vang || '#e0b04a';
+  return `<g transform="translate(${x} ${f(y)}) scale(${k})"><circle r="32" fill="${B.nen}" stroke="${v}" stroke-width="3"/><circle r="27" fill="none" stroke="${v}" stroke-width="1" opacity="0.7"/>` +
+    `<path d="M-14 12 C-22 0 -14 -16 0 -16 C14 -16 20 -4 12 6 C6 12 -4 10 -2 2 C0 -4 8 -4 8 2" fill="none" stroke="${v}" stroke-width="3.4" stroke-linecap="round"/>` +
+    `<path d="M-14 12 L-20 20 M-8 14 L-10 22 M12 6 L20 4" stroke="${v}" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="-22" r="3.4" fill="#e0624f"/>` +
+    `<path d="M-24 -12 q4 -4 8 0 M16 16 q4 -4 8 0" stroke="${v}" stroke-width="1.6" fill="none" opacity="0.8"/></g>`;
+}
+
+function hoaVanSong(S, hm) {     // sóng nước hải thủy ở gấu áo rồng
+  let s = '';
+  const c = S.mau || ['#2f5fa8', '#e0b04a', '#c0392b', '#f4efe3', '#3f8f7a'];
+  for (let i = -14; i < 14; i++) s += `<path d="M${i * 12} ${hm - 14} l-22 -46" stroke="${c[((i % 5) + 5) % 5]}" stroke-width="6"/>`;
+  for (let i = -6; i <= 6; i++) s += `<path d="M${i * 24 - 12} ${hm - 58} q12 -14 24 0" stroke="${c[0]}" stroke-width="3" fill="${c[3]}"/>`;
   return s;
 }
 
@@ -357,6 +474,14 @@ function veGiay(h, than) {
   if ((than.quy || 0) > 0.5) return '';
   const b = than.buoc || 0, c = h.ao.giay || '#2b2b33';
   let s = '';
+  if (h.ao.nam) {
+    for (const sd of [-1, 1]) {
+      const lift = Math.max(0, Math.sin(b * Math.PI * 2 + (sd > 0 ? Math.PI : 0))) * 8;
+      s += `<g transform="translate(${sd * 28} ${f(-lift)})"><path d="M-15 -52 L15 -52 L16 -10 Q20 -6 20 -2 L-18 -2 L-16 -10Z" fill="${c}" stroke="${mau(c, 0.25)}" stroke-width="1"/>` +
+        `<rect x="-19" y="-5" width="40" height="6" rx="2" fill="#efe6d4"/></g>`;
+    }
+    return s;
+  }
   for (const sd of [-1, 1]) {
     const lift = Math.max(0, Math.sin(b * Math.PI * 2 + (sd > 0 ? Math.PI : 0))) * 6;
     const x = sd * 30;
@@ -436,6 +561,27 @@ function veDoCam(loai, p, ang, sd) {
     return `<g ${g}><rect x="-14" y="10" width="28" height="40" rx="2" fill="#efe4c8" stroke="#b9a47a" stroke-width="1.2"/>` +
       `<path d="M-9 18 V44 M-3 18 V40 M3 18 V44 M9 18 V36" stroke="#3a2a22" stroke-width="1.2" opacity="0.7"/><rect x="2" y="38" width="8" height="8" fill="#c0392b" opacity="0.85"/></g>`;
   }
+  if (loai === 'den') {       // đèn lồng cán dài (hướng theo thế giới, không xoay)
+    const tx = p[0] + sd * 64, ty = p[1] - 70;
+    return `<path d="M${f(p[0])} ${f(p[1])} L${f(tx)} ${f(ty)}" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/><path d="M${f(tx)} ${f(ty)} L${f(tx)} ${f(ty + 18)}" stroke="#3a2418" stroke-width="1.5"/>` +
+      `<g transform="translate(${f(tx)} ${f(ty + 46)})"><rect x="-12" y="-30" width="24" height="6" fill="#2a1a12"/><ellipse rx="22" ry="27" fill="#e0592e"/><ellipse rx="22" ry="27" fill="none" stroke="#b23a1a" stroke-width="1.2"/>` +
+      `<path d="M-14 -20 Q-20 0 -14 20 M0 -27 V27 M14 -20 Q20 0 14 20" stroke="#b23a1a" stroke-width="1.2" fill="none"/><ellipse rx="10" ry="14" fill="#ffd27a" opacity="0.55"/><rect x="-12" y="24" width="24" height="6" fill="#2a1a12"/><path d="M0 30 V52" stroke="#c0392b" stroke-width="5"/></g>`;
+  }
+  if (loai === 'dao') {       // dao bạc nhỏ khắc chim ưng
+    return `<g ${g}><rect x="-4" y="6" width="8" height="22" rx="3" fill="#6b4a2e"/><rect x="-6" y="26" width="12" height="5" fill="#c9ccd2"/><path d="M-4 31 L4 31 L2 70 L0 76 L-2 70Z" fill="#dfe3ea" stroke="#9aa2ad" stroke-width="1"/><path d="M0 34 V66" stroke="#fff" stroke-width="1" opacity="0.7"/></g>`;
+  }
+  if (loai === 'tram') {      // trâm phượng vàng
+    return `<g ${g}><path d="M0 12 L0 70" stroke="#d4a540" stroke-width="3"/><path d="M0 12 C-14 2 -18 -10 -6 -12 C2 -14 6 -4 0 12Z" fill="#e8c34a" stroke="#9c7322" stroke-width="1"/><path d="M-6 -8 q-10 -6 -14 4 M2 -10 q8 -8 14 0" stroke="#e8c34a" stroke-width="2.4" fill="none"/><circle cx="0" cy="18" r="3.5" fill="#c0392b"/></g>`;
+  }
+  if (loai === 'but') {       // bút lông son
+    return `<g ${g}><rect x="-3" y="-30" width="6" height="70" rx="2" fill="#6b3a1e"/><path d="M-3 40 L3 40 L1 56 L0 60 L-1 56Z" fill="#b3261e"/></g>`;
+  }
+  if (loai === 'chen') {      // chén trà có nắp (đặt trên lòng bàn tay)
+    return `<g transform="translate(${f(p[0])} ${f(p[1] - 16)})"><ellipse cx="0" cy="12" rx="20" ry="5" fill="#d9c79a"/><path d="M-15 -6 L15 -6 L11 10 L-11 10Z" fill="#f4f1ea" stroke="#b9b0a0" stroke-width="1"/><path d="M-12 0 Q0 4 12 0" stroke="#2f5fa8" stroke-width="2" fill="none"/><ellipse cx="0" cy="-8" rx="14" ry="4" fill="#f4f1ea" stroke="#b9b0a0"/><circle cx="0" cy="-13" r="3" fill="#2f5fa8"/></g>`;
+  }
+  if (loai === 'kiem') {      // kiếm tuốt khỏi vỏ
+    return `<g ${g}><rect x="-4" y="-6" width="8" height="30" fill="#5a2a1a"/><rect x="-14" y="22" width="28" height="6" rx="2" fill="#d4a540"/><path d="M-5 28 L5 28 L4 170 L0 182 L-4 170Z" fill="#dfe3ea" stroke="#8d96a1" stroke-width="1"/></g>`;
+  }
   if (loai === 'chuoi') {     // tràng hạt
     let s = `<g ${g}>`;
     for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; s += `<circle cx="${f(Math.cos(a) * 12)}" cy="${f(26 + Math.sin(a) * 18)}" r="3.4" fill="#6b3b22" stroke="#3a1e10" stroke-width="0.6"/>`; }
@@ -471,7 +617,7 @@ export function veNguoi(h, st) {
   s += '</g>';
   // đầu
   const tl = h.tiLe || [1, 1];
-  s += `<g transform="${headT} scale(${tl[0]} ${tl[1]})">${veMat(h, bc, dau)}${veTocTruoc(h, dau)}${veMu(h, dau)}</g>`;
+  s += `<g transform="${headT} scale(${tl[0]} ${tl[1]})">${veMat(h, bc, dau)}${veTocTruoc(h, dau)}${veMu(h, dau)}${veMuNam(h)}</g>`;
   // tay (phải người mặc = trái màn hình vẽ trước)
   const order = tay.truocP ? ['T', 'P'] : ['P', 'T'];
   for (const k of order) s += veTay(h, {...than, lean: than.lean + runX * 0.5}, k === 'T' ? -1 : 1, tay[k]).svg;
@@ -510,9 +656,13 @@ function veLung(h, than, dau, st = {}) {          // quay lưng: áo sau, gáy, 
   s += `<path d="M-44 -40 C-52 -80 -42 -120 0 -128 C42 -120 52 -80 44 -40 C34 -24 -34 -24 -44 -40Z" fill="${c}"/>`;
   s += `<path d="M-11 -30 L11 -30 L12 18 L-12 18Z" fill="${mau(h.da, -0.08)}"/>`;
   s += `<path d="M-30 -110 C-10 -120 10 -120 30 -110" stroke="${mau(c, 0.25)}" stroke-width="3" fill="none" opacity="0.5"/>`;
-  if (T.kieu === 'thap') s += `<ellipse cx="0" cy="2" rx="30" ry="17" fill="${mau(c, 0.05)}" stroke="${mau(c, -0.3)}" stroke-width="1"/><path d="M-24 -2 C-8 -10 8 -10 24 -2" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.5"/>`;
+  if (T.kieu === 'nam') {
+    for (let i = 0; i < 12; i++) { const y = -18 + i * 20; s += `<ellipse cx="${f(Math.sin(i * 0.5) * 3)}" cy="${y}" rx="${f(9 - i * 0.35)}" ry="13" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="0.8" transform="rotate(${i % 2 ? 20 : -20} 0 ${y})"/>`; }
+    s += `<path d="M-3 222 L-4 250 L4 250 L3 222Z" fill="${c}"/><rect x="-6" y="214" width="12" height="8" fill="#c0392b"/>`;
+  } else if (T.kieu === 'thap') s += `<ellipse cx="0" cy="2" rx="30" ry="17" fill="${mau(c, 0.05)}" stroke="${mau(c, -0.3)}" stroke-width="1"/><path d="M-24 -2 C-8 -10 8 -10 24 -2" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.5"/>`;
   else s += `<path d="M-30 -36 C-34 -16 -40 -4 -48 4 C-20 10 20 10 48 4 C40 -4 34 -16 30 -36Z" fill="${c}"/><path d="M-40 2 C-14 6 14 6 40 2" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.5"/>`;
   if (T.ban) s += veMu(h, dau);
+  if (h.mu) s += veMuNam(h);
   s += `</g>`;
   return s;
 }

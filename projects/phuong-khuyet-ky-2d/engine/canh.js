@@ -66,3 +66,26 @@ export function set(t, moc) {
   }
   return a;
 }
+
+// Chuẩn hóa SVG trước khi vẽ bằng resvg. Khi máy zoom sát, một lớp (layer) nằm hẳn ngoài khung làm resvg dừng lỗi;
+// lớp sinh ra từ bộ lọc làm mờ và từ thuộc tính opacity trên hình đơn. Nên: quầng mờ -> chuyển sắc tròn tương đương,
+// opacity trên hình đơn -> fill-opacity + stroke-opacity (không tạo lớp, vẽ cũng nhanh hơn).
+let _qm = 0;
+export function khuMo(svg) {
+  const sig = {};
+  for (const m of svg.matchAll(/<filter id="([\w-]+)"[^>]*>\s*<feGaussianBlur stdDeviation="([\d.]+)"/g)) sig[m[1]] = +m[2];
+  svg = svg.replace(/<(ellipse|circle)\b([^>]*?)\sfilter="url\(#([\w-]+)\)"([^>]*?)\/>/g, (all, tag, a1, fid, a2) => {
+    const s = sig[fid];
+    if (s === undefined) return all;
+    const at = {};
+    for (const m of (a1 + ' ' + a2).matchAll(/([\w-]+)="([^"]*)"/g)) at[m[1]] = m[2];
+    const rx0 = +(at.rx ?? at.r), ry0 = +(at.ry ?? at.r), rx = rx0 + s * 1.6, ry = ry0 + s * 1.6, c = at.fill || '#fff';
+    const id = `qm${_qm++}`, k = Math.min(0.9, (Math.min(rx0, ry0) / Math.min(rx, ry)) * 0.7);
+    const tr = at.transform ? ` transform="${at.transform}"` : '';
+    return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="${c}"/><stop offset="${k.toFixed(2)}" stop-color="${c}" stop-opacity="0.7"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>` +
+      `<ellipse cx="${at.cx}" cy="${at.cy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#${id})" opacity="${at.opacity ?? 1}"${tr}/>`;
+  });
+  // khói và đường nét làm mờ: bỏ lọc, giữ nét
+  svg = svg.replace(/(<path\b[^>]*?)\sfilter="url\(#[\w-]+\)"/g, '$1');
+  return svg.replace(/(<(?:line|path|rect|circle|ellipse|polygon|polyline)\b[^>]*?)\sopacity="([^"]*)"([^>]*\/>)/g, '$1 fill-opacity="$2" stroke-opacity="$2"$3');
+}
