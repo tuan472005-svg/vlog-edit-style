@@ -102,4 +102,5 @@ const SOURCES = [
   ['Âm Hán Việt theo pinyin', 'https://github.com/ph0ngp/hanviet-pinyin-wordlist'],
   ['Dạng phồn thể của từ HSK 3.0 (CC BY-SA 4.0)', 'https://github.com/bezlant/hsk-3-vocabulary'],
   ['Thứ tự thông dụng và phiên âm của từ (MIT)', 'https://github.com/drkameleon/complete-hsk-vocabulary'],
+  ['Cấu tạo chữ, bộ thủ: Make Me a Hanzi (LGPL-3.0)', 'https://github.com/skishore/makemeahanzi'],
 ];

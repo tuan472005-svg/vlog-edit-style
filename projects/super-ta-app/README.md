@@ -74,6 +74,8 @@ Phiên âm: mọi chữ Hán trong app có pinyin ở trên (ruby), kể cả ng
 
 Học mặt chữ (kiểu Quizlet, `js/chars.js`): bộ thẻ theo nhóm từ đã học (đúng thứ tự bài), xem trước bài tiếp theo, tất cả, từ hay nhầm. 4 chế độ: Thẻ ghi nhớ (lật thẻ, tự chấm, mẹo nhớ mặt chữ do AI soạn), Học (mỗi từ qua 3 mức: chữ → nghĩa, chữ → cách đọc, nghe/nghĩa → chữ; sai lùi 1 mức, hỏi lại), Ghép thẻ (tính giờ, sai +1 giây, lưu kỷ lục), Kiểm tra (trộn 5 dạng, cần ≥ 90%, từ sai lùi mức và vào bộ "Từ hay nhầm"). Thời gian được cộng vào số phút học trong ngày.
 
+Học theo bộ thủ (`js/rad.js`): mỗi chữ trong HSK1–5 (1527 chữ) có phần **Cấu tạo chữ**: tách thành bộ thủ gợi nghĩa + phần gợi âm (chữ hình thanh), hoặc các phần ghép nghĩa (hội ý), kèm tên Hán Việt và nghĩa của từng phần, và cho biết phần gợi âm còn đọc giống, gần giống hay đã đổi âm. 阝 trái (Phụ: gò đất) và 阝 phải (Ấp: thành ấp), 月 (trăng) và ⺼ (thịt) được tách riêng. Trước khi học 1 bộ thẻ, bộ thủ nào chưa thuộc được dạy trước (tối đa 5 bộ, nhiều chữ nhất trước) rồi hỏi 2 câu mỗi bộ (bộ → nghĩa, chữ → bộ); sai thì hỏi lại đến khi đúng, xong mới học từ. Tab "Theo bộ thủ": các bộ trong từ đã học, mức thuộc (đúng ngay lần đầu ở 2 lần học = đã thuộc), học riêng bộ thủ, học và kiểm tra các từ theo từng bộ.
+
 Lộ trình:
 - Phát âm: 8 bài (thanh điệu, thanh mẫu, vận mẫu, biến điệu) và 1 bài kiểm tra (≥ 85%), sau đó mới vào HSK1. Có thể bỏ qua trong Cài đặt.
 - HSK1 → HSK5: 300 / 200 / 500 / 1000 / 1600 từ mới (tích lũy 3600), ngữ pháp và chữ viết tay theo đề cương.
@@ -103,12 +105,16 @@ Dữ liệu từ (`apphsk/data/hsk1–5.json`) được tạo bằng `scripts/bu
 - Dạng phồn thể: [bezlant/hsk-3-vocabulary](https://github.com/bezlant/hsk-3-vocabulary) (CC BY-SA 4.0).
 - Thứ tự thông dụng: [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT).
 
-Vì dẫn xuất từ nguồn CC BY-SA 4.0, các file trong `apphsk/data/` cũng dùng giấy phép **CC BY-SA 4.0**. Nghĩa tiếng Việt lấy từ từ điển nên có chỗ chưa sát; người học sửa được trong Sổ từ.
+Dữ liệu bộ thủ được tạo bằng `scripts/build_radicals.py`:
+- `apphsk/data/rad.json`: cấu tạo chữ, bộ thủ, phần gợi nghĩa/gợi âm lấy từ `dictionary.txt` của [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (LGPL-3.0), âm Hán Việt từ hanviet-pinyin-wordlist (MIT); tên Hán Việt và nghĩa của bộ thủ do dự án viết. File này dùng giấy phép **LGPL-3.0** như nguồn.
+- `apphsk/data/radvi.json`: nghĩa tiếng Việt của các thành phần không phải bộ thủ, từ CVDICT: **CC BY-SA 4.0**.
+
+Vì dẫn xuất từ nguồn CC BY-SA 4.0, các file `hsk1–5.json` và `radvi.json` trong `apphsk/data/` dùng giấy phép **CC BY-SA 4.0**; `rad.json` dùng **LGPL-3.0**. Nghĩa tiếng Việt lấy từ từ điển nên có chỗ chưa sát; người học sửa được trong Sổ từ.
 
 Thư mục và lệnh chạy thử:
 - `apphsk/`: `index.html`, `data/hsk1–5.json` và `js/`:
   - `data.js`, `core.js`, `syl.js`, `words.js`, `hsk.js` (lộ trình, ngữ pháp, AI soạn bài).
-  - `run.js` (chạy bài), `ui.js`, `ready.js`, `chars.js` (Học mặt chữ), `boot.js`.
+  - `run.js` (chạy bài), `ui.js`, `ready.js`, `rad.js` (cấu tạo chữ, bộ thủ), `chars.js` (Học mặt chữ), `boot.js`.
   - `zhpy.js`, `pydict.js` (phiên âm).
 - `test/runhsk.js`: kiểm thử bằng Playwright (27 bước; mọi ảnh chụp đều kiểm tra không có chữ Hán nào thiếu pinyin ngoài vùng không-pinyin; câu trả lời AI mẫu nằm trong `test/cannedhsk.js`).
 

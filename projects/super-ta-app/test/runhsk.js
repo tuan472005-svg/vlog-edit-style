@@ -542,8 +542,23 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (on[0] !== false || on[1] !== true) throw new Error(JSON.stringify(on));
   });
 
+  /* học theo bộ thủ: bộ chưa thuộc được dạy + hỏi trước khi học từ (sai 1 câu → hỏi lại) */
+  const passRad = async (wrongFirst) => {
+    if (await ev(() => UI.state.mc?.ph) !== 'rintro') return 0;
+    await click('[data-act=mcRquiz]');
+    let n = 0, wrong = !wrongFirst;
+    while (await ev(() => UI.state.mc?.ph === 'rquiz') && n < 60) {
+      const it = await ev(() => { const x = Q.cur(curQ()); return {ans: x.ans, n: x.opts.length}; });
+      const good = wrong; wrong = true;
+      await click(`[data-act=qPick][data-k="${good ? it.ans : (it.ans + 1) % it.n}"]`);
+      if (!good && !/hỏi lại/.test(await text())) throw new Error('radical quiz must re-ask');
+      await click('#qNextBtn'); n++;
+    }
+    return n;
+  };
   await step('học mặt chữ: sets, flashcards (no pinyin on the character), learn to mastery', async () => {
     await go('mat-chu');
+    await page.waitForFunction(() => Rad.ok(), null, {timeout: 8000});
     const t = await text();
     if (!/Học mặt chữ/.test(t) || !/HSK1 · nhóm 1/.test(t) || !/bài tiếp theo \(xem trước\)/.test(t)) throw new Error(t.slice(0, 400));
     await shot('30-chars-home');
@@ -552,20 +567,28 @@ fs.mkdirSync(SHOTS, {recursive: true});
     if (await ev(() => document.querySelectorAll('.mc ruby').length)) throw new Error('ruby in chars module');
     await shot('31-chars-flash-front');
     await click('[data-act=mcFlip]');
-    const back = await text(); if (!/Hán Việt/.test(back)) throw new Error(back.slice(0, 200));
+    const back = await text(); if (!/Hán Việt/.test(back) || !/Cấu tạo chữ/.test(back)) throw new Error(back.slice(0, 300));
     await shot('32-chars-flash-back');
     const n = await ev(() => UI.state.mc.order.length);
     for (let i = 0; i < n; i++) { if (i) await click('[data-act=mcFlip]'); await click(`[data-act=mcGrade][data-v="${i % 3 ? 1 : 0}"]`); }
     const fs = await text(); if (!/Xong \d+ thẻ/.test(fs) || !/Chưa nhớ: \d/.test(fs)) throw new Error(fs.slice(0, 200));
     /* Học: 1 câu sai → lùi mức & hỏi lại; còn lại đúng → đủ 3 mức là thành thạo */
     await click(`[data-act=mcGo][data-ph=learn][data-k="${key}"]`);
+    /* bộ thủ trước: màn giới thiệu, rồi câu hỏi (sai phải làm lại), xong mới sang học từ */
+    const rk = await ev(() => UI.state.mc.rnew || []);
+    if (await ev(() => UI.state.mc.ph) !== 'rintro' || !rk.length || !/Trước khi học: \d+ bộ thủ mới/.test(await text()) || !/gợi nghĩa/.test(await text())) throw new Error('radical intro ' + JSON.stringify(rk));
+    await shot('33a-chars-rintro');
+    const nr = await passRad(true);
+    if (await ev(() => UI.state.mc.ph) !== 'learn' || nr < rk.length + 1) throw new Error('after radical quiz ' + nr);
+    const rms = await ev(k => k.map(x => MC.rm(x)), rk);
+    if (rms.filter(m => m === 1).length !== rk.length - 1 || !rms.includes(0)) throw new Error('radical mastery ' + rms);
     await shot('33-chars-learn');
     let asked = 0, wrongOnce = false;
     while (await ev(() => UI.state.mc?.ph === 'learn') && asked < 200) {
       const it = await ev(() => { const x = Q.cur(curQ()); return {ans: x.ans, n: x.opts.length}; });
       const good = wrongOnce || asked !== 2; if (!good) wrongOnce = true;
       await click(`[data-act=qPick][data-k="${good ? it.ans : (it.ans + 1) % it.n}"]`);
-      if (asked === 4) { if (await ev(() => document.querySelectorAll('.mc ruby').length)) throw new Error('ruby in learn'); }
+      if (asked === 4) { if (await ev(() => document.querySelectorAll('.mc ruby').length)) throw new Error('ruby in learn'); if (!/Cấu tạo chữ/.test(await text())) throw new Error('no structure in feedback'); }
       await click('#qNextBtn'); asked++;
     }
     const done = await ev(k => ({ph: UI.state.mc.ph, n: UI.state.mc.n, m: MC.set(k).nos.map(no => MC.m(no))}), key);
@@ -602,6 +625,9 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const tt = await text(); if (!/CHƯA ĐẠT/.test(tt) || !/Phương hướng/.test(tt) || !/Học lại \d+ từ sai/.test(tt)) throw new Error(tt.slice(0, 300));
     await shot('38-chars-test-fail');
     await click('[data-act=mcRelearn]');
+    /* bộ thủ còn chưa thuộc (sai ngay lần đầu ở bước trước) được dạy lại trước khi học lại từ */
+    if (await ev(() => UI.state.mc.ph) === 'rintro' && !(await ev(() => UI.state.mc.rnew.every(k => MC.rm(k) < 1)))) throw new Error('only unknown radicals are re-taught');
+    await passRad(false);
     const rl = await ev(() => ({ph: UI.state.mc.ph, n: UI.state.mc.n, z: Object.values(UI.state.mc.stage).every(x => x === 0)}));
     if (rl.ph !== 'learn' || rl.n !== r.wrong || !rl.z) throw new Error(JSON.stringify(rl));
     /* thời gian học mặt chữ được tính vào phút học trong ngày */
@@ -625,6 +651,7 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await go('mat-chu'); await home();
     const key = await ev(() => MC.sets().find(x => x.label === 'HSK1 · nhóm 1').key);
     await click(`[data-act=mcGo][data-ph=learn][data-k="${key}"]`);
+    await passRad(false);
     for (let i = 0; i < 3 && await ev(() => UI.state.mc?.ph === 'learn'); i++) {
       const it = await ev(() => { const x = Q.cur(curQ()); return {ans: x.ans}; });
       await click(`[data-act=qPick][data-k="${it.ans}"]`);
@@ -639,6 +666,33 @@ fs.mkdirSync(SHOTS, {recursive: true});
     const saved = await ev(async () => (await Cap.db.doc(Store.path('chars')).get()).data().w);
     if (!Object.values(saved).some(r => r[3] && r[1] >= 1)) throw new Error('not saved');
     await ev(() => { UI.state.mc = null; });
+  });
+
+  await step('học mặt chữ theo bộ thủ: data (阝 trái/phải, 月 thịt), radical tab, structure list, radical drill saved', async () => {
+    const d = await ev(() => ({ma: Rad.html('妈'), yuan: Rad.ch('院').key, dou: Rad.ch('都').key, pang: Rad.ch('胖').key, mini: Rad.mini('妈妈'), hao: Rad.html('好')}));
+    if (!/gợi nghĩa/.test(d.ma) || !/gợi âm/.test(d.ma) || !/mǎ → mā/.test(d.ma) || !/bộ Nữ/.test(d.ma)) throw new Error('妈 ' + d.ma);
+    if (d.yuan !== '阝<' || d.dou !== '阝>' || d.pang !== '⺼' || d.mini !== '妈 = 女 + 马' || !/Hội ý/.test(d.hao)) throw new Error(JSON.stringify(d));
+    await go('mat-chu'); await ev(() => { UI.state.mc = null; UI.render(true); });
+    await click('[data-act=mcTab][data-t=rad]');
+    let t = await text();
+    if (!/Học theo bộ thủ/.test(t) || !/Bộ thủ đã gặp trong từ đã học: \d+/.test(t)) throw new Error(t.slice(0, 500));
+    await shot('37-chars-rad-tab');
+    const first = await ev(() => MC.radSets()[0].key);
+    await click(`[data-act=mcGo][data-ph=list][data-k="${first}"]`);
+    if (!(await page.$('details.rdet')) || !/Các chữ bên dưới đều có bộ này/.test(await text())) throw new Error('rad list');
+    await page.click('details.rdet summary'); await shot('38-chars-rad-list');
+    await click('[data-act=mcHome]');
+    await click('[data-act=mcRadLearn]');
+    const keys = await ev(() => UI.state.mc.rkeys);
+    let n = 0;
+    while (await ev(() => UI.state.mc?.ph === 'rlearn') && n < 40) { const a = await ev(() => Q.cur(curQ()).ans); await click(`[data-act=qPick][data-k="${a}"]`); await click('#qNextBtn'); n++; }
+    t = await text();
+    if (await ev(() => UI.state.mc.ph) !== 'rdone' || !new RegExp(`Xong ${keys.length} bộ thủ`).test(t) || !/Đúng ngay lần đầu: <?b?>?\d/.test(t)) throw new Error('rdone ' + t.slice(0, 300));
+    await shot('39-chars-rad-done');
+    await page.waitForTimeout(1100);
+    const saved = await ev(async () => Object.keys((await Cap.db.doc(Store.path('chars')).get()).data().r || {}).length);
+    if (saved < keys.length) throw new Error('radical mastery not saved ' + saved);
+    await ev(() => { UI.state.mcTab = 'bai'; UI.state.mc = null; });
   });
 
   await step('settings save + backup', async () => {

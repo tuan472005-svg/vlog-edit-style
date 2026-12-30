@@ -74,6 +74,7 @@ function qHtml(q, head = '') {
   if (a) {
     const det = [];
     if (it.w) det.push(wordInfo(it.w));
+    if (it.extra) det.push(it.extra);
     if (it.t === 'order') {
       const ks = ordKeys(it), key = a.key || ks[0] || '';
       if (a.ok && a.alt && ks[0] && ks[0] !== key) det.push(`<div>Đáp án mẫu: <b class="zh">${esc(ks[0])}</b></div>`);
