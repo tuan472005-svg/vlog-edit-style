@@ -376,3 +376,93 @@ export function hopQua(x, y, k = 1, mo_ = 0) {
   if (mo_ > 0) s += `<g transform="translate(0 ${f(20 + mo_ * 40)}) rotate(${f(mo_ * 25)})"><rect x="-70" y="0" width="140" height="10" fill="#5a100b"/></g>`;
   return s + '</g>';
 }
+
+// ---------- Vương phủ (ngoài hoàng cung): ngói xám, gỗ nâu, đèn lồng đỏ trầm, cửa giấy, hồ cá, cây hải đường, nắng chiều ----------
+function denLong(x, y, k, t, seed, c = '#a0302a') {
+  const g = Math.sin(t * 1.6 + seed) * 4;
+  return `<g transform="rotate(${f(g)} ${f(x)} ${f(y - 60 * k)})"><line x1="${f(x)}" y1="${f(y - 60 * k)}" x2="${f(x)}" y2="${f(y - 30 * k)}" stroke="#2a1a12" stroke-width="${f(2 * k)}"/>` +
+    `<rect x="${f(x - 13 * k)}" y="${f(y - 34 * k)}" width="${f(26 * k)}" height="${f(7 * k)}" fill="#2a1a12"/><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(25 * k)}" ry="${f(30 * k)}" fill="${c}"/>` +
+    `<path d="M${f(x - 15 * k)} ${f(y - 24 * k)} Q${f(x - 22 * k)} ${f(y)} ${f(x - 15 * k)} ${f(y + 24 * k)} M${f(x)} ${f(y - 30 * k)} V${f(y + 30 * k)} M${f(x + 15 * k)} ${f(y - 24 * k)} Q${f(x + 22 * k)} ${f(y)} ${f(x + 15 * k)} ${f(y + 24 * k)}" stroke="${mau(c, -0.3)}" stroke-width="${f(1.4 * k)}" fill="none"/>` +
+    `<ellipse cx="${f(x - 8 * k)}" cy="${f(y - 4 * k)}" rx="${f(7 * k)}" ry="${f(18 * k)}" fill="#e0785a" opacity="0.45"/><rect x="${f(x - 13 * k)}" y="${f(y + 27 * k)}" width="${f(26 * k)}" height="${f(6 * k)}" fill="#2a1a12"/>` +
+    `<path d="M${f(x)} ${f(y + 33 * k)} V${f(y + 58 * k)}" stroke="#7a1f18" stroke-width="${f(4 * k)}"/></g>`;
+}
+function caKoi(x, y, k, a, c) {          // cá chép bơi (nhìn từ trên)
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${f(k)})"><path d="M-30 0 C-18 -11 12 -11 24 0 C12 11 -18 11 -30 0Z" fill="${c}"/><path d="M-28 0 L-44 -10 L-40 0 L-44 10Z" fill="${c}" opacity="0.85"/>` +
+    `<ellipse cx="4" cy="0" rx="9" ry="5" fill="#fff" opacity="0.5"/><circle cx="18" cy="-4" r="1.6" fill="#1a1a1a"/><circle cx="18" cy="4" r="1.6" fill="#1a1a1a"/></g>`;
+}
+export function vuongPhu(t, {toi = 0} = {}) {
+  let s = `<defs>${mo('pM', 26)}${mo('pM2', 70)}<linearGradient id="pTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d2a6"/><stop offset="1" stop-color="#f3e2c0"/></linearGradient>
+    <linearGradient id="pNuoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6f6a"/><stop offset="1" stop-color="#2e4643"/></linearGradient>
+    <linearGradient id="pSan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9488"/><stop offset="1" stop-color="#6e6a62"/></linearGradient></defs>`;
+  s += `<rect width="${W}" height="${H}" fill="url(#pTroi)"/>`;
+  for (const [x, y, r] of [[160, 70, 60], [240, 60, 46], [820, 96, 70], [930, 84, 50]]) s += `<ellipse cx="${x}" cy="${y}" rx="${r * 1.8}" ry="${r * 0.45}" fill="#fbf1dc" opacity="0.7"/>`;
+  s += `<path d="M-20 160 L120 120 L300 140 L420 104 L560 136 L700 110 L860 140 L1100 112 L1100 200 L-20 200Z" fill="#8f938c" opacity="0.55"/>`;
+  s += `<path d="M-20 150 Q200 118 420 140 Q640 110 860 138 Q980 120 1100 130" stroke="#6e726c" stroke-width="6" fill="none" opacity="0.6"/>`;
+  for (let i = 0; i < 9; i++) s += `<path d="M${20 + i * 26} -10 C${30 + i * 26} 60 ${10 + i * 28} 130 ${30 + i * 30} ${200 + (i % 3) * 30}" stroke="#7a9a5a" stroke-width="3" fill="none" opacity="0.8"/>`;
+  // dãy nhà sau: mái ngói xám uốn cong, đầu đao
+  s += `<path d="M-40 230 Q540 150 1120 230 L1120 300 L-40 300Z" fill="#5d6266"/>`;
+  for (let i = 0; i < 40; i++) s += `<path d="M${i * 30 - 30} ${f(232 - Math.sin((i / 39) * Math.PI) * 52)} L${i * 30 - 30} 300" stroke="#4a4f53" stroke-width="7"/>`;
+  s += `<path d="M-40 226 Q540 146 1120 226" stroke="#3e4246" stroke-width="12" fill="none"/><path d="M-40 300 L1120 300" stroke="#3e4246" stroke-width="10"/>`;
+  s += `<path d="M-40 226 q-10 -26 26 -34 M1120 226 q10 -26 -26 -34" stroke="#3e4246" stroke-width="10" fill="none"/>`;
+  // xà gỗ nâu, cửa giấy chấn song
+  s += `<rect x="0" y="300" width="${W}" height="40" fill="#6b4a33"/><rect x="0" y="336" width="${W}" height="8" fill="#4a3222"/>`;
+  s += `<rect x="0" y="344" width="${W}" height="430" fill="#4a3222"/>`;
+  for (let i = 0; i < 6; i++) {
+    const x = 30 + i * 180;
+    s += `<rect x="${x}" y="370" width="150" height="390" fill="#c9b79c"/>`;
+    for (let k = 1; k < 5; k++) s += `<line x1="${x + k * 30}" y1="370" x2="${x + k * 30}" y2="760" stroke="#7a5a3e" stroke-width="3"/>`;
+    for (let k = 1; k < 12; k++) s += `<line x1="${x}" y1="${370 + k * 32.5}" x2="${x + 150}" y2="${370 + k * 32.5}" stroke="#7a5a3e" stroke-width="3"/>`;
+    s += `<rect x="${x}" y="370" width="150" height="390" fill="none" stroke="#5a3e28" stroke-width="6"/>`;
+  }
+  // cột gỗ nâu + lan can hành lang
+  for (let i = 0; i <= 6; i++) { const x = 15 + i * 180; s += `<rect x="${x - 15}" y="300" width="30" height="520" fill="#6b4a33"/><rect x="${x - 15}" y="300" width="9" height="520" fill="#86603f"/>`; }
+  s += `<rect x="0" y="760" width="${W}" height="60" fill="#8a8478"/><rect x="0" y="760" width="${W}" height="8" fill="#a8a294"/>`;
+  s += `<rect x="0" y="704" width="${W}" height="12" fill="#5a3e28"/>`;
+  for (let i = 0; i < 36; i++) s += `<rect x="${i * 30 + 4}" y="716" width="8" height="44" fill="#5a3e28"/>`;
+  // đèn lồng đỏ trầm dưới hiên
+  for (const [x, sd] of [[105, 0], [465, 1.2], [825, 2.3]]) s += denLong(x, 410, 1.15, t, sd);
+  // nắng chiều xiên qua sân
+  s += `<defs><linearGradient id="pNang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity="0.16"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient></defs><path d="M300 0 L620 0 L1080 980 L760 1242 Z" fill="url(#pNang)"/>`;
+  // sân lát đá xám
+  s += `<rect x="0" y="820" width="${W}" height="${H - 820}" fill="url(#pSan)"/>`;
+  for (let i = 0; i < 7; i++) { const y = 820 + i * i * 7 + i * 12; s += `<line x1="0" y1="${f(y)}" x2="${W}" y2="${f(y)}" stroke="#5e5a52" stroke-width="2"/>`; }
+  for (let i = -9; i <= 9; i++) s += `<line x1="${540 + i * 46}" y1="820" x2="${540 + i * 150}" y2="${H}" stroke="#5e5a52" stroke-width="2"/>`;
+  // hồ cá góc trái dưới, bờ đá
+  s += `<path d="M-40 1000 C80 950 300 948 470 990 C560 1012 580 1080 540 1140 C480 1230 120 1260 -40 1242Z" fill="#7c776d"/>`;
+  s += `<path d="M-20 1016 C90 974 290 972 450 1008 C530 1028 548 1084 512 1134 C456 1210 130 1236 -20 1226Z" fill="url(#pNuoc)"/>`;
+  for (let i = 0; i < 3; i++) {
+    const a = t * (0.35 + i * 0.07) + i * 2.1, x = 240 + Math.cos(a) * (150 - i * 30), y = 1110 + Math.sin(a) * (55 - i * 10);
+    s += caKoi(x, y, 0.9 - i * 0.1, (a * 180) / Math.PI + 90, ['#e8742a', '#f4efe6', '#d9452a'][i]);
+  }
+  for (const [x, y, r] of [[70, 1060, 30], [420, 1040, 24], [360, 1170, 34]]) s += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.45}" fill="#4f7a3a"/><path d="M${x} ${y} L${x + r * 0.9} ${y - r * 0.12}" stroke="#3a5e2a" stroke-width="2"/>`;
+  s += `<path d="M40 1080 q40 -8 80 0 M200 1150 q50 -10 100 0" stroke="#cfe0dc" stroke-width="2" fill="none" opacity="0.4"/>`;
+  // cây hải đường bên phải: thân, tán hoa hồng phấn
+  s += `<path d="M930 1242 C920 1100 950 980 900 860 C880 800 900 700 960 600" stroke="#4a3426" stroke-width="34" fill="none" stroke-linecap="round"/>`;
+  s += `<path d="M905 880 C840 800 760 760 690 720 M940 700 C1000 640 1060 620 1100 610" stroke="#4a3426" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.39, r = 40 + (i * 37) % 170, x = 880 + Math.cos(a) * r * 1.25, y = 560 + Math.sin(a) * r * 0.75;
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(46 + (i % 4) * 8)}" fill="${['#e8a3b2', '#f1bcc8', '#d98a9c', '#f6d3da'][i % 4]}"/>`;
+  }
+  for (let i = 0; i < 30; i++) {
+    const a = i * 2.9, r = 50 + (i * 41) % 190, x = 880 + Math.cos(a) * r * 1.25, y = 560 + Math.sin(a) * r * 0.75;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="13" ry="6" fill="${i % 2 ? '#6f9a52' : '#88b066'}" transform="rotate(${(i * 47) % 180} ${f(x)} ${f(y)})"/>`;
+  }
+  for (let i = 0; i < 40; i++) {
+    const a = i * 1.7, r = 30 + (i * 53) % 200, x = 880 + Math.cos(a) * r * 1.25, y = 560 + Math.sin(a) * r * 0.72;
+    s += hoa5(x, y, 7, '#fbe4ea', '#e0b04a');
+  }
+  s += `<path d="M700 700 C760 690 820 650 860 600" stroke="#5a8a4a" stroke-width="3" fill="none" opacity="0.6"/>`;
+  if (toi > 0) s += `<rect width="${W}" height="${H}" fill="#2a1a10" opacity="${f(toi)}"/>`;
+  return s;
+}
+// cánh hoa hải đường rơi (vẽ sau nhân vật để rơi trước mặt)
+export function canhHoa(t, n = 18, seed = 0) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const sp = 0.07 + ((i * 37 + seed) % 11) / 160, u = (t * sp + i / n + seed * 0.13) % 1;
+    const x = (i * 211 + seed * 97) % 1180 - 50 + Math.sin(t * 1.3 + i) * 40 - u * 160, y = -40 + u * 1320;
+    const a = t * 90 + i * 40;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="7" ry="4.2" fill="${i % 3 ? '#f2b8c6' : '#fbe1e8'}" transform="rotate(${f(a)} ${f(x)} ${f(y)})" opacity="0.9"/>`;
+  }
+  return s;
+}

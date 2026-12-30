@@ -1,0 +1,80 @@
+// Tư thế lễ nghi cung đình nhà Thanh cho người 2D (veNguoi). Mỗi hàm trả {than, dau, tay} để trộn vào trạng thái vẽ.
+// k = mức thực hiện 0..1 (0 = đứng thường, 1 = đúng tư thế), dùng để chuyển động vào/ra tư thế.
+import {mau} from './nguoi2d.js';
+const lerp = (a, b, t) => a + (b - a) * t;
+const f = (n) => (Math.round(n * 10) / 10).toString();
+
+// trộn hai trạng thái: số thì nội suy, còn lại lấy theo phía gần hơn
+export function tron(A = {}, B = {}, k = 0) {
+  const o = {};
+  for (const key of new Set([...Object.keys(A), ...Object.keys(B)])) {
+    const a = A[key], b = B[key];
+    if (typeof a === 'number' && typeof b === 'number') o[key] = lerp(a, b, k);
+    else if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) o[key] = tron(a, b, k);
+    else o[key] = k < 0.5 ? (a ?? b) : (b ?? a);
+  }
+  return o;
+}
+
+export const DUNG = {than: {quy: 0, cuiThan: 0}, dau: {v: 0}, tay: {T: {x: -10, y: -302, kieu: 'mo', k2: 0.5}, P: {x: 12, y: -298, kieu: 'mo', k2: 0.5}, truocP: true}};
+
+// Nữ thỉnh an (vạn phúc / 蹲安): hai tay chồng lên nhau đặt bên hông phải người làm lễ (trái màn hình), khuỵu gối, cúi đầu.
+export const VAN_PHUC = {than: {quy: 0.17, cuiThan: 0.22}, dau: {v: 0.55},
+  tay: {T: {x: -60, y: -262, kieu: 'nam', k2: 0.7}, P: {x: -40, y: -270, kieu: 'mo', k2: 0.55}, truocP: true}};
+export const vanPhuc = (k = 1) => tron(DUNG, VAN_PHUC, k);
+
+// Nam / thái giám đả thiên (打千): khuỵu gối, tay phải buông thẳng xuống, tay trái đặt lên gối trái, cúi đầu.
+export const DA_THIEN = {than: {quy: 0.42, cuiThan: 0.45}, dau: {v: 0.6},
+  tay: {T: {x: -76, y: -150, kieu: 'mo', k2: 1}, P: {x: 54, y: -215, kieu: 'nam', k2: 0.8}, truocP: true}};
+export const daThien = (k = 1) => tron(DUNG, DA_THIEN, k);
+
+// Quỳ hai gối, lưng thẳng, tay đặt trước gối
+export const QUY = {than: {quy: 1, cuiThan: 0}, dau: {v: 0.2}, tay: {T: {x: -40, y: -255, kieu: 'nam', k2: 0.7}, P: {x: 40, y: -255, kieu: 'nam', k2: 0.7}, truocP: true}};
+// Dập đầu: từ quỳ, đặt hai bàn tay xuống nền, trán chạm nền
+export const DAP_DAU = {than: {quy: 1, cuiThan: 1}, dau: {v: 1}, tay: {T: {x: -64, y: -168, kieu: 'mo', k2: 1}, P: {x: 64, y: -168, kieu: 'mo', k2: 1}, truocP: true}};
+export const dapDau = (k = 1) => tron(QUY, DAP_DAU, k);
+
+// Phủi tay áo móng ngựa (trái rồi phải) trước khi quỳ, u = 0..1 trong khoảng ~0,8 giây
+export function phuiTayAo(u) {
+  const a = Math.sin(Math.min(1, u * 2) * Math.PI), b = Math.sin(Math.max(0, u * 2 - 1) * Math.PI);
+  return {than: {quy: 0, cuiThan: 0.1}, dau: {v: 0.25},
+    tay: {T: {x: lerp(-30, 52, a), y: lerp(-300, -322, a) + b * 10, kieu: 'mo', k2: 0.6}, P: {x: lerp(36, -50, b), y: lerp(-312, -326, b) - a * 6, kieu: 'mo', k2: 0.6}, truocP: u > 0.5}};
+}
+
+// Hầu đứng: cúi đầu, hai tay chắp thấp trước bụng (người hầu không nhìn thẳng mặt chủ)
+export const HAU_DUNG = {than: {quy: 0, cuiThan: 0.32}, dau: {v: 0.5}, tay: {T: {x: -18, y: -282, kieu: 'nam', k2: 0.6}, P: {x: 20, y: -280, kieu: 'nam', k2: 0.6}, truocP: true}};
+// Dâng bằng hai tay (trà, khay): hơi cúi người, hai tay đưa ra trước
+export const DANG = {than: {quy: 0, cuiThan: 0.3}, dau: {v: 0.3}, tay: {T: {x: -26, y: -372, kieu: 'mo', k2: 0.9}, P: {x: 22, y: -378, kieu: 'mo', k2: 0.9}, truocP: true}};
+// Chắp tay sau lưng (hoàng tử, vua đứng nhìn)
+export const CHAP_SAU = {tay: {sau: true, T: {x: -64, y: -262, kieu: 'nam', k2: 1}, P: {x: 64, y: -262, kieu: 'nam', k2: 1}}};
+
+// Lạy rạp (khấu đầu) nhìn từ phía trước: thân thành khối áo cúi rạp, thấy đỉnh đầu (tóc, mũ hoặc bản đầu), hai bàn tay úp xuống nền.
+// k: 0 = vừa cúi, 1 = trán chạm nền. Gốc toạ độ = chỗ gối chạm nền (như veNguoi).
+export function veLay(h, k = 1) {
+  const A = h.ao, nen = A.mau, vien = mau(nen, -0.3), top = lerp(-250, -200, k);
+  let s = `<ellipse cx="0" cy="-4" rx="150" ry="14" fill="#000" opacity="0.22"/>`;
+  s += `<path d="M-128 -8 C-140 -60 -110 ${f(top + 10)} -60 ${f(top)} C-20 ${f(top - 8)} 20 ${f(top - 8)} 60 ${f(top)} C110 ${f(top + 10)} 140 -60 128 -8Z" fill="${nen}" stroke="${vien}" stroke-width="1.8"/>`;
+  s += `<path d="M-128 -8 L128 -8 L124 -30 L-124 -30Z" fill="${A.vien}"/>`;
+  s += `<path d="M-60 ${f(top + 6)} C-30 ${f(top + 40)} 30 ${f(top + 40)} 60 ${f(top + 6)}" stroke="${mau(nen, -0.15)}" stroke-width="3" fill="none"/>`;
+  // hai cánh tay đưa ra trước, bàn tay úp
+  for (const sd of [-1, 1]) {
+    s += `<path d="M${sd * 70} ${f(top + 30)} C${sd * 100} ${f(top + 60)} ${sd * 104} -70 ${sd * 92} -40 L${sd * 58} -40 C${sd * 64} -80 ${sd * 52} ${f(top + 70)} ${sd * 40} ${f(top + 40)}Z" fill="${mau(nen, -0.05)}" stroke="${vien}" stroke-width="1.5"/>`;
+    s += `<path d="M${sd * 92} -40 L${sd * 58} -40 L${sd * 56} -26 L${sd * 94} -26Z" fill="${A.tayAo || A.vien}"/>`;
+    s += `<ellipse cx="${sd * 76}" cy="-18" rx="22" ry="9" fill="${h.da}" stroke="${mau(h.da, -0.2)}" stroke-width="1.2"/>`;
+  }
+  // đỉnh đầu giữa hai tay
+  const hy = lerp(-110, -40, k), T = h.toc || {};
+  s += `<ellipse cx="0" cy="${f(hy)}" rx="42" ry="${f(lerp(40, 28, k))}" fill="${T.mau || '#1a1616'}"/>`;
+  if (h.mu) {
+    const dinh = h.mu.dinh || (h.mu.kieu === 'quadua' ? '#c0392b' : '#c0392b');
+    s += `<ellipse cx="0" cy="${f(hy - 6)}" rx="56" ry="${f(lerp(30, 20, k))}" fill="#1d1a1a"/>`;
+    if (h.mu.kieu !== 'quadua') s += `<ellipse cx="0" cy="${f(hy - 10)}" rx="44" ry="${f(lerp(24, 16, k))}" fill="#b3261e"/>`;
+    s += `<circle cx="0" cy="${f(hy - 12)}" r="9" fill="${dinh}"/>`;
+  } else if (T.ban) {
+    s += `<rect x="-${T.ban.rong}" y="${f(hy - 30)}" width="${T.ban.rong * 2}" height="${f(lerp(30, 18, k))}" rx="10" fill="${T.ban.mau || '#1c1a20'}"/>`;
+    for (const d of T.ban.do || []) if (d.loai === 'hoa') s += `<circle cx="${d.x}" cy="${f(hy - 20)}" r="${f(9 * (d.co || 1))}" fill="${d.mau || '#e0b04a'}"/>`;
+  } else if (T.kieu === 'nam') {
+    s += `<path d="M0 ${f(hy + 10)} L0 ${f(hy - 40)}" stroke="${T.mau}" stroke-width="10"/>`;
+  }
+  return s;
+}

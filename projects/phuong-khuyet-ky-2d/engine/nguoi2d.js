@@ -244,6 +244,7 @@ function veTocTruoc(h, dau) {
   if (T.soiRoi) for (const [x0, y0, k] of [[-cw - 1, -70, -1], [cw + 1, -66, 1], [-cw + 3, -80, -1]].slice(0, T.soiRoi)) {
     s += `<path d="M${f(x0)} ${f(y0)} c${f(k * 5)} 14 ${f(k * -3)} 26 ${f(k * 2)} ${f(40)}" stroke="${c}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
   }
+  if (T.cai && !T.ban) for (const o of T.cai) s += doTrangSuc(o, o.y ?? -116);
   if (T.kieu === 'haibui') for (const sd of [-1, 1]) s += doTrangSuc({loai: 'hoa', x: sd * 40, co: 0.55, mau: T.hoa || '#f3d6dd', tam: '#e0b04a', dy: 0}, -134);
   if (T.uot) s += `<path d="M-18 -122 C-30 -114 -40 -96 -44 -74 M18 -122 C30 -114 40 -96 44 -74" stroke="#a9bccf" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round"/>`;
   return s;
@@ -251,16 +252,22 @@ function veTocTruoc(h, dau) {
 
 // bím tóc dài vắt trước vai (thiếu nữ chưa vào cung)
 function bimToc(h, c) {
-  const cw = h.mat.gom, T = h.toc, n = T.bimDai || 11;
+  const cw = h.mat.gom, T = h.toc, n = T.bimDai || 11, sd = T.ben || 1;
   let s = '';
   for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), x = cw + 4 + Math.sin(t * 2.2) * 10, y = -48 + i * 22;
-    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(10 - t * 3)}" ry="14" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="0.8" transform="rotate(${i % 2 ? 22 : -22} ${f(x)} ${f(y)})"/>`;
+    const t = i / (n - 1), x = sd * (cw + 4 + Math.sin(t * 2.2) * 10), y = -48 + i * 22;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(10 - t * 3)}" ry="14" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="0.8" transform="rotate(${(i % 2 ? 22 : -22) * sd} ${f(x)} ${f(y)})"/>`;
     s += `<path d="M${f(x - 4)} ${f(y - 6)} q4 4 8 0" stroke="${mau(c, 0.35)}" stroke-width="1.6" fill="none" opacity="0.6"/>`;
   }
-  const ex = cw + 4 + Math.sin(2.2) * 10, ey = -48 + (n - 1) * 22 + 12, nc = T.no || '#c0392b';
+  const ex = sd * (cw + 4 + Math.sin(2.2) * 10), ey = -48 + (n - 1) * 22 + 12;
   s += `<path d="M${f(ex - 5)} ${f(ey)} L${f(ex - 7)} ${f(ey + 26)} L${f(ex + 7)} ${f(ey + 26)} L${f(ex + 5)} ${f(ey)}Z" fill="${c}"/>`;
-  s += `<path d="M${f(ex)} ${f(ey)} l-14 -7 l0 14z M${f(ex)} ${f(ey)} l14 -7 l0 14z" fill="${nc}"/><path d="M${f(ex - 2)} ${f(ey + 2)} l-6 20 M${f(ex + 2)} ${f(ey + 2)} l7 18" stroke="${nc}" stroke-width="3"/>`;
+  if (T.no === null) {             // dây buộc gọn, có hạt ngọc (tiểu thư nhà quan)
+    const dc = T.day || '#2c3f78';
+    s += `<rect x="${f(ex - 7)}" y="${f(ey - 3)}" width="14" height="7" rx="2" fill="${dc}"/><path d="M${f(ex)} ${f(ey + 4)} V${f(ey + 30)}" stroke="${dc}" stroke-width="2.2"/><circle cx="${f(ex)}" cy="${f(ey + 33)}" r="3.6" fill="${T.hat || '#e9e4da'}" stroke="#8a8270" stroke-width="0.6"/>`;
+  } else {
+    const nc = T.no || '#c0392b';
+    s += `<path d="M${f(ex)} ${f(ey)} l-14 -7 l0 14z M${f(ex)} ${f(ey)} l14 -7 l0 14z" fill="${nc}"/><path d="M${f(ex - 2)} ${f(ey + 2)} l-6 20 M${f(ex + 2)} ${f(ey + 2)} l7 18" stroke="${nc}" stroke-width="3"/>`;
+  }
   return s;
 }
 
@@ -608,8 +615,9 @@ export function veNguoi(h, st) {
   // tóc sau
   const headT = `translate(${f(than.lean + runX + (dau.dx || 0))} ${f(-490 + dy + tho * 0.5 + (dau.dy || 0) + dau.v * 8)}) rotate(${f(dau.rot)})`;
   s += `<g transform="${headT} scale(${(h.tiLe || [1, 1]).join(' ')})">${veTocSau(h, dau)}</g>`;
-  // tay sau thân (nếu đặt sau lưng) — mặc định cả hai tay ở trước
+  // tay sau thân (chắp tay sau lưng): vẽ trước áo để thân che bàn tay
   s += veGiay(h, than);
+  if (tay.sau) for (const k of ['T', 'P']) s += veTay(h, than, k === 'T' ? -1 : 1, {x: (k === 'T' ? -1 : 1) * 44, y: -282, kieu: 'nam', k2: 0.9, ...((st.tay || {})[k] || {})}).svg;
   // áo (thân trên dời xuống khi quỳ: vẽ áo theo dáng quỳ)
   s += `<g transform="translate(${f(than.lean * 0.4 + runX * 0.5)} 0)">`;
   s += veAo(h, than);
@@ -619,7 +627,7 @@ export function veNguoi(h, st) {
   const tl = h.tiLe || [1, 1];
   s += `<g transform="${headT} scale(${tl[0]} ${tl[1]})">${veMat(h, bc, dau)}${veTocTruoc(h, dau)}${veMu(h, dau)}${veMuNam(h)}</g>`;
   // tay (phải người mặc = trái màn hình vẽ trước)
-  const order = tay.truocP ? ['T', 'P'] : ['P', 'T'];
+  const order = tay.sau ? [] : tay.truocP ? ['T', 'P'] : ['P', 'T'];
   for (const k of order) s += veTay(h, {...than, lean: than.lean + runX * 0.5}, k === 'T' ? -1 : 1, tay[k]).svg;
   return s + '</g>';
 }
@@ -659,6 +667,10 @@ function veLung(h, than, dau, st = {}) {          // quay lưng: áo sau, gáy, 
   if (T.kieu === 'nam') {
     for (let i = 0; i < 12; i++) { const y = -18 + i * 20; s += `<ellipse cx="${f(Math.sin(i * 0.5) * 3)}" cy="${y}" rx="${f(9 - i * 0.35)}" ry="13" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="0.8" transform="rotate(${i % 2 ? 20 : -20} 0 ${y})"/>`; }
     s += `<path d="M-3 222 L-4 250 L4 250 L3 222Z" fill="${c}"/><rect x="-6" y="214" width="12" height="8" fill="#c0392b"/>`;
+  } else if (T.kieu === 'bim') {
+    for (let i = 0; i < 12; i++) { const y = -20 + i * 21; s += `<ellipse cx="${f(Math.sin(i * 0.5) * 3)}" cy="${y}" rx="${f(10 - i * 0.4)}" ry="14" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="0.8" transform="rotate(${i % 2 ? 20 : -20} 0 ${y})"/>`; }
+    s += `<rect x="-7" y="232" width="14" height="7" rx="2" fill="${T.no || T.day || '#2c3f78'}"/>`;
+    if (T.cai) for (const o of T.cai) s += doTrangSuc({...o, x: -o.x}, (o.y ?? -116) + 6);
   } else if (T.kieu === 'thap') s += `<ellipse cx="0" cy="2" rx="30" ry="17" fill="${mau(c, 0.05)}" stroke="${mau(c, -0.3)}" stroke-width="1"/><path d="M-24 -2 C-8 -10 8 -10 24 -2" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.5"/>`;
   else s += `<path d="M-30 -36 C-34 -16 -40 -4 -48 4 C-20 10 20 10 48 4 C40 -4 34 -16 30 -36Z" fill="${c}"/><path d="M-40 2 C-14 6 14 6 40 2" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.5"/>`;
   if (T.ban) s += veMu(h, dau);
