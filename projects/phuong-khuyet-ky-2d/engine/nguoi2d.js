@@ -363,7 +363,11 @@ function veAo(h, than) {
   const y0 = -440 + Y, hem = -12;
   // dáng áo: đứng = áo dài thẳng; quỳ = phần dưới thành khối loe trên nền
   let d;
-  if (q < 0.5 && A.nam) {
+  const r = q > 0.1 && q < 0.5 ? Math.min(1, (q - 0.1) / 0.32) : 0;       // khuỵu gối (vạn phúc, đả thiên): vạt áo loe, hiện gối
+  if (r > 0) {
+    const hy = -150 + r * 34, wh = 84 + r * 14, wb = (A.nam ? 92 : 100) + r * 26, hb = A.nam ? hem - 22 * (1 - r) : hem;
+    d = `M-16 ${y0 - 14} C-34 ${y0 - 8} -56 ${y0 + 2} -66 ${y0 + 18} C-74 ${y0 + 60} -80 ${f(hy - 50)} -${f(wh)} ${f(hy)} C-${f(wh + 14 + r * 10)} ${f(hy + 50)} -${f(wb + 4)} ${f(hb - 14)} -${f(wb)} ${f(hb)} L${f(wb)} ${f(hb)} C${f(wb + 4)} ${f(hb - 14)} ${f(wh + 14 + r * 10)} ${f(hy + 50)} ${f(wh)} ${f(hy)} C80 ${f(hy - 50)} 74 ${y0 + 60} 66 ${y0 + 18} C56 ${y0 + 2} 34 ${y0 - 8} 16 ${y0 - 14}Z`;
+  } else if (q < 0.5 && A.nam) {
     d = `M-16 ${y0 - 14} C-36 ${y0 - 8} -58 ${y0 + 2} -68 ${y0 + 18} C-76 ${y0 + 70} -80 -250 -82 -150 L-88 ${hem - 22} L88 ${hem - 22} L82 -150 C80 -250 76 ${y0 + 70} 68 ${y0 + 18} C58 ${y0 + 2} 36 ${y0 - 8} 16 ${y0 - 14}Z`;
   } else if (q < 0.5) {
     d = `M-16 ${y0 - 14} C-34 ${y0 - 8} -54 ${y0 + 2} -64 ${y0 + 18} C-74 ${y0 + 70} -80 -250 -86 -150 L-98 ${hem} L98 ${hem} L86 -150 C80 -250 74 ${y0 + 70} 64 ${y0 + 18} C54 ${y0 + 2} 34 ${y0 - 8} 16 ${y0 - 14}Z`;
@@ -378,8 +382,14 @@ function veAo(h, than) {
   s += `<path d="M-110 ${y0} L-62 ${y0} C-70 -300 -74 -150 -80 0 L-110 0Z" fill="${mau(nen, -0.1)}" opacity="0.7"/>`;
   // hoa văn rải
   if (A.hoaVan) s += hoaVanAo(A.hoaVan, q);
+  if (r > 0) {             // nếp vải trên gối trái người mặc (phải màn hình) đưa ra trước, gối phải chạm nền
+    const hy = -150 + r * 34;
+    s += `<path d="M14 ${f(hy - 6)} Q${f(56 + r * 10)} ${f(hy - 26 * r)} ${f(96 + r * 16)} ${f(hy + 34)}" stroke="${mau(nen, -0.28)}" stroke-width="3" fill="none" opacity="${f(0.4 + 0.5 * r)}"/>`;
+    s += `<path d="M22 ${f(hy + 8)} Q${f(52 + r * 8)} ${f(hy - 8 * r)} ${f(88 + r * 12)} ${f(hy + 44)} L${f(88 + r * 12)} ${f(hy + 90)} Q50 ${f(hy + 40)} 18 ${f(hy + 50)}Z" fill="${mau(nen, 0.08)}" opacity="${f(0.5 * r)}"/>`;
+    s += `<path d="M-20 ${f(hy + 20)} Q-60 ${f(hy + 60)} -${f(92 + r * 20)} ${f(hem - 30)}" stroke="${mau(nen, -0.22)}" stroke-width="2.5" fill="none" opacity="${f(0.5 * r)}"/>`;
+  }
   // viền gấu áo (áo nam: sóng nước hải thủy nếu có)
-  const hm = A.nam && q < 0.5 ? hem - 22 : hem;
+  const hm = A.nam && q < 0.5 && r === 0 ? hem - 22 : A.nam && r > 0 ? hem - 22 * (1 - r) : hem;
   if (A.song) s += hoaVanSong(A.song, hm);
   s += `<rect x="-140" y="${hm - (A.nam ? 14 : 22)}" width="280" height="${A.nam ? 14 : 22}" fill="${vien}"/>`;
   if (A.vien2) s += `<rect x="-140" y="${hem - 28}" width="280" height="5" fill="${A.vien2}"/>`;
@@ -621,6 +631,11 @@ export function veNguoi(h, st) {
   // áo (thân trên dời xuống khi quỳ: vẽ áo theo dáng quỳ)
   s += `<g transform="translate(${f(than.lean * 0.4 + runX * 0.5)} 0)">`;
   s += veAo(h, than);
+  if (tay.sau) {            // chắp tay sau lưng: thấy bắp tay áp sườn, khuỷu gập ra sau
+    const ca = mau(h.ao.tayAo && h.ao.nam ? h.ao.mau : h.ao.mau, -0.1), vt = mau(h.ao.mau, -0.32);
+    for (const sd of [-1, 1]) s += `<path d="M${sd * 52} ${f(-438 + dy)} C${sd * 80} ${f(-428 + dy)} ${sd * 90} ${f(-372 + dy)} ${sd * 86} ${f(-300 + dy)} C${sd * 84} ${f(-284 + dy)} ${sd * 70} ${f(-276 + dy)} ${sd * 60} ${f(-290 + dy)} C${sd * 62} ${f(-340 + dy)} ${sd * 58} ${f(-392 + dy)} ${sd * 46} ${f(-420 + dy)}Z" fill="${ca}" stroke="${vt}" stroke-width="1.6"/>` +
+      `<path d="M${sd * 84} ${f(-300 + dy)} C${sd * 80} ${f(-290 + dy)} ${sd * 70} ${f(-284 + dy)} ${sd * 62} ${f(-292 + dy)}" stroke="${vt}" stroke-width="2" fill="none"/>`;
+  }
   s += `<g transform="translate(0 ${f(dy)})"><path d="M-12 -500 L12 -500 L13 -466 L-13 -466Z" fill="${h.da}"/><path d="M-12 -490 Q0 -482 12 -490 L12 -484 Q0 -477 -12 -484Z" fill="${mau(h.da, -0.15)}"/>${veCo(h)}</g>`;
   s += '</g>';
   // đầu

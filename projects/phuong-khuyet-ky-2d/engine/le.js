@@ -19,7 +19,7 @@ export function tron(A = {}, B = {}, k = 0) {
 export const DUNG = {than: {quy: 0, cuiThan: 0}, dau: {v: 0}, tay: {T: {x: -10, y: -302, kieu: 'mo', k2: 0.5}, P: {x: 12, y: -298, kieu: 'mo', k2: 0.5}, truocP: true}};
 
 // Nữ thỉnh an (vạn phúc / 蹲安): hai tay chồng lên nhau đặt bên hông phải người làm lễ (trái màn hình), khuỵu gối, cúi đầu.
-export const VAN_PHUC = {than: {quy: 0.17, cuiThan: 0.22}, dau: {v: 0.55},
+export const VAN_PHUC = {than: {quy: 0.25, cuiThan: 0.25}, dau: {v: 0.6},
   tay: {T: {x: -60, y: -262, kieu: 'nam', k2: 0.7}, P: {x: -40, y: -270, kieu: 'mo', k2: 0.55}, truocP: true}};
 export const vanPhuc = (k = 1) => tron(DUNG, VAN_PHUC, k);
 
@@ -46,7 +46,7 @@ export const HAU_DUNG = {than: {quy: 0, cuiThan: 0.32}, dau: {v: 0.5}, tay: {T: 
 // Dâng bằng hai tay (trà, khay): hơi cúi người, hai tay đưa ra trước
 export const DANG = {than: {quy: 0, cuiThan: 0.3}, dau: {v: 0.3}, tay: {T: {x: -26, y: -372, kieu: 'mo', k2: 0.9}, P: {x: 22, y: -378, kieu: 'mo', k2: 0.9}, truocP: true}};
 // Chắp tay sau lưng (hoàng tử, vua đứng nhìn)
-export const CHAP_SAU = {tay: {sau: true, T: {x: -64, y: -262, kieu: 'nam', k2: 1}, P: {x: 64, y: -262, kieu: 'nam', k2: 1}}};
+export const CHAP_SAU = {tay: {sau: true, T: {x: -22, y: -268, kieu: 'nam', k2: 0.6}, P: {x: 22, y: -268, kieu: 'nam', k2: 0.6}}};
 
 // Lạy rạp (khấu đầu) nhìn từ phía trước: thân thành khối áo cúi rạp, thấy đỉnh đầu (tóc, mũ hoặc bản đầu), hai bàn tay úp xuống nền.
 // k: 0 = vừa cúi, 1 = trán chạm nền. Gốc toạ độ = chỗ gối chạm nền (như veNguoi).
