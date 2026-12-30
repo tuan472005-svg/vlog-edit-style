@@ -240,3 +240,14 @@ python3 tools/rut_nhip.py out/a_tho public/a_final kichban.json
 python3 tools/nhac_cung.py nhac.json src/loi.json src/thoigian.ts public/s/nhac_moi.wav
 tools/dung.sh            # render + master -> out/tap1.mp4
 ```
+
+## 8. Hình tả thực phải có chuyển động (góp ý 30/12/2026)
+- Người dùng chê trailer chỉ ảnh tĩnh + Ken Burns: "sao không có chuyển động gì". Ảnh tả thực **luôn** phải "sống":
+  - chớp mắt 2,2–3,8 s/lần, **môi mấp máy theo đường bao âm lượng** khi nhân vật trong shot đang nói;
+  - đầu nghiêng ±1,1°, gật nhẹ theo tiếng, ngực thở 3–4 px, người lắc nhẹ, **thị sai theo độ sâu** (nền trượt ngược người);
+  - máy luôn trôi (shot cùng cỡ cảnh vẫn đẩy ×1,08), rung tay máy 1–2 px, ánh nến chập chờn, bụi vàng bay.
+- Công cụ: `projects/phuong-khuyet-ky-3d/song.py` (LivePortrait ONNX chỉ đổi biểu cảm + Depth Anything v2).
+  - Mỗi ảnh tính sẵn 4 mức mắt + 3 mức môi (~1 phút), rồi cộng phần chênh vào ảnh gốc để giữ độ nét.
+  - Vùng mắt/miệng bỏ dần chi tiết gốc khi nhắm/há (tránh bóng con ngươi, vệt môi). Mí mắt lấy sắc độ da quanh mắt (máy dựng hay tô cam).
+  - Đầu/thân/thị sai làm bằng biến dạng 2D, mặt nạ người lấy từ độ sâu. Không xoay đầu bằng LivePortrait (bản đầu đen bị gãy).
+- Mỗi shot xuất một clip 1234×1920 (`public/v/sNN.mp4`), Remotion phát bằng `OffthreadVideo` trong `Sequence from=đầu clip`, vẫn đẩy máy như cũ.
