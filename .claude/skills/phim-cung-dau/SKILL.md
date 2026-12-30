@@ -306,3 +306,23 @@ Người dùng: "lễ nghi của nhà Thanh… làm chuẩn chỉ nhé, một l�
   - Người dùng sửa chữ trên màn hình mà lời kể còn dùng chữ cũ (ví dụ đổi tên triều đại) thì sửa luôn lời kể cho khớp, và báo lại khi giao.
 - Độ dài chốt từ Tập 1 bản 2D: **phần chính ~5 phút + mở đầu 1:20–2:00** (hook, tên phim, thế cục hoặc "tập trước", thẻ nhân vật).
 - Ghi chú giọng kiểu "ồm quá": nâng cao độ về gần 0 (chẳng hạn −3 thành −1), cắt 200–300 Hz mạnh hơn, high-pass 120 Hz. Ghi chú "nhanh lên": tăng tempo khi lồng ×1,08–1,12 và nâng mục tiêu rút nhịp của vai đó thêm 0,3 chữ/giây.
+
+## 12. Dựng bản 2D (engine `projects/phuong-khuyet-ky-2d/engine/`), rút kinh nghiệm Tập 1 bản 2D (30/12/2026)
+- **Vẽ theo đoạn 10 giây, không chạy một tiến trình node suốt cả phim.**
+  - resvg-js giữ bộ nhớ ngoài V8: một tiến trình chạy 100 giây phim phình lên ~9 GB và bị hệ thống giết.
+  - Mỗi đoạn làm 3 bước liền: vẽ khung → ghép khung dọc thành `doan/d_XXX.mp4` → xóa PNG. Mỗi PNG 1080×1242 nặng ~0,5 MB, nên không giữ cả phim.
+  - Chạy 3 tiến trình song song (máy 4 nhân), mỗi đoạn ~95 giây.
+  - Cuối cùng nối bằng `ffmpeg -f concat -c copy` rồi ghép tiếng.
+- **Sticker chữ màu đặt ở dải trên** (tâm y≈232 trên khung 1920, ngay trên mép sân khấu).
+  - Khi sticker hiện thì ẩn chip "PHƯỢNG KHUYẾT KÝ · TẬP N".
+  - Emoji đơn đặt ở góc phải trên. **Không đặt sticker giữa sân khấu**, vì cận mặt sẽ bị che.
+- **Không cận cực sát** (zoom > 3) và không dùng dải đen che nửa mặt khi nhân vật đang nói. Cận mặt dùng zoom 2,5–2,9 + viền tối mềm.
+- **Giọng nam trầm bị ồm** dù đã qua chuỗi chống ồm: đo phổ từng vai trước khi trộn. Dưới 150 Hz > 25% hoặc 150–300 Hz > 45% thì thêm lọc riêng vai lúc trộn:
+  - cắt trầm 130–150 Hz;
+  - −3 đến −5 dB ở 230 Hz;
+  - +3 đến +5 dB từ 3,2 kHz;
+  - giữ nguyên độ to câu.
+- Whisper luôn nghe sai "Tứ a ca" ("Đứng A ca", "Haka"), nên điểm rõ ~0,75 ở câu có cụm này là chấp nhận được.
+  - Câu cảm thán ≤ 4 chữ (vd. "Lui ra.", "Thần thiếp bị oan!") hay hỏng: viết dài thêm 2–3 chữ ("Được rồi, Hoàng hậu lui ra đi.").
+- Tiếng nền tự tổng hợp (gió, chim, nước, vó ngựa, tù và, lửa, chuông chùa, mõ, kiếm, cửa sầm, rót trà) đặt theo mốc shot/câu trong `tl.json`.
+  - Tiếng nền vòng −18 đến −24 dB; tiếng động nhấn −6 đến −12 dB.
