@@ -28,8 +28,12 @@ scene.json:
      }],
      "rain": {"n": 900, "angle": 12, "speed": 2600, "alpha": 0.55, "splash_y": [1450, 1900]},
      "flash": [2.0],                  # lightning times (s)
+     "motes": {"n": 90, "color": [120, 200, 255], "size": [1.5, 4], "rise": [15, 60], "drift": 20,
+               "alpha": 0.7, "area": [0, 0, 1, 1]},   # floating dust / embers (glow dots)
      "grade": {"tint": [0.78, 0.9, 1.18], "lift": 8, "vignette": 0.55, "grain": 5,
-               "lights": [[x, y, r, [b, g, r], strength]], "grad": [top, bottom]},  # vertical multiply
+               "lights": [[x, y, r, [b, g, r], strength, flicker]], "grad": [top, bottom]},  # flicker optional (0..1)
+     "overlays": [{"img": "title.png", "keys": [[t, {"x": 540, "y": 960, "s": 1, "a": 1, "blur": 0}]],
+                   "anchor": [0.5, 0.5]}],   # drawn over the graded frame, ignore camera and grade (titles, subtitles)
      "fade_in": 0.0, "fade_out": 0.0, "black_end": 0.0
   }]
 }
@@ -205,12 +209,45 @@ class Rain:
         frame += ov.astype(np.float32) * c.get("alpha", 0.55)
 
 
-def grade(frame, g, rng, flash=0.0):
+class Motes:
+    """Floating glow dots (dust in light shafts, embers). Positions are deterministic per shot."""
+
+    def __init__(self, cfg, w, h, seed=5):
+        r = np.random.default_rng(seed)
+        n = cfg.get("n", 90)
+        ax0, ay0, ax1, ay1 = cfg.get("area", [0, 0, 1, 1])
+        self.c, self.w, self.h = cfg, w, h
+        self.x = r.uniform(ax0 * w, ax1 * w, n)
+        self.y = r.uniform(ay0 * h, ay1 * h, n)
+        lo, hi = cfg.get("size", [1.5, 4])
+        self.s = r.uniform(lo, hi, n)
+        lo, hi = cfg.get("rise", [15, 60])
+        self.v = r.uniform(lo, hi, n)
+        self.ph = r.uniform(0, 6.28, n)
+        self.y0, self.y1 = ay0 * h, ay1 * h
+
+    def draw(self, frame, t, cam_dx=0.0, cam_dy=0.0):
+        c = self.c
+        ov = np.zeros(frame.shape[:2], np.float32)
+        span = max(self.y1 - self.y0, 1)
+        for x, y, s, v, ph in zip(self.x, self.y, self.s, self.v, self.ph):
+            yy = self.y0 + ((y - v * t - self.y0) % span) - cam_dy * 0.5
+            xx = x + c.get("drift", 20) * math.sin(t * 0.9 + ph) - cam_dx * 0.5
+            tw = 0.55 + 0.45 * math.sin(t * 3.1 + ph * 2)
+            cv2.circle(ov, (int(xx), int(yy)), max(1, int(s)), tw, -1, cv2.LINE_AA)
+        ov = cv2.GaussianBlur(ov, (0, 0), 1.6) * 1.6 + cv2.GaussianBlur(ov, (0, 0), 6) * 0.9
+        frame += ov[..., None] * np.array(c.get("color", [120, 200, 255]), np.float32) * c.get("alpha", 0.7)
+
+
+def grade(frame, g, rng, flash=0.0, t=0.0):
     if not g:
         return frame
     tint = np.array(g.get("tint", [1, 1, 1]), np.float32)
     frame *= tint
-    for x, y, r, col, s in g.get("lights", []):
+    for li, light in enumerate(g.get("lights", [])):
+        x, y, r, col, s = light[:5]
+        if len(light) > 5 and light[5]:
+            s *= 1 + light[5] * (0.6 * math.sin(t * 11.3 + li * 1.7) + 0.4 * math.sin(t * 23.9 + li * 0.9))
         h, w = frame.shape[:2]
         yy, xx = np.ogrid[0:h, 0:w]
         m = np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * (r / 2.2) ** 2)).astype(np.float32)
@@ -234,7 +271,7 @@ def grade(frame, g, rng, flash=0.0):
     return frame
 
 
-def render_shot(shot, W, H, fps, zref, t, rng, rain):
+def render_shot(shot, W, H, fps, zref, t, rng, rain, motes=None):
     frame = np.zeros((H, W, 3), np.float32)
     cam = interp(shot.get("camera", []), t, {"x": 0, "y": 0, "zoom": 1.0, "rot": 0})
     shake = shot.get("shake", 0)
@@ -306,12 +343,30 @@ def render_shot(shot, W, H, fps, zref, t, rng, rain):
         over(frame, layer, st["a"])
     if rain is not None:
         rain.draw(frame, t, cam["x"])
+    if motes is not None:
+        motes.draw(frame, t, cam["x"], cam["y"])
     fl = 0.0
     for ft in shot.get("flash", []):
         if 0 <= t - ft < 0.45:
             u = (t - ft) / 0.45
             fl = max(fl, (1 - u) ** 2 * (1.0 if (t - ft) < 0.08 or 0.14 < (t - ft) < 0.2 else 0.55))
-    frame = grade(frame, shot.get("grade"), rng, fl)
+    frame = grade(frame, shot.get("grade"), rng, fl, t)
+    for O in shot.get("overlays", []):
+        st = interp(O.get("keys", []), t, {"x": W / 2, "y": H / 2, "s": 1.0, "rot": 0, "a": 1.0, "blur": 0})
+        if st["a"] <= 0.001:
+            continue
+        img = load(O["img"])
+        tw, th = max(2, int(img.shape[1] * st["s"])), max(2, int(img.shape[0] * st["s"]))
+        im = cv2.resize(img, (tw, th), interpolation=cv2.INTER_AREA if st["s"] < 1 else cv2.INTER_LINEAR)
+        if st["blur"] > 0.3:
+            k = int(st["blur"] * 2) | 1
+            im = cv2.GaussianBlur(im, (k, k), 0)
+        ax, ay = O.get("anchor", [0.5, 0.5])
+        M = cv2.getRotationMatrix2D((ax * tw, ay * th), -st["rot"], 1.0)
+        M[0, 2] += st["x"] - ax * tw
+        M[1, 2] += st["y"] - ay * th
+        layer = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        over(frame, layer, st["a"])
     fi, fo = shot.get("fade_in", 0), shot.get("fade_out", 0)
     k = 1.0
     if fi and t < fi:
@@ -336,12 +391,13 @@ def main():
     n = 0
     for si, shot in enumerate(scene["shots"]):
         rain = Rain(shot["rain"], W, H, seed=si + 3) if shot.get("rain") else None
+        motes = Motes(shot["motes"], W, H, seed=si + 5) if shot.get("motes") else None
         for f in range(int(round(shot["dur"] * fps))):
             t = f / fps
             if prev and n % prev:
                 n += 1
                 continue
-            fr = render_shot(shot, W, H, fps, zref, t, rng, rain)
+            fr = render_shot(shot, W, H, fps, zref, t, rng, rain, motes)
             if prev:
                 thumbs.append(cv2.resize(fr, (W // 4, H // 4)))
             else:
