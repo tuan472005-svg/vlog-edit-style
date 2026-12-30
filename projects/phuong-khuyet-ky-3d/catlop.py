@@ -18,7 +18,11 @@ scene.json:
         "fx": {"breath": 1, "sob": [t0, t1, amp], "bow": [t0, t1, deg],
                "walk": {"step": 0.55, "bob": 10, "hem": 14, "t0": 0, "t1": 99},
                "neck": [0.5, 0.27], "hem_from": 0.62, "shoulder": [0.25, 0.42]},
-        "glow": 0                     # extra brightness (lit by lanterns)
+        "glow": 0,                    # extra brightness (lit by lanterns)
+        "tint": [1, 1, 1],            # per-layer colour multiplier (b, g, r); [0.1,0.1,0.12] = silhouette
+        "crop": [0, 0, 1, 1],         # use part of the image (fractions x0, y0, x1, y1)
+        "flip": false,                # mirror horizontally
+        "reflect": {"a": 0.3, "blur": 9, "squash": 0.6}   # wet-ground reflection under the anchor
      }],
      "rain": {"n": 900, "angle": 12, "speed": 2600, "alpha": 0.55, "splash_y": [1450, 1900]},
      "flash": [2.0],                  # lightning times (s)
@@ -40,15 +44,21 @@ import numpy as np
 _cache = {}
 
 
-def load(path):
-    if path not in _cache:
+def load(path, crop=None, flip=False):
+    key = (path, tuple(crop) if crop else None, flip)
+    if key not in _cache:
         im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
         if im is None:
             raise SystemExit(f"cannot read {path}")
         if im.shape[2] == 3:
             im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
-        _cache[path] = im
-    return _cache[path]
+        if crop:
+            h, w = im.shape[:2]
+            im = im[int(crop[1] * h):int(crop[3] * h), int(crop[0] * w):int(crop[2] * w)]
+        if flip:
+            im = im[:, ::-1]
+        _cache[key] = np.ascontiguousarray(im)
+    return _cache[key]
 
 
 def ease(u):
@@ -183,7 +193,7 @@ def grade(frame, g, rng, flash=0.0):
         frame += m[..., None] * np.array(col, np.float32) * s
     frame += g.get("lift", 0)
     if flash > 0:
-        frame = frame * (1 + 1.6 * flash) + np.array([60, 40, 30], np.float32) * flash
+        frame = frame * (1 + 0.85 * flash) + np.array([38, 26, 18], np.float32) * flash
     v = g.get("vignette", 0)
     if v:
         h, w = frame.shape[:2]
@@ -207,7 +217,7 @@ def render_shot(shot, W, H, fps, zref, t, rng, rain):
         st = interp(L.get("keys", []), t, {"x": W / 2, "y": H / 2, "s": 1.0, "rot": 0, "a": 1.0, "blur": 0})
         if st["a"] <= 0.001:
             continue
-        img = load(L["img"])
+        img = load(L["img"], L.get("crop"), L.get("flip", False))
         p = zref / max(L.get("z", zref), 1e-3)
         zoom = 1 + (cam["zoom"] - 1) * p
         s = st["s"] * zoom
@@ -229,8 +239,29 @@ def render_shot(shot, W, H, fps, zref, t, rng, rain):
         M[0, 2] += sx - ax * tw
         M[1, 2] += sy - ay * th
         layer = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-        if L.get("glow"):
-            layer[..., :3] = np.clip(layer[..., :3].astype(np.float32) * (1 + L["glow"]), 0, 255).astype(np.uint8)
+        tint = np.array(L.get("tint", [1, 1, 1]), np.float32) * (1 + L.get("glow", 0))
+        if not np.allclose(tint, 1):
+            layer[..., :3] = np.clip(layer[..., :3].astype(np.float32) * tint, 0, 255).astype(np.uint8)
+        rf = L.get("reflect")
+        if rf:
+            # mirror the layer around its anchor line, squash, blur, ripple, fade with distance
+            ya = int(sy)
+            if 0 < ya < H:
+                src = layer[max(0, ya - int((H - ya) / rf.get("squash", 0.6))):ya]
+                if len(src) > 4:
+                    ref = cv2.resize(src[::-1], (W, max(2, int(len(src) * rf.get("squash", 0.6)))))
+                    k = int(rf.get("blur", 9)) | 1
+                    ref = cv2.GaussianBlur(ref, (k, k), 0)
+                    rh = min(len(ref), H - ya)
+                    ref = ref[:rh].copy()
+                    yy = np.arange(rh, dtype=np.float32)
+                    xs = np.arange(W, dtype=np.float32)
+                    mx = xs[None, :] + 4 * np.sin(yy[:, None] * 0.35 + t * 9)
+                    my = np.repeat(yy[:, None], W, 1)
+                    ref = cv2.remap(ref, mx.astype(np.float32), my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                    fade = (1 - yy / max(rh, 1))[:, None, None] * rf.get("a", 0.3)
+                    a = ref[..., 3:4].astype(np.float32) / 255 * fade * st["a"]
+                    frame[ya:ya + rh] = frame[ya:ya + rh] * (1 - a) + ref[..., :3].astype(np.float32) * a
         over(frame, layer, st["a"])
     if rain is not None:
         rain.draw(frame, t, cam["x"])
