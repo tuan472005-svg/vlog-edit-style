@@ -95,6 +95,30 @@ RAD = {
     '齐': ('Tề', 'ngang bằng'), '齿': ('Xỉ', 'răng'), '龙': ('Long', 'con rồng'), '龟': ('Quy', 'con rùa'),
 }
 # bộ chỉ là nét bút: không làm nhóm học (chữ thuộc các bộ này xếp vào "chữ đơn / khác")
+VI_FIX = {
+    '只': 'chỉ, chỉ có', '里': 'bên trong; dặm', '口': 'miệng', '天': 'trời; ngày', '本': 'gốc; quyển', '首': 'đầu', '头': 'đầu',
+    '台': 'đài, bệ', '间': 'khoảng giữa; gian', '次': 'lần; thứ', '张': 'giương ra; tờ', '支': 'cành; chống đỡ', '段': 'đoạn',
+    '束': 'bó', '朵': 'bông (hoa)', '册': 'cuốn sách', '匹': 'con (ngựa); xấp', '居': 'ở, cư trú', '合': 'hợp lại', '其': 'cái đó, của nó',
+    '巴': 'mong; bám vào', '乃': 'bèn, là', '冏': 'sáng sủa', '圣': 'thánh', '然': 'như thế; đúng', '乎': 'ư (trợ từ)', '曾': 'từng, đã',
+    '番': 'lượt; ngoại quốc', '则': 'thì; quy tắc', '洛': 'sông Lạc', '匍': 'bò sát đất', '戌': 'chi Tuất', '丁': 'người đàn ông; cái đinh',
+    '辟': 'mở mang; vua', '丑': 'chi Sửu; xấu', '尺': 'thước', '委': 'giao phó', '舌': 'cái lưỡi', '咅': 'phì, nhổ', '亥': 'chi Hợi',
+    '寅': 'chi Dần', '午': 'chi Ngọ; buổi trưa', '辰': 'chi Thìn', '卯': 'chi Mão', '丙': 'can Bính', '壬': 'can Nhâm', '戊': 'can Mậu',
+    '甲': 'can Giáp; áo giáp', '乙': 'can Ất', '卬': 'ngẩng lên', '余': 'tôi; thừa', '予': 'cho; tôi', '阿': 'a (gọi thân mật)',
+    '觜': 'mỏ chim', '歺': 'xương tàn (= 歹)', '专': 'chuyên', '虫': 'sâu bọ', '员': 'người, thành viên', '夷': 'người Di; bằng phẳng',
+    '胡': 'râu; người Hồ', '矣': 'rồi (trợ từ cổ)', '吕': 'xương sống; họ Lã', '吏': 'quan lại', '侯': 'tước hầu', '镸': 'dài (= 長)',
+    '龶': '', '丂': 'hơi thở', '斿': 'cờ bay phấp phới', '乇': 'lá cỏ', '甬': 'lối đi', '乍': 'chợt, bỗng', '冉': 'rủ xuống; từ từ',
+    '罗': 'lưới; bày ra', '末': 'ngọn; cuối', '柬': 'chọn lọc; thiệp', '唐': 'nhà Đường', '原': 'ban đầu; cánh đồng', '寸': 'tấc',
+    '录': 'ghi chép', '者': 'người, kẻ', '故': 'cũ; cớ', '元': 'đầu tiên; đồng (tiền)', '交': 'giao; qua lại', '句': 'câu',
+    '执': 'cầm, nắm', '奇': 'lạ', '京': 'kinh đô', '尤': 'càng; đặc biệt', '寺': 'chùa', '布': 'vải', '关': 'đóng; cửa ải',
+    '化': 'biến hoá', '包': 'bao, gói', '王': 'vua', '孝': 'hiếu thảo', '旨': 'ý chỉ', '安': 'yên ổn', '壮': 'khoẻ mạnh',
+    '兴': 'hưng thịnh', '太': 'quá; rất', '乘': 'cưỡi, đi (xe)', '单': 'đơn', '业': 'nghề; nghiệp', '显': 'hiện rõ', '长': 'dài',
+    '尚': 'còn; chuộng', '兀': 'trơ trụi', '月': 'mặt trăng; tháng', '门': 'cửa', '青': 'xanh', '彐': 'đầu con nhím',
+    '大': 'to, lớn', '高': 'cao', '页': 'trang; đầu', '那': 'kia, đó', '弟': 'em trai', '攸': 'xa xôi', '灰': 'tro; xám',
+    '象': 'con voi; hình tượng', '曲': 'cong; khúc nhạc', '分': 'chia', '共': 'chung, cùng', '穴': 'hang, lỗ', '皮': 'da', '亢': 'cao',
+    '亲': 'thân; cha mẹ', '艮': 'dừng; cứng', '礻': 'thần; cúng tế', '示': 'bày ra; thần', '买': 'mua', '中': 'giữa; trong',
+    '当': 'đương; làm', '豆': 'hạt đậu', '贝': 'vỏ sò; tiền', '己': 'bản thân', '干': 'khô; làm', '仓': 'kho',
+}
+
 STROKE = set('一丨丶丿乙乚乛亅亠')
 OPS = set('⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻')
 
@@ -123,8 +147,7 @@ def main():
         trad, simp, py, defs = m.group(1), m.group(2), m.group(3), m.group(4)
         if len(trad) == 1 and trad != simp: S2T.setdefault(simp, []).append(trad)
         if py[:1].isupper(): continue  # họ, tên riêng
-        sense = next((s for s in defs.split('/') if s and not s.startswith(('biến thể', 'dạng phồn', 'xem ', 'bộ Khang Hy', 'họ '))), '')
-        if sense and simp not in CV: CV[simp] = sense
+        CV.setdefault(simp, []).extend(s for s in defs.split('/') if s and not s.startswith(('biến thể', 'dạng phồn', 'xem ', 'bộ Khang Hy', 'họ ')))
     words = []
     for n in range(1, 6):
         d = json.load(open(ROOT / 'apphsk' / 'data' / f'hsk{n}.json', encoding='utf8'))
@@ -153,6 +176,18 @@ def main():
         v = re.split(r'[;；/·]| [(（]', v)[0].strip(' ,')
         return v if len(v) <= 34 else v[:32].rstrip() + '…'
 
+    # nghĩa của thành phần: nghĩa gốc ngắn, bỏ cách dùng lượng từ / trợ từ / phiên âm (không phải nghĩa của chữ khi làm thành phần)
+    SKIP = ('lượng từ', 'dùng trong', 'dùng để', 'dùng như', 'giống như', 'tiền tố', 'hậu tố', 'trợ từ', 'một trong', 'thành phần', 'thành tố',
+            'bộ "', 'bộ “', 'chữ giản thể', 'địa chi', 'chi thứ', 'thiên can', 'can thứ', 'đứng thứ', 'chòm sao', 'viết tắt', 'phiên âm', 'tên ', '(')
+    def comp_vi(x):
+        if x in VI_FIX: return VI_FIX[x]
+        cands = (re.split(r'[;；]', one[x][4]) if x in one else []) + CV.get(x, [])
+        for v in cands:
+            v = re.sub(r'^[(（][^)）]*[)）]\s*', '', v.strip())
+            v = re.split(r'[;；/·]| [(（]|, ', v)[0].strip(' ,.')
+            if v and len(v) <= 26 and not v.lower().startswith(SKIP) and re.search(r'[à-ỹđ]', v.lower()) and '[' not in v: return v
+        return ''
+
     C, K, VI = {}, {}, {}
     for c in chars:
         o = D[c]; ety = o.get('etymology') or {}
@@ -170,12 +205,12 @@ def main():
         if key == '月' and re.search(r'flesh|meat|body|organ', ety.get('hint') or '', re.I): key = '⺼'
         if key in STROKE or (len(leaves) <= 1 and key == c and c not in RAD): key = ''
         C[c] = [py, hv, ''.join(leaves) if len(leaves) > 1 else '', key, typ, sem, pho]
-        for x in set(leaves + [sem, pho, key]) - {''}:
+        for x in sorted(set(leaves + [sem, pho, key]) - {''}):
             if (x in RAD and x != pho) or x in K or x == c: continue  # phần gợi âm luôn cần pinyin
             xo = D.get(x) or {}
             xp = (one[x][2] if x in one else (xo.get('pinyin') or [''])[0])
             K[x] = [(one[x][3] if x in one else '') or hv_of(x, xp), xp]
-            v = short(one[x][4]) if x in one else short(CV.get(x, ''))
+            v = comp_vi(x)
             if v: VI[x] = v
     used = {v[3] for v in C.values()} | {x for v in C.values() for x in v[2]} | {v[5] for v in C.values()}
     R = {k: list(v[:2]) + ([v[2]] if len(v) > 2 else []) for k, v in RAD.items() if k in used}
