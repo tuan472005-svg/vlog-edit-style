@@ -109,7 +109,7 @@ const Course = {
     this.ensuring = true;
     try {
       /* chỉ tạo khi bản trên máy chủ thật sự chưa có unit — bản đọc từ bộ nhớ đệm có thể cũ, không được ghi đè tiến độ thật */
-      const snap = await Cap.db.doc(Store.path('exam')).get(), srv = snap.exists ? (snap.data()?.ielts || {}) : null;
+      const snap = await Cap.db.doc(Store.path('exam')).get(), srv = snap.exists ? (thaw(snap.data())?.ielts || {}) : null;
       if (srv?.course) { Store.exam = {...Store.exam, ielts: {...Exam.ex('ielts'), ...srv}}; return; }
       if (!srv || !Number(srv.phase)) return;
       const sp = Number(srv.place?.S ?? 4);
@@ -125,7 +125,7 @@ const Course = {
   async loadPack() {
     if (this.packLoading || !Store.canWrite) return;
     this.packLoading = true;
-    try { const s = await Cap.db.doc(Store.path('unit')).get(); this.pack = s.exists ? s.data() : null; } catch (e) { console.warn('unit', e); }
+    try { const s = await Cap.db.doc(Store.path('unit')).get(); this.pack = s.exists ? thaw(s.data()) : null; } catch (e) { console.warn('unit', e); }
     this.packLoading = false; this.packTried = true;
     App.emit('meta', 'unit');
   },

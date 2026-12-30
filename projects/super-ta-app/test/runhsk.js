@@ -617,6 +617,30 @@ fs.mkdirSync(SHOTS, {recursive: true});
     await go('hom-nay');
   });
 
+  await step('học mặt chữ: reopening with saved progress (db data comes back locked on claude.ai) still records answers', async () => {
+    /* đúng tình huống trên điện thoại: doc "chars" đã có dữ liệu → đọc lại → trả lời tiếp */
+    const before = await ev(async () => { MC.st = null; MC.loading = null; await MC.load(); return {frozen: Object.isFrozen((await Cap.db.doc(Store.path('chars')).get()).data().w), n: Object.keys(MC.st.w).length}; });
+    if (!before.frozen || !before.n) throw new Error('setup ' + JSON.stringify(before));
+    const home = () => ev(() => { UI.state.mc = null; UI.render(true); });
+    await go('mat-chu'); await home();
+    const key = await ev(() => MC.sets().find(x => x.label === 'HSK1 · nhóm 1').key);
+    await click(`[data-act=mcGo][data-ph=learn][data-k="${key}"]`);
+    for (let i = 0; i < 3 && await ev(() => UI.state.mc?.ph === 'learn'); i++) {
+      const it = await ev(() => { const x = Q.cur(curQ()); return {ans: x.ans}; });
+      await click(`[data-act=qPick][data-k="${it.ans}"]`);
+      if (/Có lỗi/.test(await text())) throw new Error('error toast after answer');
+      await click('#qNextBtn');
+    }
+    await home();
+    await click(`[data-act=mcGo][data-ph=flash][data-k="${key}"]`);
+    await click('[data-act=mcFlip]'); await click('[data-act=mcGrade][data-v="1"]');
+    if (/Có lỗi/.test(await text())) throw new Error('error toast after flashcard');
+    await page.waitForTimeout(1100);
+    const saved = await ev(async () => (await Cap.db.doc(Store.path('chars')).get()).data().w);
+    if (!Object.values(saved).some(r => r[3] && r[1] >= 1)) throw new Error('not saved');
+    await ev(() => { UI.state.mc = null; });
+  });
+
   await step('settings save + backup', async () => {
     await go('cai-dat');
     await page.selectOption('#sNew', '10');

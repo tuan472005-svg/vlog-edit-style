@@ -14,6 +14,8 @@ const fmtD = s => { if (!s) return '—'; const d = pd(s); return `${pad(d.getDa
 const nid = (p = '') => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+/* claude.ai trả dữ liệu đọc từ db ở dạng KHOÁ (không thêm/sửa được). Mọi chỗ đọc db đều đi qua thaw() để có bản sao sửa được. */
+const thaw = x => { if (x == null || typeof x !== 'object') return x; try { return structuredClone(x); } catch (e) { return JSON.parse(JSON.stringify(x)); } };
 const HAN = /[\u3400-\u9fff]/;
 const isZH = s => HAN.test(s || '');
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
@@ -71,17 +73,17 @@ const Store = {
     Cap.db.collection(Store.path('lists/chunks')).onSnapshot(snap => {
       for (const ch of snap.docChanges()) {
         if (ch.type === 'removed') delete Store.chunks[ch.doc.id];
-        else { Store.chunks[ch.doc.id] = ch.doc.data()?.c || {}; Store.known.add(ch.doc.id); }
+        else { Store.chunks[ch.doc.id] = thaw(ch.doc.data())?.c || {}; Store.known.add(ch.doc.id); }
       }
       Store.cacheOnly = snap.metadata.fromCache;
       if (!snap.metadata.fromCache && !Store.loaded) { Store.loaded = true; Store.err = null; clearTimeout(Store.timer); }
       Store.rebuild(); setStatus(); App.emit('data');
     }, fail);
     const docSub = (p, fn) => Cap.db.doc(Store.path(p)).onSnapshot(s => { fn(s); App.emit('meta', p); }, e => console.warn(p, e));
-    docSub('settings', s => { if (!s.metadata.fromCache) Store.setExists = s.exists; Store.settings = {...DEFAULTS, ...(s.data() || {})}; });
-    docSub('calmap', s => { if (!s.metadata.fromCache) Store.calExists = s.exists; Store.calmap = (s.data() || {}).d || {}; });
-    docSub('exam', s => { if (!s.metadata.fromCache) Store.examExists = s.exists; const d = s.data() || {}; Store.exam = {ielts: d.ielts || {}}; });
-    docSub('errbook', s => { if (!s.metadata.fromCache) Store.ebExists = s.exists; Store.eb = s.data() || {}; });
+    docSub('settings', s => { if (!s.metadata.fromCache) Store.setExists = s.exists; Store.settings = {...DEFAULTS, ...(thaw(s.data()) || {})}; });
+    docSub('calmap', s => { if (!s.metadata.fromCache) Store.calExists = s.exists; Store.calmap = (thaw(s.data()) || {}).d || {}; });
+    docSub('exam', s => { if (!s.metadata.fromCache) Store.examExists = s.exists; const d = thaw(s.data()) || {}; Store.exam = {ielts: d.ielts || {}}; });
+    docSub('errbook', s => { if (!s.metadata.fromCache) Store.ebExists = s.exists; Store.eb = thaw(s.data()) || {}; });
   },
 
   rebuild() {
@@ -206,7 +208,7 @@ const Sessions = {
     if (!Store.canWrite) return Promise.resolve([]);
     if (this.loading && !force) return this.loading;
     this.loading = Cap.db.collection(Store.path('lists/sessions')).orderBy('ts', 'desc').limit(400).get()
-      .then(s => { this.list = s.docs.map(d => ({...d.data(), id: d.id})); this.loaded = true; App.emit('sessions'); return this.list; })
+      .then(s => { this.list = s.docs.map(d => ({...thaw(d.data()), id: d.id})); this.loaded = true; App.emit('sessions'); return this.list; })
       .catch(e => { console.warn('sessions', e); this.loading = null; return this.list; });
     return this.loading;
   },

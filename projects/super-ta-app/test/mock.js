@@ -3,13 +3,15 @@
   window.__calls = [];
   const store = new Map(), listeners = [];
   const clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+  /* claude.ai trả dữ liệu đọc từ db ở dạng bị khoá: mô phỏng để bắt lỗi app sửa thẳng vào dữ liệu đọc ra */
+  const frz = x => { if (x && typeof x === 'object' && !Object.isFrozen(x)) { Object.values(x).forEach(frz); Object.freeze(x); } return x; };
   const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
   const merge = (a, b) => { const o = {...a}; for (const [k, v] of Object.entries(b)) o[k] = isObj(v) && isObj(o[k]) ? merge(o[k], v) : clone(v); return o; };
   const parent = p => p.split('/').slice(0, -1).join('/'), idOf = p => p.split('/').pop();
-  const docSnap = p => { const d = store.get(p); return {id: idOf(p), exists: d !== undefined, data: () => clone(d), metadata: {fromCache: false, hasPendingWrites: false}}; };
-  const colDocs = cp => [...store.keys()].filter(p => parent(p) === cp).map(p => ({id: idOf(p), data: () => clone(store.get(p))}));
+  const docSnap = p => { const d = store.get(p); return {id: idOf(p), exists: d !== undefined, data: () => frz(clone(d)), metadata: {fromCache: false, hasPendingWrites: false}}; };
+  const colDocs = cp => [...store.keys()].filter(p => parent(p) === cp).map(p => ({id: idOf(p), data: () => frz(clone(store.get(p)))}));
   const colSnap = (cp, ch) => { const docs = colDocs(cp); return {docs, size: docs.length, empty: !docs.length, metadata: {fromCache: false, hasPendingWrites: false},
-    docChanges: () => ch ? ch.map(c => ({type: c.type, doc: {id: idOf(c.path), data: () => clone(store.get(c.path))}})) : docs.map(d => ({type: 'added', doc: d}))}; };
+    docChanges: () => ch ? ch.map(c => ({type: c.type, doc: {id: idOf(c.path), data: () => frz(clone(store.get(c.path)))}})) : docs.map(d => ({type: 'added', doc: d}))}; };
   const notify = (p, type) => { for (const l of [...listeners]) { if (l.kind === 'doc' && l.path === p) setTimeout(() => l.cb(docSnap(p)), 5); if (l.kind === 'col' && parent(p) === l.path) setTimeout(() => l.cb(colSnap(l.path, [{type, path: p}])), 5); } };
   const db = {
     doc(p) { return {

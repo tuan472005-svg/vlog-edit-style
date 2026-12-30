@@ -8,7 +8,7 @@ const MC = {
     if (this.st) return Promise.resolve(this.st);
     if (!Store.canWrite) return Promise.resolve(null);
     return this.loading ||= Cap.db.doc(Store.path('chars')).get().then(s => {
-      this.ex = s.exists; const d = s.data() || {};
+      this.ex = s.exists; const d = thaw(s.data()) || {};
       this.st = {w: d.w || {}, best: d.best || {}, tip: d.tip || {}};
       App.emit('meta', 'chars'); return this.st;
     }).catch(e => { console.warn('chars', e); this.st = {w: {}, best: {}, tip: {}}; return null; });

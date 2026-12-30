@@ -131,7 +131,7 @@ const Gram = {
     if (!Store.canWrite) return (this.c[lv] = {});
     if (this.wait[lv]) return this.wait[lv];
     return (this.wait[lv] = Cap.db.doc(Store.path('gram' + lv)).get()
-      .then(s => { this.ex[lv] = s.exists; return (this.c[lv] = s.data() || {}); })
+      .then(s => { this.ex[lv] = s.exists; return (this.c[lv] = thaw(s.data()) || {}); })
       .catch(() => (this.c[lv] = {})).finally(() => { delete this.wait[lv]; }));
   },
   get(lv, no) { return this.c[lv]?.['g' + no] || null; },
@@ -141,7 +141,7 @@ const Gram = {
     catch (e) {
       /* dự phòng: đọc lại tài liệu, gộp, ghi đè cả tài liệu — để gói giải thích không phải soạn lại mỗi lần */
       console.warn('gram save', e);
-      try { const ref = Cap.db.doc(Store.path('gram' + lv)), sn = await ref.get(); await ref.set({...(sn.data() || {}), ...this.c[lv], ['g' + no]: pack}); this.ex[lv] = true; }
+      try { const ref = Cap.db.doc(Store.path('gram' + lv)), sn = await ref.get(); await ref.set({...(thaw(sn.data()) || {}), ...this.c[lv], ['g' + no]: pack}); this.ex[lv] = true; }
       catch (e2) { console.warn('gram save (set)', e2); }
     }
   },
