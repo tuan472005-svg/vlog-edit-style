@@ -22,12 +22,14 @@ scene.json:
         "tint": [1, 1, 1],            # per-layer colour multiplier (b, g, r); [0.1,0.1,0.12] = silhouette
         "crop": [0, 0, 1, 1],         # use part of the image (fractions x0, y0, x1, y1)
         "flip": false,                # mirror horizontally
-        "reflect": {"a": 0.3, "blur": 9, "squash": 0.6}   # wet-ground reflection under the anchor
+        "reflect": {"a": 0.3, "blur": 9, "squash": 0.6},  # wet-ground reflection under the anchor
+        "depth": "depth.png", "par": 40,  # in-layer parallax: grey depth map (white = near), px of extra shift
+        "shadow": {"w": 0.8, "h": 0.06, "a": 0.55}  # soft contact shadow under the anchor (fractions of layer size)
      }],
      "rain": {"n": 900, "angle": 12, "speed": 2600, "alpha": 0.55, "splash_y": [1450, 1900]},
      "flash": [2.0],                  # lightning times (s)
      "grade": {"tint": [0.78, 0.9, 1.18], "lift": 8, "vignette": 0.55, "grain": 5,
-               "lights": [[x, y, r, [b, g, r], strength]]},
+               "lights": [[x, y, r, [b, g, r], strength]], "grad": [top, bottom]},  # vertical multiply
      "fade_in": 0.0, "fade_out": 0.0, "black_end": 0.0
   }]
 }
@@ -59,6 +61,25 @@ def load(path, crop=None, flip=False):
             im = im[:, ::-1]
         _cache[key] = np.ascontiguousarray(im)
     return _cache[key]
+
+
+def load_depth(path, size):
+    key = ("depth", path, size)
+    if key not in _cache:
+        d = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+        d = cv2.GaussianBlur(cv2.resize(d, size, interpolation=cv2.INTER_AREA), (0, 0), max(2, size[0] / 200))
+        _cache[key] = d.astype(np.float32) / 255 - 0.5
+    return _cache[key]
+
+
+def depth_parallax(im, depth, dcam, dzoom, par):
+    """Shift near pixels more than far ones when the camera moves (dcam: px, dzoom: ratio-1)."""
+    h, w = im.shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    k = par / 100.0
+    dx = -dcam[0] * k * depth + (xs - w / 2) * dzoom * k * 2 * depth
+    dy = -dcam[1] * k * depth + (ys - h / 2) * dzoom * k * 2 * depth
+    return cv2.remap(im, xs - dx, ys - dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
 def ease(u):
@@ -110,16 +131,19 @@ def body_warp(img, fx, t):
         wgt = np.clip(1 - np.abs(yn - (sh0 + sh1) / 2) / ((sh1 - sh0) / 2 + 1e-6), 0, 1)
         wgt = np.maximum(wgt, (yn < sh0).astype(np.float32))  # head rides on the shoulders
         dy += s * wgt
-    # head bow: rotate everything above the neck around the neck point
+    # head bow (forward): the head drops toward the chest and foreshortens; a slight in-plane tilt
     bow = fx.get("bow")
     if bow:
         deg = bow[2] * ease((t - bow[0]) / max(bow[1] - bow[0], 1e-6))
         if abs(deg) > 0.01:
             cx, cy = neck[0] * w, neck[1] * h
-            a = math.radians(deg)
-            wgt = np.clip((cy + 0.04 * h - ys) / (0.08 * h), 0, 1)
-            rx = (xs - cx) * math.cos(a) - (ys - cy) * math.sin(a) + cx
-            ry = (xs - cx) * math.sin(a) + (ys - cy) * math.cos(a) + cy
+            b = deg / 10.0
+            wgt = np.clip((cy + 0.03 * h - ys) / (0.07 * h), 0, 1)
+            sq = 1 - 0.07 * b                      # vertical foreshortening around the neck
+            drop = 0.022 * h * b
+            ry = cy + (ys - cy) * sq + drop
+            a = math.radians(deg * 0.15)
+            rx = cx + (xs - cx) * math.cos(a) - (ry - cy) * math.sin(a)
             dx += (rx - xs) * wgt
             dy += (ry - ys) * wgt
     # walking: hem sway in the lower robe (the body bob is applied as a translation)
@@ -191,6 +215,10 @@ def grade(frame, g, rng, flash=0.0):
         yy, xx = np.ogrid[0:h, 0:w]
         m = np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * (r / 2.2) ** 2)).astype(np.float32)
         frame += m[..., None] * np.array(col, np.float32) * s
+    gd = g.get("grad")
+    if gd:
+        h = frame.shape[0]
+        frame *= np.linspace(gd[0], gd[1], h, dtype=np.float32)[:, None, None]
     frame += g.get("lift", 0)
     if flash > 0:
         frame = frame * (1 + 0.85 * flash) + np.array([38, 26, 18], np.float32) * flash
@@ -228,6 +256,11 @@ def render_shot(shot, W, H, fps, zref, t, rng, rain):
             continue
         im = cv2.resize(img, (tw, th), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
         im = body_warp(im, L.get("fx"), t)
+        if L.get("depth"):
+            cam0 = interp(shot.get("camera", []), 0.0, {"x": 0, "y": 0, "zoom": 1.0, "rot": 0})
+            D = load_depth(L["depth"], (tw, th))
+            im = depth_parallax(im, D, (cam["x"] - cam0["x"], cam["y"] - cam0["y"]),
+                                cam["zoom"] / cam0["zoom"] - 1, L.get("par", 40))
         if st["blur"] > 0.3:
             k = int(st["blur"] * 2) | 1
             im = cv2.GaussianBlur(im, (k, k), 0)
@@ -242,6 +275,14 @@ def render_shot(shot, W, H, fps, zref, t, rng, rain):
         tint = np.array(L.get("tint", [1, 1, 1]), np.float32) * (1 + L.get("glow", 0))
         if not np.allclose(tint, 1):
             layer[..., :3] = np.clip(layer[..., :3].astype(np.float32) * tint, 0, 255).astype(np.uint8)
+        sh = L.get("shadow")
+        if sh:
+            m = np.zeros((H, W), np.float32)
+            cv2.ellipse(m, (int(sx), int(sy)), (max(1, int(tw * sh.get("w", 0.8) / 2)), max(1, int(th * sh.get("h", 0.06) / 2))),
+                        0, 0, 360, 1.0, -1, cv2.LINE_AA)
+            k = int(max(5, tw * 0.12)) | 1
+            m = cv2.GaussianBlur(m, (k, k), 0) * sh.get("a", 0.55) * st["a"]
+            frame *= (1 - m)[..., None]
         rf = L.get("reflect")
         if rf:
             # mirror the layer around its anchor line, squash, blur, ripple, fade with distance
