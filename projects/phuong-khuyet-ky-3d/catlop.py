@@ -12,6 +12,7 @@ scene.json:
      "shake": 0.0,                                                 # handheld amplitude (px)
      "layers": [{
         "img": "path.png",            # RGBA
+        "vid": "clip.mp4", "vid_t0": 0.0, "vid_rate": 1.0,  # or a video clip instead of img (clip time = vid_t0 + t*vid_rate)
         "z": 10,                      # depth: zref = focal plane, larger = farther (less parallax)
         "keys": [[t, {"x":540, "y":1500, "s":1.0, "rot":0, "a":1, "blur":0}], ...],
         "anchor": [0.5, 1.0],         # pivot inside the image (fractions)
@@ -65,6 +66,40 @@ def load(path, crop=None, flip=False):
             im = im[:, ::-1]
         _cache[key] = np.ascontiguousarray(im)
     return _cache[key]
+
+
+def load_video(path, crop=None, flip=False):
+    """All frames of a clip as BGRA arrays, plus the clip's frame rate."""
+    key = ("vid", path, tuple(crop) if crop else None, flip)
+    if key not in _cache:
+        cap = cv2.VideoCapture(path)
+        vfps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+        frames = []
+        while True:
+            ok, im = cap.read()
+            if not ok:
+                break
+            im = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
+            if crop:
+                h, w = im.shape[:2]
+                im = im[int(crop[1] * h):int(crop[3] * h), int(crop[0] * w):int(crop[2] * w)]
+            if flip:
+                im = im[:, ::-1]
+            frames.append(np.ascontiguousarray(im))
+        cap.release()
+        if not frames:
+            raise SystemExit(f"cannot read {path}")
+        _cache[key] = (frames, vfps)
+    return _cache[key]
+
+
+def layer_image(L, t):
+    """Still image, or the clip frame shown at shot time t (vid_t0 = clip time at t=0, vid_rate = playback speed)."""
+    if L.get("vid"):
+        frames, vfps = load_video(L["vid"], L.get("crop"), L.get("flip", False))
+        i = int(round((L.get("vid_t0", 0.0) + t * L.get("vid_rate", 1.0)) * vfps))
+        return frames[min(len(frames) - 1, max(0, i))]
+    return load(L["img"], L.get("crop"), L.get("flip", False))
 
 
 def load_depth(path, size):
@@ -282,7 +317,7 @@ def render_shot(shot, W, H, fps, zref, t, rng, rain, motes=None):
         st = interp(L.get("keys", []), t, {"x": W / 2, "y": H / 2, "s": 1.0, "rot": 0, "a": 1.0, "blur": 0})
         if st["a"] <= 0.001:
             continue
-        img = load(L["img"], L.get("crop"), L.get("flip", False))
+        img = layer_image(L, t)
         p = zref / max(L.get("z", zref), 1e-3)
         zoom = 1 + (cam["zoom"] - 1) * p
         s = st["s"] * zoom
