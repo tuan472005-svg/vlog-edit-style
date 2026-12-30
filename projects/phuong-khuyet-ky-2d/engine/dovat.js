@@ -102,12 +102,21 @@ export function phuongToa(t) {
   // ngai: lưng tựa, tay vịn, nệm vàng, phượng chạm
   s += `<path d="M330 400 Q540 300 750 400 L740 820 L340 820Z" fill="url(#vang)" stroke="#7a4a14" stroke-width="6"/>`;
   s += `<path d="M380 440 Q540 370 700 440 L690 780 L390 780Z" fill="#b8302a"/>`;
-  // phượng: thân cong, đầu, cánh xòe, đuôi rủ
-  s += `<g transform="translate(540 600)" fill="#f0c860" stroke="#9a6a1c" stroke-width="3">`;
-  s += `<path d="M0 -120 C40 -120 50 -80 20 -60 C60 -30 70 30 30 60 C10 80 -10 80 -30 60 C-70 30 -60 -30 -20 -60 C-50 -80 -40 -120 0 -120Z"/>`;
-  s += `<path d="M-30 -20 C-110 -80 -150 -40 -140 20 C-110 0 -80 0 -40 20Z"/><path d="M30 -20 C110 -80 150 -40 140 20 C110 0 80 0 40 20Z"/>`;
-  s += `<path d="M-14 60 C-40 120 -20 150 -50 180 M0 64 C0 120 10 150 0 186 M14 60 C40 120 20 150 50 180" fill="none" stroke-width="7"/>`;
-  s += `<circle cx="8" cy="-96" r="6" fill="#b3261e" stroke="none"/></g>`;
+  // phượng: cổ cong chữ S, mào ba lông, cánh xoè có lớp lông, ba lông đuôi dài cuộn có mắt
+  s += `<g transform="translate(540 610)" stroke="#8a5a14" stroke-width="2.5" stroke-linejoin="round">`;
+  for (const sd of [-1, 1]) {      // cánh
+    s += `<path d="M${sd * 14} -40 C${sd * 60} -120 ${sd * 130} -150 ${sd * 170} -120 C${sd * 140} -110 ${sd * 120} -80 ${sd * 150} -70 C${sd * 110} -60 ${sd * 100} -40 ${sd * 124} -24 C${sd * 80} -24 ${sd * 50} -10 ${sd * 18} 0Z" fill="#f2c95a"/>`;
+    for (const k of [0, 1, 2]) s += `<path d="M${sd * (40 + k * 30)} ${-70 - k * 14} q${sd * 18} 10 ${sd * 30} 30" fill="none" stroke="#c8902c" stroke-width="2"/>`;
+  }
+  for (const [dx, cx, len] of [[-1, -120, 1], [0, 10, 1.15], [1, 130, 1]]) {   // đuôi
+    s += `<path d="M${dx * 6} 40 C${dx * 20 + 0} 110 ${cx * 0.6} 150 ${cx} ${f(200 * len)} C${cx + dx * 40 + 20} ${f(230 * len)} ${cx + 30} ${f(170 * len)} ${cx + 4} ${f(176 * len)}" fill="none" stroke="#e8b84a" stroke-width="9" stroke-linecap="round"/>`;
+    s += `<ellipse cx="${cx}" cy="${f(205 * len)}" rx="13" ry="9" fill="#b3261e" stroke="#e8b84a" stroke-width="3"/>`;
+  }
+  s += `<path d="M-22 -10 C-30 30 -10 52 0 56 C10 52 30 30 22 -10 C14 -34 -14 -34 -22 -10Z" fill="#f6d77a"/>`;      // thân
+  s += `<path d="M0 -26 C-20 -60 20 -80 0 -110 C-6 -120 -2 -130 10 -132 C24 -128 26 -114 16 -108 L32 -104 L16 -98 C24 -80 -2 -58 14 -30Z" fill="#f6d77a"/>`;  // cổ + đầu + mỏ
+  s += `<circle cx="10" cy="-120" r="3" fill="#2a1a10" stroke="none"/>`;
+  s += `<path d="M2 -132 q-10 -26 -2 -40 M8 -132 q2 -26 14 -36 M-2 -128 q-22 -16 -22 -32" fill="none" stroke="#e8b84a" stroke-width="4" stroke-linecap="round"/>`;
+  s += `<circle cx="0" cy="-172" r="4.5" fill="#b3261e" stroke="none"/><circle cx="22" cy="-168" r="4.5" fill="#b3261e" stroke="none"/><circle cx="-24" cy="-160" r="4.5" fill="#b3261e" stroke="none"/></g>`;
   s += `<rect x="310" y="780" width="460" height="70" rx="10" fill="url(#vang)" stroke="#7a4a14" stroke-width="5"/>`;
   s += `<path d="M300 560 L340 560 L340 840 L300 840Z M740 560 L780 560 L780 840 L740 840Z" fill="url(#vang)" stroke="#7a4a14" stroke-width="5"/>`;
   s += `<rect x="330" y="850" width="40" height="60" fill="#9a6a1c"/><rect x="710" y="850" width="40" height="60" fill="#9a6a1c"/>`;

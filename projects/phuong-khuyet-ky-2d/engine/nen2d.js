@@ -184,6 +184,17 @@ export function hemTuong(t) {
   for (let i = -4; i <= 4; i++) s += `<line x1="${540 + i * 16}" y1="620" x2="${540 + i * 150}" y2="1300" stroke="#7d7264" stroke-width="2"/>`;
   // bóng tường trái đổ chéo xuống đường
   s += `<path d="M470 620 L520 620 L360 1300 L-30 1300Z" fill="#3a2a2a" opacity="0.28"/>`;
+  // cành mai rủ qua đỉnh tường trái + cánh hoa rơi
+  s += `<path d="M-20 150 C80 170 160 230 240 260 M120 196 C150 240 150 280 180 310 M200 240 C240 230 280 250 300 280" stroke="#4a2a1c" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  for (const [x, y] of [[40, 160], [90, 182], [150, 214], [210, 246], [250, 262], [140, 240], [165, 292], [182, 312], [262, 246], [298, 280], [60, 150]]) {
+    s += `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-6" rx="5" ry="7" fill="#f6c4cf" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#e9a23a"/></g>`;
+  }
+  for (let i = 0; i < 14; i++) {
+    const u = (t * 0.22 + i * 0.071) % 1, x = 60 + ((i * 197) % 700) + Math.sin(t * 2 + i) * 30, y = 150 + u * 1100;
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="5" ry="3.2" fill="#f6c4cf" opacity="0.85" transform="rotate(${f(t * 90 + i * 40)} ${f(x)} ${f(y)})"/>`;
+  }
+  // vệt cọ dọc trên tường
+  for (let i = 0; i < 9; i++) { const x = 20 + i * 48; s += `<path d="M${x} ${300 + i * 14} L${x + 6} ${900 + i * 20}" stroke="#7a1c12" stroke-width="3" opacity="0.18"/><path d="M${W - x} ${300 + i * 14} L${W - x - 6} ${900 + i * 20}" stroke="#d65a48" stroke-width="3" opacity="0.18"/>`; }
   // nắng
   s += `<path d="M610 452 L1110 60 L1110 300 L610 520Z" fill="#fff1c4" opacity="0.12"/>`;
   return s;

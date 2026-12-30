@@ -58,10 +58,10 @@ function veMat(h, bc, dau) {
     if (h.hoaTai) s += hoaTai(h.hoaTai, ex + sd * 2, -40 + yv, dau.lacTai || 0);
   }
   // khuôn mặt
-  const mid = sx(0);
+  const mid = sx(0), cr = M.camRong ?? 12;
   const d = `M${f(sx(-fw))} -96 C${f(sx(-cw - 3))} -84 ${f(sx(-cw - 2))} -60 ${f(sx(-cw))} -48 ` +
-    `C${f(sx(-cw + 1))} -36 ${f(sx(-jw - 3))} -24 ${f(sx(-jw))} -16 C${f(sx(-jw + 6))} ${f(-6 + cl * 0.3)} ${f(mid - 12)} ${f(cl * 0.5)} ${f(mid)} ${f(cl)} ` +
-    `C${f(mid + 12)} ${f(cl * 0.5)} ${f(sx(jw - 6))} ${f(-6 + cl * 0.3)} ${f(sx(jw))} -16 C${f(sx(jw + 3))} -24 ${f(sx(cw - 1))} -36 ${f(sx(cw))} -48 ` +
+    `C${f(sx(-cw + 1))} -36 ${f(sx(-jw - 3))} -24 ${f(sx(-jw))} -16 C${f(sx(-jw + 6))} ${f(-6 + cl * 0.3)} ${f(mid - cr)} ${f(cl * 0.5)} ${f(mid)} ${f(cl)} ` +
+    `C${f(mid + cr)} ${f(cl * 0.5)} ${f(sx(jw - 6))} ${f(-6 + cl * 0.3)} ${f(sx(jw))} -16 C${f(sx(jw + 3))} -24 ${f(sx(cw - 1))} -36 ${f(sx(cw))} -48 ` +
     `C${f(sx(cw + 2))} -60 ${f(sx(cw + 3))} -84 ${f(sx(fw))} -96 Z`;
   s += `<path d="${d}" fill="${da}" stroke="${daTo}" stroke-width="1.4"/>`;
   // bóng nhẹ một bên má theo hướng quay + nếp mũi má (người lớn tuổi)
@@ -80,11 +80,22 @@ function veMat(h, bc, dau) {
   // mày
   for (const sd of [-1, 1]) s += veMay(h, bc, sd, sx, yv);
   // mũi
-  const nx = sx(0) + u * 5;
-  const nTop = M.mui === 'thang' ? -44 : -38;
-  s += `<path d="M${f(nx - 2)} ${f(nTop + yv)} Q${f(nx - 3.6 + u * 2)} ${f(-33 + yv)} ${f(nx - 4.2)} ${f(-28 + yv * 0.9)}" stroke="${mau(da, -0.2)}" stroke-width="1.2" fill="none" opacity="${M.mui === 'thang' ? 0.75 : 0.45}" stroke-linecap="round"/>`;
-  s += `<path d="M${f(nx - 5.5)} ${f(-25 + yv * 0.9)} Q${f(nx)} ${f(-21.5 + yv * 0.9)} ${f(nx + 5.5)} ${f(-25 + yv * 0.9)}" stroke="${mau(da, -0.3)}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-  s += `<ellipse cx="${f(nx + 0.5)}" cy="${f(-30 + yv)}" rx="3.2" ry="2.2" fill="${mau(da, 0.25)}" opacity="0.7"/>`;
+  const nx = sx(0) + u * 5, nc = mau(da, -0.2), nm = mau(da, -0.32);
+  if (M.mui === 'thang') {          // sống mũi cao, dài, đầu mũi thon
+    s += `<path d="M${f(nx - 3.5)} ${f(-62 + yv)} Q${f(nx - 5 + u * 2)} ${f(-42 + yv)} ${f(nx - 4.5)} ${f(-29 + yv * 0.9)}" stroke="${nc}" stroke-width="1.3" fill="none" opacity="0.8" stroke-linecap="round"/>`;
+    s += `<path d="M${f(nx + 1.5)} ${f(-58 + yv)} L${f(nx + 1.5)} ${f(-36 + yv)}" stroke="${mau(da, 0.35)}" stroke-width="2.2" opacity="0.7" stroke-linecap="round"/>`;
+    s += `<path d="M${f(nx - 4.5)} ${f(-25.5 + yv * 0.9)} Q${f(nx)} ${f(-22.5 + yv * 0.9)} ${f(nx + 4.5)} ${f(-25.5 + yv * 0.9)}" stroke="${nm}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  } else if (M.mui === 'nho') {     // mũi nhỏ, đầu mũi tròn, thấy lỗ mũi
+    s += `<path d="M${f(nx - 6)} ${f(-28 + yv * 0.9)} Q${f(nx)} ${f(-21 + yv * 0.9)} ${f(nx + 6)} ${f(-28 + yv * 0.9)}" stroke="${nc}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    for (const sd of [-1, 1]) s += `<ellipse cx="${f(nx + sd * 3.4)}" cy="${f(-25 + yv * 0.9)}" rx="1.7" ry="1.1" fill="${nm}" opacity="0.8"/>`;
+    s += `<circle cx="${f(nx + 0.5)}" cy="${f(-29.5 + yv)}" r="2.8" fill="${mau(da, 0.3)}" opacity="0.7"/>`;
+  } else {
+    s += `<path d="M${f(nx - 2)} ${f(-40 + yv)} Q${f(nx - 3.6 + u * 2)} ${f(-33 + yv)} ${f(nx - 4.2)} ${f(-28 + yv * 0.9)}" stroke="${nc}" stroke-width="1.2" fill="none" opacity="0.5" stroke-linecap="round"/>`;
+    s += `<path d="M${f(nx - 5.5)} ${f(-25 + yv * 0.9)} Q${f(nx)} ${f(-21.5 + yv * 0.9)} ${f(nx + 5.5)} ${f(-25 + yv * 0.9)}" stroke="${nm}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    s += `<ellipse cx="${f(nx + 0.5)}" cy="${f(-30 + yv)}" rx="3.2" ry="2.2" fill="${mau(da, 0.25)}" opacity="0.7"/>`;
+  }
+  // nốt ruồi riêng
+  for (const [x, y, r] of h.not || []) s += `<circle cx="${f(sx(x))}" cy="${f(y + yv)}" r="${r}" fill="#4a2a22" opacity="0.85"/>`;
   // miệng
   s += veMieng(h, bc, sx(0) + u * 4, -11 + yv * 0.85);
   // nước mắt
@@ -105,7 +116,7 @@ function veMatMot(h, bc, sd, sx, yv, u) {
   const inX = cx - sd * ew, outX = cx + sd * ew, inY = cy + 0.8, outY = cy - xech;
   const tilt = bc.mi;                                        // + : giận (mí trong hạ), - : buồn (mí ngoài rủ)
   const top = cy - eh * 1.75 * mo;
-  const bot = cy + eh * (0.9 - bc.lid * 0.7) * Math.max(mo, 0.35);
+  const bot = cy + eh * (0.9 + (M.tron || 0) * 0.55 - bc.lid * 0.7) * Math.max(mo, 0.35);
   const dao = M.daoMi || '#2a1a17';
   if (mo < 0.12) {                                           // nhắm mắt
     const cong = bc.khoe > 0.5 ? -3 : 2.5;
@@ -127,7 +138,7 @@ function veMatMot(h, bc, sd, sx, yv, u) {
     `<path d="${upper} L${f(outX)} ${f(top - 10)} L${f(inX)} ${f(top - 10)}Z" fill="${mau(h.da, -0.12)}" opacity="0.35"/></g>`;
   // đường mí trên (lông mi) — dày ở đuôi, không kẻ dài ra ngoài
   s += `<path d="${upper}" stroke="${dao}" stroke-width="${f(M.miDay || 2.4)}" fill="none" stroke-linecap="round"/>`;
-  s += `<path d="M${f(lerp(inX, outX, 0.6))} ${f(lerp(top, outY, 0.55) - 0.5)} Q${f(lerp(inX, outX, 0.86))} ${f(outY - 2.2)} ${f(outX + sd * 1.4)} ${f(outY - 0.6)}" stroke="${dao}" stroke-width="${f((M.miDay || 2.4) * 0.9)}" fill="none" stroke-linecap="round"/>`;
+  s += `<path d="M${f(lerp(inX, outX, 0.6))} ${f(lerp(top, outY, 0.55) - 0.5)} Q${f(lerp(inX, outX, 0.86))} ${f(outY - 2.2)} ${f(outX + sd * (1.4 + (M.duoiMi || 0)))} ${f(outY - 0.6 - (M.duoiMi || 0) * 0.55)}" stroke="${dao}" stroke-width="${f((M.miDay || 2.4) * 0.9)}" fill="none" stroke-linecap="round"/>`;
   if (M.haiMi) s += `<path d="M${f(lerp(inX, outX, 0.18))} ${f(lerp(inY, top, 0.7) - 3.2)} C${f(c1[0])} ${f(c1[1] - 4)} ${f(c2[0])} ${f(c2[1] - 4)} ${f(outX - sd * 1)} ${f(outY - 3.6)}" stroke="${mau(h.da, -0.28)}" stroke-width="1.1" fill="none"/>`;
   s += `<path d="M${f(inX + sd * 2)} ${f(inY + 0.5)} ${lower.replace(/^C/, 'C')}" stroke="${mau(h.da, -0.25)}" stroke-width="0.9" fill="none" opacity="0.6"/>`;
   if (bc.doMat) s += `<path d="M${f(inX)} ${f(inY + 1)} Q${f(cx)} ${f(bot + 3)} ${f(outX)} ${f(outY + 1)}" stroke="#d9787a" stroke-width="2" fill="none" opacity="${f(0.5 * bc.doMat)}"/>`;
@@ -137,7 +148,7 @@ function veMatMot(h, bc, sd, sx, yv, u) {
 
 function veMay(h, bc, sd, sx, yv) {
   const M = h.mat, Y = h.may;
-  const baseY = -66 + yv - bc.may * 5;
+  const baseY = -66 + (Y.cao || 0) + yv - bc.may * 5;
   const inX = sx(sd * (M.matCach - Y.dai * 0.42)), outX = sx(sd * (M.matCach + Y.dai * 0.6));
   let inY = baseY + 1.5 - bc.mayTrong * 5 + bc.mayCau * 4.5, outY = baseY + 1 + Y.duoi;
   const inXX = inX + sd * bc.mayCau * 2;
@@ -152,8 +163,8 @@ function veMieng(h, bc, mx, my) {
   const L = h.moi, w = L.rong * (1 + bc.rong * 0.22), ha = clamp(bc.ha, 0, 1);
   const kL = bc.khoe * 3 + bc.lech * 0, kR = bc.khoe * 3 + bc.lech * 4.2;   // khoé phải nhếch
   const lx = mx - w, rx = mx + w, ly = my - kL, ry = my - kR;
-  const doMo = ha * 9;
-  const moiTren = L.day * 0.8, moiDuoi = L.day * 1.05;
+  const doMo = ha * 12;
+  const moiTren = L.day * 0.8 * (L.tren || 1), moiDuoi = L.day * 1.05 * (L.duoi || 1);
   const son = L.son, moiNen = L.nen;
   let s = '';
   if (doMo > 0.8) {
@@ -174,7 +185,7 @@ function veMieng(h, bc, mx, my) {
   if (son) {
     const id = uid('son');
     s += `<defs><radialGradient id="${id}" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="${son.mau}" stop-opacity="${son.dam}"/><stop offset="${son.lan}" stop-color="${son.mau}" stop-opacity="${son.dam * 0.85}"/><stop offset="1" stop-color="${son.mau}" stop-opacity="0"/></radialGradient></defs>`;
-    s += `<ellipse cx="${f(mx)}" cy="${f(my + 0.5 + doMo * 0.4)}" rx="${f(w * 0.95)}" ry="${f(moiDuoi + 2 + doMo * 0.5)}" fill="url(#${id})"/>`;
+    s += `<ellipse cx="${f(mx)}" cy="${f(my + 0.5 + doMo * 0.4)}" rx="${f(w * 0.78)}" ry="${f(moiDuoi * 0.8 + 1.5 + doMo * 0.5)}" fill="url(#${id})"/>`;
   }
   s += `<ellipse cx="${f(mx + 1)}" cy="${f(my + moiDuoi * 0.7 + doMo)}" rx="${f(w * 0.3)}" ry="0.9" fill="#fff" opacity="0.35"/>`;
   return s;
@@ -213,7 +224,7 @@ function veTocTruoc(h, dau) {
     return s;
   }
   // mái rẽ ngôi giữa ôm hai bên thái dương
-  const px = u * 6, hl = -94 + v * 6;
+  const px = u * 6, hl = -94 - (T.chan || 0) + v * 6;
   s += `<path d="M${f(px)} ${f(hl - 2)} C${f(px - 18)} ${f(hl - 4)} ${f(-cw + 2)} ${f(hl + 12)} ${f(-cw - 3)} -50 C${f(-cw - 9)} -72 ${f(-cw - 8)} -108 ${f(-20)} -126 C${f(-6)} -132 ${f(6)} -132 ${f(20)} -126 C${f(cw + 8)} -108 ${f(cw + 9)} -72 ${f(cw + 3)} -50 C${f(cw - 2)} ${f(hl + 12)} ${f(px + 18)} ${f(hl - 4)} ${f(px)} ${f(hl - 2)}Z" fill="${c}"/>`;
   s += `<path d="M${f(px - 4)} ${f(hl - 8)} C${f(px - 20)} ${f(hl - 12)} ${f(-cw + 4)} ${f(hl)} ${f(-cw - 3)} -66" stroke="${bong}" stroke-width="3" fill="none" opacity="0.55" stroke-linecap="round"/>`;
   s += `<path d="M${f(px + 4)} ${f(hl - 8)} C${f(px + 20)} ${f(hl - 12)} ${f(cw - 4)} ${f(hl)} ${f(cw + 3)} -66" stroke="${bong}" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>`;
@@ -415,8 +426,9 @@ function veTay(h, than, sd, tay) {
 
 // đồ cầm tay vẽ theo khung bàn tay
 function veDoCam(loai, p, ang, sd) {
-  const g = `transform="translate(${f(p[0])} ${f(p[1])}) rotate(${f((ang * 180) / Math.PI - 90)})"`;
-  if (loai === 'khan') {      // khăn tay lụa trắng thêu góc, rủ xuống từ nắm tay
+  let g = `transform="translate(${f(p[0])} ${f(p[1])}) rotate(${f((ang * 180) / Math.PI - 90)})"`;
+  if (loai === 'khan') {           // khăn rủ theo trọng lực, không xoay theo cẳng tay
+    g = `transform="translate(${f(p[0] + Math.cos(ang) * 12)} ${f(p[1] + Math.sin(ang) * 12 - 14)})"`;      // khăn tay lụa trắng thêu góc, rủ xuống từ nắm tay
     return `<g ${g}><path d="M-6 14 C-16 24 -12 38 -18 50 L6 52 C4 40 10 28 6 14Z" fill="#f6f2ea" stroke="#cfc6b4" stroke-width="1"/>` +
       `<circle cx="-8" cy="44" r="2.6" fill="#d9788a"/><path d="M-12 47 q4 -5 8 0" stroke="#7ea36a" stroke-width="1.1" fill="none"/></g>`;
   }

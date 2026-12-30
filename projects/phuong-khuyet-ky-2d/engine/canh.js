@@ -48,11 +48,11 @@ export function bcTheo(ds, t, chuyen = 0.35) {
 }
 
 // gộp khẩu hình + chớp mắt vào biểu cảm
-export function songDong(bc, t, {kh = null, hat = 0, nham = false} = {}) {
+export function songDong(bc, t, {kh = null, hat = 0, nham = false, moTo = 1} = {}) {
   const o = {...bc, nhin: [...bc.nhin]};
   const m = khauHinh(kh, t);
-  o.ha = Math.max(o.ha, m.ha);
-  o.rong = o.rong + m.rong;
+  o.ha = Math.max(o.ha, m.ha * moTo);
+  o.rong = o.rong + m.rong * moTo;
   if (!nham) o.mo = o.mo * (0.05 + 0.95 * chop(t, hat));
   return o;
 }
