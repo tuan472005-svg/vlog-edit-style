@@ -1,21 +1,65 @@
 ---
 name: vlog-edit-style
-description: Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Mặc định hiện tại (27/12/2026) là kiểu ĐIỆN ẢNH giữ màu gốc: viền đen 2.39:1, phụ đề trong viền, chữ serif, chữ tiêu đề nằm sau người, ô cận cảnh kiểu tài liệu, đường chú thích mảnh; KHÔNG đổi màu footage, KHÔNG chữ viết tay/nét vẽ tay (bị chê trẻ con), tránh mọi thứ trông như template AI (chữ mono, thẻ terminal). Kèm bộ lọc làm đẹp mịn da + thon mặt. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".
+description: 'Phong cách edit video ngắn (TikTok/Reels/Shorts, dọc hoặc ngang) của người dùng — học từ video mẫu và góp ý trực tiếp khi dựng. Bắt buộc (31/12/2026): cắt đủ ý không cụt, nhạc nền dẫn suốt video, hình nét từ file gốc, giọng thật không vang, bớt chữ thừa. Hình thức mặc định là kiểu ĐIỆN ẢNH giữ màu gốc: viền đen 2.39:1, phụ đề trong viền, chữ serif, chữ tiêu đề nằm sau người, ô cận cảnh kiểu tài liệu, đường chú thích mảnh; KHÔNG đổi màu footage, KHÔNG chữ viết tay/nét vẽ tay (bị chê trẻ con), tránh mọi thứ trông như template AI (chữ mono, thẻ terminal). Kèm bộ lọc làm đẹp mịn da + thon mặt. Còn có: vlog timestamp, vlog voiceover, talking-head hook chữ to, sticker màu (chỉ khi được yêu cầu). Dùng khi người dùng nhờ edit/cắt/ghép video, làm vlog, làm phụ đề, thêm chữ, làm hook, hoặc nói "edit theo style của mình".'
 ---
 
 # Phong cách edit vlog ngắn của người dùng
 
-Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Component Remotion dựng sẵn: `templates/MinimalExplainer.tsx` (**kiểu tối giản — mặc định hiện tại**), `templates/VlogStyles.tsx` (3 công thức gốc) và `templates/StickerStyle-example.tsx` (sticker màu — chỉ dùng khi người dùng xin lại).
+Học từ 5 video mẫu (số liệu chi tiết: `references/analysis.md`). Component Remotion dựng sẵn: `templates/MinimalExplainer.tsx` (kiểu tối giản, **đã bị chê, không dùng làm mặc định**), `templates/VlogStyles.tsx` (3 công thức gốc) và `templates/StickerStyle-example.tsx` (sticker màu — chỉ dùng khi người dùng xin lại).
 
-> **Mục mới nhất ở trên cùng thắng.** Mục "Phong cách tối giản" (27/12/2026) thay phần *chữ, sticker, subtitle karaoke, mức SFX/nhạc* của mục 17/12; các phần còn lại của mục 17/12 (storyboard, khung & zoom, chuỗi giọng chống ồm, chất lượng hình, video bài tập) vẫn giữ.
->
-> **Mục "Sở thích đã xác nhận" ngay dưới đây đến từ góp ý trực tiếp của người dùng và ưu tiên hơn mọi quy tắc khác trong file.** Ví dụ hoàn chỉnh đã được duyệt: `projects/giong-co-vs-giong-bung/` ở gốc repo.
+> **Thứ tự ưu tiên khi các mục khác nhau:** QUY TẮC BẮT BUỘC (31/12) → Điện ảnh (27/12) → các mục 27/12 còn lại → Sở thích 17/12 → mục 0–6. Mục trên thắng mục dưới. Luôn làm storyboard và chờ duyệt trước khi dựng.
+
+## QUY TẮC BẮT BUỘC — góp ý 31/12/2026, thắng mọi mục bên dưới
+
+Từ video dẫn thử `projects/mc-dan-thu-quang-tri-2027/be-mac/dung-video/`. Người dùng: *"cắt cho đúng và đủ logic, không được cụt ngủn, có âm thanh dẫn => nhạc nền, hình ảnh cho nét hơn nữa, những cái mà dư có thể xoá đi cho đỡ chật"*. Con số ghi *(đề xuất)* là chưa được người dùng duyệt: làm theo, rồi hỏi lại khi giao.
+
+### 1. Cắt đủ ý, không cụt
+- **Mỗi đoạn là một câu trọn nghĩa.** Bóc băng riêng từng đoạn rồi đọc lên: người chưa xem clip gốc phải hiểu. Không dừng ở vế còn chờ bổ ngữ. *Lỗi đã mắc: hook dừng ở "…đã ở lại mãi", mất vế "trong lòng bạn bè trong nước và quốc tế".*
+- **Hook dài quá thì chọn câu khác ngắn mà trọn**, không chặt câu dài.
+- **Mạch của cả video:** hook → bối cảnh (ai, làm gì, vì sao) → chuyển cảnh có lý do → nội dung chính có mở, thân, kết → lời mời. Bỏ một đoạn thì đọc lại hai đoạn kề nhau xem còn nối được không.
+- **Chừa hơi ở mép cắt** *(đề xuất)*: trước tiếng đầu 0,08–0,15 s, sau tiếng cuối 0,15–0,30 s; câu cuối cảnh chừa 0,4–0,8 s. Không cắt giữa âm tiết hay giữa hơi thở.
+- **Quãng nghỉ** *(đề xuất)*: trong câu ≤ 0,35 s; giữa hai câu 0,35–0,6 s; chuyển ý 0,6–0,9 s. Nghỉ quá lâu nghe như học thuộc (đã bị chê), rút hết thì thành cụt. Rút quãng dài đúng lúc đổi góc máy.
+- **Chọn lượt đọc trước, rút quãng nghỉ sau.** Đo mọi lượt của cùng câu, lấy lượt liền hơi, mắt nhìn ống kính. Không ghép vụn nhiều lượt trong một câu.
+- Kiểm: `tools/kiem_cat.py cat <clip gốc> 6.42-17.65 …`. Công cụ chỉ bắt cụt **tiếng**; cụt **ý** phải tự đọc. Đoạn bị báo "CỤT" thì nới mốc; nếu hai tiếng dính liền không nới được thì đổi điểm cắt.
+
+### 2. Nhạc nền dẫn suốt video
+- **Có nhạc từ khung đầu đến khung cuối**, không đoạn nào chỉ có lời trơ. *Lỗi đã mắc: khoảng 15 giây nói trong phòng (5–20 s) không có nhạc.*
+- **Nhạc dẫn, hình theo:** nhạc của cảnh mới vào trước hình 0,5–1 s; hai bản nhạc gối nhau 0,8–1,5 s, không tắt phụt ở điểm cắt.
+- **Theo mạch:** hook có lực, phần nói chuyện nhẹ và thưa, vào phần dẫn chính thì dâng, câu chốt lên cao nhất, rồi ngân 1,5–2,5 s sau lời cuối mới tắt.
+- **Mức** *(đề xuất)*: khi có lời, nhạc thấp hơn giọng 16–18 dB; lúc ngừng nói và chuyển cảnh dâng thêm 5–8 dB. Bản trước để thấp hơn khoảng 21 dB. Nhạc từng bị chê hơi to (18/12), nên gửi thử một đoạn 10 giây trước khi dựng hết.
+- Ưu tiên nhạc thật có quyền dùng (người dùng đưa, hoặc thư viện nhạc thương mại của TikTok). Nhạc tự tổng hợp chỉ để lấp tạm, và phải nói rõ.
+- Kiểm: `tools/kiem_cat.py nhac <video xong>` phải ra "Không có chỗ im bặt" (trừ đoạn tắt dần cuối). Công cụ không phân biệt được nhạc với ồn phòng, nên phải kiểm thêm riêng track nhạc.
+
+### 3. Giọng giữ như thật
+- **Không thêm vang, không giả tiếng hội trường, không vỗ tay giả** (bị chê "như từ âm phủ lên").
+- Mặc định: `highpass=f=75,afftdn=nf=-28:nr=5,acompressor=threshold=-20dB:ratio=1.8:attack=15:release=200`. Chuỗi chống ồm ở mục 17/12 **chỉ dùng khi đo thấy ồm** (dải 150–300 Hz vượt khoảng 14% năng lượng).
+
+### 4. Hình nét: chặn từ đầu vào
+- **`ffprobe` ngay khi nhận clip.** Cạnh ngắn dưới 1080 → **xin file gốc trước khi làm storyboard**, nói rõ con số và cách gửi (gửi dạng *tệp* hoặc Google Drive; Zalo, Messenger, tải lại từ TikTok đều nén). *Lần trước clip dẫn chính chỉ có 500×280: nâng nét kiểu gì mặt cũng mềm.*
+- Không có bản gốc thì vẫn làm, nhưng báo giới hạn trước, để khung rộng, không phóng cận mặt.
+- **Đừng tự làm mềm:** nguồn dưới 720p thì `--smooth` ≤ 0,35 *(đề xuất, thay 0,55)*, khử nhiễu một lần duy nhất. Nâng nét **trước** khi làm đẹp và ghép.
+- Xoá phông vừa phải để người nổi khối; mép tóc và vai phải sạch.
+- **Xuất:** 1080p, CRF 15–16, trần 16–20 Mb/s *(đề xuất; bản trước chỉ ra khoảng 3 Mb/s)*. Nhắc bật "Tải lên chất lượng cao" khi đăng.
+- Duyệt mặt ở **100% kích thước thật**, cạnh khung gốc; không duyệt bằng ảnh thu nhỏ.
+
+### 5. Bớt chữ, bớt vật thừa
+- **Mỗi lúc tối đa một chữ lớn + một dòng phụ đề.** Chữ lớn **không lặp lại** phụ đề: nếu trùng thì bỏ chữ lớn. *Lỗi đã mắc: "mùa lễ hội", "đêm nghệ thuật" vừa to trên hình vừa nằm trong phụ đề.*
+- Hỏi từng thứ trên hình: *bỏ đi thì người xem có mất thông tin không?* Không mất thì xoá. Cả video 3–5 chữ lớn là đủ.
+- Chừa trống ít nhất một bên người; chữ cách mép ≥ 64 px, không chạm tóc và mặt.
+- Tên người hiện một lần, 3–4 s. Nhãn nguồn hoặc "Mô phỏng" là thông tin trung thực nên giữ, nhưng nhỏ và ở góc.
+
+### 6. Nền ghép (khi dẫn chương trình)
+- **Ấm, sáng, kiểu ảnh chụp thật:** màn LED cảnh đẹp, đèn vàng, hoa. Bị chê "nhìn phát sợ": xanh gắt, mảng đen lớn, hình vẽ phẳng.
+- Da và nền cùng nhiệt màu. Gửi **2–3 nền để chọn** trong storyboard, ghép sẵn mặt người dùng. Nền AI thì nói rõ và nhắc bật nhãn AI của TikTok.
+
+### 7. Trước khi giao, trả lời đủ
+1. Đọc bản bóc băng cả video: câu nào chưa trọn? 2. Nhạc có chỗ nào mất? 3. Mặt ở 100% có nét bằng clip gốc không? 4. Còn chữ nào xoá được? 5. Có vang hay chói không? Không tự nghe được thì nói thẳng.
 
 ## Hướng đã chọn: "ĐIỆN ẢNH SÁNG" (lai cách 3 + cách 2) — MẶC ĐỊNH (27/12/2026)
 
 Người dùng chê kiểu tối giản/explainer bên dưới là **"vibe AI quá"** (thẻ kính tối, chữ mono gõ máy, ba chấm cửa sổ = ngôn ngữ template công nghệ). Đã cho chọn 3 hướng (`projects/khoi-dong-giong-mc/3-huong-edit/`): MC truyền hình / vlog tay làm / điện ảnh. Người dùng: *"thích cái cuối (điện ảnh), nhưng muốn sự sáng tạo, hình ảnh sáng của cái thứ hai"* → bản lai `Cach3cong2.jpg`, code `Looks.tsx` (look 4).
 
-> **Cập nhật cùng ngày (sau khi xem `Cach3cong2.jpg`)** — người dùng: *"màu kinh quá, nhợt nhạt quá… chỉ sửa cách edit thôi, còn màu, filter tôi thấy đẹp rồi"* và *"chữ kiểu hiệu ứng… nhìn hơi trẻ con"*. Bản đang chờ duyệt: `BanSua_DienAnh.jpg` (look 5 trong `Looks.tsx`). Các quy tắc dưới đây **thắng** các mục "Màu" và "Nét sáng tạo vẽ tay" bên dưới:
+> **Cập nhật cùng ngày (sau khi xem `Cach3cong2.jpg`)** — người dùng: *"màu kinh quá, nhợt nhạt quá… chỉ sửa cách edit thôi, còn màu, filter tôi thấy đẹp rồi"* và *"chữ kiểu hiệu ứng… nhìn hơi trẻ con"*. Bản đang chờ duyệt: `BanSua_DienAnh.jpg` (look 5 trong `Looks.tsx`). Các quy tắc hiện hành:
 > - **KHÔNG đổi màu footage** (không sepia, không bloom, không giảm bão hòa, không teal, không vignette, không hạt film). Giữ đúng màu sau ESRGAN + bộ lọc làm đẹp. Chỉ chỉnh màu khi người dùng yêu cầu.
 > - **KHÔNG chữ viết tay, khoanh tròn, mũi tên vẽ tay, chú thích "thật đó!"** → bị coi là trẻ con.
 > - Sáng tạo kiểu "người lớn": **chữ tiêu đề serif lớn nằm SAU người** (tách người bằng BiRefNet portrait, đè lại lên chữ; để chỉ ~10–15% chữ khuất sau tóc/má cho còn đọc được), **ô cận cảnh kiểu phim tài liệu** (cắt phóng chi tiết từ chính khung đó, viền trắng 4 px + bóng mềm, chú thích small caps), **đường chú thích mảnh thẳng 2 px + chấm tròn** (kiểu ảnh sản phẩm) thay mũi tên vẽ tay.
@@ -27,51 +71,19 @@ Người dùng chê kiểu tối giản/explainer bên dưới là **"vibe AI qu
 - Viền đen điện ảnh **2.39:1** (khung 1920×1080 → viền trên/dưới 138 px). Viền trên: small caps chương bên trái ("CHƯƠNG II — ĐẾM"), tên "ANH QUÂN" bên phải — Be Vietnam Pro 500 19 px, giãn chữ 0.42em, trắng 55%.
 - **Phụ đề nằm trong viền đen dưới**: Be Vietnam Pro 400 36 px trắng 93%, cả câu ngắn; **từ khóa = serif nghiêng Cormorant Garamond 600 46 px màu vàng ấm `#FFD27A`** (không ô, không viền).
 
-**Màu — SÁNG, ẤM (từ cách 2), không trầm tối**
-- `sepia(0.15) saturate(1.08) contrast(0.97) brightness(1.06)` + lớp ấm `rgba(255,170,90,.07)` multiply + **bloom**: bản sao ảnh `blur(22px) brightness(1.15)` 26% chế độ screen + vignette nâu rất nhẹ + hạt film 8%.
-
 **Chữ trên hình**
 - Đặt ở khoảng tường trống (thường bên trái người), **mực tối `#2B2420`** trên tường sáng (không cần gradient tối): small caps nhỏ → tiêu đề **Cormorant Garamond 600 ~130 px** → dòng phụ **serif nghiêng màu mực đỏ `#C8402C`**.
 - Số liệu (đếm/đồng hồ): numeral serif 300 rất to (~330 px) + "/ 30" nhỏ + vạch mảnh + small caps.
 
-**Nét sáng tạo vẽ tay (từ cách 2) — mỗi cảnh 1–2 nét, mực đỏ `#C8402C` hoặc mực tối, nét 4–5 px**
-- Gạch chân tay dưới chữ quan trọng; khoanh tròn (miệng, đồ vật); mũi tên cong chỉ vào đồ vật; chú thích chữ viết tay **Patrick Hand** 40–46 px, nghiêng ±3–6°.
-- Nét vẽ dùng `handLine / handEllipse / handArrow` trong `Looks.tsx` (lệch ngẫu nhiên cố định theo seed). Khi dựng video: nét **vẽ dần ra** (stroke-dashoffset 10–14 khung), chữ hiện mờ dần — không nảy.
-- Chú thích chỉ nói điều người dùng thật sự nói trong video, không tự bịa mẹo.
-
 ## Phong cách tối giản / explainer — ⚠️ BỊ CHÊ "vibe AI" (27/12/2026), chỉ giữ phần âm thanh, phụ đề tách cụm và bộ lọc làm đẹp
 
 Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như thế này, thay vì cho tôi quá màu mè"*. Từ nay **không dùng sticker Baloo nhiều màu, viền đen dày, nảy spring, karaoke vàng** trừ khi được xin lại. Ví dụ đã dựng: `projects/khoi-dong-giong-mc/v2-toi-gian/`, template `templates/MinimalExplainer.tsx`.
-
-**Đo từ 3 mẫu** (đều quay dọc 9:16)
-| Mẫu | Thể loại | Nhịp cắt | Âm lượng | Điểm học được |
-|---|---|---|---|---|
-| r1 | recap kể chuyện (128 s) | 59 cắt, ~2,2 s/shot | -16,5 LUFS, LRA 3,9 | split-screen trên/dưới; phụ đề trắng gọn ở giữa; từ khóa = **chữ hồng** hoặc **chữ trắng trong ô xanh bo góc**; emoji rất ít; nguồn ghi chữ nhỏ |
-| r2 | tips công nghệ (24 s) | 27 cắt, ~0,9 s/shot | -19,5 LUFS | cảnh tối low-key; thẻ ảnh chụp màn hình nổi có quầng sáng; phụ đề 1 dòng trắng, **1 từ trên ô đỏ/hồng** |
-| r3 | explainer motion graphics (88 s) | 3 cắt (toàn đồ họa) | -19,7 LUFS, LRA 2,1 | nền navy lưới; **thẻ terminal/code, chữ mono gõ từng ký tự**; bong bóng "trả lời bình luận"; thanh tiến trình chia đoạn ở trên; **số bước 1-2-3** trong ô màu + tiêu đề + dòng phụ; chip tag; phụ đề ngắn trên **nền tối mờ**, từ khóa màu |
-
-**Nguyên tắc chung**
-- Tông **tối/trung tính**, **đúng 1 màu nhấn** cho cả video (mặc định đỏ-hồng `#FF3D5A`; có thể đổi xanh `#2F8CFF` / cyan `#22D3EE` tùy chủ đề — nhưng chỉ 1). Còn lại trắng + xám trong suốt.
-- Grade footage hơi trầm: `contrast 1.05, saturate 0.86, brightness 0.94` + vignette nhẹ (viền tối 0.4) để thẻ chữ nổi.
-- Không emoji trang trí dày; tối đa 1 emoji cho câu đùa/blooper.
-- Chuyển động: **trượt lên 16 px + hiện dần 8 frame (ease-out cubic), mờ dần 6 frame khi hết**. Không nảy, không nghiêng, không scale bật.
-- Nhịp cắt giữ theo nội dung (talking-head ~2–3 s/shot); đồ họa thay cho cắt khi giải thích.
 
 **Phụ đề**
 - **Be Vietnam Pro 700**, 46 px trên 1080p ngang (dọc: ~54 px), trắng, hiện **cả cụm** (không karaoke từng từ), mỗi dòng ≤ ~24 ký tự / ≤ 6 từ, tách theo mốc Whisper, **không tách giữa từ ghép** ("chuẩn | bị", "cổ | họng"), mỗi dòng ≥ 0,8 s.
 - Nền **ô tối mờ** `rgba(8,10,14,0.62)` bo 14 px, không viền chữ dày (chỉ bóng 0 2px 6px).
 - **1 từ khóa/dòng** (nếu có) tô **ô màu nhấn** chữ trắng, bo 10 px. Dòng không có từ khóa thì để trắng hết — không cố tô.
 - Vị trí: ngang → bottom 70 px; dọc → khoảng 62–68% chiều cao (giữa-dưới như mẫu), tránh cột nút phải.
-
-**Thẻ thông tin (thay sticker)**
-- "Kính tối": nền `rgba(12,14,20,0.74)`, viền 1 px trắng 14%, bo 20 px, bóng mềm. **Không dùng `backdrop-filter`** — Chrome headless khi render nhiều tab làm thẻ thành ô xám trống ở vài khung.
-- Thẻ kiểu **cửa sổ terminal**: 3 chấm đỏ-vàng-xanh mờ + nhãn mono nhỏ ("bài 1 · tập thở"); nội dung **JetBrains Mono**, mỗi dòng bắt đầu bằng `›` màu nhấn, **gõ từng ký tự** (~2 ký tự/frame) có con trỏ ▍ màu nhấn, xuất hiện đúng mốc lời nói.
-- **Số bước**: ô vuông bo 18 px màu nhấn, số mono 800 + tiêu đề Be Vietnam Pro 800 (~58 px) + dòng phụ mono.
-- Đồng hồ/đếm: số **mono 800 to (110–120 px)**, thanh tiến độ mảnh 8 px màu nhấn trên nền trắng 16% (không gradient xanh→đỏ); đếm số → **lưới ô** (30 ô, ô đã đếm tô màu nhấn).
-- Checklist: ô vuông viền mảnh → tô màu nhấn + ✓ khi xong.
-- Góc trái trên: **thanh tiến trình chia đoạn** (mỗi bài 1 đoạn 92×6 px, tự chạy theo thời gian) + nhãn mono in hoa "TÊN SERIES · BÀI x/3". Góc phải trên: nhãn mono "▶▶ x4".
-- Hook giây 0: 2 thẻ kính tối đối lập (nhãn mono nhỏ màu nhấn + tiêu đề 76 px), từ quan trọng nhất trong ô màu nhấn. Giới thiệu tên: lower-third kính tối có vạch màu nhấn bên trái.
-- Đặt thẻ hai bên người như cũ (trái/phải ~70 px từ mép), không che mặt.
 
 **Bộ lọc làm đẹp tự nhiên (người dùng yêu cầu 27/12/2026: "hài hoà nhất, cho gầy đi xíu")** — mặc định cho mọi video người dùng xuất hiện trước camera
 - Công cụ: `tools/beauty.py video <in.mp4> <out.mp4> --slim 0.07 --smooth 0.55` (ảnh: `beauty.py image a.png b.png`). Cần `pip install mediapipe` + `apt-get install -y libegl1` + model `face_landmarker.task` (tải từ `storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task`, đặt ở `~/.cache/mediapipe/`). Sau khi cài mediapipe phải gỡ `opencv-contrib-python` nó kéo theo và cài lại `opencv-python-headless`.
@@ -84,8 +96,7 @@ Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như 
 - **Kiểm khung lỗi trước khi giao** (Remotion thỉnh thoảng chụp hỏng 1 khung → ảnh vỡ thành lưới lặp): đọc video thu nhỏ 160×90 xám, khung nào lệch > 30 so với cả khung trước lẫn sau trong khi hai khung đó giống nhau → render lại khung đó bằng `remotion still --frame=N` rồi đè vào bằng `overlay=enable='eq(n,N)'`. Bản v2 có 4 khung như vậy (1664, 2009, 2200, 2326).
 
 **Âm thanh (nhẹ hơn hẳn bản sticker)**
-- Giọng giữ chuỗi chống ồm ở mục 17/12.
-- Nhạc: hook ~0.3, thân bài ~0.075 (**thấp hơn giọng ~22 dB**), tắt dần cuối.
+- Giọng và nhạc nền: theo mục QUY TẮC BẮT BUỘC (2 và 3).
 - SFX: chỉ whoosh nhẹ ở giây 0 (0.32), swoosh rất nhỏ khi thẻ xuất hiện (0.1), ding rất nhỏ khi hoàn thành (0.1–0.12). **Bỏ impact, pop, boing, sparkle.**
 - Master **-16 LUFS** (mẫu -16,5 đến -19,7), `loudnorm` 2 lượt linear + `alimiter=limit=0.8` → true peak ≤ -1,5 dBTP.
 
@@ -111,7 +122,7 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 
 **Âm thanh — sạch, rõ, KHÔNG ồm** (cập nhật 18/12/2026: người dùng chê bản "Giọng cổ vs giọng bụng" bị **ồm**, nhạc và impact hơi to)
 - Nguyên nhân đo được ở bản cũ: dải 150–300 Hz chiếm 14,6% năng lượng, trên 6 kHz chỉ 0,8% (đục, ồm); nhạc lo-fi cũ gần như toàn dải dưới 300 Hz; impact cũ toàn sub 20–80 Hz. **Không dùng lại `tools/audio_gen.py` (lo-fi) và impact cũ của `sfx2.py`.**
-- Chuỗi giọng chống ồm (dùng mặc định):
+- Chuỗi giọng chống ồm (**chỉ khi đo thấy ồm**, không còn là mặc định):
   `highpass=f=110:poles=2,afftdn=nf=-25:nr=10,equalizer=f=250:t=q:w=1.0:g=-4.5,equalizer=f=500:t=q:w=1.2:g=-1.5,equalizer=f=3500:t=q:w=1.0:g=4,equalizer=f=9000:t=h:w=0.7:g=3,acompressor=threshold=-24dB:ratio=3:attack=8:release=160:makeup=3dB`
   - Câu cảm thán lẫn tiếng nước/gió: `nr=5` (lọc mạnh làm tiếng nước méo).
   - Phòng ồn hơn (quạt, điều hòa) → `nr` 15–20; nghe kỹ để không méo giọng. Ghép đoạn: fade 10–20 ms ở mối nối.
@@ -150,7 +161,7 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 1. `ffprobe` từng file → độ dài, hướng (dọc/ngang), fps, có tiếng nói hay không.
 2. Có lời nói → `whisper-ctranslate2 <file> --model small --language vi --device cpu --compute_type int8 --word_timestamps True --output_format json` (cần mốc thời gian từng từ để chữ nhảy theo lời).
 3. **Chọn 1 trong 3 công thức bên dưới** dựa vào footage — nói rõ cho người dùng mình chọn công thức nào và vì sao, trước khi render.
-4. Dựng bằng Remotion (mặc định `templates/StickerStyle-example.tsx`), render đúng hướng của footage (ngang 1920×1080 hoặc dọc 1080×1920), 30fps, H.264, tổng ~ -14 LUFS.
+4. Dựng theo hướng Điện ảnh, render đúng hướng của footage (ngang 1920×1080 hoặc dọc 1080×1920), 30fps, H.264, tổng -16 LUFS.
 5. Xuất 1 ảnh preview (contact sheet) cho người dùng duyệt trước khi render bản cuối nếu video > 30s.
 
 ## 1. Nguyên tắc chung (đúng cho cả 5 video)
@@ -161,7 +172,7 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - **Không transition hoa mỹ**: 100% là cắt cứng (hard cut). Chuyển cảnh "tự nhiên" bằng động tác (đưa tay che ống kính, bước ra khỏi khung, xoay camera) thay vì hiệu ứng.
 - **Không thêm logo/watermark/endcard** — endcard TikTok trong mẫu là do nền tảng thêm, không phải style.
 - **Grade nhẹ, giữ tự nhiên**: độ bão hòa thấp–vừa; không LUT nặng. Ngoại lệ là công thức C (tối, tương phản cao).
-- **Một video = một hệ màu chữ**: trắng làm chủ đạo + đúng 1 màu nhấn (vàng là chính) — chỉ cho kiểu tối giản; kiểu sticker màu (mặc định hiện tại) dùng bảng 4–5 màu.
+- **Một video = một hệ màu chữ**: trắng làm chủ đạo + đúng 1 màu nhấn (vàng là chính) — chỉ cho kiểu tối giản; kiểu sticker màu (chỉ khi được xin) dùng bảng 4–5 màu.
 
 ## 2. Ba công thức
 
@@ -243,4 +254,5 @@ Render: `npx remotion render src/index.ts <Comp> out/x.mp4 --browser-executable=
 - [ ] Dấu tiếng Việt hiển thị đúng (ả, ỗ, ư…)?
 - [ ] Nhịp cắt đúng công thức (A ≈ 1 s, B ≈ 3–4 s, C ≈ 2–3 s)?
 - [ ] Chỉ 1 màu nhấn?
-- [ ] Âm lượng tổng -12 đến -14 LUFS, lời nói không bị nhạc đè?
+- [ ] Âm lượng tổng khoảng -16 LUFS, lời nói không bị nhạc đè?
+- [ ] Đã trả lời đủ mục 7 của QUY TẮC BẮT BUỘC?
