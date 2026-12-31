@@ -14,8 +14,8 @@ Repo này công khai nên **không đưa video gốc, khung hình mặt, giọng
 
 - `edl.py` — danh sách cắt (cảnh, video, giây vào, giây ra, nghỉ) → `cut.mp3` + `edl.json`. 70,8 s, tiếng Anh 75%.
 - `matte.py` — tách người bằng Robust Video Matting (`m/rvm.onnx`).
-- `plate.py` — dựng tường sạch từ màu tường thật, giữ 2 bằng khen đã nắn thẳng và lật xuôi.
+- `plate.py` — dựng tường trống từ màu tường thật (bỏ hết bằng khen theo góp ý).
 - `comp.js` — ghép khung hình kiểu điện ảnh: `node comp.js [mã cảnh…]`.
 - `storyboard_dung.html` — mẫu trang storyboard (`__EDL__` thay bằng `edl.json`).
 
-Lưu ý khi dựng bản cuối: footage bị lật gương nên phải lật lại; video 3 chỉ 826×464; cắt chữ "are" ở "You (are) married a person, we (are) married a family"; "bride" và "God" phát âm dễ nghe nhầm, đã đề nghị quay lại 5 câu; bàn thờ Việt đang là hình tạm. Ảnh nhà thờ: Chad Kainz, CC BY 2.0 (Open Images 460c06d61714369d).
+Lưu ý khi dựng bản cuối: **KHÔNG lật ngang hình người** (người dùng chê nhìn không quen mặt), người đứng trái, chữ bên phải, khách nhảy bên phải; video 3 chỉ 826×464; cắt chữ "are" ở "You (are) married a person, we (are) married a family"; "bride" và "God" phát âm dễ nghe nhầm, đã đề nghị quay lại 5 câu; bàn thờ Việt đang là hình tạm. Ảnh nhà thờ: Chad Kainz, CC BY 2.0 (Open Images 460c06d61714369d).
