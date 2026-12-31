@@ -390,7 +390,9 @@ function caKoi(x, y, k, a, c) {          // cá chép bơi (nhìn từ trên)
   return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${f(k)})"><path d="M-30 0 C-18 -11 12 -11 24 0 C12 11 -18 11 -30 0Z" fill="${c}"/><path d="M-28 0 L-44 -10 L-40 0 L-44 10Z" fill="${c}" opacity="0.85"/>` +
     `<ellipse cx="4" cy="0" rx="9" ry="5" fill="#fff" opacity="0.5"/><circle cx="18" cy="-4" r="1.6" fill="#1a1a1a"/><circle cx="18" cy="4" r="1.6" fill="#1a1a1a"/></g>`;
 }
-export function vuongPhu(t, {toi = 0} = {}) {
+export function vuongPhu(t, {toi = 0, cung = false} = {}) {
+  // cung = vườn trong cung: ngói lưu ly vàng, cột son
+  const M = cung ? {r0: '#c99a2e', r1: '#a87a1e', r2: '#7a5612', go: '#8e1b14', go2: '#a8301f', xa: '#7a1a12'} : {r0: '#5d6266', r1: '#4a4f53', r2: '#3e4246', go: '#6b4a33', go2: '#86603f', xa: '#4a3222'};
   let s = `<defs>${mo('pM', 26)}${mo('pM2', 70)}<linearGradient id="pTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d2a6"/><stop offset="1" stop-color="#f3e2c0"/></linearGradient>
     <linearGradient id="pNuoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6f6a"/><stop offset="1" stop-color="#2e4643"/></linearGradient>
     <linearGradient id="pSan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9488"/><stop offset="1" stop-color="#6e6a62"/></linearGradient></defs>`;
@@ -400,12 +402,12 @@ export function vuongPhu(t, {toi = 0} = {}) {
   s += `<path d="M-20 150 Q200 118 420 140 Q640 110 860 138 Q980 120 1100 130" stroke="#6e726c" stroke-width="6" fill="none" opacity="0.6"/>`;
   for (let i = 0; i < 9; i++) s += `<path d="M${20 + i * 26} -10 C${30 + i * 26} 60 ${10 + i * 28} 130 ${30 + i * 30} ${200 + (i % 3) * 30}" stroke="#7a9a5a" stroke-width="3" fill="none" opacity="0.8"/>`;
   // dãy nhà sau: mái ngói xám uốn cong, đầu đao
-  s += `<path d="M-40 230 Q540 150 1120 230 L1120 300 L-40 300Z" fill="#5d6266"/>`;
-  for (let i = 0; i < 40; i++) s += `<path d="M${i * 30 - 30} ${f(232 - Math.sin((i / 39) * Math.PI) * 52)} L${i * 30 - 30} 300" stroke="#4a4f53" stroke-width="7"/>`;
-  s += `<path d="M-40 226 Q540 146 1120 226" stroke="#3e4246" stroke-width="12" fill="none"/><path d="M-40 300 L1120 300" stroke="#3e4246" stroke-width="10"/>`;
-  s += `<path d="M-40 226 q-10 -26 26 -34 M1120 226 q10 -26 -26 -34" stroke="#3e4246" stroke-width="10" fill="none"/>`;
+  s += `<path d="M-40 230 Q540 150 1120 230 L1120 300 L-40 300Z" fill="${M.r0}"/>`;
+  for (let i = 0; i < 40; i++) s += `<path d="M${i * 30 - 30} ${f(232 - Math.sin((i / 39) * Math.PI) * 52)} L${i * 30 - 30} 300" stroke="${M.r1}" stroke-width="7"/>`;
+  s += `<path d="M-40 226 Q540 146 1120 226" stroke="${M.r2}" stroke-width="12" fill="none"/><path d="M-40 300 L1120 300" stroke="${M.r2}" stroke-width="10"/>`;
+  s += `<path d="M-40 226 q-10 -26 26 -34 M1120 226 q10 -26 -26 -34" stroke="${M.r2}" stroke-width="10" fill="none"/>`;
   // xà gỗ nâu, cửa giấy chấn song
-  s += `<rect x="0" y="300" width="${W}" height="40" fill="#6b4a33"/><rect x="0" y="336" width="${W}" height="8" fill="#4a3222"/>`;
+  s += `<rect x="0" y="300" width="${W}" height="40" fill="${M.go}"/><rect x="0" y="336" width="${W}" height="8" fill="${M.xa}"/>`;
   s += `<rect x="0" y="344" width="${W}" height="430" fill="#4a3222"/>`;
   for (let i = 0; i < 6; i++) {
     const x = 30 + i * 180;
@@ -415,7 +417,7 @@ export function vuongPhu(t, {toi = 0} = {}) {
     s += `<rect x="${x}" y="370" width="150" height="390" fill="none" stroke="#5a3e28" stroke-width="6"/>`;
   }
   // cột gỗ nâu + lan can hành lang
-  for (let i = 0; i <= 6; i++) { const x = 15 + i * 180; s += `<rect x="${x - 15}" y="300" width="30" height="520" fill="#6b4a33"/><rect x="${x - 15}" y="300" width="9" height="520" fill="#86603f"/>`; }
+  for (let i = 0; i <= 6; i++) { const x = 15 + i * 180; s += `<rect x="${x - 15}" y="300" width="30" height="520" fill="${M.go}"/><rect x="${x - 15}" y="300" width="9" height="520" fill="${M.go2}"/>`; }
   s += `<rect x="0" y="760" width="${W}" height="60" fill="#8a8478"/><rect x="0" y="760" width="${W}" height="8" fill="#a8a294"/>`;
   s += `<rect x="0" y="704" width="${W}" height="12" fill="#5a3e28"/>`;
   for (let i = 0; i < 36; i++) s += `<rect x="${i * 30 + 4}" y="716" width="8" height="44" fill="#5a3e28"/>`;
