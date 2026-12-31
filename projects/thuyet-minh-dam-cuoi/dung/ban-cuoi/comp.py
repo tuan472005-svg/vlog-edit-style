@@ -42,21 +42,18 @@ def text(f,e,t):
     if abs(s-1)>1e-3 or dy:
         h,w=a.shape; p=int(max(h,w)*.07)+30; M=np.float32([[s,0,p+w/2-s*w/2],[0,s,p+h/2-s*h/2+dy]]); a=cv2.warpAffine(a,M,(w+2*p,h+2*p),flags=cv2.INTER_LINEAR); rgb=cv2.warpAffine(rgb,M,(w+2*p,h+2*p),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); x-=p; y-=p
     over(f,rgb,a*o,x,y)
-LEFT={"b1":-134,"c1":13.6,"d1":13.6,"d4":-134,"g1":-54,"c2":-54.6,"e1":-115}
-def scene(t): 
-    if t<tl.H0: return "h"
+def scene(t):
     if t>=tl.WIPE: return "z"
-    return [r[0] for r in tl.rows[1:] if r[4]<=t+1e-6][-1]
+    return next(s[2] for s in reversed(tl.SH) if s[0]<=t+1e-6)
 def person(t,sc):
     v=[x for x in tl.V if x[0]<=t+1e-6 and t<x[1]-1e-6]
-    if not v: return None
-    a,b,vd,s0,k,z0,z1=v[0]; n,i=find(vd,s0+t-a); z=z0+(z1-z0)*(t-a)/(b-a); d=seg(n); x0,y0=d["box"][:2]
-    s={"A":1.9,"G":1.9,"B":1.55,"C":2.1,"D":1.92}[k]; L={"A":-56,"G":-153,"D":187}.get(k,LEFT.get(sc,0)); T={"A":77,"G":70,"B":138,"C":160,"D":190}[k]; dx=0
-    if sc=="h" and k=="G" and s0==11.8 and t>=a+2.36: dx=-(t-a-2.36)*FPS*70
+    if not v or t>=tl.WIPE: return None
+    a,b,vd,s0,k,z0,z1,L,_=v[0]; n,i=find(vd,tl.src(v[0],t)); z=z0+(z1-z0)*(t-a)/(b-a); d=seg(n); x0,y0=d["box"][:2]
+    s={"A":1.9,"G":1.9,"B":1.55,"C":2.1,"D":1.92}[k]; T={"A":77,"G":70,"B":138,"C":160,"D":190}[k]
     cx=960 if k=="D" else L+s*(560 if k=="G" else {1:445,2:540,3:400}[vd])
     if t<.3: z*=1+.05*(1-ease(t*FPS/8))
-    if sc=="b1": q=(t-tl.at(2,5.84))*FPS; z*=1+(.045*(1-ease(q/9)) if q>=0 else 0)
-    S=s*z; ox=cx+(L-cx)*z+dx; oy=B0+(T-B0)*z
+    if sc=="b1": q=(t-tl.at(2,5.84))*FPS; z*=1+(.04*(1-ease(q/9)) if q>=0 else 0)
+    S=s*z; ox=cx+(L-cx)*z; oy=B0+(T-B0)*z
     return n,i,S,ox+x0*S,oy+y0*S,k,vd
 Lp=cv2.imread("L.png").astype(np.float32); RV=os.environ.get("RV","den")
 if RV=="vm": Rp=cv2.copyMakeBorder(cv2.imread("Rr.png").astype(np.float32),0,0,220,0,cv2.BORDER_REFLECT)
@@ -68,7 +65,7 @@ def lit(t):   # độ sáng hai bên
         if t>=a: q=ease((t-a)*FPS/8) if a not in(CH("d2"),CH("f1")) else 1; p0=p; p=(p0[0]+(l-p0[0])*q,p0[1]+(r-p0[1])*q)
     return p
 def panels(f,t,sc):
-    l,r=lit(t); st=SP0 if sc in("d2","d3") else SP1; g=(t-st)/12; e=1+.05*(1-ease((t-st)*FPS/9))
+    l,r=lit(t); st=SP0 if sc=="d2" else SP1; g=(t-st)/12; e=1+.05*(1-ease((t-st)*FPS/9))
     zl=(1+.05*g)*e; zr=(1+.05*g)*e
     s=1190/1536*zl; cxl=480; cyl=402; X0=(-215+595)-0; M=np.float32([[s,0,cxl-(cxl+215)/ (1190/1536)*s],[0,s,cyl-(cyl+330-180*1190/768)/(1190/1536)*s]])
     f[T0:B0,:960]=cv2.warpAffine(Lp,M,(960,804),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*l
@@ -79,9 +76,14 @@ def panels(f,t,sc):
     f[T0:T0+90]*=np.linspace(.42,1,90,dtype=np.float32)[:,None,None]
     f[T0:B0,957:963]=255
     L=layer("cap"); over(f,L[0],L[1]*.85,L[2],L[3])
+def altar(f,t):   # ảnh ban thờ toàn khung, đẩy chậm vào
+    s=1.29+.055*(t-CH("fb"))/2.2; M=np.float32([[s,0,960-797*s],[0,s,402-474*s]]); f[T0:B0]=cv2.warpAffine(cv2.imread("R2.png").astype(np.float32) if 0 else RA,M,(W,B0-T0),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    f[T0:T0+90]*=np.linspace(.42,1,90,dtype=np.float32)[:,None,None]; L=layer("capR"); over(f,L[0],L[1]*.9,L[2],L[3])
+RA=cv2.imread("R2.png").astype(np.float32)
 def frame(n):
-    t=n/FPS+1e-4; sc=scene(t); f=PL.copy(); sp=sc in("d2","d3","f1","f2","f3","f4","f5")
+    t=n/FPS+1e-4; sc=scene(t); f=PL.copy(); sp=sc in("d2","f1","f2","f4","f5")
     if sp: panels(f,t,sc)
+    if sc=="fb": altar(f,t)
     fronts=[]
     for e in tl.T:
         if e["t0"]<=t<e["t1"]: 

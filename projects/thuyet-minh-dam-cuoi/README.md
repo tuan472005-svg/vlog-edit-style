@@ -1,6 +1,6 @@
 # Dạy xây bài thuyết minh: Chọn, So sánh, Chốt (tập đám cưới)
 
-Video ngang, ~76 s, cho người học nghề hướng dẫn viên. Tiếng Anh để diễn (~66%), tiếng Việt để dạy (~34%). **Đã quay và dựng xong bản cuối (31/12/2026): 76,7 s, 1920×1080, 30 fps, -16 LUFS.** File video không nằm trong kho này vì kho công khai.
+Video ngang, ~76 s, cho người học nghề hướng dẫn viên. Tiếng Anh để diễn (~66%), tiếng Việt để dạy (~34%). **Đã quay và dựng xong bản 2 (31/12/2026): 76,6 s, 1920×1080, 30 fps, -16 LUFS.** File video không nằm trong kho này vì kho công khai.
 
 - `storyboard/index.html` — bản chạy thử có tiếng (giọng máy tạm), phản biện, danh sách quay. Mở kèm `audio.mp3` cùng thư mục.
 - `tools/lines.json` — lời thoại, nguồn chung. Sửa ở đây trước.
@@ -26,10 +26,12 @@ Lưu ý khi dựng bản cuối: **KHÔNG lật ngang hình người** (người
 Chạy theo thứ tự, tất cả trong một thư mục có `v1..v3.mp4`, `b1..b3.wav`, `plate.png`:
 
 1. `seg.py` danh sách đoạn nguồn; `ext.py` tách người (RVM) → `sg/*.npz`; `esr.py` nâng nét vùng đầu (Real-ESRGAN, trộn 70%) → `up/`.
-2. `clean.py h0|h2|h3` gỡ phần bằng khen còn dính ở tay và tóc trong đoạn khách nhảy (so với nền lấy trung vị).
+2. `clean.py h2|h4|h5` (chép đoạn vào `sg0/` trước), rồi `medal.py`, gỡ phần bằng khen còn dính ở tay và tóc trong đoạn khách nhảy (so với nền lấy trung vị).
 3. `tl.py` là trục thời gian chung cho hình, chữ và tiếng; `dump.py` xuất `tl.json`; `lay.js` vẽ chữ thành PNG trong suốt → `ly/`.
 4. `comp.py <khung đầu> <khung cuối> out.mp4` ghép hình (chia 4 phần chạy song song); `comp.py still 3.5,7.0` xem khung lẻ.
 5. `mix.py` phối âm → `final.wav`.
+
+**Bản 2, sửa theo góp ý "cắt đoạn đầu cuối đi, đừng cắt linh tinh":** 31 đoạn hình còn 13, trung bình 2,3 s lên 5,1 s, dài nhất 12,5 s. Mỗi ý là một mạch quay liền. Hình không bao giờ chạy quá điểm mắt rời ống kính; chỗ lời cần nối mà mắt đang cúi thì phủ thẻ chữ hoặc ảnh ban thờ toàn khung. Chỗ bỏ từ "are" thì tiếng cắt, còn hình lướt nhanh êm qua (`WP` trong `tl.py`). `medal.py` gỡ con dấu bằng khen dính cạnh cổ (đoạn h5). Kiểm bằng `cutsheet.py` (khung đầu, cuối từng cảnh) và `mid.py` (3 khung mỗi giây).
 
 Bài học âm thanh: đòn đầu của tiếng va đập giữ 75 ms rồi **nhường lời khoảng 7 dB**, đặt sớm hơn chữ 45 ms; chuông và quẹt diêm đặt vào **khoảng nghỉ** trước câu, không chồng lên lời; nhạc thấp hơn lời 16 đến 20 dB ở thân bài, hook khoảng 12 dB; chữ kết phải đứng ít nhất 3,5 s.
 

@@ -55,7 +55,7 @@ Người dùng gửi 3 video mẫu và nói: *"học theo phong cách edit như 
 - Grade footage hơi trầm: `contrast 1.05, saturate 0.86, brightness 0.94` + vignette nhẹ (viền tối 0.4) để thẻ chữ nổi.
 - Không emoji trang trí dày; tối đa 1 emoji cho câu đùa/blooper.
 - Chuyển động: **trượt lên 16 px + hiện dần 8 frame (ease-out cubic), mờ dần 6 frame khi hết**. Không nảy, không nghiêng, không scale bật.
-- Nhịp cắt giữ theo nội dung (talking-head ~2–3 s/shot); đồ họa thay cho cắt khi giải thích.
+- Nhịp cắt giữ theo nội dung (talking-head: xem quy tắc 31/12/2026 bên dưới); đồ họa thay cho cắt khi giải thích.
 
 **Phụ đề**
 - **Be Vietnam Pro 700**, 46 px trên 1080p ngang (dọc: ~54 px), trắng, hiện **cả cụm** (không karaoke từng từ), mỗi dòng ≤ ~24 ký tự / ≤ 6 từ, tách theo mốc Whisper, **không tách giữa từ ghép** ("chuẩn | bị", "cổ | họng"), mỗi dòng ≥ 0,8 s.
@@ -144,6 +144,13 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - Thẻ màu: đồng hồ ⏱️ + thanh xanh→vàng→đỏ (bài giữ hơi), số đếm to nảy theo mốc Whisper từng số, checklist ✅ tổng kết (mỗi dấu tích + "ding" nhỏ).
 - Nhãn góc trái trên kèm tiến độ "· Bài x/3". Lời bị méo (ngậm đũa/bút) → không phụ đề, dùng sticker hướng dẫn.
 - Whisper không nhận ra âm phi ngôn ngữ (xì hơi, ngân, rung môi) và hay bịa chữ ở đó → đo phổ (trọng tâm phổ ~7–8 kHz = tiếng "xì") trước khi kết luận.
+
+## Cắt người nói: giữ mạch liền (góp ý 31/12/2026, ưu tiên hơn mọi nhịp cắt bên dưới)
+
+- **Bỏ sạch đầu và cuối mỗi lần quay**: lúc đi ra, đi vào máy, với tay bấm, cúi xem kịch bản hay xem lại đoạn. Hình phải bắt đầu và kết thúc khi mắt đang nhìn ống kính.
+- **Không cắt vụn**: mỗi ý một mạch quay liền (5 đến 12 s là bình thường). Chỉ cắt khi đổi ý. Muốn nhấn thì dùng chữ, ánh sáng nền hoặc đẩy khung, không cắt giữa câu.
+- Không để hình chạy lố qua điểm ra để lấp khoảng nghỉ. Lời cần giữ mà mắt đang cúi thì phủ thẻ chữ hoặc ảnh tư liệu.
+- Trước khi giao: soi khung đầu và cuối của **từng** cảnh, thêm 3 khung mỗi giây ở giữa.
 
 ## 0. Quy trình bắt buộc khi nhận footage
 
@@ -241,6 +248,7 @@ Render: `npx remotion render src/index.ts <Comp> out/x.mp4 --browser-executable=
 - [ ] Giây 0 đã có chữ hook?
 - [ ] Không có chữ nằm trong vùng UI của TikTok (phải 12%, dưới 20%)?
 - [ ] Dấu tiếng Việt hiển thị đúng (ả, ỗ, ư…)?
-- [ ] Nhịp cắt đúng công thức (A ≈ 1 s, B ≈ 3–4 s, C ≈ 2–3 s)?
+- [ ] Nhịp cắt đúng công thức (A ≈ 1 s, B ≈ 3–4 s; người nói: mạch liền theo ý, không cắt vụn)?
+- [ ] Đầu và cuối mỗi cảnh mắt đang nhìn ống kính, không có đoạn xem lại kịch bản?
 - [ ] Chỉ 1 màu nhấn?
 - [ ] Âm lượng tổng -12 đến -14 LUFS, lời nói không bị nhạc đè?

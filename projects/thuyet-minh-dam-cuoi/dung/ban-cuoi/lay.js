@@ -4,8 +4,9 @@ const css=`body{margin:0;width:1920px;height:1080px;overflow:hidden;position:rel
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
 await p.setContent(`<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet"><style>${css}</style><div id=r></div><div style="position:absolute;opacity:0"><i class=se>ạ</i><b class=ka>ạ</b><span class=bt>ạ</span></div>`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 const sh=async(id,h)=>{await p.evaluate(h=>{r.innerHTML=h},h);await p.screenshot({path:`${D}/ly/${id}.png`,omitBackground:true})};
-for(const e of J.T){if(e.k=='line')continue;await sh(e.i,`<div class="e ${e.c}" style="${e.x<0?'right:'+-e.x:'left:'+e.x}px;top:${e.y}px;${e.s?'font-size:'+e.s+'px':''}">${e.h}</div>`)}
+for(const e of J.T){if(e.k=='line')continue;await sh(e.i,`<div class="e ${e.c}" style="${e.x===null?'left:0;right:0;text-align:center;x:0':e.x<0?'right:'+-e.x:'left:'+e.x}px;top:${e.y}px;${e.s?'font-size:'+e.s+'px':''}">${e.h}</div>`)}
 await sh('cap',`<div class="e" style="left:26px;top:158px;font:400 19px 'Be Vietnam Pro';color:#fff;text-shadow:0 0 6px #000,0 1px 2px #000">Bàn thờ nhà thờ Công giáo</div><div class="e" style="right:26px;top:158px;font:400 19px 'Be Vietnam Pro';color:#fff;text-shadow:0 0 6px #000,0 1px 2px #000">Ảnh minh họa: ban thờ trong đền, Hà Nội</div>`);
+await sh('capR',`<div class="e" style="right:26px;top:158px;font:400 19px 'Be Vietnam Pro';color:#fff;text-shadow:0 0 6px #000,0 1px 2px #000">Ảnh minh họa: ban thờ trong đền, Hà Nội</div>`);
 for(const [i,c] of J.CHAP.entries())await sh('ch'+i,c[1]?`<div class="e t" style="left:90px">${c[1]}</div><div class="e t" style="right:90px">Tập 1, đám cưới</div>`:'');
 for(const [i,s] of J.SUB.entries())await sh('su'+i,`<div class=s><div>${s[2]}</div>${s[3]?`<small>${s[3]}</small>`:''}</div>`);
 await b.close()})()

@@ -19,7 +19,8 @@ with torch.inference_mode():
     for n,v,*_ in sorted(SEG,key=lambda s:s[0][0]=="h"):
         while f"\n{n} " not in "\n"+open("ext0.log").read()+"\n"+open("ext1.log").read(): time.sleep(2)
         d=np.load(f"sg/{n}.npz"); src,a=d["src"],d["a"]; H,W=src.shape[1:3]; k=K[v]; os.makedirs(f"up/{n}",exist_ok=True); T=time.time()
-        guest=n in("h0","h2","h3"); bw,bh=HB[v]; cx=[];ty=[]
+        if len(os.listdir(f'up/{n}'))>=len(src): continue
+        guest=n in("h0","h2","h3","h4"); bw,bh=HB[v]; cx=[];ty=[]
         for q in a:
             r=np.where((q>128).sum(1)>6)[0]; y=r[0] if len(r) else 0; c=np.where((q[y:y+bh//2]>128).any(0))[0]; cx.append(np.median(c) if len(c) else W/2); ty.append(y)
         cx,ty=sm(cx),sm(ty)
