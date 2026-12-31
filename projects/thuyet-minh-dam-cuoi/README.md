@@ -1,6 +1,6 @@
 # Dạy xây bài thuyết minh: Chọn, So sánh, Chốt (tập đám cưới)
 
-Video ngang, ~76 s, cho người học nghề hướng dẫn viên. Tiếng Anh để diễn (~66%), tiếng Việt để dạy (~34%). **Đã quay (31/12/2026), storyboard dựng đang chờ duyệt, chưa dựng bản cuối.**
+Video ngang, ~76 s, cho người học nghề hướng dẫn viên. Tiếng Anh để diễn (~66%), tiếng Việt để dạy (~34%). **Đã quay và dựng xong bản cuối (31/12/2026): 76,7 s, 1920×1080, 30 fps, -16 LUFS.** File video không nằm trong kho này vì kho công khai.
 
 - `storyboard/index.html` — bản chạy thử có tiếng (giọng máy tạm), phản biện, danh sách quay. Mở kèm `audio.mp3` cùng thư mục.
 - `tools/lines.json` — lời thoại, nguồn chung. Sửa ở đây trước.
@@ -18,4 +18,23 @@ Repo này công khai nên **không đưa video gốc, khung hình mặt, giọng
 - `comp.js` — ghép khung hình kiểu điện ảnh: `node comp.js [mã cảnh…]`.
 - `storyboard_dung.html` — mẫu trang storyboard (`__EDL__` thay bằng `edl.json`).
 
-Lưu ý khi dựng bản cuối: **KHÔNG lật ngang hình người** (người dùng chê nhìn không quen mặt), người đứng trái, chữ bên phải, khách nhảy bên phải; video 3 chỉ 826×464; cắt chữ "are" ở "You (are) married a person, we (are) married a family"; "bride" và "God" phát âm dễ nghe nhầm, đã đề nghị quay lại 5 câu; bàn thờ Việt đang là hình tạm. Ảnh nhà thờ: Chad Kainz, CC BY 2.0 (Open Images 460c06d61714369d).
+Lưu ý khi dựng bản cuối: **KHÔNG lật ngang hình người** (người dùng chê nhìn không quen mặt), người đứng trái, chữ bên phải, khách nhảy bên phải; video 3 chỉ 826×464; cắt chữ "are" ở "You (are) married a person, we (are) married a family"; "bride" và "God" phát âm dễ nghe nhầm, đã đề nghị quay lại 5 câu; bàn thờ Việt dùng ảnh ban thờ đền ở Hà Nội, có ghi "Ảnh minh họa"; người dùng gửi ảnh bàn thờ gia tiên thì thay `R2.png`. Ảnh nhà thờ: Chad Kainz, CC BY 2.0 (Open Images 460c06d61714369d).
+
+
+## Bản cuối (`dung/ban-cuoi/`)
+
+Chạy theo thứ tự, tất cả trong một thư mục có `v1..v3.mp4`, `b1..b3.wav`, `plate.png`:
+
+1. `seg.py` danh sách đoạn nguồn; `ext.py` tách người (RVM) → `sg/*.npz`; `esr.py` nâng nét vùng đầu (Real-ESRGAN, trộn 70%) → `up/`.
+2. `clean.py h0|h2|h3` gỡ phần bằng khen còn dính ở tay và tóc trong đoạn khách nhảy (so với nền lấy trung vị).
+3. `tl.py` là trục thời gian chung cho hình, chữ và tiếng; `dump.py` xuất `tl.json`; `lay.js` vẽ chữ thành PNG trong suốt → `ly/`.
+4. `comp.py <khung đầu> <khung cuối> out.mp4` ghép hình (chia 4 phần chạy song song); `comp.py still 3.5,7.0` xem khung lẻ.
+5. `mix.py` phối âm → `final.wav`.
+
+Bài học âm thanh: đòn đầu của tiếng va đập giữ 75 ms rồi **nhường lời khoảng 7 dB**, đặt sớm hơn chữ 45 ms; chuông và quẹt diêm đặt vào **khoảng nghỉ** trước câu, không chồng lên lời; nhạc thấp hơn lời 16 đến 20 dB ở thân bài, hook khoảng 12 dB; chữ kết phải đứng ít nhất 3,5 s.
+
+### Nguồn
+
+- Nhạc (FreePD, từng bài ghi CC0 trong siêu dữ liệu): Funkeriffic (Kevin MacLeod), Downtown Boogie (Bryan Teoh), Romantic Inspiration (Rafael Krux). Đã loại Fresh Focus vì không có giấy phép ghi rõ. Vẫn nên ghi tên tác giả khi đăng.
+- Tiếng động (Freesound qua FSD50K, đều CC0): 373914, 369130, 164571, 45101, 98494, 430625, 335930, 335931, 335932, 388281, 372899, 154663, 268866, 248236, 219047, 28673. Chuông bát tự tổng hợp.
+- Ảnh cần ghi nguồn khi đăng: nhà thờ của Chad Kainz (flickr.com/photos/smaedli/4776495435), ban thờ của samurai_dave (flickr.com/photos/88657298@N00/3100214818), cùng CC BY 2.0, đã cắt và nâng nét.
