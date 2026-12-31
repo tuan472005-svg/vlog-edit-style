@@ -2,7 +2,7 @@
 import sys,subprocess,time,cv2,numpy as np,onnxruntime as ort
 U="/root/.claude/uploads/d65c2799-c756-5346-8668-e4c69a0fd13d/";F={"c1":"03e13d28-1000053109.mp4","c2":"f91863c7-1000053110.mp4","c3":"db4d06e9-1000053117.mp4"}
 # tên: clip, t0, số khung, kích thước ra, vùng (x0,x1,y0,y1), tỉ lệ trộn
-J={"hook":("c3",294.30,237),"t1":("c3",6.40,340),"t2":("c3",27.20,498),"t3":("c3",333.15,402),"end":("c3",353.20,21),"room":("c1",.76,420),"wipe":("c2",.77,34)}
+J={"hook":("c3",294.30,237),"t1":("c3",6.40,340),"t2":("c3",27.20,498),"t3":("c3",333.15,402),"end":("c3",353.20,21),"t3b":("c3",227.00,366),"room":("c1",.76,420),"wipe":("c2",.77,34)}
 so=ort.SessionOptions();so.intra_op_num_threads=int(sys.argv[1]);E=ort.InferenceSession("esr.onnx",so,providers=["CPUExecutionProvider"]);nm=E.get_inputs()[0].name
 for n in sys.argv[2:]:
     c,t0,N=J[n];w,h=(500,280) if c=="c3" else (1112,624);W,H=(2000,1120) if c=="c3" else (1960,1100)

@@ -1,6 +1,6 @@
 # ghép hình: dung.py <đoạn...> [--xem s1,s2]  -> seg/out_<đoạn>.mp4
 import sys,subprocess,cv2,numpy as np,os,time
-import nen; from nen import A as LA,Bg as LB; from tl import *; from chu import Q
+from nen2 import LA,LB; from tl import *; from chu import Q
 cv2.setNumThreads(1);W,H=1920,1080
 ease=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1));lerp=lambda a,b,t:a+(b-a)*t
 def tx(n):
@@ -26,16 +26,16 @@ class Clip:  # đọc tuần tự theo chỉ số
             if not ok:break
             s.f=f;s.i+=1
         return s.f
-T0={"hook":294.30,"t1":6.40,"t2":27.20,"t3":333.15,"end":353.20,"room":.76,"wipe":.77}
-wb=np.float32([.93,1.0,1.055])*1.10
+T0={"hook":294.30,"t1":6.40,"t2":27.20,"t3b":227.00,"end":353.20,"room":.76,"wipe":.77}
+wb=np.float32([.925,.965,1.075])*1.17
 def person(fg,a,s,dx,dy):
     fw=fg.shape[1];k=max(W/fw,H/fg.shape[0])*s;M=np.float32([[k,0,W/2-k*fw/2+dx],[0,k,H-k*fg.shape[0]+dy]]);fl=cv2.INTER_AREA if k<1 else cv2.INTER_LINEAR
     f=cv2.warpAffine(fg,M,(W,H),flags=cv2.INTER_LINEAR).astype(np.float32)/255;a=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR).astype(np.float32)/255
     return f,np.clip((a-.10)/.84,0,1)
 V=np.linspace(0,1,H,dtype=np.float32)[:,None,None]
 def onstage(fg,a,s,dx,dy,bg,w=wb,behind=()):
-    f,a=person(fg,a,s,dx,dy);f=f*w*(1-.18*np.clip((V-.45)/.55,0,1));amb=low(bg,60);f=1-(1-np.clip(f,0,1))*(1-amb*.035)
-    inner=np.clip(a-low(cv2.erode(a,np.ones((5,5))),8,4),0,1)[...,None];f=f+inner*amb*.26
+    f,a=person(fg,a,s,dx,dy);f=f*w*(1-.18*np.clip((V-.45)/.55,0,1));amb=low(bg,60);f=1-(1-np.clip(f,0,1))*(1-amb*.03)
+    inner=np.clip(a-low(cv2.erode(a,np.ones((5,5))),8,4),0,1)[...,None];f=f+inner*amb*.34
     a3=a[...,None];o=bg*(1-low(a,38)[...,None]*.18)
     for q in behind: draw(o,*q)
     return o*(1-a3)+f*a3
@@ -102,7 +102,7 @@ def frames(seg,want=None):
             o=o*(1-BOT*.62*fo);subs(o,seg,s)
         elif seg=="wipe":
             k=round((s-.77)*30);raw=R.at(k);f=C.at(k);cov=1-ease((s-.87)/.028);al=Al.at(k)[...,0].astype(np.float32);yl=np.interp(s,[.86,.90,.967,1.03,1.10],[.08,.13,.33,.36,0])*al.shape[0];gy=np.arange(al.shape[0],dtype=np.float32)[:,None];gx=np.arange(al.shape[1],dtype=np.float32)[None];al=al*(1-(np.clip((yl-gy)/14,0,1)*np.clip((gx-al.shape[1]*np.interp(s,[.9,.967,1.03],[.52,.47,.5]))/14,0,1)));a=np.maximum(al,turq(raw));f=np.where(turq(raw)[...,None]>128,raw,f);a=(a*(1-cov)+255*cov).astype(np.uint8);f=(f*(1-cov)+raw*cov).astype(np.uint8)
-            w=np.float32([1.12,1.13,1.27])*wb;kb=ease((i-10)/13);o=onstage(f,a,1.0,0,138*kb,LA(g),w=lerp(np.float32([1.04,1.10,1.18]),w,ease((s-.95)/.4)));bars(o,kb);draw(o,"lab",kb)
+            w=np.float32([1.12,1.13,1.27])*wb;kb=ease((i-10)/13);o=onstage(f,a,1.0,0,138*kb,LA(g),w=lerp(np.float32([.99,1.07,1.24]),w,ease((s-.95)/.4)));bars(o,kb);draw(o,"lab",kb)
         else:
             k=round((s-T0[file])*30) if seg!="end" else None
             if seg=="end":
@@ -113,12 +113,12 @@ def frames(seg,want=None):
             if seg=="hook": z=lerp(.955,1.0,u);be=[("hL",1,-10*u),("hR",1,10*u)]
             elif seg=="t1": z=lerp(.92,.94,np.clip((s-6.4)/8.6,0,1))+.075*ease((s-15.2)/1.1);lt=ease((s-7.3)/.5)*(1-ease((s-11.2)/.4))
             elif seg=="t2": B=s>=33.95;z=lerp(1.06,1.10,(s-33.95)/9.75) if B else lerp(.93,.955,(s-27.2)/6.7)
-            elif seg=="t3": z=lerp(.93,.96,np.clip((s-333.2)/7.2,0,1))+.05*ease((s-340.35)/.8);ox=1-ease((s-343.7)/.4);m1=ease((s-340.95)/.35)*ox;m2=ease((s-342.1)/.35)*ox;be=[("m1",m1,-(1-m1)*18),("m2",m2,(1-m2)*18)]
+            elif seg=="t3": B=233.5<=s<236.09;z=lerp(1.05,1.075,(s-233.7)/2.4) if B else (lerp(.93,.955,(s-227)/6.4) if s<233.5 else lerp(.955,.975,(s-236)/3.1));m1=ease((s-234.12)/.3);m2=ease((s-235.36)/.3);be=[("m1",m1,-(1-m1)*18),("m2",m2,(1-m2)*18)] if B else []
             elif seg=="t4": B=True;z=lerp(1.01,1.04,u);m1=ease((s-298.92)/.3);m2=ease((s-299.32)/.35);be=[("o1",m1,-(1-m1)*16),("o2",m2,(1-m2)*16)]
             else: z=lerp(.95,.985,u);m1=ease(i/9);m2=ease((i-7)/9);be=[("e1",m1,-(1-m1)*18),("e2",m2,(1-m2)*18)]
             bg=LB(g) if B else LA(g);bz=1+max(0,z-.92)*.35
             if bz>1: bg=cv2.warpAffine(bg,np.float32([[bz,0,W/2*(1-bz)],[0,bz,H*.4*(1-bz)]]),(W,H))
-            if seg=="end": bg=bg*lerp(1,.62,ease(i/16))
+            if seg=="end": bg=bg*lerp(1,.80,ease(i/16))
             o=onstage(f,a,z,0,cam(z),bg,behind=be);draw(o,"lt",lt,-(1-lt)*14) if seg=="t1" else None
             bars(o,1);draw(o,"lab",1);subs(o,seg,s)
             if seg=="end": draw(o,"cta",ease((i-12)/8));o=o*(1-ease((i-(L-7))/7))

@@ -1,7 +1,7 @@
 import numpy as np,subprocess,soundfile as sf,scipy.signal as sg
 from tl import *
 SR=48000;U="/root/.claude/uploads/d65c2799-c756-5346-8668-e4c69a0fd13d/";F={"c1":"03e13d28-1000053109.mp4","c3":"db4d06e9-1000053117.mp4","kh":"32569127-1000052382.mp4"}
-V="highpass=f=105:poles=2,afftdn=nf=-28:nr={nr},equalizer=f=250:t=q:w=1.0:g=-3.5,equalizer=f=500:t=q:w=1.2:g=-1.5,equalizer=f=3500:t=q:w=1.0:g=3.5,equalizer=f=9000:t=h:w=0.7:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=160:makeup=3dB,"
+V="highpass=f=75:poles=2,afftdn=nf=-28:nr={nr},acompressor=threshold=-20dB:ratio=1.8:attack=15:release=200,"
 def get(c,a,b,f=""):   # lấy dư 0.4s để lọc ổn định
     p=max(0,a-.4);r=subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",str(p),"-t",str(b-p+.3),"-i",U+F[c],"-vn","-af",f+"aresample=48000","-ac","1","-f","f32le","-"],capture_output=True).stdout
     x=np.frombuffer(r,np.float32).copy();return x[round((a-p)*SR):round((a-p)*SR)+round((b-a)*SR)]
@@ -16,9 +16,18 @@ def put(b,x,t,g=1): i=round(t*SR);x=x[:len(b)-i];b[i:i+len(x)]+=x*g
 t=lambda k:T[k][0]/30
 st=np.zeros_like(vo)   # giọng trên sân khấu (sẽ thêm vang)
 A={}
-for k,(a,b) in dict(t1=(6.42,17.65),t2=(27.23,43.70),t3=(334.13,346.44),t4=(294.30,302.18)).items(): A[k]=norm(get("c3",a,b,V.format(nr=12)),-17);put(st,fade(A[k]),t(k))
-put(st,fade(A["t4"][:round(5.33*SR)],o=.05),0)
-r=get("c1",.78,14.72,V.format(nr=16));r=norm(r,-17)
+def noi(k):   # giọng gốc, chỉ rút quãng nghỉ (nối chồng 24 ms, giữ tiếng nền phòng)
+    a,b=RNG[k];x=norm(get("c3",a,b,V.format(nr=5)),-17);o=[];p=a;w=round(.024*SR)
+    for g0,g1,kp,_ in GAP.get(k,[]): o.append((p,g0+kp/2));p=g1-kp/2
+    o.append((p,b));y=None
+    for u,v in o:
+        q=x[round((u-a)*SR)-(w if y is not None else 0):round((v-a)*SR)].copy()
+        if y is None:y=q;continue
+        f=np.linspace(0,1,w);y[-w:]=y[-w:]*(1-f)+q[:w]*f;y=np.concatenate([y,q[w:]])
+    return y
+for k in("t1","t2","t3","t4"): A[k]=noi(k);put(st,fade(A[k]),t(k))
+put(st,fade(noi("hook"),o=.05),0)
+r=get("c1",.78,14.72,V.format(nr=8));r=norm(r,-17)
 def cut(a,b): return r[round((a-.78)*SR):round((b-.78)*SR)]
 put(vo,fade(cut(.78,2.40)),t("r1"));put(vo,fade(cut(3.14,5.90)),t("r2"))
 # r3: phần có tiếng giữ nguyên tốc độ, khoảng lặng rút ngắn cùng hình
@@ -27,8 +36,8 @@ for a,b in((5.90,11.62),(11.84,12.62),(12.98,13.38),(13.76,14.62)): put(vo,fade(
 kh=norm(get("kh",25.40,27.97),-18);put(vo,fade(kh,.05,.12),t("khang"))
 # vang hội trường nhẹ
 rng=np.random.default_rng(4);n=int(1.3*SR);ir=rng.standard_normal((2,n))*np.exp(-np.arange(n)/SR/.26);b,a=sg.butter(2,[300/(SR/2),4500/(SR/2)],"band");ir=sg.lfilter(b,a,ir);ir/=np.sqrt((ir**2).sum(1,keepdims=True));pre=int(.028*SR)
-wet=np.stack([np.concatenate([np.zeros(pre),sg.fftconvolve(st,q)])[:len(st)] for q in ir])*.13
-voice=np.stack([vo+st]*2)+wet
+#wet=np.stack([np.concatenate([np.zeros(pre),sg.fftconvolve(st,q)])[:len(st)] for q in ir])*.13
+voice=np.stack([vo+st]*2)   # KHÔNG vang: giữ giọng thật
 # nhạc lễ: dàn dây ấm + harp thưa + timpani ở điểm vào (tự tổng hợp)
 hz=lambda m:440*2**((m-69)/12);B=60/72;mu=np.zeros((2,len(vo)))
 def string(ms,d,g):
@@ -52,7 +61,7 @@ def bed(t0,t1,seed=0,hit=True):
             h=harp(m,.034+(.008 if q==0 else 0));pan=.5+.25*np.sin(q);j=round((x+q*B/2)*SR)
             if x+q*B/2<t1: h=h[:max(0,mu.shape[1]-j)];mu[0,j:j+len(h)]+=h*pan;mu[1,j:j+len(h)]+=h*(1-pan)
         x+=d;k+=1
-bed(0,5.4,2);cutm=round(5.33*SR);mu[:,cutm-1200:cutm]*=np.linspace(1,0,1200);mu[:,cutm:]=0
+cutm=round(T['r1'][0]/30*SR);bed(0,cutm/SR+.07,2);mu[:,cutm-1200:cutm]*=np.linspace(1,0,1200);mu[:,cutm:]=0
 bed(t("wipe")+.1,N/30-1.2)
 for g0,tm in((.22,0.0),(.30,t("wipe")+.25),(.20,t("t4"))):
     for m in(38,):
@@ -67,7 +76,7 @@ def clap(d,peak):
     return o/np.abs(o).max()*peak*np.minimum(1,tt/.5)*np.minimum(1,(d-tt)/1.3)
 def addst(y,x,tm): i=round(tm*SR);x=x[:,:y.shape[1]-i];y[:,i:i+x.shape[1]]+=x
 fx=np.zeros_like(mu)
-addst(fx,clap(3.2,.13),t("t4")+7.45);addst(fx,clap(2.4,.055),t("t1")+10.75)
+# bỏ tiếng vỗ tay giả (có vang)
 def sfx(nm,tm,g):
     x,sr=sf.read(f"sfx/{nm}.wav",always_2d=True);x=sg.resample_poly(x,SR,sr,axis=0).T;x=np.repeat(x,2,0) if x.shape[0]==1 else x;p=np.argmax(np.abs(x).sum(0))/SR;addst(fx,x*g/np.abs(x).max(),max(0,tm-p))
 sfx("sfx_whoosh",t("wipe")+.05,.20);sfx("sfx_swoosh",t("khang")-.02,.07);sfx("sfx_swoosh",pos(8.9),.05)
