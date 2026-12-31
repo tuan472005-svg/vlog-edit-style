@@ -1,0 +1,18 @@
+[
+ {"tu": "0", "kieu": "gaycan", "ghi": "Hook: Triệu Quý phi quát “Cây trâm trên đầu ngươi ở đâu ra?”, Vương Quý phi mỉa “ngang hàng”"},
+ {"tu": "T:S2_0:-0.3", "kieu": "bian", "a": 0.35, "b": 0.5, "ghi": "Tập trước (sepia): lục soát Hàm Phúc, quỳ tuyết, Quách Thường tại tát Xuân Đào"},
+ {"tu": "T:S3_0:-0.3", "kieu": "hungtrang", "ghi": "Tên tập + giới thiệu A Trúc, Vương Đại tướng quân"},
+ {"tu": "T:S5_0:-0.3", "kieu": "utoi", "a": 0.3, "b": 0.55, "ghi": "Chương 1: Vĩnh Thọ nghe tin Chung Túy, lấy cây trâm Hoàng hậu ban"},
+ {"tu": "T:S6_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Chung Túy: A Trúc mang trâm tới, Lưu tần không dám không nhận"},
+ {"tu": "T:S7_1:-0.2", "kieu": "cang", "a": 0.45, "b": 0.85, "ghi": "Gặp kiệu Dực Khôn, Triệu Quý phi mỉa rồi hích vai, Tô ngã xuống tuyết"},
+ {"tu": "T:S7_9:-0.3", "kieu": "diunhe", "ghi": "Tô nhặt từng gói thuốc; sáng hôm sau ba người bên hồ"},
+ {"tu": "T:S9_0:-0.2", "kieu": "trangnghiem", "ghi": "Chương 2: tin thắng trận, Hoàng thượng “thưởng tới mức không còn gì để thưởng”"},
+ {"tu": "T:S10_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Khôn Ninh: các phi tần chúc mừng Vương Quý phi"},
+ {"tu": "T:S10_6:-0.2", "kieu": "utoi", "a": 0.45, "b": 0.85, "ghi": "Chuyện Trần Hoàng hậu, Vệ Tử Phu; chén trà khựng lại"},
+ {"tu": "T:S11_0:-0.3", "kieu": "bian", "a": 0.35, "b": 0.5, "ghi": "Chương 3: sinh thần Nhị a ca, Lưu tần cài trâm bước vào"},
+ {"tu": "T:S11_6:-0.2", "kieu": "cang", "a": 0.6, "b": 1.0, "ghi": "Triệu Quý phi bước vào cùng cây trâm, “ngang hàng”, Triệu quát Lưu tần"},
+ {"tu": "T:S12_0:-0.3", "kieu": "diunhe", "ghi": "Đêm rằm: Vĩnh Thọ chờ, Hoàng thượng lật thẻ Lục Thường tại"},
+ {"tu": "T:S12_6:-0.2", "kieu": "utoi", "a": 0.4, "b": 0.6, "ghi": "“Tắt hết đèn đi.”"},
+ {"tu": "T:S13_0:-0.3", "kieu": "trangnghiem", "ghi": "Chỉ dụ tấn phong Lục Quý nhân"},
+ {"tu": "T:S13_3:-0.3", "kieu": "treo", "ghi": "Dao tần, Vương Quý phi “cái tên này bổn cung nhớ rồi”, kết lửng"}
+]

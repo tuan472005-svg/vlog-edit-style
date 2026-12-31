@@ -1,0 +1,16 @@
+[
+ {"tu": "0", "kieu": "gaycan", "ghi": "Hook: cãi ghế, trâm bạc hóa đen"},
+ {"tu": "T:S2_0:-0.3", "kieu": "hungtrang", "ghi": "Bối cảnh + tên phim + giới thiệu nhân vật"},
+ {"tu": "T:S5_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Chương 1: Hách Quý nhân vui, được lật thẻ"},
+ {"tu": "T:S6_0:-0.3", "kieu": "diunhe", "ghi": "Hà Đáp ứng nhớ nhà, Tiểu Vân đăm chiêu, Tô mang lò sưởi, Lan phi rút trâm"},
+ {"tu": "T:S8_0:-0.3", "kieu": "bian", "a": 0.5, "b": 0.8, "ghi": "Chương 2: Thẩm Lệ dời chậu than, vệt tro"},
+ {"tu": "T:S9_0:-0.3", "kieu": "cang", "a": 0.2, "b": 0.95, "ghi": "Triệu chiếm ghế → cãi nhau → 'Thì sao?' — căng dần"},
+ {"tu": "T:S9_7:-0.2", "kieu": "trangnghiem", "ghi": "Hoàng hậu ra uy, tân nhân dập đầu, ban về cung"},
+ {"tu": "T:S10_0:-0.3", "kieu": "utoi", "a": 0.4, "b": 0.7, "ghi": "Hoàng hậu nhắc thẻ Hách, Quý phi cười nhếch mép"},
+ {"tu": "T:S11_0:-0.3", "kieu": "cu", "tep": "public/s/nhac_cu.wav", "ghi": "Chương 3: hai tỷ muội đi trên Tây trường nhai, Dao tần lôi kéo tân nhân"},
+ {"tu": "T:S11_4:-0.3", "kieu": "cang", "a": 0.4, "b": 0.8, "ghi": "Kiệu Quý phi tới, Dao tần bị phạt quỳ, 'biết giữ miệng'"},
+ {"tu": "T:S12_0:-0.3", "kieu": "utoi", "a": 0.3, "b": 0.7, "ghi": "Dực Khôn lạnh, Dao tần châm dầu"},
+ {"tu": "T:S12_5:-0.2", "kieu": "gaycan", "ghi": "Trâm bạc hóa đen"},
+ {"tu": "T:S12_7:-0.3", "kieu": "utoi", "a": 0.5, "b": 0.6, "ghi": "Sau tấm rèm: túi bạc"},
+ {"tu": "T:S12_10:-0.3", "kieu": "treo", "ghi": "Kết lửng: ai mới là kẻ hạ độc?"}
+]

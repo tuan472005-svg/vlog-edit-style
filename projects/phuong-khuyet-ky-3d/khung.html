@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phượng Khuyết Ký · bộ hình 3D</title>
+<meta name="claude:search" content="Bộ hình nhân vật tả thực cho phim cung đấu 90 tập Phượng Khuyết Ký, kiểu trang phục phim Chân Hoàn và Như Ý: bậc thang 8 cấp của nữ chính Lục Tiểu Vân từ Đáp ứng đến Hoàng hậu, rồi từng nhân vật với trang phục thường ngày, đại lễ, mang thai, thất sủng. Album nền đỏ son, mỗi ảnh có tên và ghi chú.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f1e6,#140a08);--ink:light-dark(#1d1310,#f4e9dc);--mo:light-dark(#6b5a52,#bcab9c);--the:light-dark(#fff,#22120e);--do:#9e1418;--vang:#e2b23a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Noto Serif',Georgia,serif;line-height:1.08;margin:0}
+header{background:var(--do);color:#fff6e2}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+header .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:26px;align-items:end;padding-top:30px}
+header h1{font-size:clamp(34px,5vw,54px)}
+header p{color:#ffe3b8;max-width:60ch}
+.hero{border:5px solid var(--vang);border-bottom:0;border-radius:16px 16px 0 0;overflow:hidden;max-height:460px}
+.hero img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover;object-position:top}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;background:#1f1a2a;position:sticky;top:0;z-index:3}
+nav a{flex:none;color:#f1dfae;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:30px}
+nav a:hover,nav a:focus-visible{background:#ffffff1c}
+section{padding:36px 0 10px}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}h2 small{font:600 15px 'Be Vietnam Pro';color:var(--mo)}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;grid-auto-flow:dense}
+figure{margin:0;background:var(--the);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 #0001}
+figure.ngang{grid-column:span 2}
+@media(max-width:480px){figure.ngang{grid-column:span 1}}
+figure img,.cho{width:100%;display:block;object-fit:cover;cursor:zoom-in}
+.doc img,.doc .cho{aspect-ratio:2/3}.ngang img,.ngang .cho{aspect-ratio:3/2}.vuong img,.vuong .cho{aspect-ratio:1}
+.cho{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#9e141814 0 10px,transparent 10px 20px);color:var(--mo);font-weight:600;cursor:default}
+figcaption{padding:10px 12px 12px;font-size:14px}figcaption b{display:block;font-size:15px}figcaption span{color:var(--mo)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}dialog img{max-height:92vh;max-width:96vw;display:block;border-radius:8px}
+dialog::backdrop{background:#000c}
+footer{padding:30px 0 50px;color:var(--mo);font-size:14px}
+@media(max-width:760px){header .w{grid-template-columns:minmax(0,1fr)}.hero{max-height:360px}}
+</style></head><body>
+<header><div class="w">
+ <div style="padding-bottom:30px">
+  <h1>Phượng Khuyết Ký · bộ hình nhân vật</h1>
+  <p>Trang phục theo kiểu phim Chân Hoàn truyện và Như Ý truyện, màu tươi kiểu Hoàn Châu: bản đầu ngang, khăn cổ trắng, viền nhiều tầng, màu theo phẩm cấp. Mỗi nhân vật giữ một khuôn mặt gốc. Đã có %SO% ảnh.</p>
+  <p style="font-size:13px">Mọi khuôn mặt do AI tạo, là người hư cấu, không giống diễn viên nào. Bấm vào ảnh để xem lớn.</p>
+ </div>
+ <figure class="hero">%HERO%</figure>
+</div></header>
+<nav>%NAV%</nav>
+<main class="w">%SECS%</main>
+<footer class="w">Tạo bằng mô hình ảnh chạy trên máy (RealVisXL). Mặt giữ bằng cách ghép mặt gốc (inswapper) rồi làm nét (GFPGAN). Giới hạn đã biết: tay áo đôi khi cứng, chi tiết trang sức chưa sắc như phim.</footer>
+<dialog id="xem"><img alt=""></dialog>
+<script>
+{const d=document.getElementById('xem'),im=d.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.addEventListener('click',()=>{im.src=i.src;im.alt=i.alt;d.showModal()}));
+d.addEventListener('click',()=>d.close());}
+</script>
+</body></html>

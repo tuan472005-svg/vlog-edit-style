@@ -1,0 +1,20 @@
+chay.log
+khung/
+__pycache__/
+chay_bo.log
+khung2/
+mat_goc/log.txt
+mat_goc/van_*.png
+sua3.log
+sua8.log
+chay_nv.log
+mat_gia.log
+mat_goc/ung_vien/
+mat_goc/ung_vien_cu/
+# tờ mặt gốc đang làm; tờ đã duyệt thêm bằng git add -f
+mat_goc/to/
+to_mat_trang/a/
+to_mat_trang/index.html
+mat_goc/to_cu/
+mat_goc/trang_phuc_thu/
+mat_goc/trang_phuc_mau/

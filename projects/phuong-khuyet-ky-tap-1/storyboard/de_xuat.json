@@ -1,0 +1,19 @@
+{
+ "vc_de": "Mỹ Duyên",
+ "vc_mo": {
+  "Mỹ Duyên": "Giọng Nam, trong, trẻ, lên xuống nhiều nhất (rõ chữ 0,95). Nghe ra ngay đây là người mới giữa cả cung. Đã đặt cho nữ chính ở cả hai bộ.",
+  "Thục Đoan 1.5": "Giọng Nam, nâng 1,5 nửa cung. Rõ ngang Mỹ Duyên nhưng chín hơn, hợp phi tần hơn là tân nhân.",
+  "Quỳnh Anh": "Giọng Bắc, mềm, rõ (0,95). Đang là giọng Lan phi trong bộ Bắc, chọn thì phải đổi Lan phi.",
+  "Ngọc Trân": "Giọng Bắc, non, hơi khàn khi thì thầm (rõ chữ 0,86).",
+  "Ngọc Linh": "Giọng Bắc, đều, ít cảm xúc nhất (0,88). Là giọng người dẫn ở bản 1."
+ },
+ "duyet": [
+  ["Bộ giọng Bắc hay Nam?", "Bộ Bắc có 9 giọng riêng cho 9 vai, rõ chữ trung bình 0,95, dài 2:06. Bộ Nam đúng chất lồng tiếng phía Nam hơn nhưng máy chỉ có 4 giọng nữ: Dao tần phải dùng chung giọng Quý phi (nâng tông), Lan phi dùng chung giọng nữ chính; câu quát ngắn “Câm mồm!” đọc 8 lần vẫn méo (máy nghe ra “Cảm ơn”); rõ chữ 0,91, dài 2:22. Có thể trộn từng vai.", "Bộ Bắc, giữ nữ chính giọng Nam (Mỹ Duyên) để tân nhân nghe khác cả cung. Nếu bạn quen nghe bản lồng tiếng giọng Nam thì chọn Nam, tôi sẽ đọc lại 3 câu yếu."],
+  ["Giọng nữ chính Lục Thường tại", "Nghe 5 giọng thử ở mục “Chọn giọng nữ chính” bên dưới.", "Mỹ Duyên."],
+  ["Giọng người kể", "Giọng nam trầm, đọc chậm kiểu thuyết minh phim: Thiện Minh (Bắc) hoặc Thái Sơn (Nam).", "Thiện Minh: rõ hơn, nhịp chậm hợp giọng kể phim."],
+  ["Mức “diễn” của giọng máy", "Đã làm chậm, kéo chỗ ngắt, thêm vang điện, rung giọng khi khóc, nhấn khi quát. Vẫn chưa bằng diễn viên lồng tiếng thật. Tôi không nhái giọng các diễn viên lồng tiếng Chân Hoàn truyện hay Như Ý truyện vì họ là người thật, chưa đồng ý.", "Dùng như hiện tại cho tập 1. Nếu muốn diễn hơn: bạn hoặc người quen (có đồng ý) thu 10–20 giây đọc diễn cảm cho từng vai, tôi dùng làm giọng mẫu."],
+  ["Tiếng tát và tiếng khóc", "Tát mới to hơn khoảng 10 dB, có tiếng thịt và vang điện. Khóc A (người phụ nữ nấc) đang dùng; khóc B giọng trẻ hơn, thở gấp.", "Tát mới + khóc A."],
+  ["Độ dài", "Bộ Bắc 2:06, bộ Nam 2:22, 13 cảnh.", "Giữ nguyên. Hook 7 giây đã đủ giữ người xem; cắt bớt sẽ mất mạch tố cáo ở cảnh 10."],
+  ["Câu hook và câu kết", "Hook: “Quý phi đánh người ngay giữa mặt Hoàng hậu. Nhưng nàng không biết: có kẻ đang mượn danh nàng để hại người.” Kết: “Nếu là Quý phi, bạn sẽ làm gì?” với ba lựa chọn A/B/C.", "Giữ đúng như bạn đã chọn."]
+ ]
+}

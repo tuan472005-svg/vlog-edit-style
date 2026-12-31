@@ -1,0 +1,65 @@
+{
+ "sub": "Giữ nguyên giọng v2 bốn tầng như các tập trước (bạn đã duyệt). Vai mới có thoại: A Trúc (Mỹ Duyên +2 nửa cung). 15 câu dưới đây lồng thử từ thoại Tập 4, đã cân nhịp. Đo được: cao trào 3,8 chữ/giây, −13,6 LUFS; dồn nhịp 4,1 chữ/giây; bình thường 3,1 chữ/giây, −16,8 LUFS; trầm 3,0 chữ/giây, −17,2 LUFS (cao trào to hơn câu thường khoảng 3 dB). Máy nghe lại khớp 0,74–1,0 với kịch bản; chỗ lệch chủ yếu do giọng Nam (“tr”→“ch”, “Nhị”→“Dị”).",
+ "poster": "S1_0",
+ "ss": [],
+ "tang": [
+  {
+   "id": "cao",
+   "khi": "Đỉnh cảnh: quát, khóc gào",
+   "toc": "3,8 chữ/giây (mẫu Tập 4)",
+   "to": "−13,6 LUFS · to hơn câu thường khoảng 3 dB",
+   "cho": "0,06 giây: cướp lời",
+   "mau": [
+    "S1_0",
+    "S7_7"
+   ]
+  },
+  {
+   "id": "gap",
+   "khi": "Người kể dồn nhịp, báo tin gấp",
+   "toc": "4,1 chữ/giây",
+   "to": "−14,5 LUFS",
+   "cho": "0,06 giây",
+   "mau": [
+    "S7_6",
+    "S9_2"
+   ]
+  },
+  {
+   "id": "binh",
+   "khi": "Nói chuyện thường; Vương Quý phi lạnh, mỉa, chậm rãi",
+   "toc": "3,1 chữ/giây",
+   "to": "−16,8 LUFS",
+   "cho": "0,24 giây: thở bình thường",
+   "mau": [
+    "S1_1",
+    "S5_6",
+    "S6_3",
+    "S8_9",
+    "S10_8",
+    "S12_6",
+    "S13_4"
+   ]
+  },
+  {
+   "id": "tram",
+   "khi": "Thì thầm, buồn, sợ, khóc nhỏ",
+   "toc": "3,0 chữ/giây",
+   "to": "−17,2 LUFS",
+   "cho": "0,24–0,4 giây",
+   "mau": [
+    "S5_2",
+    "S8_8",
+    "S11_11",
+    "S13_2"
+   ]
+  }
+ ],
+ "fx": [
+  "Trâm phượng: tiếng lấp lánh khi A Trúc mở hộp, khi Lưu tần bước vào Trữ Tú và khi chỉ dụ tấn phong",
+  "Cú hích vai: tiếng hít mạnh + tiếng đập ngã + rung máy, gói thuốc rơi trên tuyết; Mai Nhi khóc gọi",
+  "Đập mạnh khi Triệu Quý phi quát “Cây trâm trên đầu ngươi ở đâu ra?”; trống khi tin biên ải tới và khi mở tiệc sinh thần",
+  "Chén trà khựng trong tay Hoàng hậu: tiếng chén chạm đĩa",
+  "Chiêng khi Phùng công công xướng thị tẩm và lúc chỉ dụ truyền khắp lục cung; gió tuyết làm nền các cảnh ngoài trời"
+ ]
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tư liệu cung Thanh thời Càn Long</title>
+<meta name="claude:search" content="Sổ tay tư liệu cho phim cung đấu: trang phục theo phẩm cấp phi tần, hoàng đế, quan lại, thái giám, cung nữ thời Càn Long nhà Thanh, kiểu tóc và mũ đúng thời kỳ, sơ đồ Tử Cấm Thành và chức năng từng cung. Có bảng màu, danh sách lỗi thường gặp và mẫu câu lệnh tạo ảnh. Nền đỏ son, vàng lưu ly và xanh thạch thanh như cung điện.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#170b09);--ink:light-dark(#1d1310,#f4e9dc);--do:#a4161a;--vang:#e8b923;--thanh:#1f2f4a;--mo:light-dark(#6b5a52,#bfae9f);--the:light-dark(#fff,#24130f);--vien:light-dark(#e6d8c3,#3a221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Noto Serif',Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}h3{font-size:20px;margin:18px 0 6px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--do);color:#fff8e7;padding:34px 0 0}
+header .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:end}
+header p{max-width:62ch;color:#ffe9c2}
+.hero{border:6px solid var(--vang);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;aspect-ratio:2/3;max-height:560px;background:#3b0c0c}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:13px;color:var(--mo)}header .cap{color:#ffd9a0}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;background:var(--thanh);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:#f4e3b5;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:30px}
+nav a:hover,nav a:focus-visible{background:#ffffff1f}
+section{padding:44px 0;border-bottom:1px solid var(--vien)}
+.lead{font-size:17px;max-width:70ch;color:var(--mo)}
+.loi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.loi div{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:16px}
+.loi b{display:block;font-size:17px;margin-bottom:4px}
+.sai{color:var(--do);font-weight:800}.dung{color:light-dark(#196b3a,#6fd39a);font-weight:800}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--the);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--vien);vertical-align:top}
+th{background:var(--thanh);color:#f4e3b5;font-size:14px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid #0004}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:10px}
+.anh{background:var(--the);border:1px solid var(--vien);border-radius:14px;overflow:hidden}
+.anh img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}
+.anh p{margin:0;padding:10px 14px}
+.muc{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:2px}
+.chac{background:#196b3a22;color:light-dark(#196b3a,#6fd39a)}.ngo{background:#e8b92333;color:light-dark(#8a5a00,#f0c955)}
+.buoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.buoc div{border-top:5px solid var(--vang);background:var(--the);padding:14px;border-radius:0 0 12px 12px}
+.buoc div.x{border-color:var(--do)}
+.buoc small{color:var(--mo);display:block;font-weight:600}
+svg text{font-family:'Be Vietnam Pro',sans-serif}
+.map{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:10px}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pal div{flex:1 1 140px;border-radius:12px;padding:46px 12px 10px;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 3px #0008}
+pre{background:#120a08;color:#f3e6cf;padding:14px;border-radius:12px;font-size:13px;white-space:pre-wrap}
+button{font:600 14px 'Be Vietnam Pro';padding:10px 16px;min-height:44px;border-radius:10px;border:0;background:var(--vang);color:#2a1a00;cursor:pointer}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mo)}
+footer li{margin:4px 0}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:760px){header .w{grid-template-columns:minmax(0,1fr)}.hero{max-height:420px;aspect-ratio:4/5}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header><div class="w">
+ <div style="padding-bottom:34px">
+  <h1>Trang phục và bối cảnh cung Thanh thời Càn Long (1736–1795)</h1>
+  <p>Sổ tay cho Phượng Khuyết Ký: mặc gì theo phẩm cấp, tóc và mũ đúng thời kỳ, ai ở cung nào. Kết luận quan trọng nhất: <b>chiếc mũ bản đen cao (đại lạp sí) và áo tay rộng cổ chéo đều sai thời Càn Long</b>. Phi tần thời này búi tóc thấp hai bên, áo Mãn thẳng cổ tròn.</p>
+  <p class="cap">Mức tin cậy: <span class="muc chac">nhiều nguồn khớp</span> <span class="muc ngo">nguồn còn lệch nhau</span></p>
+ </div>
+ <figure class="hero" style="margin:0"><img src="img/phi.jpg" alt="Phi tần thời Càn Long búi tóc thấp, áo Mãn thẳng màu tím nhạt"></figure>
+</div></header>
+<nav class="scroll"><a href="#loi">5 lỗi cần sửa</a><a href="#phi">Phi tần 8 bậc</a><a href="#dip">Ba loại y phục</a><a href="#toc">Tóc và mũ</a><a href="#vua">Hoàng đế</a><a href="#quan">Quan, thị vệ</a><a href="#hau">Thái giám, cung nữ</a><a href="#cung">Tử Cấm Thành</a><a href="#ap">Áp dụng cho phim</a><a href="#prompt">Câu lệnh ảnh</a><a href="#nguon">Nguồn</a></nav>
+
+<section id="loi"><div class="w">
+ <h2>Năm lỗi đang mắc, và sửa thành gì</h2>
+ <p class="lead">Áp dụng cho cả ảnh người thật và nhân vật 2D trong phim.</p>
+ <div class="loi">
+  <div><b>1 · Mũ bản đen cao</b><span class="sai">Sai:</span> "đại lạp sí" là kiểu cuối Thanh (thời Quang Tự–Tuyên Thống, gắn với triều Từ Hi). Phim Diên Hi công lược, Như Ý truyện bị chê đúng lỗi này.<br><span class="dung">Đúng:</span> tiểu lưỡng bả đầu: chia ngôi, búi hai búi ngang thấp sau gáy bằng tóc thật, cài hoa thông thảo, vài cây trâm. Giữa–cuối Càn Long mới có "giá tử đầu" dùng khung đỡ. <span class="muc chac">nhiều nguồn</span></div>
+  <div><b>2 · Áo tay rộng, cổ chéo, mũ phượng</b><span class="sai">Sai:</span> đó là kiểu Hán/Minh (ảnh AI lần trước mắc lỗi này).<br><span class="dung">Đúng:</span> áo bào Mãn: thân thẳng dài chấm gót, cổ tròn, vạt mở chéo sang phải theo đường cong, tay hẹp. Lễ phục thêm tay móng ngựa (mã đề tụ) và vai phi kiên. <span class="muc chac">nhiều nguồn</span></div>
+  <div><b>3 · Màu vàng tùy tiện</b><span class="sai">Sai:</span> ai cũng mặc vàng.<br><span class="dung">Đúng:</span> lễ phục minh hoàng chỉ cho Hoàng thái hậu, Hoàng hậu, Hoàng quý phi; Quý phi và Phi dùng kim hoàng; Tần dùng hương sắc (vàng nâu nhạt). Từ Quý nhân trở xuống không có triều phục riêng, không mặc vàng. <span class="muc ngo">nguồn lệch về Hoàng quý phi</span></div>
+  <div><b>4 · Đàn ông đầu "âm dương"</b><span class="sai">Sai:</span> cạo nửa trán, bím to: kiểu cuối Thanh.<br><span class="dung">Đúng:</span> thời Càn Long vẫn chủ yếu "kim tiền thử vĩ": chỉ chừa mảng tóc nhỏ cỡ đồng tiền sau đỉnh đầu, tết bím mảnh. Áp dụng cho Hoàng thượng, thái giám, quan, thị vệ. <span class="muc ngo">nguồn lệch về mức độ</span></div>
+  <div><b>5 · Giày đế cao vút, trang sức chất đầy đầu</b><span class="sai">Sai:</span> giày hoa bồn để rất cao và mũ đầy trâm là hình ảnh cuối Thanh.<br><span class="dung">Đúng:</span> thời Càn Long chuộng nhã, kín đáo: Hiếu Hiền hoàng hậu nổi tiếng chỉ cài hoa thông thảo. Giày hoa bồn để vẫn đúng (cao khoảng 2–3 tấc), nhưng nên vẽ vừa phải. <span class="muc ngo">ít số liệu riêng thời Càn Long</span></div>
+  <div><b>Giữ nguyên được</b>Tên cung trong phim (Vĩnh Thọ, Dực Khôn, Trữ Tú, Chung Túy, Diên Hy, Hàm Phúc, Khôn Ninh, Dưỡng Tâm) đều là cung thật thời Càn Long. Trâm phượng là trang sức hợp lý trên búi tóc. Mỗi tai ba khuyên là phong tục Mãn có chỉ dụ Càn Long năm 40 giữ lại. <span class="muc chac">nhiều nguồn</span></div>
+ </div>
+</div></section>
+
+<section id="phi"><div class="w">
+ <h2>Hậu cung tám bậc: lễ phục theo phẩm cấp</h2>
+ <p class="lead">Hạn ngạch theo cung quy: 1 Hoàng hậu, 1 Hoàng quý phi, 2 Quý phi, 4 Phi, 6 Tần; Quý nhân, Thường tại, Đáp ứng không giới hạn. Chỉ bậc Tần trở lên được làm chủ vị một cung.</p>
+ <table class="stack"><thead><tr><th>Bậc</th><th>Màu triều bào / cát phục</th><th>Mũ triều quan (đại lễ)</th><th>Ghi chú vẽ</th></tr></thead><tbody></tbody></table>
+ <p class="cap">Số kim phượng, tầng đỉnh mũ lấy theo các bài dẫn Đại Thanh hội điển; các nguồn lệch nhau ở chi tiết ngọc và dây. Triều quan chỉ đội ở đại lễ, không đội hằng ngày.</p>
+ <h3>Phụ kiện lễ phục</h3>
+ <div class="buoc">
+  <div><small>Kim ước</small>Vòng vàng ôm trán, đặt dưới vành mũ triều quan.</div>
+  <div><small>Lĩnh ước</small>Vòng cổ cứng bằng vàng nạm ngọc, đeo trên cổ áo.</div>
+  <div><small>Triều châu</small>108 hạt. Phi tần đeo ba chuỗi khi mặc triều phục (một chuỗi trước ngực, hai chuỗi chéo vai). <span class="muc ngo">loại ngọc theo bậc còn lệch</span></div>
+  <div><small>Thải thuế</small>Dải khăn thêu đeo bên ngực trái khi mặc triều phục.</div>
+  <div><small>Triều quái</small>Áo khoác dài không tay, màu thạch thanh (xanh đen), mặc ngoài triều bào.</div>
+  <div><small>Tai</small>Mỗi tai ba khuyên (nhất nhĩ tam kiềm).</div>
+ </div>
+</div></section>
+
+<section id="dip"><div class="w">
+ <h2>Ba loại y phục: mặc theo dịp, không theo thích</h2>
+ <div class="buoc">
+  <div class="x"><small>Triều phục · đại lễ</small><b>Tế lễ, sắc phong, đại yến, Tết Nguyên đán.</b> Triều bào + triều quái thạch thanh + triều quan + kim ước, lĩnh ước, ba chuỗi triều châu. Tay móng ngựa, vai phi kiên. Màu theo bậc.</div>
+  <div><small>Cát phục · lễ tết, sinh thần</small><b>Tiệc sinh thần, lễ tiết, yến tiệc trong cung.</b> Long bào/hoa bào thêu rồng, phượng, mây, sóng nước dưới gấu. Khoác long quái thạch thanh. Đầu cài điền tử (khung kết ngọc, điểm thúy) hoặc mũ cát phục. Cảnh "sinh thần Nhị a ca" thuộc loại này.</div>
+  <div><small>Thường phục / tiện phục · hằng ngày</small><b>Ở cung, thỉnh an thường ngày, dạo vườn.</b> Sấn y: áo thẳng dài chấm gót, tay hẹp, không xẻ cao; có thể khoác khảm kiên (áo gi-lê). Màu không bị quy định chặt; thời Càn Long chuộng nguyệt bạch, hồng phấn, lam nhạt, tím nhạt, hoa nhỏ, bướm, dơi. Đầu: tiểu lưỡng bả đầu + hoa.</div>
+ </div>
+ <p class="cap" style="margin-top:12px">Sưởng y (áo xẻ hông cao, viền đắp rất to) và khảm kiên kiểu nhiều lớp viền phần lớn là hiện vật cuối Thanh; dùng cho thời Càn Long thì nên giản lược. <span class="muc ngo">ít hiện vật thời Càn Long</span></p>
+</div></section>
+
+<section id="toc"><div class="w">
+ <h2>Tóc và mũ phụ nữ: ba thời kỳ</h2>
+ <div class="buoc">
+  <div><small>Đầu Thanh → Càn Long</small><b>Tiểu lưỡng bả đầu</b>Tóc chia giữa, búi hai búi ngang thấp như hai nắm tóc sau gáy, hoàn toàn bằng tóc thật, nên chịu ít trang sức: hoa thông thảo, nhung hoa, một hai cây trâm, biển phương ngang.</div>
+  <div><small>Giữa–cuối Càn Long</small><b>Giá tử đầu</b>Kinh tế thịnh, trang sức nhiều lên, bắt đầu dùng khung đỡ búi. Vẫn thấp và rộng ngang, chưa thành bản cao.</div>
+  <div class="x"><small>Cuối Thanh (Quang Tự–Tuyên Thống)</small><b>Đại lạp sí</b>Khung sắt bọc đoạn đen hình như ý, cao, đuôi én sát cổ áo. <span class="sai">Không dùng cho Càn Long.</span></div>
+ </div>
+ <h3>Khi nào đội gì</h3>
+ <table class="stack"><thead><tr><th>Dịp</th><th>Phi tần</th><th>Cung nữ</th></tr></thead><tbody>
+  <tr><td>Hằng ngày</td><td>Tiểu lưỡng bả đầu, hoa, trâm (trâm phượng hợp lý ở bậc Quý phi trở lên hoặc được ban)</td><td>Một bím tóc dài sau lưng, buộc dây đỏ; không hoa lộng lẫy</td></tr>
+  <tr><td>Lễ tết, tiệc</td><td>Điền tử cài trên búi (phượng điền / mãn điền / bán điền)</td><td>Như thường, gọn gàng hơn</td></tr>
+  <tr><td>Đại lễ</td><td>Mũ triều quan lông chồn (đông) hoặc nhung (hạ), phủ tua đỏ, kim phượng</td><td>Không có</td></tr>
+ </tbody></table>
+</div></section>
+
+<section id="vua"><div class="w">
+ <h2>Hoàng đế</h2>
+ <div class="g2">
+  <div class="anh"><img src="img/hoangde.jpg" alt="Hoàng đế mặc long bào minh hoàng"><p class="cap">Ảnh AI minh họa theo mô tả, không phải tư liệu gốc. Nhân vật hư cấu.</p></div>
+  <div>
+   <table class="stack"><thead><tr><th>Loại</th><th>Khi mặc</th><th>Đặc điểm</th></tr></thead><tbody>
+    <tr><td>Triều phục</td><td>Đại lễ, lên triều lớn</td><td>Minh hoàng; tế trời màu lam, tế mặt trời màu đỏ, tế mặt trăng màu trắng. Thêu rồng và thập nhị chương. Phi kiên, tay móng ngựa.</td></tr>
+    <tr><td>Cát phục (long bào)</td><td>Lễ tết, yến tiệc</td><td>Minh hoàng, chín rồng (một con thêu khuất trong vạt). Sóng nước, núi ở gấu áo.</td></tr>
+    <tr><td>Thường phục</td><td>Thiết triều thường, phê tấu ở Dưỡng Tâm điện</td><td>Màu đa dạng hơn, hoa văn chìm; khoác quái thạch thanh.</td></tr>
+    <tr><td>Hành phục</td><td>Đi săn, tuần du</td><td>Áo gọn, vạt ngắn bên phải để cưỡi ngựa.</td></tr>
+    <tr><td>Mũ</td><td>Theo mùa</td><td>Noãn mạo (đông): vành lông, tua đỏ, đỉnh ngọc/đông châu. Lương mạo (hạ): hình nón đan nan, phủ tua đỏ.</td></tr>
+   </tbody></table>
+   <p class="cap">Càn Long cho soạn Hoàng triều lễ khí đồ thức (hoàn thành khoảng năm 1759) để định chuẩn lễ phục. <span class="muc ngo">một nguồn nêu năm</span></p>
+  </div>
+ </div>
+</div></section>
+
+<section id="quan"><div class="w">
+ <h2>Quan lại và thị vệ</h2>
+ <p class="lead">Nhận biết từ xa bằng hai thứ: viên ngọc trên đỉnh mũ và miếng bổ tử thêu trước ngực, sau lưng áo bổ phục màu thạch thanh.</p>
+ <table class="stack" id="tquan"><thead><tr><th>Phẩm</th><th>Đỉnh mũ</th><th>Văn quan (chim)</th><th>Võ quan (thú)</th></tr></thead><tbody></tbody></table>
+ <div class="buoc">
+  <div><small>Triều châu</small>Văn quan từ ngũ phẩm, võ quan từ tứ phẩm trở lên đeo khi mặc lễ phục. <span class="muc chac">nhiều nguồn</span></div>
+  <div><small>Mũ theo mùa</small>Khoảng tháng 3 đổi sang lương mạo (hình nón trắng đan nan), tháng 8 đổi sang noãn mạo (vành lông đen, tua đỏ). <span class="muc ngo">lệch vài tuần</span></div>
+  <div><small>Linh (lông công)</small>Ống linh dưới đỉnh mũ cắm hoa linh (lông công, có "mắt") hoặc lam linh (lông xanh, không mắt): phần thưởng, không phải ai cũng có.</div>
+  <div><small>Thị vệ</small>Đầu đẳng thị vệ chính tam phẩm, nhị đẳng chính tứ phẩm, tam đẳng chính ngũ phẩm, lam linh thị vệ chính lục phẩm; mặc bổ phục võ quan theo phẩm, đeo yêu đao. Hoàng mã quái chỉ mặc khi được ban. <span class="muc ngo">kiến thức chung, chưa đối chiếu được nguồn trong lần tra này</span></div>
+ </div>
+</div></section>
+
+<section id="hau"><div class="w">
+ <h2>Thái giám và cung nữ</h2>
+ <div class="g2">
+  <div class="anh"><img src="img/cungnu.jpg" alt="Cung nữ một bím tóc và thái giám áo lam gi-lê đen"><p class="cap">Ảnh AI minh họa theo mô tả, không phải tư liệu gốc.</p></div>
+  <div>
+   <h3>Thái giám</h3>
+   <ul>
+    <li>Màu áo thường gặp trong ghi chép: xám, lam, tím than, màu trà, màu lạc đà. <span class="muc ngo">nguồn phổ thông</span></li>
+    <li>Chỉ tổng quản và thủ lĩnh được mặc mã quái; thái giám thường mặc áo dài + khảm kiên (gi-lê ngắn).</li>
+    <li>Mũ có đỉnh theo phẩm; phẩm cao nhất của thái giám bị giới hạn (thường nói là tứ phẩm). Linh chỉ là lam linh. <span class="muc ngo">cần đối chiếu</span></li>
+    <li>Đạo cụ: phất trần, đèn lồng, khay, thẻ bài. Kính Sự phòng quản việc thị tẩm (thẻ xanh lục).</li>
+   </ul>
+   <h3>Cung nữ</h3>
+   <ul>
+    <li>Một bím tóc dài sau lưng, buộc dây đỏ ở chân hoặc đuôi bím. <span class="muc chac">nhiều nguồn</span></li>
+    <li>Áo thẳng màu nhã: ghi chép phổ thông nói xuân hạ màu lục, thu đông màu tím nâu. Không trang điểm đậm, không được đẹp lấn chủ. <span class="muc ngo">nguồn hồi ký</span></li>
+    <li>Giày đế bằng. Tuyển từ nhà bao y Nội Vụ phủ (tiểu tuyển), khác với tú nữ bát kỳ (đại tuyển) làm phi tần.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section id="cung"><div class="w">
+ <h2>Tử Cấm Thành thời Càn Long: ai ở đâu</h2>
+ <p class="lead">Trục giữa từ nam lên bắc: Ngọ Môn → ba điện ngoại triều → Càn Thanh Môn → ba cung nội đình → Ngự Hoa Viên → Thần Vũ Môn. Đông lục cung và Tây lục cung đối xứng hai bên.</p>
+ <div class="map"><svg id="ban" viewBox="0 0 640 760" width="100%" role="img" aria-label="Sơ đồ Tử Cấm Thành"></svg></div>
+ <table class="stack" style="margin-top:18px"><thead><tr><th>Nơi</th><th>Chức năng thời Càn Long</th></tr></thead><tbody id="tcung"></tbody></table>
+ <h3>Kiến trúc và nội thất để vẽ đúng</h3>
+ <div class="buoc">
+  <div><small>Ngoài</small>Tường đỏ son, ngói lưu ly vàng; điện lớn đặt trên nền đá Hán bạch ngọc, lan can chạm.</div>
+  <div><small>Mái và xà</small>Điện chính vẽ hòa tỉ thải họa (rồng vàng trên nền xanh lục, lam); vườn và hành lang vẽ tô thức thải họa (tranh phong cảnh).</div>
+  <div><small>Sàn, trần</small>Điện lớn lát "kim chuyên" (gạch đen bóng); trần điện chính có tảo tỉnh; hoành phi chữ Hán và chữ Mãn.</div>
+  <div><small>Tẩm cung</small>Giường sưởi (kháng) sát cửa sổ, noãn các đông và tây, bình phong và bảo tọa ở chính giữa, cửa song dán giấy, sưởi bằng địa long và lò than.</div>
+ </div>
+ <p class="cap">Lưu ý: Tây lục cung ngày nay là bản sửa năm 1884; thời Càn Long Trữ Tú cung và Dực Khôn cung còn là hai cung riêng (chưa có Thể Hòa điện), Thái Cực điện còn gọi là Khải Tường cung. <span class="muc chac">nhiều nguồn</span></p>
+</div></section>
+
+<section id="ap"><div class="w">
+ <h2>Áp dụng cho Phượng Khuyết Ký</h2>
+ <table class="stack"><thead><tr><th>Nhân vật</th><th>Bậc</th><th>Hằng ngày</th><th>Lễ / tiệc</th></tr></thead><tbody id="tap"></tbody></table>
+ <div class="g2">
+  <div class="anh"><img src="img/hoanghau.jpg" alt="Hoàng hậu trong triều phục minh hoàng, mũ triều quan"><p class="cap">Hoàng hậu trong triều phục, mũ triều quan. Ảnh AI minh họa, cần đối chiếu chi tiết với tranh gốc.</p></div>
+  <div>
+   <h3>Việc nên làm tiếp</h3>
+   <ol>
+    <li><b>Ảnh quảng bá:</b> tạo lại hai story bằng mẫu câu lệnh bên dưới.</li>
+    <li><b>Bộ vẽ 2D:</b> đổi mũ bản đen cao thành tiểu lưỡng bả đầu + hoa cho thường ngày, điền tử cho cảnh tiệc. Thay đổi này chạm cả game lẫn video, nên làm từ Tập 5.</li>
+    <li><b>Màu áo:</b> giữ màu nhận diện từng nhân vật ở thường phục; cảnh lễ thì đổi sang màu theo bậc.</li>
+   </ol>
+   <p class="cap">Tranh thật để đối chiếu: cuộn "Chân dung Càn Long và mười hai phi tần" (Cleveland Museum of Art, 1969.31), xem ở mục Nguồn.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="prompt"><div class="w">
+ <h2>Bảng màu và câu lệnh tạo ảnh</h2>
+ <div class="pal" id="pal"></div>
+ <h3>Mẫu câu lệnh (tiếng Anh, cho mô hình ảnh)</h3>
+ <pre id="p1">18th century Qing dynasty Manchu imperial consort, Qianlong era, hair parted and combed into two low flat horizontal buns at the back of the head (xiao liangbatou) with small silk flowers and gold hairpins, three earrings in each ear, straight-cut ankle-length Manchu robe with round collar, curved right-side opening with contrasting trim, narrow sleeves, flower-pot sole shoes, Qing palace interior with red lacquered pillars, kang bed, paper lattice windows, photorealistic</pre>
+ <pre id="p2">Negative: Ming dynasty, Han chinese hanfu, cross collar robe, wide flowing sleeves, phoenix crown, tall black headboard (dalachi), modern clothes, cartoon, anime</pre>
+ <button type="button" id="copy">Sao chép hai câu lệnh</button> <span id="ok" class="cap"></span>
+</div></section>
+
+<footer id="nguon"><div class="w">
+ <h2 style="font-size:24px">Nguồn đã tra</h2>
+ <p>Tra qua công cụ tìm kiếm ngày 27/12/2026; phần lớn là bài phổ biến kiến thức và bách khoa, chưa phải văn bản gốc Đại Thanh hội điển. Chỗ nguồn lệch nhau đã ghi nhãn ngay tại mục.</p>
+ <ul id="ds"></ul>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const phi=[
+ ['Hoàng thái hậu','Minh hoàng','Như Hoàng hậu','Mặc màu trầm hơn trong thường phục'],
+ ['Hoàng hậu','Minh hoàng','Đỉnh ba tầng kim phượng, 7 kim phượng quanh tua đỏ, đông châu','Thường phục Càn Long gần như toàn màu thạch thanh/nhã'],
+ ['Hoàng quý phi','Minh hoàng (có nguồn nói hạnh hoàng)','Như Hoàng hậu, ít ngọc hơn, dây minh hoàng','Chỉ một người'],
+ ['Quý phi','Kim hoàng','Như Hoàng quý phi, dây kim hoàng','Hai người: Vương, Triệu'],
+ ['Phi','Kim hoàng','Đỉnh hai tầng, 5 kim phượng','Bốn người'],
+ ['Tần','Hương sắc (vàng nâu nhạt)','Gần như Phi, ngọc khác','Sáu người; chủ vị một cung'],
+ ['Quý nhân','Không có triều phục riêng; không mặc vàng','Không đội triều quan','Trang sức vừa phải'],
+ ['Thường tại','Như Quý nhân','Không','Ít trang sức, hoa thông thảo, trâm bạc'],
+ ['Đáp ứng','Như Quý nhân','Không','Gần với cung nữ có phận vị']];
+$('#phi tbody').innerHTML=phi.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const quan=[['1','Hồng ngọc','Tiên hạc','Kỳ lân'],['2','San hô','Cẩm kê','Sư tử'],['3','Lam ngọc','Khổng tước','Báo'],['4','Thanh kim thạch','Nhạn','Hổ'],['5','Thủy tinh','Bạch nhàn','Gấu'],['6','Xa cừ','Uyên ương (có nguồn: cò trắng)','Bưu'],['7','Vàng trơn','Khê xích','Tê giác'],['8','Vàng chạm chìm','Chim cút','Tê giác'],['9','Vàng chạm nổi','Luyện tước','Hải mã']];
+$('#tquan tbody').innerHTML=quan.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const cung=[
+ ['Thái Hòa, Trung Hòa, Bảo Hòa điện','Ngoại triều: đại lễ đăng cơ, sinh thần vua, Nguyên đán; Bảo Hòa điện thi Đình. Không có phi tần.'],
+ ['Càn Thanh cung','Trên danh nghĩa là tẩm cung vua; thời Càn Long dùng tiếp kiến, yến tiệc, đặt hộp tên Thái tử sau biển "Chính đại quang minh".'],
+ ['Giao Thái điện','Cất 25 ấn ngọc; Hoàng hậu nhận lễ mừng ngày lễ lớn.'],
+ ['Khôn Ninh cung','Tế thần theo nghi lễ Mãn (Shaman) và động phòng đại hôn; Hoàng hậu không còn ở đây từ thời Ung Chính.'],
+ ['Dưỡng Tâm điện','Nơi vua ở và làm việc từ thời Ung Chính; thời Càn Long là cụm vừa thiết triều nhỏ, phê tấu, đọc sách, vừa ngủ. Hậu điện là nơi phi tần được đưa tới thị tẩm.'],
+ ['Đông lục cung','Cảnh Nhân, Thừa Càn, Chung Túy, Diên Hy, Vĩnh Hòa, Cảnh Dương: nơi ở phi tần.'],
+ ['Tây lục cung','Vĩnh Thọ, Dực Khôn, Trữ Tú, Khải Tường, Trường Xuân, Hàm Phúc: nơi ở phi tần. Hiếu Hiền hoàng hậu ở Trường Xuân cung.'],
+ ['Từ Ninh cung, Thọ Khang cung','Khu Hoàng thái hậu ở phía tây. Thọ Khang cung xây đầu thời Càn Long cho mẹ vua.'],
+ ['Ninh Thọ cung','Cụm phía đông Càn Long cho xây lại (khoảng 1771–1776) để ở khi làm Thái thượng hoàng.'],
+ ['A ca sở (Nam Tam sở, Bắc ngũ sở)','Nơi ở và học của các hoàng tử.'],
+ ['Quân cơ xứ','Dãy nhà thấp sát Long Tông môn, gần Dưỡng Tâm điện: nơi quân cơ đại thần trực.'],
+ ['Ngự Hoa Viên','Vườn sau cùng, có Khâm An điện, giả sơn Đôi Tú sơn; cảnh dạo vườn, tình cờ gặp.'],
+ ['Thần Vũ Môn','Cửa bắc: tú nữ vào cung dự tuyển, phi tần ra vào khi xuất cung.']];
+$('#tcung').innerHTML=cung.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+const ap=[
+ ['Thái hậu','Hoàng thái hậu','Màu trầm, nhã (thạch thanh, nâu, lam sẫm); ít trang sức','Minh hoàng, triều quan'],
+ ['Hoàng hậu','Hoàng hậu','Thạch thanh, nguyệt bạch; hoa thông thảo; không cầu kỳ','Minh hoàng, điền tử / triều quan'],
+ ['Vương Quý phi, Triệu Quý phi','Quý phi','Giữ màu nhận diện đang dùng trong phim; trâm phượng, điểm thúy trên búi thấp','Kim hoàng'],
+ ['Lan phi','Phi','Màu nhã, trang sức vừa','Kim hoàng'],
+ ['Dao tần, Lưu tần','Tần','Màu nhã, búi thấp có hoa','Hương sắc'],
+ ['Mã Quý nhân, Hách Quý nhân','Quý nhân','Màu nhạt, trang sức vừa phải','Không vàng; cát phục màu khác'],
+ ['Lục Thường tại, Tô Thường tại, Quách Thường tại','Thường tại','Áo nhạt, ít trâm, hoa thông thảo','Không vàng, không điền tử lớn'],
+ ['Hà Đáp ứng','Đáp ứng','Gần như cung nữ có phận vị','Không vàng'],
+ ['Khang ma ma','Ma ma (nữ quan lớn tuổi)','Áo sẫm màu, búi tóc gọn, không hoa','Như thường'],
+ ['Phùng công công','Tổng quản thái giám','Áo dài + mã quái, mũ có đỉnh','Như thường, chỉnh tề'],
+ ['Giang Phúc, Tiểu Bảo, Tiểu Lộ Tử','Thái giám','Áo dài + khảm kiên, mũ tròn','Như thường'],
+ ['A Trúc, Xuân Đào, Tố Cầm, Mai Nhi','Cung nữ','Một bím tóc dây đỏ, áo thẳng màu lục/nâu','Như thường'],
+ ['Nạp Lan thị vệ','Thị vệ','Bổ phục võ quan, đeo đao, mũ có linh','Như thường']];
+$('#tap').innerHTML=ap.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const pal=[['#f6c90e','Minh hoàng','#5a4300'],['#d9a21b','Kim hoàng'],['#b8955a','Hương sắc'],['#1f2f4a','Thạch thanh'],['#a4161a','Đỏ son tường'],['#e7e3d6','Nguyệt bạch','#333'],['#2e7d5b','Lục cung nữ'],['#6b4e3d','Nâu tím thu đông']];
+$('#pal').innerHTML=pal.map(p=>`<div style="background:${p[0]};${p[2]?'color:'+p[2]+';text-shadow:none':''}">${p[1]}<br>${p[0]}</div>`).join('');
+const ds=[
+ ['Cleveland Museum of Art: Chân dung Càn Long và mười hai phi tần','https://www.clevelandart.org/art/1969.31'],
+ ['Google Arts & Culture: cuộn chân dung Càn Long và các phi tần','https://artsandculture.google.com/asset/portraits-of-the-qianlong-emperor-and-his-twelve-consorts-giuseppe-castiglione-italian-1688–1766-and-others-chinese/8AFhAdhF27U_Dg'],
+ ['Hong Kong Museum of History: Qing Court Attire (tài liệu dạy học)','https://hk.history.museum/documents/Collections-and-Services/Resources/Teaching-Kits/Qing-Cour-Attire_Exh.pdf'],
+ ['Smithsonian: triều phục mùa hạ của thân vương','https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/interactives/images/summer-chaofu-formal-court-dress-for-a-top-rank-prince/'],
+ ['Baidu Baike: Imperial Consort Ranking System','https://baike.baidu.com/en/item/Imperial%20Consort%20Ranking%20System/1475838'],
+ ['Sohu: Hậu phi phục sức thời Càn Long thật (Cố Cung Bắc Kinh)','https://www.sohu.com/a/250100263_105446'],
+ ['Zhihu: Phân biệt thân phận phi tần qua phục sức','https://zhuanlan.zhihu.com/p/93071937'],
+ ['Sina: Từ tiểu lưỡng bả đầu đến đại lạp sí','https://k.sina.com.cn/article_7009801032_1a1d1134800100ncq0.html'],
+ ['Sina: Kiểu tóc trong Diên Hi công lược, Như Ý truyện sai ở đâu','https://k.sina.cn/article_6077637561_16a4163b901900avzb.html?from=history'],
+ ['Wikipedia: Liangbatou','https://en.wikipedia.org/wiki/Liangbatou'],
+ ['Springer: Manchuness and the Liangbatou, 1870s–1930s','https://link.springer.com/chapter/10.1007/978-3-319-97199-5_8'],
+ ['Zhihu: Hướng dẫn trang sức thời Thanh, phần quy chế','https://zhuanlan.zhihu.com/p/94705958'],
+ ['Baidu Baike: Quan phục nhà Thanh','https://baike.baidu.com/item/%E6%B8%85%E6%9C%9D%E5%AE%98%E5%91%98%E6%9C%8D%E9%A5%B0/6172476'],
+ ['Baidu Baike: Đông Tây lục cung','https://baike.baidu.com/item/%E4%B8%9C%E8%A5%BF%E5%85%AD%E5%AE%AB/1582684'],
+ ['Cố Cung Bắc Kinh: nghiên cứu không gian Đông Tây lục cung (PDF)','https://www.dpm.org.cn/Uploads/file/2025/02/13/1739432260gTHfYOrAa260.pdf'],
+ ['Cố Cung Bắc Kinh: giày hoa bồn để (hiện vật)','https://www.dpm.org.cn/collection/embroider/230207.html'],
+ ['The Paper: Kiểu tóc đàn ông thời Thanh','https://www.thepaper.cn/newsDetail_forward_7754221'],
+ ['Sohu: Đông Tây lục cung thời Càn Long, cung nữ và thái giám','https://www.sohu.com/a/495481768_120604779'],
+ ['Wenwuchina: Mũ, đỉnh mũ, triều châu, mã quái thời Thanh','http://www.wenwuchina.com/a/183/93783.html'],
+ ['Wenwuchina: Triều phục hoàng đế thời Thanh','http://www.wenwuchina.com/a/183/89357.html']];
+$('#ds').innerHTML=ds.map(d=>`<li><a href="${d[1]}">${d[0]}</a></li>`).join('');
+// sơ đồ
+const svg=$('#ban');const R=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="#0003"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="${t.length>12?11:13}" font-weight="600" fill="${c||'#fff'}">${t}</text>`;
+let s=`<rect x="10" y="10" width="620" height="740" rx="10" fill="none" stroke="#a4161a" stroke-width="6"/>`;
+s+=R(250,690,140,40,'Ngọ Môn (nam)','#a4161a');
+s+=R(220,560,200,50,'Thái Hòa điện','#d9a21b','#2a1a00')+R(250,520,140,30,'Trung Hòa','#d9a21b','#2a1a00')+R(230,470,180,40,'Bảo Hòa điện','#d9a21b','#2a1a00');
+s+=`<text x="320" y="640" text-anchor="middle" font-size="12" fill="#a4161a">NGOẠI TRIỀU</text>`;
+s+=R(260,420,120,30,'Càn Thanh Môn','#a4161a');
+s+=R(240,300,160,50,'Càn Thanh cung','#1f2f4a')+R(260,262,120,32,'Giao Thái','#1f2f4a')+R(240,210,160,46,'Khôn Ninh cung','#1f2f4a');
+s+=R(220,110,200,80,'Ngự Hoa Viên','#2e7d5b');s+=R(250,26,140,40,'Thần Vũ Môn (bắc)','#a4161a');
+const tay=['Trữ Tú','Dực Khôn','Hàm Phúc','Trường Xuân','Vĩnh Thọ','Khải Tường'],dong=['Chung Túy','Cảnh Dương','Thừa Càn','Vĩnh Hòa','Cảnh Nhân','Diên Hy'];
+tay.forEach((t,i)=>s+=R(i%2?140:70,210+Math.floor(i/2)*52,66,44,t,'#7a1416'));
+dong.forEach((t,i)=>s+=R(i%2?510:440,210+Math.floor(i/2)*52,66,44,t,'#7a1416'));
+s+=`<text x="138" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#a4161a">TÂY LỤC CUNG</text><text x="508" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="#a4161a">ĐÔNG LỤC CUNG</text>`;
+s+=R(90,380,120,44,'Dưỡng Tâm điện','#d9a21b','#2a1a00');
+s+=R(30,470,150,44,'Từ Ninh / Thọ Khang','#6b4e3d');s+=R(470,420,150,60,'Ninh Thọ cung','#6b4e3d');s+=R(470,500,150,40,'A ca sở','#6b4e3d');
+s+=R(200,380,70,30,'Quân cơ xứ','#555');
+svg.innerHTML=s;
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#p1').textContent+'\n'+$('#p2').textContent);$('#ok').textContent='Đã sao chép.'}catch(e){$('#ok').textContent='Trình duyệt chặn sao chép, hãy bôi đen để chép.'}});
+}
+</script>
+</body></html>

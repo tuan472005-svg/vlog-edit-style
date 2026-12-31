@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard Phượng Khuyết Ký tập 1</title>
+<meta name="claude:search" content="Storyboard bản 2 của video dọc ngắn tập 1 truyện cung đấu Phượng Khuyết Ký, hoạt hình 2D lấy từ game nhập vai, kể như phim với người kể ngôi thứ ba và giọng kiểu lồng tiếng phim cung đấu. Có hai video nháp giọng Bắc và giọng Nam, nút nghe từng câu thoại ở cả hai bộ giọng, thử giọng nữ chính, tiếng tát và tiếng khóc mới, ảnh từng cảnh và danh sách điểm cần duyệt. Giống bảng phân cảnh phim hoạt hình hoặc kịch bản TikTok có hình.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141010);--ink:light-dark(#1a1414,#f3eeee);--mute:light-dark(#5e5555,#b0a6a6);--line:light-dark(#eadede,#332828);--red:#8c1a1a;--gold:#FFD21F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+header{background:var(--red);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+h1{font:900 clamp(32px,5vw,52px)/1.05 Montserrat,"Be Vietnam Pro",sans-serif;margin:0 0 12px}
+h2{font-size:24px;line-height:1.2;margin:0 0 14px}
+.lead{font-size:18px;max-width:58ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:20px}.stats div{font-size:14px}.stats b{display:block;font-size:30px;line-height:1.1;color:var(--gold)}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vids figure{margin:0}.vids figcaption{font-weight:800;font-size:15px;margin:0 0 6px}
+video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;border:3px solid var(--gold);display:block}
+.cap{font-size:13px;margin:8px 0 0;opacity:.85}
+.bar{display:flex;height:54px;margin-top:22px;border-radius:6px;overflow:hidden;gap:2px;background:#000}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
+.seg:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.k-hook{background:#e0115f}.k-kn{background:#b8860b}.k-cd{background:#5a6170}.k-vt{background:#1d3a86}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.decide{background:var(--gold);color:#1a1414}
+.decide ol{margin:0;padding-left:22px;display:grid;gap:12px;max-width:86ch}.decide li b{font-weight:800}.decide .de{display:block;font-size:15px}
+.decide .de::before{content:"Đề xuất: ";font-weight:800}
+.done{margin:18px 0 0;font-size:15px;max-width:86ch}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px}
+td audio{min-width:180px}
+.tw{overflow-x:auto}
+.vc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:10px}
+.vc div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px}.vc b{font-size:15px}.vc span{font-size:13px;color:var(--mute)}
+.vc .pick{border:3px solid #e0115f}
+audio{width:100%;height:36px}
+.sfx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.sfx div{display:grid;gap:4px}.sfx b{font-size:15px}.sfx .new b::after{content:" · mới";color:#e0115f}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;margin:0}.spec div{border-top:2px solid var(--ink);padding-top:8px}.spec dt{font-weight:800}.spec dd{margin:0;color:var(--mute)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.scroll a{flex:none;color:var(--ink);font-weight:800;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+article{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+@media(max-width:640px){article{grid-template-columns:minmax(0,1fr)}}
+.imgs{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-self:start}
+@media(max-width:640px){.imgs{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr));max-width:420px}}
+.imgs img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block;background:#000}
+h3{margin:0 0 4px;font-size:22px;line-height:1.2;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.n{font-size:14px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:4px}
+.tc{margin:0 0 12px;color:var(--mute);font-size:15px}.tc b{color:var(--ink);font-variant-numeric:tabular-nums}
+.info dl{margin:0;display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:10px 16px}
+@media(max-width:600px){.info dl{grid-template-columns:minmax(0,1fr)}.info dd{margin-bottom:6px}}
+.info dt{font-weight:800;font-size:15px}.info dd{margin:0}
+.line{display:grid;gap:6px;margin-bottom:14px}.line p{margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.two label{font-size:12px;font-weight:800;color:var(--mute)}
+.who{display:inline-block;font-size:13px;font-weight:800;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px;border:2px solid #1a1414}
+.who.dan{background:#fff;color:#1a1414}
+.cam{font-size:12px;font-weight:800;padding:1px 7px;border-radius:4px;background:var(--line);color:var(--ink);margin-left:4px}
+.add{font-size:13px;font-weight:800;color:#e0115f}
+.st{display:inline-block;font-weight:800;font-size:14px;padding:2px 9px;margin:0 6px 6px 0;border:2px solid #1a1414;border-radius:8px;color:#1a1414;box-shadow:2px 3px 0 #1a1414;white-space:pre-line}
+.mute{color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+</style></head><body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Phượng Khuyết Ký · Tập 1: Quý phi đánh người giữa mặt Hoàng hậu</h1>
+    <p class="lead">Bản 2 theo góp ý của bạn: kể như một bộ phim (không còn xuyên không), người kể ngôi thứ ba, mọi vai đọc theo kiểu lồng tiếng phim cung đấu, đổi giọng nữ chính, tiếng tát mạnh hơn và tiếng khóc thật. Chưa dựng bản cuối cho tới khi bạn duyệt.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="vids">
+    <figure><figcaption>Bộ giọng Bắc</figcaption><video src="xem_bac.mp4" controls playsinline preload="metadata" poster="img/p_bac.jpg"></video></figure>
+    <figure><figcaption>Bộ giọng Nam</figcaption><video src="xem_nam.mp4" controls playsinline preload="metadata" poster="img/p_nam.jpg"></video></figure>
+    <p class="cap" style="grid-column:1/-1">Bản nháp: hook rồi cắt thẳng tới cảnh 5–7 (tiện tỳ → Hoàng hậu → cú tát, khóc). Nửa độ phân giải, âm lượng đã master như bản cuối.</p>
+  </div>
+</div>
+<div class="wrap"><nav class="bar" id="bar" aria-label="Dòng thời gian"></nav>
+<div class="legend"><span><i class="k-hook"></i>Hook</span><span><i class="k-kn"></i>Khôn Ninh cung</span><span><i class="k-cd"></i>Cung đạo</span><span><i class="k-vt"></i>Vĩnh Thọ cung</span></div></div>
+</header>
+
+<section class="band decide"><div class="wrap">
+<h2>Cần bạn duyệt trước khi dựng</h2>
+<ol id="duyet">__DUYET__</ol>
+<p class="done"><b>Đã làm theo góp ý:</b> người kể ngôi thứ ba (giọng nam kể phim); hook “Quý phi đánh người ngay giữa mặt Hoàng hậu”; mọi chữ “tôi” trên sticker và nhãn đổi thành Quý phi; tiếng tát dựng lại từ bản thu thật, to hơn khoảng 10 dB; tiếng khóc là bản thu thật, có khoảng lặng riêng sau cú tát. Các điểm của bản 1 bạn không nhắc tới (câu thêm của Lục Thường tại, ba nghi phạm, zoom 120%, kết A/B/C) giữ theo đề xuất cũ.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Giọng đọc: Bắc và Nam</h2>
+<p class="mute" style="margin:0 0 12px;max-width:80ch">Cùng một câu mẫu cho mỗi vai, đã xử lý kiểu lồng tiếng: đọc chậm hơn 5–12%, kéo dài chỗ ngắt, vang điện nhẹ, và theo cảm xúc từng câu (quát, khóc, mỉa, thì thầm, xướng). Mỗi câu đọc 4 lần (câu khó đọc 8 lần); bỏ bản sai chữ, giữ bản có giọng lên xuống nhiều nhất.</p>
+<div class="tw"><table><thead><tr><th>Vai</th><th>Bộ Bắc</th><th>Bộ Nam</th></tr></thead><tbody id="cast"></tbody></table></div>
+<h2 style="margin-top:32px">Chọn giọng nữ chính: Lục Thường tại</h2>
+<p class="mute" style="margin:0;max-width:80ch">Câu “Đừng ngẩng đầu. Khói than này… có người cố ý.” đọc thì thầm, 5 giọng. Giọng cũ (Kim Thanh) đã bỏ.</p>
+<div class="vc" id="vc"></div>
+<h2 style="margin-top:32px">Tát, khóc, nhạc và SFX</h2>
+<div class="sfx" id="sfx"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Từng cảnh</h2>
+<nav class="scroll" id="nav" aria-label="Các cảnh"></nav>
+<div id="canh"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Ảnh là khung hình thật xuất từ bản dựng thử theo bộ giọng Bắc (nửa độ phân giải); với bộ Nam, mốc thời gian lệch vài giây. Tiếng tát và tiếng khóc lấy từ bản thu thật trong kho FSD50K, giấy phép CC0 (miễn phí kể cả dùng thương mại).</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const AI = {dan:['🎙️ Người kể','#fff'], vqp:['Vương Quý phi','#1d3a86'], tqp:['Triệu Quý phi','#c4361c'], hh:['Hoàng hậu','#8c1a1a'], lan:['Lan phi','#2c877b'],
+  dao:['Dao tần','#e6a4b4'], van:['Lục Thường tại (nữ chính)','#5f9aa1'], phung:['Phùng công công','#3a2c4f'], giangphuc:['Giang Phúc (thái giám xướng)','#2b3450']};
+const CAM = {ke:'kể phim', lanh:'lạnh', mia:'mỉa', quat:'quát', khoc:'nghẹn khóc', thi:'thì thầm', xuong:'xướng'};
+const MAU = {v:'#FFD21F',h:'#FF4F9A',x:'#22C7F0',t:'#8B5CF6',w:'#fff',l:'#3BE07A'};
+const C = [
+ {id:1,k:'hook',ten:'Hook: Quý phi đánh người giữa mặt Hoàng hậu',noi:'Khôn Ninh cung (tua nhanh)',st:[['v','QUÝ PHI ĐÁNH NGƯỜI 💥'],['h','GIỮA MẶT\nHOÀNG HẬU 😱'],['t','AI ĐANG MƯỢN DANH NÀNG? 🎭']],
+  mo:'Giây 0 đã ở giữa cú tát: Vương Quý phi vung tay, Triệu Quý phi bị tát rồi che mặt khóc, Mẫn Nhi quỳ sụp, Hoàng hậu đứng bật dậy, Dao tần phẩy khăn cười. Máy 112% → 120%, rung máy lúc tát, chớp trắng. Hai sticker đầu nhường chỗ cho “Ai đang mượn danh nàng?” ở chữ “mượn”.',
+  sfx:'Impact 0,85 · tát mới 0,9 · pop · nhạc 0,6 (dưới lời 0,28) · whoosh khi cắt'},
+ {id:2,k:'kn',ten:'Ghế của Quý phi đã có người ngồi',noi:'Khôn Ninh cung · giờ Mão',st:[['w','⏪ SÁNG HÔM ĐÓ'],['v','GHẾ CỦA QUÝ PHI 🪑'],['h','ĐÃ CÓ NGƯỜI NGỒI?! 😤']],
+  mo:'Quý phi bước vào; cả điện phúc thân hành lễ, riêng Triệu Quý phi ngồi yên trên ghế đầu bên trái, vòng vàng khoanh Triệu. Máy toàn cảnh → 115% vào chiếc ghế.',sfx:'Pop sticker 0,4 · nhạc 0,36 (dưới lời 0,13)'},
+ {id:3,k:'kn',ten:'Lệnh của Nhiếp lục cung sự',noi:'Khôn Ninh cung',st:[['x','❄️ CẮT NỬA THAN\nDỰC KHÔN CUNG'],['v','NHIẾP LỤC CUNG SỰ\n= VƯƠNG QUÝ PHI 🫵'],['h','AI MƯỢN DANH NÀNG? 🤔']],
+  mo:'Triệu chỉ tay, Mẫn Nhi khinh khỉnh. Quý phi kinh ngạc rồi lạnh mặt ở chữ “nhưng”. Máy 120% vào Quý phi.',sfx:'Pop sticker 0,4'},
+ {id:4,k:'kn',ten:'Vệt tro trên tay áo · nữ chính lên tiếng',noi:'Khôn Ninh cung',st:[['x','NỮ CHÍNH 👀 · Lục Thường tại'],['w','VỆT TRO 🔥?']],
+  mo:'Lục Thường tại đang quỳ ngẩng lên nhìn; Thẩm Lệ cầm khăn che tay áo, vòng vàng khoanh vệt tro. Nữ chính cúi đầu thì thầm. Máy 120% vào nhóm tân nhân.',sfx:'Pop sticker 0,4'},
+ {id:5,k:'kn',ten:'Tiện tỳ ngoại lai',noi:'Khôn Ninh cung',st:[['h','TIỆN TỲ?! 😤']],
+  mo:'Quý phi chỉ thẳng mặt Triệu, A Trúc lùi lại sợ. Triệu đứng bật dậy chỉ lại. Dao tần phẩy khăn “can”.',sfx:'Pop sticker 0,4'},
+ {id:6,k:'kn',ten:'Hoàng hậu cười, mắt thì không',noi:'Khôn Ninh cung',st:[['v','HOÀNG HẬU CƯỜI 🙂'],['t','MẮT THÌ KHÔNG 👁️']],
+  mo:'Hoàng hậu nâng chén trà, nói xong thì cười. Máy 118% lên ngai.',sfx:'Chén sứ 0,3'},
+ {id:7,k:'kn',ten:'Câm mồm! · Cú tát · Triệu khóc',noi:'Khôn Ninh cung',st:[['v','CHÁT!! 💥 (130px, giữa khung)']],
+  mo:'Quý phi vung tay tát Triệu, rung máy + chớp trắng, Mẫn Nhi quỳ sụp. Lặng 1,7 s cho cú tát và tiếng nấc; Triệu che mặt, nghẹn giọng hỏi; khóc thêm 0,9 s rồi Hoàng hậu đứng dậy quát.',
+  sfx:'Tát mới 1,0 · tắt nhạc 0,9 s · khóc thật 0,85 ngay sau cú tát · khóc 0,8 sau câu Triệu · chén đập bàn 0,7 · nhạc nhường tiếng khóc'},
+ {id:8,k:'kn',ten:'Lau chân cho bổn cung',noi:'Khôn Ninh cung',st:[['h','LAU CHÂN?! 🦶'],['t','LAN PHI KHÔNG CÚI 🙅‍♀️']],
+  mo:'Quý phi khinh khỉnh; Lan phi đứng dậy, lạnh lùng nhắc khẩu dụ ngoài cửa; Dao tần cười sau khăn. Máy 115% vào Lan phi.',sfx:'Hít sâu 0,45 ở chữ “chân”'},
+ {id:9,k:'kn',ten:'Khẩu dụ: cả điện quỳ, chỉ Quý phi đứng',noi:'Khôn Ninh cung',st:[['v','📜 KHẨU DỤ\nHOÀNG THƯỢNG'],['w','CẢ ĐIỆN QUỲ 🙇'],['v','CHỈ QUÝ PHI ĐỨNG 🧍‍♀️']],
+  mo:'Cửa mở, Phùng công công bước vào cầm chiếu chỉ. Cả điện quỳ (kể cả Hoàng hậu), chỉ Quý phi đứng. Máy 108% vào Phùng → toàn cảnh → 115% vào người đứng duy nhất.',sfx:'Cửa điện 0,45 · chiêng 0,55 trước “Hoàng thượng có khẩu dụ!”'},
+ {id:10,k:'kn',ten:'Hỏi từng người',noi:'Khôn Ninh cung',st:[['l','RẮN ĐỘC? 🐍']],
+  mo:'Phùng hỏi lần lượt; Triệu nấc rồi quỳ khóc tố cáo; Dao tần phẩy khăn, sợ hãi rồi cười ở chữ “nói thật”.',sfx:'Khóc thật 0,75 trước câu Triệu · bút lông 0,45 (Thẩm Lệ ghi lời khai)'},
+ {id:11,k:'kn',ten:'Bỏ ngang khẩu dụ',noi:'Khôn Ninh cung',st:[['h','BỎ NGANG KHẨU DỤ 😳']],
+  mo:'Quý phi nói xong quay lưng bước ra ngoài, A Trúc lật đật theo; Phùng sững người rồi lạnh mặt.',sfx:'Bước chân 0,45 · bút lông 0,35'},
+ {id:12,k:'cd',ten:'Kẻ mượn danh vẫn đang cười',noi:'Cung đạo → Khôn Ninh cung',st:[['w','HOÀNG HẬU?'],['w','THẨM LỆ?'],['l','HAY DAO TẦN? 🐍']],
+  mo:'Phùng đi dọc cung đạo về Dưỡng Tâm điện. Cắt về Khôn Ninh: cả điện đã đứng dậy; cắt nhanh theo lời kể Hoàng hậu → Thẩm Lệ → Dao tần, vòng vàng quanh mặt từng người.',sfx:'Whoosh · bước chân · swoosh ở mỗi lần cắt'},
+ {id:13,k:'vt',ten:'Nếu là Quý phi, bạn sẽ làm gì?',noi:'Vĩnh Thọ cung',st:[['v','NẾU LÀ QUÝ PHI,\nBẠN SẼ LÀM GÌ? 🤔'],['w','A. Quỳ ở Dưỡng Tâm điện xin tội 🙇‍♀️'],['x','B. Viết thư cho anh trai ✉️'],['h','C. Tra ra kẻ cắt than 🔍'],['v','COMMENT A / B / C 👇 · Tập 2 diễn theo lựa chọn của bạn']],
+  mo:'Tẩm điện Vĩnh Thọ, đêm; Quý phi đứng giữa, A Trúc và Tiểu Bảo cúi đầu hai bên. Máy đẩy chậm 110% → 120%. Ba lựa chọn nảy vào lần lượt, rồi dòng comment.',sfx:'Sparkle 0,4 · nhạc nhỏ dần 1,5 s cuối'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const so = (x, d=1) => Number(x).toFixed(d).replace('.', ',');
+const fmt = s => { const m = Math.floor(s/60), r = so(s%60); return m ? `${m}:${r.padStart(4,'0')}` : `${r} s`; };
+const who = ai => { const [n,c] = AI[ai]; return `<span class="who${ai==='dan'?' dan':''}" style="background:${c}">${esc(n)}</span>`; };
+const st = ([m,t]) => `<span class="st" style="background:${MAU[m]};${m==='h'||m==='t'?'color:#fff':''}">${esc(t)}</span>`;
+const nghe = (src, nhan) => `<div><label>${esc(nhan)}</label><audio controls preload="none" src="${src}"></audio></div>`;
+const T = D.tong, cs = id => D.canh['S'+id];
+document.getElementById('stats').innerHTML = [[fmt(T),'bộ Bắc · bộ Nam '+fmt(D.tong_nam)],['13 cảnh','4 bối cảnh'],['28 câu','2 bộ giọng × 9 vai'],[D.duyet+' điểm','cần bạn duyệt']]
+  .map(([b,s]) => `<div><b>${esc(b)}</b>${esc(s)}</div>`).join('');
+document.getElementById('bar').innerHTML = C.map(c => `<a class="seg k-${c.k}" href="#c${c.id}" style="width:${((cs(c.id).b-cs(c.id).a)/T*100).toFixed(2)}%" title="${esc(c.ten)}">${c.id}</a>`).join('');
+document.getElementById('nav').innerHTML = C.map(c => `<a href="#c${c.id}">${c.id}. ${esc(c.ten)}</a>`).join('');
+document.getElementById('cast').innerHTML = D.cast.map(r => `<tr><td>${who(r.ai)}<div class="mute" style="font-size:13px;margin-top:4px">câu mẫu ${esc(r.cau)}</div></td>
+  <td><b>${esc(r.bac)}</b><audio controls preload="none" src="b/${r.cau}.mp3"></audio></td><td><b>${esc(r.nam)}</b><audio controls preload="none" src="n/${r.cau}.mp3"></audio></td></tr>`).join('');
+document.getElementById('vc').innerHTML = D.vc.map(v => `<div class="${v.de?'pick':''}"><b>${esc(v.ten)}${v.de?' · đề xuất':''}</b><span>${esc(v.mo)}</span><audio controls preload="none" src="vc/${v.f}.mp3"></audio></div>`).join('');
+document.getElementById('sfx').innerHTML = D.sfx.map(([f,n,mo,moi]) => `<div class="${moi?'new':''}"><b>${esc(n)}</b><span class="mute" style="font-size:14px">${esc(mo)}</span><audio controls preload="none" src="s/${f}.mp3"></audio></div>`).join('');
+document.getElementById('canh').innerHTML = C.map(c => { const x = cs(c.id); const lines = Object.entries(D.loi).filter(([k]) => k.startsWith('S'+c.id+'_'));
+ return `<article id="c${c.id}">
+  <div class="imgs" style="--n:${x.img.length}">${x.img.map(f => `<img src="img/c${f}.jpg" alt="Khung hình cảnh ${c.id}, giây ${so(f/30)}" loading="lazy">`).join('')}</div>
+  <div class="info"><h3><span class="n">${c.id}</span>${esc(c.ten)}</h3><p class="tc"><b>${fmt(x.a)} – ${fmt(x.b)}</b> · ${so(x.b-x.a)} s · 📍 ${esc(c.noi)}</p>
+  <dl><dt>Thoại</dt><dd>${lines.map(([k,l]) => `<div class="line"><p>${who(l.ai)}${esc(l.chu)} <span class="cam">${CAM[l.cam]}</span> <span class="mute" style="font-size:13px">${k}</span>${k==='S4_1'?' <span class="add">câu thêm</span>':''}</p>
+   <div class="two">${nghe('b/'+k+'.mp3','Bắc · '+so(l.db)+' s')}${nghe('n/'+k+'.mp3','Nam · '+so(l.dn)+' s')}</div></div>`).join('')}</dd>
+  <dt>Sticker</dt><dd>${c.st.map(st).join('')}</dd><dt>Chuyển động &amp; máy</dt><dd>${esc(c.mo)}</dd><dt>SFX &amp; nhạc</dt><dd>${esc(c.sfx)}</dd></dl></div>
+ </article>`; }).join('');
+const go = () => { const e = location.hash && document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); };
+addEventListener('hashchange', go); go();
+}
+</script>
+</body></html>

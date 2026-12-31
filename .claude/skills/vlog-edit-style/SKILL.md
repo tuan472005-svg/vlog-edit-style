@@ -145,6 +145,11 @@ Người dùng chê bản đầu: font chưa đẹp, âm thanh chưa rõ, zoom q
 - Nhãn góc trái trên kèm tiến độ "· Bài x/3". Lời bị méo (ngậm đũa/bút) → không phụ đề, dùng sticker hướng dẫn.
 - Whisper không nhận ra âm phi ngôn ngữ (xì hơi, ngân, rung môi) và hay bịa chữ ở đó → đo phổ (trọng tâm phổ ~7–8 kHz = tiếng "xì") trước khi kết luận.
 
+## Phim/truyện có nhiều vai (cập nhật 19/12/2026, "Phượng Khuyết Ký")
+- Phim cung đấu 90 tập dựng từ game → **dùng skill `phim-cung-dau`** (quy trình đầy đủ, giọng, nhạc, intro).
+- **Nhạc phải đổi theo không khí cảnh**, không một bản chạy suốt: gay cấn → nhịp nhanh, trống dồn; nhẹ nhàng → dịu, thưa; bình thường → đều. Đề xuất bảng nhạc theo cảnh và hỏi duyệt.
+- **Tốc độ đọc phải cân giữa các vai**: đo chữ/giây từng vai sau khi lồng. Vai chính không được nhanh hơn hẳn (người dùng chê 4,3 chữ/giây là "quá nhanh, chưa có điểm nhấn"; 2,6 chữ/giây là "chậm"). Mức ổn: 3,0–3,5 chữ/giây; câu đanh đá cần **ngừng trước chữ nhấn**, không phải nói nhanh.
+
 ## 0. Quy trình bắt buộc khi nhận footage
 
 1. `ffprobe` từng file → độ dài, hướng (dọc/ngang), fps, có tiếng nói hay không.
