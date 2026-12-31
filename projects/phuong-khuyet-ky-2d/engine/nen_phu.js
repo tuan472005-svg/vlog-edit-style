@@ -199,23 +199,24 @@ export function guongDong(x, y, r = 120, inner = '') {
 }
 
 // ---------- Sân phủ quan (tứ hợp viện), ban ngày: chính phòng ngói xám, bậc đá, chậu cây ----------
-export function sanPhu(t, {long = false, toi = 0} = {}) {
+export function sanPhu(t, {long = false, toi = 0, cung = false} = {}) {
+  const NG = cung ? ['#c99a2a', '#a87a1a', '#7a5410'] : ['#5a5f64', '#474c51', '#3a3e42'];
   let s = `<defs>${mo('fNen', 26)}${mo('fKhoi', 6)}
     <linearGradient id="spTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e2e6"/><stop offset="1" stop-color="#f1ead8"/></linearGradient>
     <linearGradient id="spS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a49e92"/><stop offset="1" stop-color="#77726a"/></linearGradient></defs>`;
   s += `<rect width="${W}" height="${H}" fill="url(#spTr)"/>`;
   s += `<path d="M-20 200 Q300 150 540 170 Q800 150 1100 196 L1100 260 L-20 260Z" fill="#b9c4c4" opacity="0.6"/>`;
   // mái chính phòng: ngói xám, đầu đao
-  s += `<path d="M-60 300 Q540 200 1140 300 L1140 360 L-60 360Z" fill="#5a5f64"/>`;
-  for (let i = 0; i < 42; i++) s += `<path d="M${i * 30 - 50} ${f(302 - Math.sin((i / 41) * Math.PI) * 64)} L${i * 30 - 50} 360" stroke="#474c51" stroke-width="7"/>`;
-  s += `<path d="M-60 296 Q540 196 1140 296" stroke="#3a3e42" stroke-width="14" fill="none"/><path d="M-60 296 q-14 -30 26 -40 M1140 296 q14 -30 -26 -40" stroke="#3a3e42" stroke-width="12" fill="none"/>`;
+  s += `<path d="M-60 300 Q540 200 1140 300 L1140 360 L-60 360Z" fill="${NG[0]}"/>`;
+  for (let i = 0; i < 42; i++) s += `<path d="M${i * 30 - 50} ${f(302 - Math.sin((i / 41) * Math.PI) * 64)} L${i * 30 - 50} 360" stroke="${NG[1]}" stroke-width="7"/>`;
+  s += `<path d="M-60 296 Q540 196 1140 296" stroke="${NG[2]}" stroke-width="14" fill="none"/><path d="M-60 296 q-14 -30 26 -40 M1140 296 q14 -30 -26 -40" stroke="${NG[2]}" stroke-width="12" fill="none"/>`;
   // xà, hoành phi
   s += `<rect x="0" y="360" width="${W}" height="44" fill="#6e2a1c"/><rect x="0" y="360" width="${W}" height="10" fill="#8a3a24"/>`;
   for (let i = 0; i < 9; i++) s += `<rect x="${i * 128 - 10}" y="372" width="100" height="24" rx="6" fill="${i % 2 ? '#2f6a72' : '#2a4f86'}" opacity="0.9"/>`;
   s += `<rect x="420" y="410" width="240" height="84" fill="#2a1a12" stroke="#c9a03a" stroke-width="6"/><rect x="434" y="422" width="212" height="60" fill="#3a2418"/>` +
     [0, 1, 2].map((i) => `<path d="M${470 + i * 70} 436 v32 M${458 + i * 70} 450 h24" stroke="#e0b04a" stroke-width="6" opacity="0.85"/>`).join('');
   // cột + cửa chấn song chính phòng
-  s += `<rect x="0" y="404" width="${W}" height="370" fill="#4a2a1c"/>`;
+  s += `<rect x="0" y="404" width="${W}" height="370" fill="${cung ? '#7a1c14' : '#4a2a1c'}"/>`;
   for (let i = 0; i < 5; i++) {
     const x = 40 + i * 210, w = 180;
     if (i === 2) { s += `<rect x="${x}" y="500" width="${w}" height="274" fill="#1c100a"/><rect x="${x + 6}" y="500" width="${w / 2 - 8}" height="274" fill="#6e2a1c" opacity="0.6"/>`; continue; }
@@ -227,7 +228,9 @@ export function sanPhu(t, {long = false, toi = 0} = {}) {
   for (let i = 0; i <= 5; i++) { const x = 25 + i * 210; s += `<rect x="${x - 18}" y="404" width="36" height="400" fill="#8e1b14"/><rect x="${x - 18}" y="404" width="10" height="400" fill="#a8301f"/>`; }
   if (long) for (const [x, sd] of [[130, 0], [340, 1], [740, 2], [950, 3]]) s += denLongDo(x, 500, 1.1, t, sd);
   // bậc đá
-  s += `<path d="M-20 774 L1100 774 L1100 800 L-20 800Z" fill="#b5ae9e"/><path d="M200 800 L880 800 L910 836 L170 836Z" fill="#a8a192"/><path d="M170 836 L910 836 L940 872 L140 872Z" fill="#9a9384"/>`;
+  s += cung ? `<path d="M-20 774 L1100 774 L1100 800 L-20 800Z" fill="#e4e0d8"/><path d="M200 800 L880 800 L910 836 L170 836Z" fill="#d6d2c8"/><path d="M170 836 L910 836 L940 872 L140 872Z" fill="#c8c4ba"/>` +
+    [140, 300, 460, 620, 780, 940].map((x) => `<rect x="${x - 8}" y="744" width="16" height="30" fill="#e8e4dc" stroke="#a8a49a" stroke-width="2"/><circle cx="${x}" cy="740" r="10" fill="#e8e4dc" stroke="#a8a49a" stroke-width="2"/>`).join('') + `<rect x="-20" y="756" width="1120" height="10" fill="#e8e4dc" stroke="#a8a49a" stroke-width="2"/>`
+    : `<path d="M-20 774 L1100 774 L1100 800 L-20 800Z" fill="#b5ae9e"/><path d="M200 800 L880 800 L910 836 L170 836Z" fill="#a8a192"/><path d="M170 836 L910 836 L940 872 L140 872Z" fill="#9a9384"/>`;
   s += `<path d="M-20 800 L200 800 L170 836 L140 872 L-20 872Z M1100 800 L880 800 L910 836 L940 872 L1100 872Z" fill="#8a8476"/>`;
   // sân gạch
   s += `<rect y="872" width="${W}" height="${H - 872}" fill="url(#spS)"/>`;
@@ -235,7 +238,12 @@ export function sanPhu(t, {long = false, toi = 0} = {}) {
   for (let i = -9; i <= 9; i++) s += `<line x1="${540 + i * 50}" y1="872" x2="${540 + i * 160}" y2="${H}" stroke="#5e5a52" stroke-width="2"/>`;
   s += `<path d="M440 872 L640 872 L700 1242 L380 1242Z" fill="#c8c1b0" opacity="0.35"/>`;
   // chậu lựu hai bên
-  for (const [x, lat] of [[90, 1], [990, -1]]) {
+  if (cung) for (const x of [90, 990]) {        // chum đồng giữ nước chữa cháy
+    s += `<ellipse cx="${x}" cy="1070" rx="96" ry="16" fill="#000" opacity="0.25"/><path d="M${x - 92} 940 Q${x - 104} 1010 ${x - 64} 1066 L${x + 64} 1066 Q${x + 104} 1010 ${x + 92} 940Z" fill="#7a5a1e" stroke="#4a3410" stroke-width="4"/>` +
+      `<ellipse cx="${x}" cy="940" rx="94" ry="18" fill="#5a4010" stroke="#b8902e" stroke-width="5"/><path d="M${x - 96} 990 q96 22 192 0" stroke="#b8902e" stroke-width="5" fill="none"/>` +
+      `<circle cx="${x - 70}" cy="975" r="12" fill="none" stroke="#b8902e" stroke-width="5"/><circle cx="${x + 70}" cy="975" r="12" fill="none" stroke="#b8902e" stroke-width="5"/>`;
+  }
+  else for (const [x, lat] of [[90, 1], [990, -1]]) {
     s += `<path d="M${x - 70} 960 L${x + 70} 960 L${x + 54} 1060 L${x - 54} 1060Z" fill="#4a5a6a" stroke="#2e3a46" stroke-width="3"/><rect x="${x - 76}" y="950" width="152" height="18" fill="#5e6e7e"/>`;
     s += `<path d="M${x} 952 C${x + lat * 10} 880 ${x - lat * 20} 820 ${x} 760" stroke="#4a3426" stroke-width="14" fill="none"/>`;
     for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 30 + (i * 23) % 70; s += `<circle cx="${f(x + Math.cos(a) * r)}" cy="${f(740 + Math.sin(a) * r * 0.7)}" r="${26 + (i % 3) * 6}" fill="${['#4e7a3a', '#5e8a42', '#3e6a30'][i % 3]}"/>`; }
@@ -362,4 +370,117 @@ export function xeHang(x, y, k = 1, lech = 0) {
     `<path d="M-160 -110 L150 -110 L150 -60 L-160 -60Z" fill="#7a5a3a" stroke="#3a2418" stroke-width="4"/>` +
     [[-120, '#d8c7a4'], [-50, '#c9b48a'], [20, '#d8c7a4'], [90, '#bfa878']].map(([bx, c]) => `<ellipse cx="${bx}" cy="-140" rx="40" ry="34" fill="${c}" stroke="#8a7656" stroke-width="2"/>`).join('') +
     `<path d="M150 -80 L300 -40" stroke="#3a2418" stroke-width="9"/><circle cx="-60" cy="-46" r="46" fill="none" stroke="#3a2418" stroke-width="11"/><circle cx="-60" cy="-46" r="8" fill="#3a2418"/></g>`;
+}
+
+// ---------- Thư phòng quan lại (đêm): giá sách, câu đối thư pháp, cửa sổ nhìn ra đèn lồng ----------
+export function thuPhong(t, {dem = 1.6, long = true} = {}) {
+  let s = `<defs>${mo('fNen', 26)}${mo('fKhoi', 6)}
+    <linearGradient id="tpT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e2a1c"/><stop offset="1" stop-color="#2a1c12"/></linearGradient>
+    <linearGradient id="tpS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#1c120c"/></linearGradient></defs>`;
+  s += `<rect width="${W}" height="${H}" fill="url(#tpT)"/><rect width="${W}" height="56" fill="#1e140e"/><rect y="56" width="${W}" height="12" fill="#6b4a33"/>`;
+  // giá sách bên trái
+  s += `<rect x="20" y="130" width="360" height="720" fill="#2a1a10" stroke="#5a3a24" stroke-width="8"/>`;
+  const MS = ['#7a2a1a', '#2f4f6a', '#3e5a2a', '#6a4a1a', '#e9e2d6', '#4a2a4a'];
+  for (let r = 0; r < 5; r++) {
+    const y = 140 + r * 142;
+    s += `<rect x="24" y="${y + 130}" width="352" height="10" fill="#5a3a24"/>`;
+    let x = 36;
+    for (let i = 0; x < 360 && i < 14; i++) {
+      const w = 18 + ((i * 7 + r * 5) % 4) * 6, h = 80 + ((i * 11 + r * 3) % 5) * 9;
+      if ((i + r) % 5 === 3) { s += `<ellipse cx="${x + 26}" cy="${y + 112}" rx="28" ry="16" fill="#e9dcc0" stroke="#8a6a3a" stroke-width="2"/><circle cx="${x + 26}" cy="${y + 112}" r="7" fill="#8a3a22"/>`; x += 60; continue; }
+      s += `<rect x="${x}" y="${y + 130 - h}" width="${w}" height="${h}" fill="${MS[(i + r * 2) % MS.length]}" stroke="#1a0f0a" stroke-width="2"/><rect x="${x + 3}" y="${y + 140 - h}" width="${w - 6}" height="10" fill="#e9dcc0" opacity="0.6"/>`;
+      x += w + 4;
+    }
+  }
+  // câu đối thư pháp giữa
+  s += `<rect x="470" y="150" width="130" height="470" fill="#efe2c4" stroke="#6b4a33" stroke-width="6"/><rect x="460" y="140" width="150" height="14" fill="#6b4a33"/><rect x="460" y="616" width="150" height="14" fill="#6b4a33"/>`;
+  for (let i = 0; i < 5; i++) { const y = 200 + i * 82; s += `<path d="M512 ${y} h46 M535 ${y - 18} v40 M518 ${y + 16} l34 -6" stroke="#1a1410" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+  s += `<rect x="540" y="560" width="26" height="26" fill="#b8323a"/>`;
+  // cửa sổ chấn song bên phải, ngoài là sân có đèn lồng
+  s += `<rect x="690" y="150" width="340" height="470" fill="#1e1420"/>`;
+  if (long) for (const [x, y, sd] of [[760, 300, 0], [900, 260, 1.2], [980, 420, 2]]) s += denLongDo(x, y, 0.7, t, sd, '#c0392b', 1);
+  for (let i = 1; i < 8; i++) s += `<line x1="${690 + i * 42.5}" y1="150" x2="${690 + i * 42.5}" y2="620" stroke="#4a2e1e" stroke-width="5"/>`;
+  for (let i = 1; i < 11; i++) s += `<line x1="690" y1="${150 + i * 42.7}" x2="1030" y2="${150 + i * 42.7}" stroke="#4a2e1e" stroke-width="5"/>`;
+  s += `<rect x="690" y="150" width="340" height="470" fill="none" stroke="#5a3a24" stroke-width="14"/>`;
+  s += `<path d="M700 620 L560 1242 L860 1242 L1020 620Z" fill="#ff8a5a" opacity="0.04"/>`;
+  // sàn gỗ
+  s += `<rect y="850" width="${W}" height="${H - 850}" fill="url(#tpS)"/>`;
+  for (let i = 0; i < 7; i++) { const y = 850 + i * i * 7 + i * 10; s += `<line x1="0" y1="${f(y)}" x2="${W}" y2="${f(y)}" stroke="#120a06" stroke-width="2"/>`; }
+  const toi = Math.min(0.7, 0.12 * dem);
+  s += `<rect width="${W}" height="${H}" fill="#0a0506" opacity="${f(toi)}"/>`;
+  return s;
+}
+// bàn sách (đặt trước người): mặt bàn, sổ, nghiên, ống bút, hộp ấn, nến. so: '一' | '七' | '' ; mo: 0 sổ gập → 1 mở
+export function banSach(x, y, k = 1, t = 0, {so = '一', an = true, nen = true, tat = 0} = {}) {
+  let s = `<g transform="translate(${f(x)} ${f(y)}) scale(${k})"><ellipse cx="0" cy="200" rx="330" ry="24" fill="#000" opacity="0.3"/>`;
+  s += `<rect x="-320" y="0" width="640" height="26" rx="6" fill="#5a3020" stroke="#c9a03a" stroke-width="3"/><rect x="-300" y="26" width="600" height="170" fill="#3e2014"/>` +
+    `<rect x="-280" y="44" width="250" height="130" fill="none" stroke="#c9a03a" stroke-width="2" opacity="0.6"/><rect x="30" y="44" width="250" height="130" fill="none" stroke="#c9a03a" stroke-width="2" opacity="0.6"/>`;
+  if (so !== null) s += soKho(-60, -4, 0.9, so);
+  s += `<rect x="120" y="-26" width="90" height="26" rx="8" fill="#2a2a2e"/><ellipse cx="150" cy="-18" rx="20" ry="6" fill="#0a0a0c"/>`;
+  s += `<rect x="236" y="-90" width="44" height="90" fill="#6a4a2a" stroke="#3a2418" stroke-width="2"/>` + [-12, 0, 12].map((d) => `<path d="M${258 + d} -90 L${256 + d * 1.6} -150" stroke="#3a2418" stroke-width="5"/><path d="M${256 + d * 1.6} -150 l-3 -16 l6 0Z" fill="#1a1410"/>`).join('');
+  if (an) s += `<rect x="-280" y="-40" width="70" height="40" rx="4" fill="#8a2a1a" stroke="#e0b04a" stroke-width="2"/><rect x="-262" y="-66" width="34" height="26" fill="#c9a03a"/>`;
+  if (nen) s += nenSang(-200, -86, t, 70, 0.9, 3, tat);
+  return s + `</g>`;
+}
+// sổ kho mở trên bàn: cột chữ dọc, một ô số nổi bật (一 hoặc 七)
+export function soKho(x, y, k = 1, so = '一', net = 1) {
+  let s = `<g transform="translate(${f(x)} ${f(y)}) scale(${k})"><path d="M-150 0 L0 8 L150 0 L150 -10 L0 -2 L-150 -10Z" fill="#c9b994"/><path d="M-150 -10 L0 -2 L0 -110 L-146 -118Z" fill="#f4ecd8" stroke="#a8946a" stroke-width="2"/><path d="M150 -10 L0 -2 L0 -110 L146 -118Z" fill="#efe6d0" stroke="#a8946a" stroke-width="2"/>`;
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) s += `<rect x="${-134 + c * 26}" y="${-100 + r * 22}" width="14" height="4" fill="#3a2a20" opacity="0.6"/>`;
+  s += `<rect x="16" y="-98" width="56" height="56" fill="none" stroke="#b8323a" stroke-width="2" opacity="0.7"/>` + chuSo(44, -70, 0.55, so, net);
+  for (let r = 0; r < 4; r++) s += `<rect x="${86}" y="${-100 + r * 22}" width="40" height="4" fill="#3a2a20" opacity="0.6"/>`;
+  return s + `</g>`;
+}
+// chữ số Hán viết tay: '一' (một nét ngang) / '七' (thêm nét móc); net 0..1 = tiến độ nét thêm khi đang viết
+export function chuSo(x, y, k = 1, so = '一', net = 1) {
+  let s = `<g transform="translate(${f(x)} ${f(y)}) scale(${k})"><path d="M-40 -6 Q0 -16 42 -10" stroke="#16100c" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  if (so === '七') {
+    const d = `M-6 -44 L-6 26 Q-4 40 14 40 L40 40 L42 30`;
+    s += `<path d="${d}" stroke="#16100c" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${f(1 - net)}"/>`;
+  }
+  return s + `</g>`;
+}
+// dấu ấn đỏ đóng trên giấy (tiến độ 0..1: ấn hạ xuống rồi nhấc lên để lộ dấu)
+export function anTin(x, y, k = 1, u = 1) {
+  const ha = Math.min(1, u / 0.4), nhac = Math.max(0, (u - 0.5) / 0.5), dy = (1 - ha) * -160 + nhac * -160;
+  let s = `<g transform="translate(${f(x)} ${f(y)}) scale(${k})">`;
+  if (u > 0.4) s += `<rect x="-46" y="-46" width="92" height="92" fill="none" stroke="#b8323a" stroke-width="8" opacity="0.9"/><path d="M-30 -28 h22 M-30 -16 h22 M-19 -34 v30 M8 -30 h24 v22 h-24Z M-30 10 h22 v22 h-22Z M8 8 l24 0 M20 2 v32 M8 24 h24" stroke="#b8323a" stroke-width="6" fill="none" opacity="0.9"/>`;
+  if (nhac < 1) s += `<g transform="translate(0 ${f(dy)})"><rect x="-50" y="-62" width="100" height="56" fill="#c9a03a" stroke="#6a4a12" stroke-width="3"/><rect x="-30" y="-150" width="60" height="90" rx="10" fill="#8a6a22" stroke="#4a3410" stroke-width="3"/><path d="M-30 -150 q30 -40 60 0" fill="#b8902e"/></g>`;
+  return s + `</g>`;
+}
+// khay gỗ có dải lụa trắng gấp (ban chết)
+export function khayLua(x, y, k = 1) {
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${k})"><ellipse cx="0" cy="22" rx="150" ry="16" fill="#000" opacity="0.3"/>` +
+    `<path d="M-140 0 L140 0 L124 22 L-124 22Z" fill="#4a2414" stroke="#2a140a" stroke-width="3"/><rect x="-144" y="-10" width="288" height="12" rx="4" fill="#6a3a1e"/>` +
+    `<path d="M-100 -10 Q-104 -40 -80 -44 L80 -44 Q104 -40 100 -10Z" fill="#f6f4ee" stroke="#c9c4b8" stroke-width="2"/><path d="M-90 -26 Q0 -34 90 -26 M-84 -38 Q0 -44 84 -38" stroke="#d8d4ca" stroke-width="2" fill="none"/>` +
+    `<path d="M100 -18 Q150 -10 160 30 Q164 60 150 80" stroke="#f6f4ee" stroke-width="16" fill="none" stroke-linecap="round"/></g>`;
+}
+// ---------- Phòng nhỏ của cung nữ (đêm): vách trát, cửa sổ nhỏ ngoài trời mưa, giường đất, bàn thấp, một ngọn nến ----------
+export function phongNho(t, {tat = 0, mua = true} = {}) {
+  let s = `<defs>${mo('fNen', 26)}${mo('fKhoi', 6)}<linearGradient id="pnT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3e"/><stop offset="1" stop-color="#3a2e26"/></linearGradient></defs>`;
+  s += `<rect width="${W}" height="${H}" fill="url(#pnT)"/><rect width="${W}" height="70" fill="#2a1e16"/><rect y="70" width="${W}" height="10" fill="#4a3a2a"/>`;
+  for (let i = 0; i < 6; i++) s += `<path d="M${80 + i * 170} 100 q${10 + i * 3} 200 -${6 + i} 640" stroke="#4a3c32" stroke-width="3" fill="none" opacity="0.5"/>`;
+  // cửa sổ nhỏ trái, ngoài trời mưa đêm
+  s += `<rect x="110" y="230" width="260" height="250" fill="#0e1424"/>`;
+  if (mua) for (let i = 0; i < 26; i++) { const x = 115 + ((i * 53 + t * 900) % 250), y = 235 + ((i * 97 + t * 1400) % 240); s += `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x - 6)}" y2="${f(y + 22)}" stroke="#8aa0c0" stroke-width="2" opacity="0.5"/>`; }
+  for (let i = 1; i < 5; i++) s += `<line x1="${110 + i * 52}" y1="230" x2="${110 + i * 52}" y2="480" stroke="#3a2a20" stroke-width="5"/>`;
+  for (let i = 1; i < 5; i++) s += `<line x1="110" y1="${230 + i * 50}" x2="370" y2="${230 + i * 50}" stroke="#3a2a20" stroke-width="5"/>`;
+  s += `<rect x="110" y="230" width="260" height="250" fill="none" stroke="#4a3426" stroke-width="12"/>`;
+  // giường đất bên phải, chăn gấp
+  s += `<rect x="640" y="640" width="460" height="230" fill="#6a5a48"/><rect x="640" y="620" width="460" height="30" fill="#8a7a62"/><rect x="900" y="560" width="150" height="62" rx="10" fill="#7a8aa0"/><rect x="900" y="560" width="150" height="16" rx="6" fill="#9aaac0"/>`;
+  // sàn gạch
+  s += `<rect y="860" width="${W}" height="${H - 860}" fill="#4a4038"/>`;
+  for (let i = 0; i < 7; i++) { const y = 860 + i * i * 7 + i * 10; s += `<line x1="0" y1="${f(y)}" x2="${W}" y2="${f(y)}" stroke="#2e2620" stroke-width="2"/>`; }
+  for (let i = -8; i <= 8; i++) s += `<line x1="${540 + i * 60}" y1="860" x2="${540 + i * 170}" y2="${H}" stroke="#2e2620" stroke-width="2"/>`;
+  const toi = 0.35 + tat * 0.4;
+  s += `<rect width="${W}" height="${H}" fill="#06040a" opacity="${f(toi)}"/>`;
+  return s;
+}
+// bàn thấp (đặt trước người) với ấm trà, chén, nến
+export function banThap(x, y, k = 1, t = 0, {tat = 0, hoa = false, chen = true} = {}) {
+  let s = `<g transform="translate(${f(x)} ${f(y)}) scale(${k})"><ellipse cx="0" cy="96" rx="210" ry="16" fill="#000" opacity="0.3"/><rect x="-200" y="0" width="400" height="20" rx="5" fill="#5a3a24"/><path d="M-180 20 L-170 96 M180 20 L170 96" stroke="#3a2418" stroke-width="16"/>`;
+  s += `<path d="M-120 0 Q-124 -50 -86 -56 Q-48 -50 -52 0Z" fill="#6a4a3a" stroke="#3a2418" stroke-width="2"/><path d="M-52 -34 q22 -4 28 -22" stroke="#6a4a3a" stroke-width="7" fill="none"/><ellipse cx="-86" cy="-56" rx="14" ry="5" fill="#4a3426"/>`;
+  if (chen) s += `<path d="M10 0 Q8 -28 30 -30 Q52 -28 50 0Z" fill="#f4f0e6" stroke="#8a8270" stroke-width="2"/><path d="M16 -14 Q30 -8 44 -14" stroke="#3f7fb5" stroke-width="2.5" fill="none"/>`;
+  if (hoa) s += hoa5(96, -8, 13, '#e8899c', '#f3d27a');
+  s += nenSang(160, -70, t, 64, 0.85, 5, tat);
+  return s + `</g>`;
 }
