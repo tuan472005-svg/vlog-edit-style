@@ -56,15 +56,26 @@ export function veLay(h, k = 1) {
   s += `<path d="M-128 -8 C-140 -60 -110 ${f(top + 10)} -60 ${f(top)} C-20 ${f(top - 8)} 20 ${f(top - 8)} 60 ${f(top)} C110 ${f(top + 10)} 140 -60 128 -8Z" fill="${nen}" stroke="${vien}" stroke-width="1.8"/>`;
   s += `<path d="M-128 -8 L128 -8 L124 -30 L-124 -30Z" fill="${A.vien}"/>`;
   s += `<path d="M-60 ${f(top + 6)} C-30 ${f(top + 40)} 30 ${f(top + 40)} 60 ${f(top + 6)}" stroke="${mau(nen, -0.15)}" stroke-width="3" fill="none"/>`;
-  // hai cánh tay đưa ra trước, bàn tay úp
+  // lưng: đường sống áo và nếp vai
+  s += `<path d="M0 ${f(top - 4)} L0 -34" stroke="${mau(nen, -0.14)}" stroke-width="2.4" opacity="0.7"/>`;
+  s += `<path d="M-118 -40 C-96 ${f(top + 60)} -60 ${f(top + 30)} -40 ${f(top + 24)} M118 -40 C96 ${f(top + 60)} 60 ${f(top + 30)} 40 ${f(top + 24)}" stroke="${mau(nen, -0.12)}" stroke-width="2" fill="none" opacity="0.6"/>`;
+  const hy = lerp(-110, -46, k), T = h.toc || {}, c = T.mau || '#1a1616';
+  // hai cánh tay từ vai đưa ra trước, ống tay có viền, bàn tay chồng nhau dưới trán
   for (const sd of [-1, 1]) {
-    s += `<path d="M${sd * 70} ${f(top + 30)} C${sd * 100} ${f(top + 60)} ${sd * 104} -70 ${sd * 92} -40 L${sd * 58} -40 C${sd * 64} -80 ${sd * 52} ${f(top + 70)} ${sd * 40} ${f(top + 40)}Z" fill="${mau(nen, -0.05)}" stroke="${vien}" stroke-width="1.5"/>`;
-    s += `<path d="M${sd * 92} -40 L${sd * 58} -40 L${sd * 56} -26 L${sd * 94} -26Z" fill="${A.tayAo || A.vien}"/>`;
-    s += `<ellipse cx="${sd * 76}" cy="-18" rx="22" ry="9" fill="${h.da}" stroke="${mau(h.da, -0.2)}" stroke-width="1.2"/>`;
+    s += `<path d="M${sd * 92} ${f(top + 34)} C${sd * 122} ${f(top + 90)} ${sd * 98} ${f(hy + 18)} ${sd * 66} ${f(hy + 42)} L${sd * 38} ${f(hy + 40)} C${sd * 52} ${f(hy + 6)} ${sd * 62} ${f(top + 90)} ${sd * 48} ${f(top + 40)}Z" fill="${mau(nen, -0.06)}" stroke="${vien}" stroke-width="1.6"/>`;
+    s += `<path d="M${sd * 66} ${f(hy + 42)} L${sd * 38} ${f(hy + 40)} L${sd * 36} ${f(hy + 54)} L${sd * 68} ${f(hy + 56)}Z" fill="${A.tayAo || A.vien}" stroke="${vien}" stroke-width="1"/>`;
   }
-  // đỉnh đầu giữa hai tay
-  const hy = lerp(-110, -40, k), T = h.toc || {};
-  s += `<ellipse cx="0" cy="${f(hy)}" rx="42" ry="${f(lerp(40, 28, k))}" fill="${T.mau || '#1a1616'}"/>`;
+  // cổ áo sau gáy
+  s += `<path d="M-34 ${f(hy - 30)} C-20 ${f(hy - 44)} 20 ${f(hy - 44)} 34 ${f(hy - 30)}" stroke="${A.vien}" stroke-width="9" fill="none"/>`;
+  // đầu cúi sát đất: thấy đỉnh đầu, đường rẽ ngôi, búi tóc phía sau có trâm
+  if (!h.mu && !T.ban && T.kieu !== 'nam') {
+    s += `<ellipse cx="0" cy="${f(hy - 40)}" rx="30" ry="15" fill="${mau(c, 0.05)}" stroke="${mau(c, -0.4)}" stroke-width="1.2"/><path d="M-20 ${f(hy - 42)} C-8 ${f(hy - 50)} 8 ${f(hy - 50)} 20 ${f(hy - 42)}" stroke="${mau(c, 0.35)}" stroke-width="2" fill="none" opacity="0.6"/>`;
+    (T.cai || []).slice(0, 3).forEach((o, n) => { const x = (n - 1) * 20; s += `<line x1="${x - 26}" y1="${f(hy - 44 + n * 3)}" x2="${x + 26}" y2="${f(hy - 40 - n * 3)}" stroke="#d6b25a" stroke-width="3"/><circle cx="${x + 26}" cy="${f(hy - 40 - n * 3)}" r="6" fill="${o.mau || '#e8899c'}"/>`; });
+  }
+  s += `<ellipse cx="0" cy="${f(hy)}" rx="42" ry="${f(lerp(40, 30, k))}" fill="${c}" stroke="${mau(c, -0.4)}" stroke-width="1.2"/>`;
+  if (!h.mu && T.kieu !== 'nam') s += `<path d="M0 ${f(hy - lerp(38, 28, k))} L0 ${f(hy + 6)}" stroke="${mau(h.da, -0.1)}" stroke-width="2.4" opacity="0.8"/><path d="M-30 ${f(hy - 14)} C-18 ${f(hy - 26)} -8 ${f(hy - 28)} -3 ${f(hy - 26)} M30 ${f(hy - 14)} C18 ${f(hy - 26)} 8 ${f(hy - 28)} 3 ${f(hy - 26)}" stroke="${mau(c, 0.3)}" stroke-width="2" fill="none" opacity="0.55"/>`;
+  // bàn tay úp chồng lên nhau, trán chạm lên tay
+  s += `<ellipse cx="-14" cy="${f(hy + 44)}" rx="26" ry="10" fill="${h.da}" stroke="${mau(h.da, -0.22)}" stroke-width="1.2"/><ellipse cx="14" cy="${f(hy + 50)}" rx="26" ry="10" fill="${mau(h.da, -0.03)}" stroke="${mau(h.da, -0.22)}" stroke-width="1.2"/>`;
   if (h.mu) {
     const dinh = h.mu.dinh || (h.mu.kieu === 'quadua' ? '#c0392b' : '#c0392b');
     s += `<ellipse cx="0" cy="${f(hy - 6)}" rx="56" ry="${f(lerp(30, 20, k))}" fill="#1d1a1a"/>`;
