@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const P=JSON.parse(fs.readFileSync('chu.json'));const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
+for(const k in P){await p.setContent(P[k]);await p.evaluate(()=>document.fonts.ready);const w=await p.evaluate(()=>{const e=document.querySelector('.sub span');return e?e.getBoundingClientRect().width:0});if(w>1780)console.log('RONG',k,w);await p.screenshot({path:'tx/'+k+'.png',omitBackground:true})}await b.close()})()
