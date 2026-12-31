@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Video đã dựng: không đưa lên kho công khai
+*.mp4
+*.mov
