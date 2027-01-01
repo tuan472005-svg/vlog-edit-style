@@ -35,6 +35,11 @@ Chạy theo thứ tự, tất cả trong một thư mục có `v1..v3.mp4`, `b1.
 
 Bài học âm thanh: đòn đầu của tiếng va đập giữ 75 ms rồi **nhường lời khoảng 7 dB**, đặt sớm hơn chữ 45 ms; chuông và quẹt diêm đặt vào **khoảng nghỉ** trước câu, không chồng lên lời; nhạc thấp hơn lời 16 đến 20 dB ở thân bài, hook khoảng 12 dB; chữ kết phải đứng ít nhất 3,5 s.
 
+### Tiêu đề và ảnh bìa
+
+- Tiêu đề: **Vì sao khách chán từ giây thứ 6? 3 bước xây bài thuyết minh**
+- Ảnh bìa: `bia_net.py` (nâng nét một khung, trộn 28% để da không bị mịn giả) → `bia.js` (chữ) → `bia.py` (ghép). Câu hook **chính giữa** theo góp ý, mặt ở trên, nền tối dần phía dưới cho chữ trắng. Không đưa ảnh bìa vào kho vì có mặt người.
+
 ### Nguồn
 
 - Nhạc (FreePD, từng bài ghi CC0 trong siêu dữ liệu): Funkeriffic (Kevin MacLeod), Downtown Boogie (Bryan Teoh), Romantic Inspiration (Rafael Krux). Đã loại Fresh Focus vì không có giấy phép ghi rõ. Vẫn nên ghi tên tác giả khi đăng.
